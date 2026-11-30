@@ -1,0 +1,87 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/temple_neptune.res" id="1_2thrr"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/altar.res" id="2_hqv70"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/urns.res" id="3_tbypl"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/bench.res" id="4_usd4k"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/portico.res" id="5_wp44e"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/tree.res" id="6_fidlv"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/hall.res" id="7_lkqyp"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/shrine.res" id="8_0bhil"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/fountain.res" id="9_62bqm"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="10_nrpaa"]
+
+[node name="rome_temple_neptune_4" type="Node3D" unique_id=708332996]
+metadata/roman_catalog_id = "rome_temple_neptune_4"
+
+[node name="roman_temple_neptune" type="MeshInstance3D" parent="." unique_id=272133262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.009580026)
+mesh = ExtResource("1_2thrr")
+
+[node name="roman_altar" type="MeshInstance3D" parent="." unique_id=1258712031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.014)
+mesh = ExtResource("2_hqv70")
+
+[node name="roman_urns" type="MeshInstance3D" parent="." unique_id=1518338127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 0, 0.012)
+mesh = ExtResource("3_tbypl")
+
+[node name="@MeshInstance3D@64" type="MeshInstance3D" parent="." unique_id=1636258668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008, 0, 0.012)
+mesh = ExtResource("3_tbypl")
+
+[node name="roman_bench" type="MeshInstance3D" parent="." unique_id=469514403]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.016, 0, 0.017)
+mesh = ExtResource("4_usd4k")
+
+[node name="@MeshInstance3D@65" type="MeshInstance3D" parent="." unique_id=552017632]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.016, 0, 0.017)
+mesh = ExtResource("4_usd4k")
+
+[node name="roman_portico" type="MeshInstance3D" parent="." unique_id=446833728]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.027, 0.00018000002, -0.008)
+mesh = ExtResource("5_wp44e")
+
+[node name="roman_tree" type="MeshInstance3D" parent="." unique_id=1690443666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038000003, -1.4551915e-11, 0.0060000005)
+mesh = ExtResource("6_fidlv")
+
+[node name="@MeshInstance3D@66" type="MeshInstance3D" parent="." unique_id=1952414240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038000003, -1.4551915e-11, -0.023000002)
+mesh = ExtResource("6_fidlv")
+
+[node name="@MeshInstance3D@67" type="MeshInstance3D" parent="." unique_id=594254444]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.027, 0.00018000002, -0.008)
+mesh = ExtResource("5_wp44e")
+
+[node name="roman_hall" type="MeshInstance3D" parent="." unique_id=1677197454]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.024, 0.0006, 0.028)
+mesh = ExtResource("7_lkqyp")
+
+[node name="roman_shrine" type="MeshInstance3D" parent="." unique_id=1537465209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0, 0.028175)
+mesh = ExtResource("8_0bhil")
+
+[node name="roman_fountain" type="MeshInstance3D" parent="." unique_id=514474326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.029000001)
+mesh = ExtResource("9_62bqm")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1754399369]
+script = ExtResource("10_nrpaa")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, -4.0],
+"kind": "paving",
+"sizeM": [29.0, 41.0]
+}, {
+"centerM": [0.0, 19.0],
+"kind": "paving",
+"sizeM": [59.0, 13.0]
+}]

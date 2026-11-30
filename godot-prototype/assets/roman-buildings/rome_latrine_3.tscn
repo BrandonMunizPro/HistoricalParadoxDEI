@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/aqueduct.res" id="1_a22r3"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/latrine.res" id="2_28g7o"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/portico.res" id="3_0x1um"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/hall.res" id="4_cnb0u"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="5_ni83w"]
+
+[node name="rome_latrine_3" type="Node3D" unique_id=690062441]
+metadata/roman_catalog_id = "rome_latrine_3"
+
+[node name="roman_aqueduct" type="MeshInstance3D" parent="." unique_id=2145582615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.032)
+mesh = ExtResource("1_a22r3")
+
+[node name="roman_latrine" type="MeshInstance3D" parent="." unique_id=1295717049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, 5.253125e-05)
+mesh = ExtResource("2_28g7o")
+
+[node name="roman_portico" type="MeshInstance3D" parent="." unique_id=1190689990]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.027, 0.00018000002, 0)
+mesh = ExtResource("3_0x1um")
+
+[node name="roman_hall" type="MeshInstance3D" parent="." unique_id=942333550]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.025, 0.0006, -0.013)
+mesh = ExtResource("4_cnb0u")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=280643919]
+script = ExtResource("5_ni83w")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, -23.0],
+"kind": "water",
+"sizeM": [5.0, 15.0]
+}, {
+"centerM": [0.0, 0.0],
+"kind": "paving",
+"sizeM": [24.0, 28.0]
+}]

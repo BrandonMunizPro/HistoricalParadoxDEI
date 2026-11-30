@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/allied.res" id="1_bsi2x"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/training.res" id="2_jxh0h"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/stock.res" id="3_8p4x5"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="4_m3xyr"]
+
+[node name="rome_allied_2" type="Node3D" unique_id=2046343326]
+metadata/roman_catalog_id = "rome_allied_2"
+
+[node name="roman_allied" type="MeshInstance3D" parent="." unique_id=1916149027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019080002, 0.0006, -0.007)
+mesh = ExtResource("1_bsi2x")
+
+[node name="roman_training" type="MeshInstance3D" parent="." unique_id=234876738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 0, 0.001)
+mesh = ExtResource("2_jxh0h")
+
+[node name="@MeshInstance3D@317" type="MeshInstance3D" parent="." unique_id=164181667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018000001, 0, 0.0050000004)
+mesh = ExtResource("2_jxh0h")
+
+[node name="@MeshInstance3D@318" type="MeshInstance3D" parent="." unique_id=752046754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02592, 0.0006, -0.007)
+mesh = ExtResource("1_bsi2x")
+
+[node name="roman_stock" type="MeshInstance3D" parent="." unique_id=150265157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 0, 0.024175)
+mesh = ExtResource("3_8p4x5")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1458182638]
+script = ExtResource("4_m3xyr")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [12.0, 1.0],
+"kind": "sand",
+"sizeM": [29.0, 28.0]
+}]

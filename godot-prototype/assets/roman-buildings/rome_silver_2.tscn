@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/silver.res" id="1_2f7o1"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/ingots.res" id="2_w6pdt"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/cart.res" id="3_3faeg"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/portico.res" id="4_vke6x"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="5_ti7gj"]
+
+[node name="rome_silver_2" type="Node3D" unique_id=557539953]
+metadata/roman_catalog_id = "rome_silver_2"
+
+[node name="roman_silver" type="MeshInstance3D" parent="." unique_id=1483011897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009000001, 0.0006, -0.013282314)
+mesh = ExtResource("1_2f7o1")
+
+[node name="roman_ingots" type="MeshInstance3D" parent="." unique_id=1383384900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015125001, 0, 0.010350001)
+mesh = ExtResource("2_w6pdt")
+
+[node name="roman_cart" type="MeshInstance3D" parent="." unique_id=312484837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009000001, 0, 0.015700001)
+mesh = ExtResource("3_3faeg")
+
+[node name="roman_portico" type="MeshInstance3D" parent="." unique_id=951348361]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.025, 0.00018000002, 0.009000001)
+mesh = ExtResource("4_vke6x")
+
+[node name="@MeshInstance3D@370" type="MeshInstance3D" parent="." unique_id=488168872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016125001, 0, -0.01465)
+mesh = ExtResource("2_w6pdt")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1251617951]
+script = ExtResource("5_ti7gj")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 4.0],
+"kind": "sand",
+"sizeM": [47.0, 43.0]
+}]

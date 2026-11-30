@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/wine.res" id="1_n6ymn"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/tree.res" id="2_wuolf"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/bench.res" id="3_hi8ym"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/urns.res" id="4_vwb6j"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="5_rittv"]
+
+[node name="rome_wine_2" type="Node3D" unique_id=1821583816]
+metadata/roman_catalog_id = "rome_wine_2"
+
+[node name="roman_wine" type="MeshInstance3D" parent="." unique_id=1036527415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.00770175)
+mesh = ExtResource("1_n6ymn")
+
+[node name="roman_tree" type="MeshInstance3D" parent="." unique_id=1076666926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026, -1.4551915e-11, 0.017)
+mesh = ExtResource("2_wuolf")
+
+[node name="roman_bench" type="MeshInstance3D" parent="." unique_id=259762979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016, 0, 0.020000001)
+mesh = ExtResource("3_hi8ym")
+
+[node name="@MeshInstance3D@420" type="MeshInstance3D" parent="." unique_id=121871395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0, 0.020000001)
+mesh = ExtResource("3_hi8ym")
+
+[node name="roman_urns" type="MeshInstance3D" parent="." unique_id=495234369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017, 0, 0.017)
+mesh = ExtResource("4_vwb6j")
+
+[node name="@MeshInstance3D@421" type="MeshInstance3D" parent="." unique_id=1503894497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017, 0, 0.017)
+mesh = ExtResource("4_vwb6j")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1052473721]
+script = ExtResource("5_rittv")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 10.0],
+"kind": "paving",
+"sizeM": [43.0, 41.0]
+}]

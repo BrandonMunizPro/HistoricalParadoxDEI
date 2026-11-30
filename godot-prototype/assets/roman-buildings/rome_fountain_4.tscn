@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/aqueduct.res" id="1_lf0bt"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/fountain.res" id="2_gy53b"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/portico.res" id="3_hgnvg"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/hall.res" id="4_tp2mf"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/tree.res" id="5_gpqu3"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="6_vhkap"]
+
+[node name="rome_fountain_4" type="Node3D" unique_id=2146622277]
+metadata/roman_catalog_id = "rome_fountain_4"
+
+[node name="roman_aqueduct" type="MeshInstance3D" parent="." unique_id=1551279119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.032)
+mesh = ExtResource("1_lf0bt")
+
+[node name="roman_fountain" type="MeshInstance3D" parent="." unique_id=1691011155]
+mesh = ExtResource("2_gy53b")
+
+[node name="roman_portico" type="MeshInstance3D" parent="." unique_id=1880004688]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.027, 0.00018000002, 0)
+mesh = ExtResource("3_hgnvg")
+
+[node name="roman_hall" type="MeshInstance3D" parent="." unique_id=791969650]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.025, 0.0006, -0.013)
+mesh = ExtResource("4_tp2mf")
+
+[node name="@MeshInstance3D@302" type="MeshInstance3D" parent="." unique_id=1602749820]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.027, 0.00018000002, 0.018000001)
+mesh = ExtResource("3_hgnvg")
+
+[node name="@MeshInstance3D@303" type="MeshInstance3D" parent="." unique_id=953274094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.029000001)
+mesh = ExtResource("2_gy53b")
+
+[node name="roman_tree" type="MeshInstance3D" parent="." unique_id=712109934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029000001, -1.4551915e-11, 0.029000001)
+mesh = ExtResource("5_gpqu3")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1424174377]
+script = ExtResource("6_vhkap")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, -23.0],
+"kind": "water",
+"sizeM": [5.0, 15.0]
+}, {
+"centerM": [0.0, 0.0],
+"kind": "paving",
+"sizeM": [24.0, 28.0]
+}]

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/inn.res" id="1_7718q"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="2_2ct8m"]
+
+[node name="rome_inn_1" type="Node3D" unique_id=428178038]
+metadata/roman_catalog_id = "rome_inn_1"
+
+[node name="roman_inn" type="MeshInstance3D" parent="." unique_id=1040229159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.007)
+mesh = ExtResource("1_7718q")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=898517085]
+script = ExtResource("2_2ct8m")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 10.0],
+"kind": "paving",
+"sizeM": [43.0, 41.0]
+}]

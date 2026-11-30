@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/shrine_mars.res" id="1_dtifw"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/altar.res" id="2_wxwki"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/urns.res" id="3_tw61y"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="4_g7t0l"]
+
+[node name="rome_temple_mars_1" type="Node3D" unique_id=7555153]
+metadata/roman_catalog_id = "rome_temple_mars_1"
+
+[node name="roman_shrine_mars" type="MeshInstance3D" parent="." unique_id=1585675761]
+transform = Transform3D(0.9975641, 0, -0.06975647, 0, 1, 0, 0.06975647, 0, 0.9975641, 5.5110144e-05, 0, -0.009788113)
+mesh = ExtResource("1_dtifw")
+
+[node name="roman_altar" type="MeshInstance3D" parent="." unique_id=702313337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.014)
+mesh = ExtResource("2_wxwki")
+
+[node name="roman_urns" type="MeshInstance3D" parent="." unique_id=1427926543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 0, 0.012)
+mesh = ExtResource("3_tw61y")
+
+[node name="@MeshInstance3D@38" type="MeshInstance3D" parent="." unique_id=1304554637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008, 0, 0.012)
+mesh = ExtResource("3_tw61y")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1820512712]
+script = ExtResource("4_g7t0l")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, -4.0],
+"kind": "paving",
+"sizeM": [19.0, 30.0]
+}]

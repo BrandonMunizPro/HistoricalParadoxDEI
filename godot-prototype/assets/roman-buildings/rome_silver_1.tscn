@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/silver.res" id="1_mb4th"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/ingots.res" id="2_k0iq7"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/cart.res" id="3_suykm"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="4_u4oxe"]
+
+[node name="rome_silver_1" type="Node3D" unique_id=871858573]
+metadata/roman_catalog_id = "rome_silver_1"
+
+[node name="roman_silver" type="MeshInstance3D" parent="." unique_id=588998374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009000001, 0.0006, -0.013282314)
+mesh = ExtResource("1_mb4th")
+
+[node name="roman_ingots" type="MeshInstance3D" parent="." unique_id=944091731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015125001, 0, 0.010350001)
+mesh = ExtResource("2_k0iq7")
+
+[node name="roman_cart" type="MeshInstance3D" parent="." unique_id=860802016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009000001, 0, 0.015700001)
+mesh = ExtResource("3_suykm")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=2022293740]
+script = ExtResource("4_u4oxe")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 4.0],
+"kind": "sand",
+"sizeM": [47.0, 43.0]
+}]

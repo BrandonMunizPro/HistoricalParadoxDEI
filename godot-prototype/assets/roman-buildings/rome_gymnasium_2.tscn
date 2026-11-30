@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/gymnasium.res" id="1_g81jp"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/tree.res" id="2_t1t28"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/bench.res" id="3_tvw3b"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="4_i3ip4"]
+
+[node name="rome_gymnasium_2" type="Node3D" unique_id=1466032450]
+metadata/roman_catalog_id = "rome_gymnasium_2"
+
+[node name="roman_gymnasium" type="MeshInstance3D" parent="." unique_id=220356647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.007)
+mesh = ExtResource("1_g81jp")
+
+[node name="roman_tree" type="MeshInstance3D" parent="." unique_id=213873294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026, -1.4551915e-11, 0.017)
+mesh = ExtResource("2_t1t28")
+
+[node name="roman_bench" type="MeshInstance3D" parent="." unique_id=941757189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016, 0, 0.020000001)
+mesh = ExtResource("3_tvw3b")
+
+[node name="@MeshInstance3D@407" type="MeshInstance3D" parent="." unique_id=359574724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0, 0.020000001)
+mesh = ExtResource("3_tvw3b")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1051095822]
+script = ExtResource("4_i3ip4")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 10.0],
+"kind": "paving",
+"sizeM": [43.0, 41.0]
+}]

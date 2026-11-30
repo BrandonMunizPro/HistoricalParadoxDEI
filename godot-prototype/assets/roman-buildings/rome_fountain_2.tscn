@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/aqueduct.res" id="1_3onid"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/fountain.res" id="2_5e0hc"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="3_qchmu"]
+
+[node name="rome_fountain_2" type="Node3D" unique_id=809389981]
+metadata/roman_catalog_id = "rome_fountain_2"
+
+[node name="roman_aqueduct" type="MeshInstance3D" parent="." unique_id=104813729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.032)
+mesh = ExtResource("1_3onid")
+
+[node name="roman_fountain" type="MeshInstance3D" parent="." unique_id=633202991]
+mesh = ExtResource("2_5e0hc")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1682763193]
+script = ExtResource("3_qchmu")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, -23.0],
+"kind": "water",
+"sizeM": [5.0, 15.0]
+}, {
+"centerM": [0.0, 0.0],
+"kind": "paving",
+"sizeM": [24.0, 28.0]
+}]

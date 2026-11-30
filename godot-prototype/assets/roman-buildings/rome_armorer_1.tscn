@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/armorer.res" id="1_ufhg0"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/shieldrack.res" id="2_0nf7p"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/cart.res" id="3_3igvi"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="4_plf0k"]
+
+[node name="rome_armorer_1" type="Node3D" unique_id=92618866]
+metadata/roman_catalog_id = "rome_armorer_1"
+
+[node name="roman_armorer" type="MeshInstance3D" parent="." unique_id=91499479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00973, 0.0006, -0.01339696)
+mesh = ExtResource("1_ufhg0")
+
+[node name="roman_shieldrack" type="MeshInstance3D" parent="." unique_id=618825981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015000001, 0, 0.0102200005)
+mesh = ExtResource("2_0nf7p")
+
+[node name="roman_cart" type="MeshInstance3D" parent="." unique_id=1274628725]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009000001, 0, 0.015700001)
+mesh = ExtResource("3_3igvi")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=196257073]
+script = ExtResource("4_plf0k")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 4.0],
+"kind": "sand",
+"sizeM": [47.0, 43.0]
+}]

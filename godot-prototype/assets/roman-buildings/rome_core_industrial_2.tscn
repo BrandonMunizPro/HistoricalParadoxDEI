@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/masonry.res" id="1_48wi7"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/house.res" id="2_thgx6"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/kiln.res" id="3_jwj2n"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="4_rruuv"]
+
+[node name="rome_core_industrial_2" type="Node3D" unique_id=535577005]
+metadata/roman_catalog_id = "rome_core_industrial_2"
+
+[node name="roman_masonry" type="MeshInstance3D" parent="." unique_id=1343861866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.013454281)
+mesh = ExtResource("1_48wi7")
+
+[node name="roman_house" type="MeshInstance3D" parent="." unique_id=577108310]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.026, 0.0006, 0.008)
+mesh = ExtResource("2_thgx6")
+
+[node name="@MeshInstance3D@238" type="MeshInstance3D" parent="." unique_id=2046813745]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.026, 0.0006, 0.008)
+mesh = ExtResource("2_thgx6")
+
+[node name="roman_kiln" type="MeshInstance3D" parent="." unique_id=1625262995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.024, 0, 0.028)
+mesh = ExtResource("3_jwj2n")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1262030509]
+script = ExtResource("4_rruuv")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 6.0],
+"kind": "paving",
+"sizeM": [17.0, 58.0]
+}]

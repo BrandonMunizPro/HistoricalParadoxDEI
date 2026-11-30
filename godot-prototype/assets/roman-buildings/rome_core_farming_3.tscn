@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/house.res" id="1_m8713"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/hall.res" id="2_goaex"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/bench.res" id="3_qed2x"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/stock.res" id="4_p20d7"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="5_ib1a8"]
+
+[node name="rome_core_farming_3" type="Node3D" unique_id=208994158]
+metadata/roman_catalog_id = "rome_core_farming_3"
+
+[node name="roman_house" type="MeshInstance3D" parent="." unique_id=1097791870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.011000001)
+mesh = ExtResource("1_m8713")
+
+[node name="@MeshInstance3D@230" type="MeshInstance3D" parent="." unique_id=1107792626]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.026, 0.0006, 0.008)
+mesh = ExtResource("1_m8713")
+
+[node name="@MeshInstance3D@231" type="MeshInstance3D" parent="." unique_id=1118353422]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.026, 0.0006, 0.008)
+mesh = ExtResource("1_m8713")
+
+[node name="roman_hall" type="MeshInstance3D" parent="." unique_id=1732511307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 0.0006, -0.025)
+mesh = ExtResource("2_goaex")
+
+[node name="@MeshInstance3D@232" type="MeshInstance3D" parent="." unique_id=813762671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0.0006, -0.025)
+mesh = ExtResource("1_m8713")
+
+[node name="roman_bench" type="MeshInstance3D" parent="." unique_id=1221972234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009000001, 0, 0.024)
+mesh = ExtResource("3_qed2x")
+
+[node name="roman_stock" type="MeshInstance3D" parent="." unique_id=128502272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 0, 0.029175002)
+mesh = ExtResource("4_p20d7")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=570160991]
+script = ExtResource("5_ib1a8")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 6.0],
+"kind": "paving",
+"sizeM": [17.0, 58.0]
+}, {
+"centerM": [24.0, 30.0],
+"kind": "garden",
+"sizeM": [14.0, 17.0]
+}]

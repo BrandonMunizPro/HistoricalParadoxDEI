@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/temple_diana.res" id="1_to7m3"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/altar.res" id="2_77yjx"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/urns.res" id="3_fgmbw"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/bench.res" id="4_ukpu1"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/portico.res" id="5_olm5y"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/tree.res" id="6_otkfn"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/hall.res" id="7_37m26"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/shrine.res" id="8_27kk2"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="9_ks7v6"]
+
+[node name="rome_temple_diana_4" type="Node3D" unique_id=878062239]
+metadata/roman_catalog_id = "rome_temple_diana_4"
+
+[node name="roman_temple_diana" type="MeshInstance3D" parent="." unique_id=1157849715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.00963306)
+mesh = ExtResource("1_to7m3")
+
+[node name="roman_altar" type="MeshInstance3D" parent="." unique_id=444914081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.014)
+mesh = ExtResource("2_77yjx")
+
+[node name="roman_urns" type="MeshInstance3D" parent="." unique_id=1376868413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 0, 0.012)
+mesh = ExtResource("3_fgmbw")
+
+[node name="@MeshInstance3D@92" type="MeshInstance3D" parent="." unique_id=177708221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008, 0, 0.012)
+mesh = ExtResource("3_fgmbw")
+
+[node name="roman_bench" type="MeshInstance3D" parent="." unique_id=215406797]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.016, 0, 0.017)
+mesh = ExtResource("4_ukpu1")
+
+[node name="@MeshInstance3D@93" type="MeshInstance3D" parent="." unique_id=935989195]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.016, 0, 0.017)
+mesh = ExtResource("4_ukpu1")
+
+[node name="roman_portico" type="MeshInstance3D" parent="." unique_id=311266357]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.027, 0.00018000002, -0.008)
+mesh = ExtResource("5_olm5y")
+
+[node name="roman_tree" type="MeshInstance3D" parent="." unique_id=859188348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038000003, -1.4551915e-11, 0.0060000005)
+mesh = ExtResource("6_otkfn")
+
+[node name="@MeshInstance3D@94" type="MeshInstance3D" parent="." unique_id=476195659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038000003, -1.4551915e-11, -0.023000002)
+mesh = ExtResource("6_otkfn")
+
+[node name="@MeshInstance3D@95" type="MeshInstance3D" parent="." unique_id=1358585039]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.027, 0.00018000002, -0.008)
+mesh = ExtResource("5_olm5y")
+
+[node name="roman_hall" type="MeshInstance3D" parent="." unique_id=1052202560]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.024, 0.0006, 0.028)
+mesh = ExtResource("7_37m26")
+
+[node name="roman_shrine" type="MeshInstance3D" parent="." unique_id=1888138297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0, 0.028175)
+mesh = ExtResource("8_27kk2")
+
+[node name="@MeshInstance3D@96" type="MeshInstance3D" parent="." unique_id=294991018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.038000003, -1.4551915e-11, 0.028)
+mesh = ExtResource("6_otkfn")
+
+[node name="@MeshInstance3D@97" type="MeshInstance3D" parent="." unique_id=765080223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038000003, -1.4551915e-11, 0.028)
+mesh = ExtResource("6_otkfn")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=758553084]
+script = ExtResource("9_ks7v6")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, -4.0],
+"kind": "paving",
+"sizeM": [29.0, 41.0]
+}, {
+"centerM": [0.0, 19.0],
+"kind": "paving",
+"sizeM": [59.0, 13.0]
+}]

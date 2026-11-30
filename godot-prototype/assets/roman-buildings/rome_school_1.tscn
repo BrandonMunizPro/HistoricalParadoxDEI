@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/school.res" id="1_gk5iu"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="2_4oqx3"]
+
+[node name="rome_school_1" type="Node3D" unique_id=1645843771]
+metadata/roman_catalog_id = "rome_school_1"
+
+[node name="roman_school" type="MeshInstance3D" parent="." unique_id=1888746368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.009629783)
+mesh = ExtResource("1_gk5iu")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=785995823]
+script = ExtResource("2_4oqx3")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 10.0],
+"kind": "paving",
+"sizeM": [43.0, 41.0]
+}]

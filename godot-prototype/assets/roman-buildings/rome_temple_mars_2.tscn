@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/temple_mars.res" id="1_grwg4"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/altar.res" id="2_e1aif"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/urns.res" id="3_hc8mn"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/bench.res" id="4_lqe6b"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/training.res" id="5_7yv1h"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="6_d7ys4"]
+
+[node name="rome_temple_mars_2" type="Node3D" unique_id=1713437987]
+metadata/roman_catalog_id = "rome_temple_mars_2"
+
+[node name="roman_temple_mars" type="MeshInstance3D" parent="." unique_id=1015765854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.00956235)
+mesh = ExtResource("1_grwg4")
+
+[node name="roman_altar" type="MeshInstance3D" parent="." unique_id=437602156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.014)
+mesh = ExtResource("2_e1aif")
+
+[node name="roman_urns" type="MeshInstance3D" parent="." unique_id=1763572634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 0, 0.012)
+mesh = ExtResource("3_hc8mn")
+
+[node name="@MeshInstance3D@39" type="MeshInstance3D" parent="." unique_id=961673135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008, 0, 0.012)
+mesh = ExtResource("3_hc8mn")
+
+[node name="roman_bench" type="MeshInstance3D" parent="." unique_id=1284713356]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.016, 0, 0.017)
+mesh = ExtResource("4_lqe6b")
+
+[node name="@MeshInstance3D@40" type="MeshInstance3D" parent="." unique_id=1939919326]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.016, 0, 0.017)
+mesh = ExtResource("4_lqe6b")
+
+[node name="roman_training" type="MeshInstance3D" parent="." unique_id=520731139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.038000003, 0, 0.029000001)
+mesh = ExtResource("5_7yv1h")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=629575740]
+script = ExtResource("6_d7ys4")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, -4.0],
+"kind": "paving",
+"sizeM": [29.0, 41.0]
+}]

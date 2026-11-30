@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://grain_farm_scene.gd" id="1_w8da1"]
+[ext_resource type="ArrayMesh" path="res://assets/grain-farms/farmhouse_b.res" id="2_pq8k1"]
+[ext_resource type="ArrayMesh" path="res://assets/grain-farms/wing.res" id="3_xgjgr"]
+[ext_resource type="ArrayMesh" path="res://assets/grain-farms/long_granary.res" id="4_o7w7f"]
+[ext_resource type="ArrayMesh" path="res://assets/grain-farms/grain_store.res" id="5_c1rai"]
+[ext_resource type="ArrayMesh" path="res://assets/grain-farms/porch_long.res" id="6_movx7"]
+[ext_resource type="ArrayMesh" path="res://assets/grain-farms/yard_shed.res" id="7_1icq5"]
+
+[node name="GrainFarmLevel3" type="Node3D" unique_id=947502708]
+script = ExtResource("1_w8da1")
+metadata/grain_level = 3
+
+[node name="farmhouse_b" type="MeshInstance3D" parent="." unique_id=723985675]
+transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, -0.028, 0.00075, -0.022000002)
+mesh = ExtResource("2_pq8k1")
+
+[node name="wing" type="MeshInstance3D" parent="." unique_id=1410505511]
+transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, -0.032, 0.00075, -0.006)
+mesh = ExtResource("3_xgjgr")
+
+[node name="long_granary" type="MeshInstance3D" parent="." unique_id=1517258530]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.009492912, 0.00075, -0.024)
+mesh = ExtResource("4_o7w7f")
+
+[node name="grain_store" type="MeshInstance3D" parent="." unique_id=651165995]
+transform = Transform3D(0.99939084, 0, 0.034899496, 0, 1, 0, -0.034899496, 0, 0.99939084, -0.028022755, 0.00075, 0.014348388)
+mesh = ExtResource("5_c1rai")
+
+[node name="porch_long" type="MeshInstance3D" parent="." unique_id=1402386102]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016, 3.7900353e-18, -0.006)
+mesh = ExtResource("6_movx7")
+
+[node name="yard_shed" type="MeshInstance3D" parent="." unique_id=1104014867]
+transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, -0.003, 0.00075, 0.007)
+mesh = ExtResource("7_1icq5")

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/house.res" id="1_x8w1j"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="2_betls"]
+
+[node name="rome_core_minor_base_1" type="Node3D" unique_id=515948776]
+metadata/roman_catalog_id = "rome_core_minor_base_1"
+
+[node name="roman_house" type="MeshInstance3D" parent="." unique_id=236326780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.011000001)
+mesh = ExtResource("1_x8w1j")
+
+[node name="@MeshInstance3D@218" type="MeshInstance3D" parent="." unique_id=122749462]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.026, 0.0006, 0.008)
+mesh = ExtResource("1_x8w1j")
+
+[node name="@MeshInstance3D@219" type="MeshInstance3D" parent="." unique_id=102814542]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.026, 0.0006, 0.008)
+mesh = ExtResource("1_x8w1j")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=531420135]
+script = ExtResource("2_betls")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 6.0],
+"kind": "paving",
+"sizeM": [17.0, 58.0]
+}]

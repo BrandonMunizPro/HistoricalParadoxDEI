@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/barrack.res" id="1_4abyy"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/training.res" id="2_u48y8"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="3_bbo75"]
+
+[node name="rome_barracks_1" type="Node3D" unique_id=555142249]
+metadata/roman_catalog_id = "rome_barracks_1"
+
+[node name="roman_barrack" type="MeshInstance3D" parent="." unique_id=2003840277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.019105, 0.0006, -0.007)
+mesh = ExtResource("1_4abyy")
+
+[node name="roman_training" type="MeshInstance3D" parent="." unique_id=1862298485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006, 0, 0.001)
+mesh = ExtResource("2_u48y8")
+
+[node name="@MeshInstance3D@308" type="MeshInstance3D" parent="." unique_id=1358640064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018000001, 0, 0.0050000004)
+mesh = ExtResource("2_u48y8")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1219682902]
+script = ExtResource("3_bbo75")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [12.0, 1.0],
+"kind": "sand",
+"sizeM": [29.0, 28.0]
+}]

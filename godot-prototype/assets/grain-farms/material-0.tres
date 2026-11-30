@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://grain_plaster.gdshader" id="1_8dl5o"]
+[ext_resource type="Texture2D" path="res://assets/roma/plaster-color.jpg" id="2_yr7re"]
+[ext_resource type="Texture2D" path="res://assets/roma/plaster-normal.jpg" id="3_m6wc8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_8dl5o")
+shader_parameter/wall_color = ExtResource("2_yr7re")
+shader_parameter/wall_normal = ExtResource("3_m6wc8")

@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/forum.res" id="1_11v0u"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/tree.res" id="2_n7dcr"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/bench.res" id="3_hvlgy"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/portico.res" id="4_rk2wb"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/house.res" id="5_yuv0u"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/hall.res" id="6_dgd68"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/fountain.res" id="7_d50sf"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="8_v5dgk"]
+
+[node name="rome_forum_4" type="Node3D" unique_id=580182920]
+metadata/roman_catalog_id = "rome_forum_4"
+
+[node name="roman_forum" type="MeshInstance3D" parent="." unique_id=10283147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.007)
+mesh = ExtResource("1_11v0u")
+
+[node name="roman_tree" type="MeshInstance3D" parent="." unique_id=1060975831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026, -1.4551915e-11, 0.017)
+mesh = ExtResource("2_n7dcr")
+
+[node name="roman_bench" type="MeshInstance3D" parent="." unique_id=1301598999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016, 0, 0.020000001)
+mesh = ExtResource("3_hvlgy")
+
+[node name="@MeshInstance3D@397" type="MeshInstance3D" parent="." unique_id=2125500285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0, 0.020000001)
+mesh = ExtResource("3_hvlgy")
+
+[node name="roman_portico" type="MeshInstance3D" parent="." unique_id=386225158]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.029000001, 0.00018000002, -0.007)
+mesh = ExtResource("4_rk2wb")
+
+[node name="roman_house" type="MeshInstance3D" parent="." unique_id=1354035391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026, 0.0006, 0.024)
+mesh = ExtResource("5_yuv0u")
+
+[node name="@MeshInstance3D@398" type="MeshInstance3D" parent="." unique_id=2066229894]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.029000001, 0.00018000002, -0.007)
+mesh = ExtResource("4_rk2wb")
+
+[node name="roman_hall" type="MeshInstance3D" parent="." unique_id=671335751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023000002, 0.0006, 0.026)
+mesh = ExtResource("6_dgd68")
+
+[node name="roman_fountain" type="MeshInstance3D" parent="." unique_id=632191109]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.028)
+mesh = ExtResource("7_d50sf")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1794933773]
+script = ExtResource("8_v5dgk")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 10.0],
+"kind": "paving",
+"sizeM": [43.0, 41.0]
+}]

@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/armorer.res" id="1_0ys2x"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/shieldrack.res" id="2_vv8jb"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/cart.res" id="3_rirup"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/portico.res" id="4_c7675"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="5_m5jr5"]
+
+[node name="rome_armorer_2" type="Node3D" unique_id=1959970351]
+metadata/roman_catalog_id = "rome_armorer_2"
+
+[node name="roman_armorer" type="MeshInstance3D" parent="." unique_id=1057174952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00973, 0.0006, -0.01339696)
+mesh = ExtResource("1_0ys2x")
+
+[node name="roman_shieldrack" type="MeshInstance3D" parent="." unique_id=1412849253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015000001, 0, 0.0102200005)
+mesh = ExtResource("2_vv8jb")
+
+[node name="roman_cart" type="MeshInstance3D" parent="." unique_id=1811976129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009000001, 0, 0.015700001)
+mesh = ExtResource("3_rirup")
+
+[node name="roman_portico" type="MeshInstance3D" parent="." unique_id=1263140282]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.025, 0.00018000002, 0.009000001)
+mesh = ExtResource("4_c7675")
+
+[node name="@MeshInstance3D@324" type="MeshInstance3D" parent="." unique_id=1696605529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0, -0.014780001)
+mesh = ExtResource("2_vv8jb")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1789395330]
+script = ExtResource("5_m5jr5")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 4.0],
+"kind": "sand",
+"sizeM": [47.0, 43.0]
+}]

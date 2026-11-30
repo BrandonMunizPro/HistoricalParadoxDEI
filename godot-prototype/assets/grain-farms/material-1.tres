@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/roma/roof-color.jpg" id="1_2n2ba"]
+[ext_resource type="Texture2D" path="res://assets/roma/roof-normal.jpg" id="2_b1j61"]
+[ext_resource type="Texture2D" path="res://assets/roma/roof-roughness.jpg" id="3_rpw0d"]
+
+[resource]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.76862746, 0.70980394, 0.627451, 1)
+albedo_texture = ExtResource("1_2n2ba")
+roughness = 0.92
+roughness_texture = ExtResource("3_rpw0d")
+normal_enabled = true
+normal_scale = 0.18
+normal_texture = ExtResource("2_b1j61")
+uv1_scale = Vector3(160, 160, 160)
+uv1_triplanar = true

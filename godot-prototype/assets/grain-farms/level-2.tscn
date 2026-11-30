@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://grain_farm_scene.gd" id="1_sjbr8"]
+[ext_resource type="ArrayMesh" path="res://assets/grain-farms/farmhouse_b.res" id="2_nuiap"]
+[ext_resource type="ArrayMesh" path="res://assets/grain-farms/wing.res" id="3_64507"]
+[ext_resource type="ArrayMesh" path="res://assets/grain-farms/grain_store.res" id="4_lf18x"]
+[ext_resource type="ArrayMesh" path="res://assets/grain-farms/small_store.res" id="5_vmv4l"]
+[ext_resource type="ArrayMesh" path="res://assets/grain-farms/porch_long.res" id="6_i64ol"]
+
+[node name="GrainFarmLevel2" type="Node3D" unique_id=632073710]
+script = ExtResource("1_sjbr8")
+metadata/grain_level = 2
+
+[node name="farmhouse_b" type="MeshInstance3D" parent="." unique_id=632012282]
+transform = Transform3D(0.99939084, 0, -0.034899496, 0, 1, 0, 0.034899496, 0, 0.99939084, -0.027, 0.00075, -0.022000002)
+mesh = ExtResource("2_nuiap")
+
+[node name="wing" type="MeshInstance3D" parent="." unique_id=2041888931]
+transform = Transform3D(0.99939084, 0, -0.034899496, 0, 1, 0, 0.034899496, 0, 0.99939084, -0.031000001, 0.00075, -0.006)
+mesh = ExtResource("3_64507")
+
+[node name="grain_store" type="MeshInstance3D" parent="." unique_id=2080049193]
+transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, -0.0110341245, 0.00075, -0.02365112)
+mesh = ExtResource("4_lf18x")
+
+[node name="small_store" type="MeshInstance3D" parent="." unique_id=107008434]
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -0.025050415, 0.00075, 0.012279039)
+mesh = ExtResource("5_vmv4l")
+
+[node name="porch_long" type="MeshInstance3D" parent="." unique_id=172250877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016, 3.7900353e-18, -0.007)
+mesh = ExtResource("6_i64ol")

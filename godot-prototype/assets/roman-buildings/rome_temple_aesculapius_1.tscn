@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/shrine_aesculapius.res" id="1_p6yyp"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/altar.res" id="2_ei6au"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/urns.res" id="3_cuykc"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="4_u52a3"]
+
+[node name="rome_temple_aesculapius_1" type="Node3D" unique_id=2001540012]
+metadata/roman_catalog_id = "rome_temple_aesculapius_1"
+
+[node name="roman_shrine_aesculapius" type="MeshInstance3D" parent="." unique_id=2066199463]
+transform = Transform3D(0.9975641, 0, 0.06975647, 0, 1, 0, -0.06975647, 0, 0.9975641, -5.710784e-05, 0, -0.009816681)
+mesh = ExtResource("1_p6yyp")
+
+[node name="roman_altar" type="MeshInstance3D" parent="." unique_id=112701472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.014)
+mesh = ExtResource("2_ei6au")
+
+[node name="roman_urns" type="MeshInstance3D" parent="." unique_id=780095768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 0, 0.012)
+mesh = ExtResource("3_cuykc")
+
+[node name="@MeshInstance3D@208" type="MeshInstance3D" parent="." unique_id=1843604647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008, 0, 0.012)
+mesh = ExtResource("3_cuykc")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1458035872]
+script = ExtResource("4_u52a3")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, -4.0],
+"kind": "paving",
+"sizeM": [19.0, 30.0]
+}]

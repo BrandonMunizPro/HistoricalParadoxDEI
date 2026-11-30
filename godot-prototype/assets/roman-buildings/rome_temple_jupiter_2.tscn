@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/temple_jupiter.res" id="1_v4d2h"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/altar.res" id="2_rs068"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/urns.res" id="3_2wdmm"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/bench.res" id="4_3r4gv"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="5_m1t8e"]
+
+[node name="rome_temple_jupiter_2" type="Node3D" unique_id=518523010]
+metadata/roman_catalog_id = "rome_temple_jupiter_2"
+
+[node name="roman_temple_jupiter" type="MeshInstance3D" parent="." unique_id=451178377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.00954467)
+mesh = ExtResource("1_v4d2h")
+
+[node name="roman_altar" type="MeshInstance3D" parent="." unique_id=27832850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.014)
+mesh = ExtResource("2_rs068")
+
+[node name="roman_urns" type="MeshInstance3D" parent="." unique_id=238166766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008, 0, 0.012)
+mesh = ExtResource("3_2wdmm")
+
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="." unique_id=970029263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008, 0, 0.012)
+mesh = ExtResource("3_2wdmm")
+
+[node name="roman_bench" type="MeshInstance3D" parent="." unique_id=1594074146]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.016, 0, 0.017)
+mesh = ExtResource("4_3r4gv")
+
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="." unique_id=1798398909]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.016, 0, 0.017)
+mesh = ExtResource("4_3r4gv")
+
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="." unique_id=262522966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.038000003, 0, 0.029000001)
+mesh = ExtResource("3_2wdmm")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=965475850]
+script = ExtResource("5_m1t8e")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, -4.0],
+"kind": "paving",
+"sizeM": [29.0, 41.0]
+}]

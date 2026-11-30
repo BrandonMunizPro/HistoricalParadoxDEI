@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/wine.res" id="1_u1lks"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/urns.res" id="2_hh1o6"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="3_spb2y"]
+
+[node name="rome_wine_1" type="Node3D" unique_id=1119297460]
+metadata/roman_catalog_id = "rome_wine_1"
+
+[node name="roman_wine" type="MeshInstance3D" parent="." unique_id=1928356482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.00770175)
+mesh = ExtResource("1_u1lks")
+
+[node name="roman_urns" type="MeshInstance3D" parent="." unique_id=1548710413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017, 0, 0.017)
+mesh = ExtResource("2_hh1o6")
+
+[node name="@MeshInstance3D@419" type="MeshInstance3D" parent="." unique_id=1768128876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017, 0, 0.017)
+mesh = ExtResource("2_hh1o6")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1457185293]
+script = ExtResource("3_spb2y")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 10.0],
+"kind": "paving",
+"sizeM": [43.0, 41.0]
+}]

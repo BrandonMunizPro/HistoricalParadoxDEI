@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/library.res" id="1_ausg6"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="2_cyyib"]
+
+[node name="rome_library_1" type="Node3D" unique_id=938237022]
+metadata/roman_catalog_id = "rome_library_1"
+
+[node name="roman_library" type="MeshInstance3D" parent="." unique_id=1508793357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.010573719)
+mesh = ExtResource("1_ausg6")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1676721605]
+script = ExtResource("2_cyyib")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 10.0],
+"kind": "paving",
+"sizeM": [43.0, 41.0]
+}]

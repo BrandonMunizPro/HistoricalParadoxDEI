@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/iron.res" id="1_wyxxs"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/charcoal.res" id="2_3n7qk"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/cart.res" id="3_rgsw5"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="4_rn88a"]
+
+[node name="rome_iron_1" type="Node3D" unique_id=1197133861]
+metadata/roman_catalog_id = "rome_iron_1"
+
+[node name="roman_iron" type="MeshInstance3D" parent="." unique_id=114604069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00973, 0.0006, -0.013454281)
+mesh = ExtResource("1_wyxxs")
+
+[node name="roman_charcoal" type="MeshInstance3D" parent="." unique_id=2146013837]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015000001, 0, 0.010000001)
+mesh = ExtResource("2_3n7qk")
+
+[node name="roman_cart" type="MeshInstance3D" parent="." unique_id=44933712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.009000001, 0, 0.015700001)
+mesh = ExtResource("3_rgsw5")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1360943627]
+script = ExtResource("4_rn88a")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 4.0],
+"kind": "sand",
+"sizeM": [47.0, 43.0]
+}]

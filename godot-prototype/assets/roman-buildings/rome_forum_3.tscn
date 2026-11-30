@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/forum.res" id="1_mvdpa"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/tree.res" id="2_m57l5"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/bench.res" id="3_usrog"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/portico.res" id="4_5q8j4"]
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/house.res" id="5_smlgq"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="6_q45jc"]
+
+[node name="rome_forum_3" type="Node3D" unique_id=1735341317]
+metadata/roman_catalog_id = "rome_forum_3"
+
+[node name="roman_forum" type="MeshInstance3D" parent="." unique_id=2055209268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.007)
+mesh = ExtResource("1_mvdpa")
+
+[node name="roman_tree" type="MeshInstance3D" parent="." unique_id=152709619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.026, -1.4551915e-11, 0.017)
+mesh = ExtResource("2_m57l5")
+
+[node name="roman_bench" type="MeshInstance3D" parent="." unique_id=807127660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.016, 0, 0.020000001)
+mesh = ExtResource("3_usrog")
+
+[node name="@MeshInstance3D@396" type="MeshInstance3D" parent="." unique_id=1861383027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016, 0, 0.020000001)
+mesh = ExtResource("3_usrog")
+
+[node name="roman_portico" type="MeshInstance3D" parent="." unique_id=1320256191]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.029000001, 0.00018000002, -0.007)
+mesh = ExtResource("4_5q8j4")
+
+[node name="roman_house" type="MeshInstance3D" parent="." unique_id=942734719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.026, 0.0006, 0.024)
+mesh = ExtResource("5_smlgq")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=283240823]
+script = ExtResource("6_q45jc")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 10.0],
+"kind": "paving",
+"sizeM": [43.0, 41.0]
+}]

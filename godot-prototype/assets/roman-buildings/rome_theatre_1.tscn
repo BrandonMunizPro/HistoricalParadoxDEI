@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/roman-buildings/theatre.res" id="1_24t0b"]
+[ext_resource type="Script" path="res://roman_district_environment.gd" id="2_5o1ok"]
+
+[node name="rome_theatre_1" type="Node3D" unique_id=424502217]
+metadata/roman_catalog_id = "rome_theatre_1"
+
+[node name="roman_theatre" type="MeshInstance3D" parent="." unique_id=949493682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0006, -0.011264238)
+mesh = ExtResource("1_24t0b")
+
+[node name="DistrictGround" type="Node3D" parent="." unique_id=1626833814]
+script = ExtResource("2_5o1ok")
+metadata/surfaces = [{
+"centerM": [0.0, 0.0],
+"kind": "earth",
+"sizeM": [86.0, 86.0]
+}, {
+"centerM": [0.0, 23.0],
+"kind": "paving",
+"sizeM": [7.0, 38.0]
+}, {
+"centerM": [0.0, 10.0],
+"kind": "paving",
+"sizeM": [43.0, 41.0]
+}]
