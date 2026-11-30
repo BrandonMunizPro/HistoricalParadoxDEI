@@ -1,0 +1,804 @@
+﻿{
+    "license":  "MIT",
+    "source":  "https://github.com/TokisanGames/Terrain3D/releases/tag/v1.1.0-stable",
+    "files":  [
+                  {
+                      "sha256":  "7363c83730920dc7963d02cfcb8e211ceca12bb91b145e37e3fe9bf40b03120c",
+                      "path":  "addons/terrain_3d/README.md"
+                  },
+                  {
+                      "sha256":  "f7ecc09ce65c97828130728072c5a6ed3cc185d3bf0436e51a15828ad9ceca7c",
+                      "path":  "addons/terrain_3d/LICENSE.txt"
+                  },
+                  {
+                      "sha256":  "70e6b30bb6ee93d64d343ed9fba85f3785a2827bd876ad007e425340b1aab84c",
+                      "path":  "addons/terrain_3d/bin/libterrain.android.debug.arm32.so"
+                  },
+                  {
+                      "sha256":  "6db6d56e1a28d528c1f32a725414232806634c2fae84f102e60faf0a045c99b4",
+                      "path":  "addons/terrain_3d/bin/libterrain.android.debug.arm64.so"
+                  },
+                  {
+                      "sha256":  "2a6f90cb7dbc1e84a1e774781471742b7cb92818476da2a46ae12ca928df3f9e",
+                      "path":  "addons/terrain_3d/bin/libterrain.android.release.arm32.so"
+                  },
+                  {
+                      "sha256":  "1b898230838f32df9d712f604767cbad6dcfba2763c6858484ef46f0d61f973a",
+                      "path":  "addons/terrain_3d/bin/libterrain.android.release.arm64.so"
+                  },
+                  {
+                      "sha256":  "8a2e02f8d17ecd2273b0eb6bcca6582b978530304e4577bd831723accf149299",
+                      "path":  "addons/terrain_3d/bin/libterrain.ios.debug.universal.dylib"
+                  },
+                  {
+                      "sha256":  "45cb59fe69b5442443cfca60625a2b32f382c2c320037fa478a9dc12ca8046a0",
+                      "path":  "addons/terrain_3d/bin/libterrain.ios.release.universal.dylib"
+                  },
+                  {
+                      "sha256":  "fe606ca576e76064679d0cc816cde121b1398c47689378accbd90841443799cd",
+                      "path":  "addons/terrain_3d/bin/libterrain.linux.debug.x86_64.so"
+                  },
+                  {
+                      "sha256":  "cfa04d936965e8874f4487129416e806090f98e2bb9bb49d13b20942545a5fe7",
+                      "path":  "addons/terrain_3d/bin/libterrain.linux.release.x86_64.so"
+                  },
+                  {
+                      "sha256":  "ab64982fe8d868f200fbe374f6bd339dda9937f103a21a2db5437eb56eb2e367",
+                      "path":  "addons/terrain_3d/bin/libterrain.macos.debug.framework/libterrain.macos.debug"
+                  },
+                  {
+                      "sha256":  "cc3b9e27e414721db594e0a522fd65bdc4adcd7ddec206a577fbad1f41ead430",
+                      "path":  "addons/terrain_3d/bin/libterrain.macos.release.framework/libterrain.macos.release"
+                  },
+                  {
+                      "sha256":  "abdcca16f5ea443ed30ebc6e9687ecdc03351eb2c597e503513a97e5e41e398d",
+                      "path":  "addons/terrain_3d/bin/libterrain.web.release.wasm32.nothreads.wasm"
+                  },
+                  {
+                      "sha256":  "c736ebc968217a24284f2c43ace6d215cd4bdc16f754458109e302b90d0713a0",
+                      "path":  "addons/terrain_3d/bin/libterrain.windows.debug.arm64.dll"
+                  },
+                  {
+                      "sha256":  "8ae76c85272c35771e5e86ad5802dc6c726f004f574b370af1f43c64490a36ec",
+                      "path":  "addons/terrain_3d/bin/libterrain.web.release.wasm32.threads.wasm"
+                  },
+                  {
+                      "sha256":  "33b89e08aeeb29da543ae12d9d88e39ce1cd570dfda47a745acc6b7d5a36c1da",
+                      "path":  "addons/terrain_3d/bin/libterrain.windows.debug.x86_64.dll"
+                  },
+                  {
+                      "sha256":  "7205c16c5f7f239728fdd449bf835ea02a9f606aca1a514986f759265d904124",
+                      "path":  "addons/terrain_3d/bin/libterrain.windows.release.arm64.dll"
+                  },
+                  {
+                      "sha256":  "7ada91d28444a6cdb23f79b70f0461a9ffb62f345af79a1df7b9a4d47be8ef92",
+                      "path":  "addons/terrain_3d/bin/libterrain.windows.release.x86_64.dll"
+                  },
+                  {
+                      "sha256":  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                      "path":  "addons/terrain_3d/brushes/.gdignore"
+                  },
+                  {
+                      "sha256":  "05a2540c03a8ef04d52cfcf660db5b46c62b3a329ab4f235561675bbfcefc26f",
+                      "path":  "addons/terrain_3d/brushes/acrylic1.exr"
+                  },
+                  {
+                      "sha256":  "f6a042bd1355b2dfdc18876953ff3e4e89422fa4dea2c4a0cc05b66dbcc80162",
+                      "path":  "addons/terrain_3d/brushes/circle0.exr"
+                  },
+                  {
+                      "sha256":  "66ce2dd510af03434f3c13dee1cacbfd37011f7296206db40efad5dc86585142",
+                      "path":  "addons/terrain_3d/brushes/circle1.exr"
+                  },
+                  {
+                      "sha256":  "0d4aacba5f570e9d3d7109c39fc09ecd52733e61cf97d582e32ec87264a3363e",
+                      "path":  "addons/terrain_3d/brushes/circle2.exr"
+                  },
+                  {
+                      "sha256":  "b29884867c994fc54b025681da37512a97699f3916dbcc08f96d2db21e0f18a2",
+                      "path":  "addons/terrain_3d/brushes/circle3.exr"
+                  },
+                  {
+                      "sha256":  "0d474e34e381e91f56477424838b8e66387c9ad0bd1c6295db7a09df0e71eaa1",
+                      "path":  "addons/terrain_3d/brushes/circle4.exr"
+                  },
+                  {
+                      "sha256":  "9850fadcb9f3a56de2a01574756986f50cce2a0a579b82d18d4ce0b5c1c440f1",
+                      "path":  "addons/terrain_3d/brushes/hill1.exr"
+                  },
+                  {
+                      "sha256":  "cba0712c8c1251fb94e36d2cfbab0396448cec0201621325e95b7ed2d2cf97e6",
+                      "path":  "addons/terrain_3d/brushes/hill2.exr"
+                  },
+                  {
+                      "sha256":  "b746b6bb473589610ce153266914e39e5a2986bb13a0eb7ed8db58d26c5ff98c",
+                      "path":  "addons/terrain_3d/brushes/mountain1.exr"
+                  },
+                  {
+                      "sha256":  "0e0f9c7191ab3c08a4de0bd8a62d08651338f01ccd83e09c88f32871168fa19f",
+                      "path":  "addons/terrain_3d/brushes/mountain2.exr"
+                  },
+                  {
+                      "sha256":  "5a4c4f72c9df1ec6484fd64d90635ca0354a4d91f1a2db06fe8ac79c4d5cb4ba",
+                      "path":  "addons/terrain_3d/brushes/mountain3.exr"
+                  },
+                  {
+                      "sha256":  "00e31f2e5a58e2e88c3a55fb0d1e9e8ce79a98add735eab6aafda8969765e698",
+                      "path":  "addons/terrain_3d/brushes/mountain4.exr"
+                  },
+                  {
+                      "sha256":  "943c29c39f2e1a0202b54339398334e81cff2b74e40c5e36d5c60a3abfa1c658",
+                      "path":  "addons/terrain_3d/brushes/peak1.exr"
+                  },
+                  {
+                      "sha256":  "5fd4bf3d24f99626b8b283b0add562b066064530d62f1bd2d08d55ed3775331d",
+                      "path":  "addons/terrain_3d/brushes/peak2.exr"
+                  },
+                  {
+                      "sha256":  "c09c65d5902ec7aef0fe5f60bf1bb5cc460837517b4ad528699c9d0f09d7b998",
+                      "path":  "addons/terrain_3d/brushes/peak3.exr"
+                  },
+                  {
+                      "sha256":  "fc87e2fa34ba49640272a5a4f7002b13cb2351a55b5b903f5ae513696cce795e",
+                      "path":  "addons/terrain_3d/brushes/ring1.exr"
+                  },
+                  {
+                      "sha256":  "4197b317e862839b0688ed27789328df7cdaa4bae05c11c41679fc585f84d0d9",
+                      "path":  "addons/terrain_3d/brushes/smoke.exr"
+                  },
+                  {
+                      "sha256":  "112e11aa860dff8db76402b17b8d576c69b08dc0718c5dda0e658185c0c1f344",
+                      "path":  "addons/terrain_3d/brushes/square2.exr"
+                  },
+                  {
+                      "sha256":  "ea8219b978a807d3fc5bc68772f973416754df9fa920cde65eaa10cfc2a45b0a",
+                      "path":  "addons/terrain_3d/brushes/square1.exr"
+                  },
+                  {
+                      "sha256":  "791c4ca40043d820e12ffabb4b462d88a934f4fda593e7ffb89d7f1286c2af9b",
+                      "path":  "addons/terrain_3d/brushes/square3.exr"
+                  },
+                  {
+                      "sha256":  "e427e18e1481260f745e03f2c16710233e2d3e7873bf400899d5000bec522890",
+                      "path":  "addons/terrain_3d/brushes/square4.exr"
+                  },
+                  {
+                      "sha256":  "f834ffef340ae67255680d8b3343d657b93b260e8f0ef48136ae96937f2833f1",
+                      "path":  "addons/terrain_3d/brushes/square5.exr"
+                  },
+                  {
+                      "sha256":  "6689002b57220fdce93842d0f9d49596cacf40004ad261efcd4e3d4cd6a4f681",
+                      "path":  "addons/terrain_3d/brushes/stones.exr"
+                  },
+                  {
+                      "sha256":  "c195ece6608eb19d7a02f9360ec6345f0b9af131dfb52d157f05e976e567f4d0",
+                      "path":  "addons/terrain_3d/brushes/terrain1.exr"
+                  },
+                  {
+                      "sha256":  "a4d9228ab669f94192e38fe9307362dd11bafa99e0c801ad9dbab255dfd899b1",
+                      "path":  "addons/terrain_3d/brushes/terrain2.exr"
+                  },
+                  {
+                      "sha256":  "dc1f04426e455e3825ed250fb177f980a88a19380f158b24f44d757a500b63cb",
+                      "path":  "addons/terrain_3d/brushes/terrain3.exr"
+                  },
+                  {
+                      "sha256":  "04a6d75dbe86c3438f96b89eafbd19503cde0591c77f9aa46d45c6325f7346a2",
+                      "path":  "addons/terrain_3d/brushes/terrain4.exr"
+                  },
+                  {
+                      "sha256":  "ac9ce32027bbff7d0b06c5a30776d868630cb8d89e85ea567cf1b7e0bf5416af",
+                      "path":  "addons/terrain_3d/brushes/terrain5.exr"
+                  },
+                  {
+                      "sha256":  "b914bea697b9004876667490cad22f9998fcdc12aa683ebdf1a984f6ab571ed3",
+                      "path":  "addons/terrain_3d/brushes/terrain6.exr"
+                  },
+                  {
+                      "sha256":  "fd463b107493266c747184e85714175a0e6dea2fcb88d846f176b8b17970551a",
+                      "path":  "addons/terrain_3d/brushes/texture1.exr"
+                  },
+                  {
+                      "sha256":  "d961ee2ac4f1c7c4d4571a0fb750470d5fe4898b8746135b62d8917e9948c9f4",
+                      "path":  "addons/terrain_3d/brushes/texture2.exr"
+                  },
+                  {
+                      "sha256":  "274b864866585b80107cce2e845192b8d0a6ba997e152b961335e0fd6d18c292",
+                      "path":  "addons/terrain_3d/brushes/texture3.exr"
+                  },
+                  {
+                      "sha256":  "2d89409bc0d85a5896ff80187a8879133319a189b5228fc0a59fbec3d51b1ffb",
+                      "path":  "addons/terrain_3d/brushes/texture4.exr"
+                  },
+                  {
+                      "sha256":  "81d216c7d40edfa9b9995d0225ce9b8194d31073dc2e3bf41e70a6f60198d9b2",
+                      "path":  "addons/terrain_3d/brushes/texture5.exr"
+                  },
+                  {
+                      "sha256":  "cbc1c1ea247327208a57407dc848284199d56cf473f4ab5fde9bf01c5e24bcf3",
+                      "path":  "addons/terrain_3d/brushes/vegetation1.exr"
+                  },
+                  {
+                      "sha256":  "ff49eb27bade315d27a6f808a21d0cb90b37f86f84825a52113a6c3c6d2ea66d",
+                      "path":  "addons/terrain_3d/csharp/Terrain3D.cs"
+                  },
+                  {
+                      "sha256":  "3d059992f039e28f143929da848dd1821db73748cf7312fbdcfa59b0233ff485",
+                      "path":  "addons/terrain_3d/csharp/Terrain3D.cs.uid"
+                  },
+                  {
+                      "sha256":  "68d3f8cb8b415900b3eb85acc3c82b7c5fd49d9a67010e5946239e19898b5f16",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DAssetResource.cs"
+                  },
+                  {
+                      "sha256":  "c229f987f822448b3ef1e62c30e477bd59e3aaf6aa82c1df41b4cda1c954025f",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DAssetResource.cs.uid"
+                  },
+                  {
+                      "sha256":  "0da8ff49e2b6252a54082e8541ffc0b7f8c8153d9548e764aad2e5121d2eef1f",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DAssets.cs"
+                  },
+                  {
+                      "sha256":  "381755f387c9b59e362baf959f33bcddaed961982393abe9c08a5fc8d0820d08",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DAssets.cs.uid"
+                  },
+                  {
+                      "sha256":  "ee44609d4348609f9051c5ddb8f6a0baa973ecc105f003592c5913caa89d5c4d",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DCollision.cs"
+                  },
+                  {
+                      "sha256":  "b3cbac17c945c64ec28cde6d444eb9fcd2fbc7ad59d2b13d2b8b3728a8aa02f9",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DCollision.cs.uid"
+                  },
+                  {
+                      "sha256":  "260dd2216fcf5af1fe53a5d1e53e5e9ed50c4d1e9f5b26ce72630137ad32a226",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DData.cs"
+                  },
+                  {
+                      "sha256":  "82d05e31f397324fb0188aeb19670695eecc7ca9b43b1cebdfd12647465e6dad",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DData.cs.uid"
+                  },
+                  {
+                      "sha256":  "d10a440f2fcbfefa6dcca0b77afedbcd27c2ddb4c39333e257143e0cb735447d",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DEditor.cs"
+                  },
+                  {
+                      "sha256":  "85fedf8c675f07054aa40249b530aadc282e5f09533c0040e89717b06632d9cc",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DEditor.cs.uid"
+                  },
+                  {
+                      "sha256":  "ea111b6c761a6035bf270cc7cc28662e24262fbdbb7abd9aba75fa671ae38ec6",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DInstancer.cs"
+                  },
+                  {
+                      "sha256":  "0412b6181f9abb7a5084d2e637530932820ed81fd459f4edd06438d9b572acea",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DInstancer.cs.uid"
+                  },
+                  {
+                      "sha256":  "aec87ed3833124cfed1d2cb496259754fe14a178649364a2ee36618c0e5fbc9d",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DMaterial.cs"
+                  },
+                  {
+                      "sha256":  "51fd3264fe81eadb01df6fabddcf1f9cd8169cb8bbee5a4a4f7f7a8315f5c580",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DMaterial.cs.uid"
+                  },
+                  {
+                      "sha256":  "3160c9370806ea187c3ffcc20636c11bedfe4a5453911b07010a49cd5eb20feb",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DMeshAsset.cs"
+                  },
+                  {
+                      "sha256":  "838612608b041562a454eb0c7cc56b76c1bc33a8949aebd3a44eb097c2ae8aad",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DMeshAsset.cs.uid"
+                  },
+                  {
+                      "sha256":  "963262e5b265e2e25697d44850345bb75adb7c6bdcf87d77e12e9bd006bdb3b1",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DRegion.cs"
+                  },
+                  {
+                      "sha256":  "ac6e72fa578733115ff68fb48b25f646d714367c87dd5ddc257e639f7084db6e",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DRegion.cs.uid"
+                  },
+                  {
+                      "sha256":  "e71a4a57137de7012ff8baab78da34a566315f194d1ead2dacf2268b2b650eae",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DTextureAsset.cs"
+                  },
+                  {
+                      "sha256":  "7a291420c10bf4ed55ca8c89e35ee8f53a4db9cc637865a5324d5977a882da3e",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DTextureAsset.cs.uid"
+                  },
+                  {
+                      "sha256":  "a693aa60ad477f1e9508845efa016ae094664263424228583508e9280dd3d94e",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DUtil.cs"
+                  },
+                  {
+                      "sha256":  "25ccee640e0a177c0f43856b5676fb15fe5fc91691e43e32bd052dddc84a7cac",
+                      "path":  "addons/terrain_3d/csharp/Terrain3DUtil.cs.uid"
+                  },
+                  {
+                      "sha256":  "4c55668439ea9354cb6f952debbd890d303a157f7b767714e32fffa8b2677d8b",
+                      "path":  "addons/terrain_3d/extras/3rd_party/import_sgt.gd"
+                  },
+                  {
+                      "sha256":  "4778b6e529a7287c6d2413babb53f266b8b5e7a8d1505e19dcc4ac51f9507cb1",
+                      "path":  "addons/terrain_3d/extras/3rd_party/import_sgt.gd.uid"
+                  },
+                  {
+                      "sha256":  "3afe38537ca6841341f32e9274b6bb330d35d5a74990c15169ea9a232d274eb3",
+                      "path":  "addons/terrain_3d/extras/3rd_party/project_on_terrain3d.gd"
+                  },
+                  {
+                      "sha256":  "2d217fa0eaf770161d9f20e1686155c92da959576dd6e286b574b7f9d793bbf6",
+                      "path":  "addons/terrain_3d/extras/3rd_party/project_on_terrain3d.gd.uid"
+                  },
+                  {
+                      "sha256":  "6b10c42168b1e37f14ac25aa5883a9da8253bcdafe2d78c961f031c13532ccf5",
+                      "path":  "addons/terrain_3d/extras/particle_example/Terrain3DParticles.tscn"
+                  },
+                  {
+                      "sha256":  "29c42b6216d6d92cd3f7e5040bed066f5f24867292415efc586cf96b66dfe2a6",
+                      "path":  "addons/terrain_3d/extras/particle_example/grass.gdshader"
+                  },
+                  {
+                      "sha256":  "b383940d0778887f47b43a1e47ce478c1e49de71aa6399cb83dad2cbdf4d15a7",
+                      "path":  "addons/terrain_3d/extras/particle_example/grass.gdshader.uid"
+                  },
+                  {
+                      "sha256":  "01d21c33e794e16de4d0c29df85d90a6139c1f4baadda217a43c245e03299e74",
+                      "path":  "addons/terrain_3d/extras/particle_example/grass_material.tres"
+                  },
+                  {
+                      "sha256":  "682b11ba0850a462744abec71bd8138661f87e8e2d8c50cce1e766c602e2803e",
+                      "path":  "addons/terrain_3d/extras/particle_example/particles.gdshader"
+                  },
+                  {
+                      "sha256":  "fa094b4944c1921fd5fe69cde54e5983c23203a6c4bf9de51944ece2285548fb",
+                      "path":  "addons/terrain_3d/extras/particle_example/particles.gdshader.uid"
+                  },
+                  {
+                      "sha256":  "9d39ed9bb8026114cf124b319133bc4c3de8d07efbafd8ef45d8e73d43aa250a",
+                      "path":  "addons/terrain_3d/extras/particle_example/process_material.tres"
+                  },
+                  {
+                      "sha256":  "d079f6f6a4ae468add85209ce0babb0dbbe87e206f298e50185f86a37ac6b822",
+                      "path":  "addons/terrain_3d/extras/particle_example/terrain_3D_particles.gd"
+                  },
+                  {
+                      "sha256":  "c99f179da0c7e0f408ca3ad3c7481a97937923b81389c308d38989d6c6f4004e",
+                      "path":  "addons/terrain_3d/extras/particle_example/terrain_3D_particles.gd.uid"
+                  },
+                  {
+                      "sha256":  "b72fda3d5bd648d3ab2b17469428fc796c4a964aada2a42bace22a1e7bbec0de",
+                      "path":  "addons/terrain_3d/extras/shaders/M_ocean.tres"
+                  },
+                  {
+                      "sha256":  "16d2920c3073220e7ed77f96a781fd0a61479e3114c0c96ca2ca89676989dc5e",
+                      "path":  "addons/terrain_3d/extras/shaders/hex_grid.gdshaderinc"
+                  },
+                  {
+                      "sha256":  "5efd20c4f63f2e59da34d7ea9ec8a2d1a124865eec092ff9d4b70997c190b502",
+                      "path":  "addons/terrain_3d/extras/shaders/hex_grid.gdshaderinc.uid"
+                  },
+                  {
+                      "sha256":  "97570c3d5c285ac3a24264f5b529ff024fef229aac4ee09c200bdfc380970789",
+                      "path":  "addons/terrain_3d/extras/shaders/lightweight.gdshader"
+                  },
+                  {
+                      "sha256":  "ba40122a3cbea26ef238eb33c2e32e693c90ce8758266a82879a77a2fef9dd33",
+                      "path":  "addons/terrain_3d/extras/shaders/lightweight.gdshader.uid"
+                  },
+                  {
+                      "sha256":  "d3e26607a9fe21e3026280cc1866fdc15e3c4c55f6cc44d4f43a2c2777037898",
+                      "path":  "addons/terrain_3d/extras/shaders/minimum.gdshader"
+                  },
+                  {
+                      "sha256":  "d1f1af1c041d7b2154d5f8e49a05b93a338077482c6a536ff9eb64d571f1dddc",
+                      "path":  "addons/terrain_3d/extras/shaders/minimum.gdshader.uid"
+                  },
+                  {
+                      "sha256":  "7adbbafb6efae9478e2e72c3ccaead4cd15f55b9082eda043ba228db39c02528",
+                      "path":  "addons/terrain_3d/extras/shaders/ocean_shader.gdshader"
+                  },
+                  {
+                      "sha256":  "256cda8f7e09541b93694c8af993fb79bece89e994fd4ada77aa2d8550d2fe0c",
+                      "path":  "addons/terrain_3d/extras/shaders/ocean_shader.gdshader.uid"
+                  },
+                  {
+                      "sha256":  "a23ff96b29264580ec351f6fab02093cb0c233b993d8b03ba3c5629ae60fa7bd",
+                      "path":  "addons/terrain_3d/icons/autoshader.svg"
+                  },
+                  {
+                      "sha256":  "0fc62d327bc79042af6b66702e25c5d5de0f7206c40e99645c3f1d8cdfd7f352",
+                      "path":  "addons/terrain_3d/icons/autoshader.svg.import"
+                  },
+                  {
+                      "sha256":  "6c6b2bc21449022727eee41d9e154da080eb088203c2c856d505f7f9808c03fa",
+                      "path":  "addons/terrain_3d/icons/color_paint.svg"
+                  },
+                  {
+                      "sha256":  "06cf8e85cda12449b065ef359a065dff72c4b7ee4667bc50ba0e3de5e13e179c",
+                      "path":  "addons/terrain_3d/icons/color_paint.svg.import"
+                  },
+                  {
+                      "sha256":  "b0a2ef9807154bbd703eb7f4883dc1f1d9fc303dfed785b53178d5e311cee51e",
+                      "path":  "addons/terrain_3d/icons/height_add.svg"
+                  },
+                  {
+                      "sha256":  "a342ebc322a21d47f6d055fb054be61ab496a515540faa88191c609219d30f3d",
+                      "path":  "addons/terrain_3d/icons/height_add.svg.import"
+                  },
+                  {
+                      "sha256":  "2905464b91c6045617da5d4e2922c31594beb07a1ab9f0061c5dac1a0f506207",
+                      "path":  "addons/terrain_3d/icons/height_div.svg"
+                  },
+                  {
+                      "sha256":  "05baf752be5a631c272010ed39ad1d6ad75bee066d7c0b50b783240d1c47a142",
+                      "path":  "addons/terrain_3d/icons/height_div.svg.import"
+                  },
+                  {
+                      "sha256":  "0b878f2c7704f7ce7200bd1bfe0f5c7df27e53e824ef24b9bd05ab84ece9c8b2",
+                      "path":  "addons/terrain_3d/icons/height_flat.svg"
+                  },
+                  {
+                      "sha256":  "8c63a5ebb28ed2c23d1bc1ae49d1773df7f3648ad861150179f005ed2192ca0e",
+                      "path":  "addons/terrain_3d/icons/height_flat.svg.import"
+                  },
+                  {
+                      "sha256":  "1b0781838d88e7584444c82403864f26239d475d81459488ef4a201eaacc3777",
+                      "path":  "addons/terrain_3d/icons/height_mul.svg"
+                  },
+                  {
+                      "sha256":  "9478c41b91267390382431f9ead3c52975ac2d88686b4f84f9401a7405284513",
+                      "path":  "addons/terrain_3d/icons/height_mul.svg.import"
+                  },
+                  {
+                      "sha256":  "0940ecc3c9a840c36cac610819ce50bf5e8b86689dbefafa1b44df8182c836c6",
+                      "path":  "addons/terrain_3d/icons/height_slope.svg"
+                  },
+                  {
+                      "sha256":  "29e71cb880b3e19d2eb0b4ece2bc26ef92d572822d0f6a308af9479cf7750761",
+                      "path":  "addons/terrain_3d/icons/height_slope.svg.import"
+                  },
+                  {
+                      "sha256":  "3702b62c1d01d883c0ef46e521d2093988ba427e04eebe2a026cc5e3473d5a67",
+                      "path":  "addons/terrain_3d/icons/height_smooth.svg"
+                  },
+                  {
+                      "sha256":  "38bd67c586886131a08faad423bbc2d19dcbd248d29c80c1a1eb003c2febde44",
+                      "path":  "addons/terrain_3d/icons/height_smooth.svg.import"
+                  },
+                  {
+                      "sha256":  "314ad73fb58adfeaa69bd23a11ea269628169a1c4353d8ff77a880439c633f02",
+                      "path":  "addons/terrain_3d/icons/height_sub.svg"
+                  },
+                  {
+                      "sha256":  "4cf576e1db6e64682a6648a1785a1004d1ed1fa3f66f882f02725951c59383ce",
+                      "path":  "addons/terrain_3d/icons/height_sub.svg.import"
+                  },
+                  {
+                      "sha256":  "e5d9d165a8e6c23d3f4382749fb9cacad775d47ae3ad7dea2986010c6cbe2063",
+                      "path":  "addons/terrain_3d/icons/holes.svg"
+                  },
+                  {
+                      "sha256":  "5108ed40aa3c1de99851c0f09945676c8edf9841d66a4cf9f7a142f52e26b1f2",
+                      "path":  "addons/terrain_3d/icons/holes.svg.import"
+                  },
+                  {
+                      "sha256":  "b015ca7387460feefb35e533b28c2bf92b2ff310a79ad23f940bc6b3ee759723",
+                      "path":  "addons/terrain_3d/icons/layers.svg"
+                  },
+                  {
+                      "sha256":  "f39f860f9480617c8c4f807070e7611d0a097f7afb7e6429c4944f1514d93e62",
+                      "path":  "addons/terrain_3d/icons/layers.svg.import"
+                  },
+                  {
+                      "sha256":  "9380807f1df0bc015659de440e9aaa3b600150540a8abffd8e403392e4ad11a2",
+                      "path":  "addons/terrain_3d/icons/multimesh.svg"
+                  },
+                  {
+                      "sha256":  "5029fd8fef9b7a1ea2988cee487acc00b1d6a8ec6bb4a551c2ebd1b9ced01012",
+                      "path":  "addons/terrain_3d/icons/multimesh.svg.import"
+                  },
+                  {
+                      "sha256":  "7f7aa860f52a50621e004f4e45b2e0fcd90a81c2ba196b7b19460a20876dccd2",
+                      "path":  "addons/terrain_3d/icons/navigation.svg"
+                  },
+                  {
+                      "sha256":  "dab6f8629e69ef8a5f91252942eae397cf5867f93b8dfb094dbbcb1aa204b5fe",
+                      "path":  "addons/terrain_3d/icons/navigation.svg.import"
+                  },
+                  {
+                      "sha256":  "d49df2ea5fed39eb09fb98c91cc31905d97911d470f3b32ccdb65d284123acc4",
+                      "path":  "addons/terrain_3d/icons/picker_checked.svg"
+                  },
+                  {
+                      "sha256":  "43f449abdf522b868b918a3afb7d2d4edf70be6c0ae528937f87007d9525ddb3",
+                      "path":  "addons/terrain_3d/icons/picker_checked.svg.import"
+                  },
+                  {
+                      "sha256":  "f4ec558e96a4e0c1592da11d380e638c59b38e14e9b50947ff7bba3b336d2e7f",
+                      "path":  "addons/terrain_3d/icons/region_add.svg"
+                  },
+                  {
+                      "sha256":  "3b8c207e64fe606b3566a5d30184d0fb8686615202c246930a7eebec58198c89",
+                      "path":  "addons/terrain_3d/icons/region_add.svg.import"
+                  },
+                  {
+                      "sha256":  "c2a63e3f25e25a86b5f7d8098280f8f402ce69071684c5599e9a4367b274a953",
+                      "path":  "addons/terrain_3d/icons/region_remove.svg"
+                  },
+                  {
+                      "sha256":  "13e4f38bf41d5b8dc2d725abe46af3fa61aba6b46fa0f05af834b795ef329baa",
+                      "path":  "addons/terrain_3d/icons/region_remove.svg.import"
+                  },
+                  {
+                      "sha256":  "8b96b39a96324435aa2e405ad12ace94f0b801e2658bb455280cdd85ca5cce54",
+                      "path":  "addons/terrain_3d/icons/terrain3d.svg"
+                  },
+                  {
+                      "sha256":  "1f2859d825f27f7df6774feaba7bc81db10df4a5e803d40aa20930b103f5f96e",
+                      "path":  "addons/terrain_3d/icons/terrain3d.svg.import"
+                  },
+                  {
+                      "sha256":  "527002ef714d9ad883525e329c654dcab744c47463c8e0fe7e2b9d51c21b7aaa",
+                      "path":  "addons/terrain_3d/icons/texture_paint.svg"
+                  },
+                  {
+                      "sha256":  "188abc3c149e09445e67621f17b2814cee6a6825c5b2c6a4bb276782e632a67c",
+                      "path":  "addons/terrain_3d/icons/texture_paint.svg.import"
+                  },
+                  {
+                      "sha256":  "32156eb91883fa1e7bb1858b205aaa42a413c0c200b3c0bc474f9ebf232a3d5f",
+                      "path":  "addons/terrain_3d/icons/texture_spray.svg"
+                  },
+                  {
+                      "sha256":  "53e761e145f2a8b909aeacfba3618f9c94b6db0cc12dab9b61ecf61d02cd0b30",
+                      "path":  "addons/terrain_3d/icons/texture_spray.svg.import"
+                  },
+                  {
+                      "sha256":  "c396780c33d5293d8ced909d74c6a3041ce1c60f9d4297b62ad019cf4bd0c07a",
+                      "path":  "addons/terrain_3d/icons/wetness.svg"
+                  },
+                  {
+                      "sha256":  "15052c470f7ffc381437eaef61d4786a0976d3bf0cfd8fb7269164b0c1ef6a06",
+                      "path":  "addons/terrain_3d/icons/wetness.svg.import"
+                  },
+                  {
+                      "sha256":  "8c69c53c2d32bc50a6e6a10cbc74b6acf442a3bc5470aa27efe76def094a6a08",
+                      "path":  "addons/terrain_3d/menu/bake_lod_dialog.gd"
+                  },
+                  {
+                      "sha256":  "8054b9c583646a21ed65e710d0a9f138ccbd18f2730dc0816acafd31d82851bc",
+                      "path":  "addons/terrain_3d/menu/bake_lod_dialog.gd.uid"
+                  },
+                  {
+                      "sha256":  "419426c70b184d76f22bf01fd9451e8ad7bf6cad03c0f53aedeaab369c9cd6e7",
+                      "path":  "addons/terrain_3d/menu/bake_lod_dialog.tscn"
+                  },
+                  {
+                      "sha256":  "c41b3de78f2f2f4c32505c3cd74cd3634d6c4e854e2dbb4296e140290ad43a28",
+                      "path":  "addons/terrain_3d/menu/baker.gd"
+                  },
+                  {
+                      "sha256":  "b4a6db7cb4bee5535f951e4e86735cf1a62a8e080af0466a5c8b60cace0d2566",
+                      "path":  "addons/terrain_3d/menu/baker.gd.uid"
+                  },
+                  {
+                      "sha256":  "9907434bf48d9ffd7d3cb2118ed0a5897e645c17c397053f98c047e3dc681ff9",
+                      "path":  "addons/terrain_3d/menu/channel_packer.gd"
+                  },
+                  {
+                      "sha256":  "e1f78e36544bf46ae5177bee97423c40cc1ccb2588fab40e37248a66a6af3fbb",
+                      "path":  "addons/terrain_3d/menu/channel_packer.gd.uid"
+                  },
+                  {
+                      "sha256":  "fbddca5044009971acc06c8b655433ab4b1fea35f9d626620dd41ba2d90d92d5",
+                      "path":  "addons/terrain_3d/menu/channel_packer.tscn"
+                  },
+                  {
+                      "sha256":  "ce46d0ffd1ff37727a591164e78bd955f560073c5b040d872bee2f119780f00f",
+                      "path":  "addons/terrain_3d/menu/channel_packer_dragdrop.gd"
+                  },
+                  {
+                      "sha256":  "ba001fe32408cc4cab43450b0c943d04f4b37f144ff7b67d780021314ee8eb67",
+                      "path":  "addons/terrain_3d/menu/channel_packer_dragdrop.gd.uid"
+                  },
+                  {
+                      "sha256":  "6c1dd411d2651d0986c4f89f3a83451056a776727426bf70399f535e0d8d8ed3",
+                      "path":  "addons/terrain_3d/menu/channel_packer_import_template.txt"
+                  },
+                  {
+                      "sha256":  "ef3c0422c91c99eb97942352b1782411c9015d0c6440dce563b1574a6290659a",
+                      "path":  "addons/terrain_3d/menu/directory_setup.gd.uid"
+                  },
+                  {
+                      "sha256":  "e0cf59599c8b878da27bd10bab9b68eef214943b7aa566a6319b98d42c20eaaa",
+                      "path":  "addons/terrain_3d/menu/directory_setup.tscn"
+                  },
+                  {
+                      "sha256":  "f01c333bf27175645e153b339b5f15c59ba5bbad9a5ccbc9c1ad496649271597",
+                      "path":  "addons/terrain_3d/menu/directory_setup.gd"
+                  },
+                  {
+                      "sha256":  "378b806c35317a6ca318cf1032cb89ad02cb47a1adc10f4ee169c7d7ba40687a",
+                      "path":  "addons/terrain_3d/menu/terrain_menu.gd"
+                  },
+                  {
+                      "sha256":  "20982cb2571cfe22d3ec548592b398cea8caf0dc5ea986db43bfbd69a716c34a",
+                      "path":  "addons/terrain_3d/menu/terrain_menu.gd.uid"
+                  },
+                  {
+                      "sha256":  "409127228f742cf2cd920f090e097056962d48092066bfd16d4845c3a35d5cc3",
+                      "path":  "addons/terrain_3d/plugin.cfg"
+                  },
+                  {
+                      "sha256":  "cc34e65e5d7a4eea8b413c104837797c89e6cd15156a10e8f37df77846d2ded8",
+                      "path":  "addons/terrain_3d/src/asset_dock.gd"
+                  },
+                  {
+                      "sha256":  "9c6bff8ba9f10ce84c6bd9e37bf3b7b97717042fb56bef7505d0fe4c54e95144",
+                      "path":  "addons/terrain_3d/src/asset_dock.tscn"
+                  },
+                  {
+                      "sha256":  "7b58d4e189212c701a6f597186b699a218976c0a77e3a59db94ff824ad86f7b1",
+                      "path":  "addons/terrain_3d/src/asset_dock.gd.uid"
+                  },
+                  {
+                      "sha256":  "9aa53fdaf3fd962b62d0dd661f653d519ee30637e9f9aac0fd8f5bd2358abb67",
+                      "path":  "addons/terrain_3d/src/asset_dock_45.gd"
+                  },
+                  {
+                      "sha256":  "a251a9bb156245a0b4c85304c53668aa8a1f0d71320e2dc4a3108f301ffe5a33",
+                      "path":  "addons/terrain_3d/src/asset_dock_45.gd.uid"
+                  },
+                  {
+                      "sha256":  "22a7732611c5f3d55dee8d9f1281b5f07a14f5b9fe0b86a71dd27da67deaf55a",
+                      "path":  "addons/terrain_3d/src/asset_dock_45.tscn"
+                  },
+                  {
+                      "sha256":  "567afaa09b39dc206bc544e5949cfae0d656d58800adb506045b6c9886f55016",
+                      "path":  "addons/terrain_3d/src/asset_dock_list_container.gd"
+                  },
+                  {
+                      "sha256":  "a193c09b4fcdb3a852bca2906986ee1ead8bc7e8b3b6523cb59800235b83e8c1",
+                      "path":  "addons/terrain_3d/src/asset_dock_list_container.gd.uid"
+                  },
+                  {
+                      "sha256":  "f5c067b125a2f5d8113b67c1c50482a0c6308bc42571bc0171f3089fd77f56ee",
+                      "path":  "addons/terrain_3d/src/asset_dock_list_entry.gd"
+                  },
+                  {
+                      "sha256":  "2c6112037a085ef4d543eae93ee599be4f065983f9313af5c85904c1431f8fe7",
+                      "path":  "addons/terrain_3d/src/asset_dock_list_entry.gd.uid"
+                  },
+                  {
+                      "sha256":  "888c8382c719cc89fedb1c159d9272bb613cd4737b17140e214a6834c56df6ee",
+                      "path":  "addons/terrain_3d/src/double_slider.gd"
+                  },
+                  {
+                      "sha256":  "a38da4a5d395684b054714ebc87ceb16f0134a60f7de18fa8a1607e238dfa9a4",
+                      "path":  "addons/terrain_3d/src/double_slider.gd.uid"
+                  },
+                  {
+                      "sha256":  "1fb59a2b11ca66b0137adbb68dceb0620bee182c0f48e69e3de8e556f409ff19",
+                      "path":  "addons/terrain_3d/src/editor_plugin.gd"
+                  },
+                  {
+                      "sha256":  "9f0d75d00214d6c68b22b3d8f29670beb76f5a6abeafd15d85ba417245f0ca71",
+                      "path":  "addons/terrain_3d/src/editor_plugin.gd.uid"
+                  },
+                  {
+                      "sha256":  "7c7fa07e09ee24a8de48385a23d7489cd5cc51ae2d95de0055ea7a7863f20e1d",
+                      "path":  "addons/terrain_3d/src/export_plugin.gd.uid"
+                  },
+                  {
+                      "sha256":  "7d06042b651ba91813a671ca842dd02370720787b707c7021621e43df818ea91",
+                      "path":  "addons/terrain_3d/src/export_plugin.gd"
+                  },
+                  {
+                      "sha256":  "87bab9c41da20f9efda52a5c99e524138cb047e956a7e1563a6ce773548cc2a2",
+                      "path":  "addons/terrain_3d/src/gradient_operation_builder.gd"
+                  },
+                  {
+                      "sha256":  "5e7f632d22451780dac4337816d3c75c8ebfa5c0f75ee5c827d15639aea4f836",
+                      "path":  "addons/terrain_3d/src/gradient_operation_builder.gd.uid"
+                  },
+                  {
+                      "sha256":  "b4025bdc5183a432a1626e63b098623b5d9439610381bb3f5bbe357aa6b970c0",
+                      "path":  "addons/terrain_3d/src/live_info_panel.gd"
+                  },
+                  {
+                      "sha256":  "92f4c4f0fd59729f0c6ce0fb9df87aedb47be4ad4f96eef146d9df36c7f1373d",
+                      "path":  "addons/terrain_3d/src/live_info_panel.gd.uid"
+                  },
+                  {
+                      "sha256":  "db0cd33861f6202d03dc8c29ee16a6b87ecaf8ca505eaf0e404ce4a351db766a",
+                      "path":  "addons/terrain_3d/src/live_info_panel.tscn"
+                  },
+                  {
+                      "sha256":  "583b29825a772c31e3ffc792cc36d93429e7b23464a70f099f20f7f1fd7e4ff9",
+                      "path":  "addons/terrain_3d/src/multi_picker.gd"
+                  },
+                  {
+                      "sha256":  "c508639f080db311bbf84c8ddee98f11a1bb7596a040e96c74dc1972657d1a31",
+                      "path":  "addons/terrain_3d/src/multi_picker.gd.uid"
+                  },
+                  {
+                      "sha256":  "0588a355d02b84805f75bb7febd113b2114e66e367fdc92b4804e93e6c8690c3",
+                      "path":  "addons/terrain_3d/src/operation_builder.gd"
+                  },
+                  {
+                      "sha256":  "33b950e164f3750d2285a1528f086f40f0770f7670ba168a47d85da64a7c2dd6",
+                      "path":  "addons/terrain_3d/src/operation_builder.gd.uid"
+                  },
+                  {
+                      "sha256":  "15374c50706c1f1781af410becd54dee79fea98b68c8f2baeb3dbc90d374b6ec",
+                      "path":  "addons/terrain_3d/src/tool_settings.gd"
+                  },
+                  {
+                      "sha256":  "d2269da3189625627d0debdad4d32cd01e13e56d265099d03f71175f4055c22e",
+                      "path":  "addons/terrain_3d/src/tool_settings.gd.uid"
+                  },
+                  {
+                      "sha256":  "204d5f782fc5a16c1a22ac9808e2a23b3c89c3295f04cfed019d2ccaa25c61c1",
+                      "path":  "addons/terrain_3d/src/toolbar.gd"
+                  },
+                  {
+                      "sha256":  "76ecc703c788f38ee8a3bfb320762c6ab662effaa328baae201f22d0551917bf",
+                      "path":  "addons/terrain_3d/src/toolbar.gd.uid"
+                  },
+                  {
+                      "sha256":  "6d802ed6c43a4e8e090b3d6dfface0fb904139e5c686eb186bd4fd0b13da5be8",
+                      "path":  "addons/terrain_3d/src/ui.gd"
+                  },
+                  {
+                      "sha256":  "d76ff1849c48ecb58bf271442b6833530c4e872996653176e32383ca37261ab4",
+                      "path":  "addons/terrain_3d/terrain.gdextension"
+                  },
+                  {
+                      "sha256":  "1d0ea8752c673b1cc4212ce7eddea5b2c8f4f2c6fc80bbf523377485d6dd363a",
+                      "path":  "addons/terrain_3d/terrain.gdextension.uid"
+                  },
+                  {
+                      "sha256":  "9faeb441b436c528d524b141c0d3c273e0a068d524b55d3e3a74b5c0eceab7cf",
+                      "path":  "addons/terrain_3d/src/ui.gd.uid"
+                  },
+                  {
+                      "sha256":  "755e4dfc54aa3664e66da1d761a99b3cac184049644f0f99741b275a2219f61e",
+                      "path":  "addons/terrain_3d/tools/importer.gd"
+                  },
+                  {
+                      "sha256":  "ff18e81083bea723ccddb164c08b13d6b0b918f086d5a0e080a72653adf24f13",
+                      "path":  "addons/terrain_3d/tools/importer.gd.uid"
+                  },
+                  {
+                      "sha256":  "c357e98de6472917e5b047fd5c7aeefb3c8ea9a141ba6c9cb1e637ac8024ee1e",
+                      "path":  "addons/terrain_3d/tools/importer.tscn"
+                  },
+                  {
+                      "sha256":  "287b3243f18d80a72f87e6cd0c2309ea15ab4c88e357005491dea7e0ea5be931",
+                      "path":  "addons/terrain_3d/tools/region_mover.gd"
+                  },
+                  {
+                      "sha256":  "40cade8b3cee60ed48254ba9e73eabdd599408264d68194e886f7e53ed7dcb9d",
+                      "path":  "addons/terrain_3d/tools/region_mover.gd.uid"
+                  },
+                  {
+                      "sha256":  "a1e04ad8bda68f49c8700193c4818337f3565e7bcdb34947364518f7f32a5dd3",
+                      "path":  "addons/terrain_3d/utils/terrain_3d_objects.gd"
+                  },
+                  {
+                      "sha256":  "da82247c282269dae5cb783fafc4b6c918b3f47a63889cdb8e724bc17183de91",
+                      "path":  "addons/terrain_3d/utils/terrain_3d_objects.gd.uid"
+                  },
+                  {
+                      "sha256":  "ee5e098a23e116fe2f1fcfbc663456038b5f3c13921669029a89c2a0f18f9b23",
+                      "path":  "addons/terrain_3d/utils/transform_changed_notifier.gd"
+                  },
+                  {
+                      "sha256":  "dc17da28dd55d788a1bacb727a5cfccad7ecb39708b547e268886041c7a28376",
+                      "path":  "addons/terrain_3d/utils/transform_changed_notifier.gd.uid"
+                  }
+              ],
+    "version":  "1.1.0",
+    "archiveSha256":  "51b78bc758f5759cbc8eaaab14e5cf4e8661717e265fdd760f5abf945f15b243"
+}
