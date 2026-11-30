@@ -20,7 +20,7 @@ func _process(_dt):
 	if world!=null and world.uses_northern_labels():
 		for marker in world.markers:
 			var s=marker.site
-			if world.cartographic_rollout.contains(Vector2(s.lon,s.lat)):marker.label.visible=false
+			if world.cartographic_rollout.contains(Vector2(s.lon,s.lat)):world.actor_revision.set_property(marker.label,"visible",false)
 	queue_redraw()
 func label_at(text,geo,size,color,marker=false,offset=0.,faction_id="",subtitle="",control_color=Color.TRANSPARENT,monogram=""):
 	var p=world.project(geo.x,geo.y)

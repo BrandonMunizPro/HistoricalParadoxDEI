@@ -1,4 +1,9 @@
 extends RefCounted
+const Placement=preload("res://terrain_placement_bridge.gd")
+const InstanceSource=preload("res://terrain_instance_source.gd")
+var actor_revision=preload("res://terrain_campaign_owner_revision.gd").new()
+func source_revision():return actor_revision.revision()
+var surface_revision=0
 ## Original interpretive regional vegetation. Suitability is not ancient land-cover evidence.
 var world
 var roots={}
@@ -197,6 +202,7 @@ func cone(surface,center,radius,height,color,sides,top):
 		for v in [p,r,q,q,r,s]:surface.add_vertex(v)
 
 func tick():
+	sync_surface_revision()
 	quality.update(world.distance,world.water_time)
 	for material in [meshes[0].surface_get_material(0),meshes[0].surface_get_material(1)]:material.set_shader_parameter("camera_distance",world.distance)
 	if prebaking:return
@@ -214,10 +220,10 @@ func tick():
 		var keep=(id in global_keys) if id.begins_with("global|") else world.resident.has(id)
 		if keep:roots[id].set_meta("last_used",Time.get_ticks_msec())
 		var pinned=startup_pins.has(id) and roots.size()<=18
-		if (world.distance>=440. or roots.size()>18) and not keep and not pinned:roots[id].queue_free();roots.erase(id);startup_pins.erase(id)
+		if (world.distance>=440. or roots.size()>18) and not keep and not pinned:actor_revision.retire(roots[id]);roots.erase(id);startup_pins.erase(id)
 	for id in roots:
 		var active=(id in global_keys) if id.begins_with("global|") else world.resident.has(id)
-		roots[id].visible=active and roots[id].get_meta("ready",false) and world.distance>settings.scenery.coarse_transition_km[0] and world.distance<190
+		actor_revision.set_property(roots[id],"visible",active and roots[id].get_meta("ready",false) and world.distance>settings.scenery.coarse_transition_km[0] and world.distance<190)
 		update_reveal(roots[id])
 	var local_keys=[]
 	var cell=Vector2i(floori(world.focus.x/.05),floori(world.focus.y/.05))
@@ -231,12 +237,12 @@ func tick():
 		# Bounded resident cache: a zoom out or a short visit elsewhere should
 		# not throw away already-prepared close foliage after only 12 seconds.
 		if (world.distance>=local_release_km or local_roots.size()>local_cache_capacity) and not id in local_keys and not pinned:
-			local_roots[id].queue_free()
+			actor_revision.retire(local_roots[id])
 			local_roots.erase(id);startup_pins.erase(id)
 	for id in local_roots:
 		var ready=local_roots[id].get_meta("ready",false)
 		if id in local_keys and ready and world.distance<37.:local_roots[id].set_meta("was_visible",true)
-		local_roots[id].visible=(id in local_keys or local_roots[id].get_meta("was_visible",false)) and ready and world.distance<37.
+		actor_revision.set_property(local_roots[id],"visible",(id in local_keys or local_roots[id].get_meta("was_visible",false)) and ready and world.distance<37.)
 		update_reveal(local_roots[id])
 	var close_waiting=false
 	if world.distance<37.:
@@ -245,7 +251,7 @@ func tick():
 	if busy and not building_local and close_waiting:
 		# Let the current coroutine notice its cancelled root before starting a
 		# new job. Never clear busy while an older generation can still resume.
-		if roots.has(building_id):roots[building_id].queue_free();roots.erase(building_id)
+		if roots.has(building_id):actor_revision.retire(roots[building_id]);roots.erase(building_id)
 	if prebaking or busy or world.distance>=coarse_prefetch_km or not world.queue.is_empty():return
 	# All placements must use settled terrain, including close cells.
 	for id in world.resident:
@@ -272,6 +278,10 @@ func tick():
 		return
 
 func build(id,local_bounds={},is_local=false):
+	actor_revision.begin()
+	await _build_owned(id,local_bounds,is_local)
+	actor_revision.end()
+func _build_owned(id,local_bounds={},is_local=false):
 	busy=true
 	building_id=id;building_local=is_local
 	var root=Node3D.new()
@@ -316,7 +326,7 @@ func build(id,local_bounds={},is_local=false):
 			work_profile.cancelled+=1;busy=false;return
 		var lon=rng.randf_range(b.west,b.east);var lat=rng.randf_range(b.south,b.north)
 		work_profile.candidates+=1
-		if not world.is_land(lon,lat,sampling_regions):continue
+		if not ground_land(lon,lat):continue
 		var p=world.project(lon,lat)
 		# Roma-only transition from the bounded authored hinterland into native cells.
 		# Stable habitat noise avoids consuming RNG or changing other regions.
@@ -353,9 +363,10 @@ func build(id,local_bounds={},is_local=false):
 			var coast_clear=true
 			for direction in [Vector2(1,0),Vector2(-1,0),Vector2(0,1),Vector2(0,-1),Vector2(.707,.707),Vector2(-.707,.707),Vector2(.707,-.707),Vector2(-.707,-.707)]:
 				var offset=world.unproject(p+Vector3(direction.x*footprint,0,direction.y*footprint))
-				if not world.is_land(offset.x,offset.y,sampling_regions):coast_clear=false;break
+				if not ground_land(offset.x,offset.y):coast_clear=false;break
 			if not coast_clear:continue
 		var h=ground_height(lon,lat)
+		if not is_finite(h):continue
 		if h<.003 or h>12.0:continue
 		p.y=h
 		var species=0;var size=1.0
@@ -363,6 +374,7 @@ func build(id,local_bounds={},is_local=false):
 			if rng.randf()>1-smoothstep(1.8,2.7,h/1.5):continue
 			var gradient_x=(ground_height(lon+.001,lat)-h)/(.111195*max(.3,cos(deg_to_rad(lat))))
 			var gradient_z=(ground_height(lon,lat+.001)-h)/.111195
+			if not is_finite(gradient_x) or not is_finite(gradient_z):continue
 			var slope=1.0-1.0/sqrt(1.0+gradient_x*gradient_x+gradient_z*gradient_z)
 			if rng.randf()>1-smoothstep(.15,.38,slope):continue
 			var pick=rng.randf();var family=0
@@ -386,6 +398,7 @@ func build(id,local_bounds={},is_local=false):
 				# Fewer, larger outcrops only where existing height/slope supports them.
 				var gx=(ground_height(lon+.001,lat)-h)/(.111195*max(.3,cos(deg_to_rad(lat))))
 				var gz=(ground_height(lon,lat+.001)-h)/.111195
+				if not is_finite(gx) or not is_finite(gz):rocks-=1;continue
 				if h<.25 and gx*gx+gz*gz<.002:
 					rocks-=1;continue
 				size*=2.5
@@ -398,6 +411,7 @@ func build(id,local_bounds={},is_local=false):
 			# Each instance origin and all geographical terrain remain unchanged.
 			var gx=world.unproject(p+Vector3(.1,0,0));var gz=world.unproject(p+Vector3(0,0,.1))
 			var gradient=Vector3((ground_height(gx.x,gx.y)-h)/.1,0,(ground_height(gz.x,gz.y)-h)/.1)
+			if not gradient.is_finite():plants-=1;continue
 			custom.b=basis.x.dot(gradient)/dimensions.y;custom.a=basis.z.dot(gradient)/dimensions.y
 		var variant=rng.randi_range(0,3)
 		batches[species*4+variant].append(Transform3D(basis,p))
@@ -414,6 +428,10 @@ func build(id,local_bounds={},is_local=false):
 	await upload_batches(id,root,b,is_local,sparse_arid,batches,colours,customs,plants,rocks)
 
 func upload_batches(id,root,b,is_local,sparse_arid,batches,colours,customs,plants,rocks):
+	actor_revision.begin()
+	await _upload_batches_owned(id,root,b,is_local,sparse_arid,batches,colours,customs,plants,rocks)
+	actor_revision.end()
+func _upload_batches_owned(id,root,b,is_local,sparse_arid,batches,colours,customs,plants,rocks):
 	var tuning=settings.scenery
 	# Only packing immutable value arrays runs off-thread. GPU/scene work stays here.
 	var worker=Thread.new()
@@ -440,7 +458,8 @@ func upload_batches(id,root,b,is_local,sparse_arid,batches,colours,customs,plant
 			if replacement!=null:mm.mesh=replacement
 		if sparse_arid and species>=tree_mesh_count:mm.mesh=arid_rocks[species-tree_mesh_count]
 		mm.instance_count=batches[species].size()
-		mm.buffer=buffers[species]
+		if not InstanceSource.publish(mm,buffers[species]):
+			work_profile.cancelled+=1;busy=false;push_error("Invalid regional scenery instance upload");return
 		var node=MultiMeshInstance3D.new()
 		node.multimesh=mm
 		if not is_local:node.extra_cull_margin=tuning.coarse_footprint_km
@@ -460,13 +479,30 @@ func upload_batches(id,root,b,is_local,sparse_arid,batches,colours,customs,plant
 	print("REGIONAL_SCENERY_READY ",id," asset_variants=28 plants=",plants," rocks=",rocks)
 
 func ground_height(lon,lat):
-	return world.scenery_elevation(lon,lat,sampling_regions) if world.has_method("scenery_elevation") else world.elevation(lon,lat)
+	return Placement.height(world,lon,lat,Callable(self,"legacy_ground_sample").bind(lon,lat))
+func ground_land(lon,lat):
+	return Placement.land(world,lon,lat,Callable(self,"legacy_ground_land").bind(lon,lat))
+func legacy_ground_land(lon,lat):return world.is_land(lon,lat,sampling_regions)
+func legacy_ground_sample(lon,lat):
+	var height=world.scenery_elevation(lon,lat,sampling_regions) if world.has_method("scenery_elevation") else world.elevation(lon,lat)
+	return {"height":height}
+func sync_surface_revision():
+	var current=Placement.revision(world)
+	if current==surface_revision:return
+	surface_revision=current;startup_pins.clear()
+	actor_revision.changed()
+	# Discard both ready cells and in-flight roots. Existing coroutine ownership
+	# checks then cancel generation/upload before it can attach stale transforms.
+	for group in [roots,local_roots]:
+		for node in group.values():
+			node.visible=false;actor_revision.retire(node)
+		group.clear()
 
 func cache_file(id,published=false):
 	return ("res://data/scenery-cache/" if published else "user://scenery-cache/")+cache_signature+"/"+id.replace("|","_")+".bin"
 
 func read_cache(id):
-	if skip_cache:return null
+	if skip_cache or Placement.revision(world)!=0:return null
 	for published in [true,false]:
 		var path=cache_file(id,published)
 		if not FileAccess.file_exists(path):continue
@@ -477,7 +513,7 @@ func read_cache(id):
 	return null
 
 func write_cache(id,payload):
-	if skip_cache:return
+	if skip_cache or Placement.revision(world)!=0:return
 	var path=cache_file(id,prebaking)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
 	var f=FileAccess.open(path+".tmp",FileAccess.WRITE)
@@ -492,7 +528,7 @@ func update_reveal(root):
 		if child is GeometryInstance3D:
 			child.set_meta("scenery_reveal",reveal)
 			if child.multimesh.mesh.surface_get_material(0) is ShaderMaterial:child.set_instance_shader_parameter("scenery_reveal",reveal)
-			child.transparency=1.-(1.-smoothstep(0.,.45,world.political_map.blend))*reveal
+			actor_revision.set_property(child,"transparency",1.-(1.-smoothstep(0.,.45,world.political_map.blend))*reveal)
 
 func resident_composition():
 	var result={"plants":0,"rocks":0,"paletteVariants":meshes.size()}

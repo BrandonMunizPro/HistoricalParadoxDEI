@@ -54,6 +54,8 @@ func run(loader):
 	if world.settlements!=null and world.settlements.get("visual_pipeline")!=null and world.settlements.visual_pipeline.active:
 		loader.message.text="Preparing settlement silhouettes and harbor plans"
 		await world.settlements.visual_pipeline.prepare_baselines(world.get_tree())
+	if world.settlements.building_system!=null:
+		await world.settlements.building_system.prepare(world.get_tree())
 		phases.append({"stage":"settlementBaselines","ms":Time.get_ticks_msec()-start,"settlements":world.settlements.visual_pipeline.stats.baselines,"productionAssets":world.settlements.visual_pipeline.stats.productionAssets})
 	loader.message.text="Loading vegetation meshes and textures"
 	# These are the actual reusable resources used by regional rendering.

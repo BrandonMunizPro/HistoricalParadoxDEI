@@ -145,21 +145,7 @@ func _init(owner,region_name):
 	# Same source land/ocean masks drive terrain and water; lakes stay ocean exclusions.
 	var water_code=world.water_material.shader.code
 	if not water_code.contains("float levant_scope"):
-		water_code=water_code.replace("uniform sampler2D strategic_land",helpers()+"\nuniform sampler2D strategic_land")
-		for r in settings.regions:
-			var prefix="if(%s_enabled&&%s_scope(geo)>.001)"%[r,r]
-			# Run after the legacy far-water blend, retaining the regional shore and
-			# below-sea-level inland exclusions even at the full world overview.
-			water_code=water_code.replace("if(land>.5&&source_ground<.5)discard;",prefix+"{land=texture(%s_ocean,eastern_texel(%s_uv(geo),textureSize(%s_ocean,0))).r;ground=coast_coverage(%s_land,eastern_texel(%s_uv(geo),textureSize(%s_land,0)));source_ground=land;if(land>.5)discard;}\n if(land>.5&&source_ground<.5)discard;"%[r,r,r,r,r,r])
-			water_code=water_code.replace("float envelope=",prefix+"{land=textureLod(%s_land,eastern_texel(%s_uv(geo),textureSize(%s_land,0)),0.).r;shore=textureLod(%s_shore,eastern_texel(%s_uv(geo),textureSize(%s_shore,0)),0.).r*63.75;}\n float envelope="%[r,r,r,r,r,r])
-			water_code=water_code.replace("if(camera_distance>2800.0)land=",prefix+"land=texture(%s_ocean,eastern_texel(%s_uv(geo),textureSize(%s_ocean,0))).r;\n if(camera_distance>2800.0)land="%[r,r,r])
-			water_code=water_code.replace("if(camera_distance>2800.0){",prefix+"{ground=coast_coverage(%s_land,eastern_texel(%s_uv(geo),textureSize(%s_land,0)));source_ground=texture(%s_ocean,eastern_texel(%s_uv(geo),textureSize(%s_ocean,0))).r;}\n if(camera_distance>2800.0){"%[r,r,r,r,r,r])
-		# Terrain can expose source-exact sea before a detailed coast patch is
-		# ready. Regional ocean masks must not reject the water beneath that band.
-		# Keep inland exclusions outside the source coast band unchanged.
-		if water_code.contains("vec4 coast_contact="):
-			water_code=water_code.replace("if(land>.5)discard;","if(land>.5&&ground<.5&&abs(coast_contact.r)>=.22)discard;")
-			water_code=water_code.replace("if(land>.5&&source_ground<.5)discard;","if(land>.5&&source_ground<.5&&abs(coast_contact.r)>=.22)discard;")
+		water_code=decorate_water(water_code)
 		var shader_water=Shader.new();shader_water.code=water_code
 		for mat in [world.water_material] if world.ocean_renderer==null else world.ocean_renderer.materials:mat.shader=shader_water
 	for mat in [world.water_material] if world.ocean_renderer==null else world.ocean_renderer.materials:
@@ -301,3 +287,23 @@ func is_ready():
 	for entry in resident.values():
 		if entry.reveal<1.:return false
 	return true
+
+static func decorate_water(water_code:String)->String:
+	var settings=region_settings()
+	if not water_code.contains("float levant_scope"):
+		water_code=water_code.replace("uniform sampler2D strategic_land",helpers()+"\nuniform sampler2D strategic_land")
+		for r in settings.regions:
+			var prefix="if(%s_enabled&&%s_scope(geo)>.001)"%[r,r]
+			# Run after the legacy far-water blend, retaining the regional shore and
+			# below-sea-level inland exclusions even at the full world overview.
+			water_code=water_code.replace("if(land>.5&&source_ground<.5)discard;",prefix+"{land=texture(%s_ocean,eastern_texel(%s_uv(geo),textureSize(%s_ocean,0))).r;ground=coast_coverage(%s_land,eastern_texel(%s_uv(geo),textureSize(%s_land,0)));source_ground=land;if(land>.5)discard;}\n if(land>.5&&source_ground<.5)discard;"%[r,r,r,r,r,r])
+			water_code=water_code.replace("float envelope=",prefix+"{land=textureLod(%s_land,eastern_texel(%s_uv(geo),textureSize(%s_land,0)),0.).r;shore=textureLod(%s_shore,eastern_texel(%s_uv(geo),textureSize(%s_shore,0)),0.).r*63.75;}\n float envelope="%[r,r,r,r,r,r])
+			water_code=water_code.replace("if(camera_distance>2800.0)land=",prefix+"land=texture(%s_ocean,eastern_texel(%s_uv(geo),textureSize(%s_ocean,0))).r;\n if(camera_distance>2800.0)land="%[r,r,r])
+			water_code=water_code.replace("if(camera_distance>2800.0){",prefix+"{ground=coast_coverage(%s_land,eastern_texel(%s_uv(geo),textureSize(%s_land,0)));source_ground=texture(%s_ocean,eastern_texel(%s_uv(geo),textureSize(%s_ocean,0))).r;}\n if(camera_distance>2800.0){"%[r,r,r,r,r,r])
+		# Terrain can expose source-exact sea before a detailed coast patch is
+		# ready. Regional ocean masks must not reject the water beneath that band.
+		# Keep inland exclusions outside the source coast band unchanged.
+		if water_code.contains("vec4 coast_contact="):
+			water_code=water_code.replace("if(land>.5)discard;","if(land>.5&&ground<.5&&abs(coast_contact.r)>=.22)discard;")
+			water_code=water_code.replace("if(land>.5&&source_ground<.5)discard;","if(land>.5&&source_ground<.5&&abs(coast_contact.r)>=.22)discard;")
+	return water_code

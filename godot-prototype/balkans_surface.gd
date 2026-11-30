@@ -36,14 +36,7 @@ func _init(owner):
 	for terrain in [world.context_node,world.regional_node]:bind(terrain.material_override)
 	for id in world.resident:bind(world.resident[id].node.material_override)
 	# Match the terrain mask in the existing water shader; preserve its lighting/waves.
-	var water_shader=Shader.new();var code=world.water_material.shader.code
-	var helpers=world.cartographic_rollout.shader_scope("reference_balkans_scope",true)+FileAccess.get_file_as_string("res://balkans_surface.gdshaderinc")
-	code=code.replace("uniform sampler2D strategic_land",helpers+"\nuniform sampler2D strategic_land")
-	code=code.replace("float envelope=", "if(balkans_detail_enabled&&reference_balkans_scope(geo)>.001){land=textureLod(balkans_land,balkans_texel(balkans_uv(geo),textureSize(balkans_land,0)),0.).r;shore=textureLod(balkans_shore,balkans_texel(balkans_uv(geo),textureSize(balkans_shore,0)),0.).r*63.75;}\n  float envelope=")
-	code=code.replace("if(camera_distance>2800.0)land=", "if(balkans_detail_enabled&&reference_balkans_scope(geo)>.001)land=texture(balkans_ocean,balkans_texel(balkans_uv(geo),textureSize(balkans_ocean,0))).r;\n if(camera_distance>2800.0)land=")
-	code=code.replace("if(camera_distance>2800.0){", "if(balkans_detail_enabled&&reference_balkans_scope(geo)>.001){ground=balkans_coverage(geo);source_ground=texture(balkans_land,balkans_texel(balkans_uv(geo),textureSize(balkans_land,0))).r;}\n if(camera_distance>2800.0){")
-	code=code.replace("float shallow=exp", "if(balkans_detail_enabled&&reference_balkans_scope(geo)>.001)d=texture(balkans_shore,balkans_texel(balkans_uv(geo),textureSize(balkans_shore,0))).r*63.75;\n float shallow=exp")
-	water_shader.code=code
+	var water_shader=Shader.new();water_shader.code=decorate_water(world.water_material.shader.code,world.cartographic_rollout)
 	var ocean_materials=[world.water_material] if world.ocean_renderer==null else world.ocean_renderer.materials
 	for ocean_material in ocean_materials:
 		ocean_material.shader=water_shader;bind(ocean_material)
@@ -77,3 +70,12 @@ func elevation(geo:Vector2,parent_height,force_near=false):
 	var a=heights[j*w+i];var b=heights[j*w+i+s];var c=heights[(j+s)*w+i];var d=heights[(j+s)*w+i+s]
 	var h=a+(b-a)*u+(c-a)*v if u+v<1. else d+(c-d)*(1.-u)+(b-d)*(1.-v)
 	return lerp(parent_height,max(.001,h*.0015),blend)
+
+static func decorate_water(code:String,rollout)->String:
+	var helpers=rollout.shader_scope("reference_balkans_scope",true)+FileAccess.get_file_as_string("res://balkans_surface.gdshaderinc")
+	code=code.replace("uniform sampler2D strategic_land",helpers+"\nuniform sampler2D strategic_land")
+	code=code.replace("float envelope=", "if(balkans_detail_enabled&&reference_balkans_scope(geo)>.001){land=textureLod(balkans_land,balkans_texel(balkans_uv(geo),textureSize(balkans_land,0)),0.).r;shore=textureLod(balkans_shore,balkans_texel(balkans_uv(geo),textureSize(balkans_shore,0)),0.).r*63.75;}\n  float envelope=")
+	code=code.replace("if(camera_distance>2800.0)land=", "if(balkans_detail_enabled&&reference_balkans_scope(geo)>.001)land=texture(balkans_ocean,balkans_texel(balkans_uv(geo),textureSize(balkans_ocean,0))).r;\n if(camera_distance>2800.0)land=")
+	code=code.replace("if(camera_distance>2800.0){", "if(balkans_detail_enabled&&reference_balkans_scope(geo)>.001){ground=balkans_coverage(geo);source_ground=texture(balkans_land,balkans_texel(balkans_uv(geo),textureSize(balkans_land,0))).r;}\n if(camera_distance>2800.0){")
+	code=code.replace("float shallow=exp", "if(balkans_detail_enabled&&reference_balkans_scope(geo)>.001)d=texture(balkans_shore,balkans_texel(balkans_uv(geo),textureSize(balkans_shore,0))).r*63.75;\n float shallow=exp")
+	return code

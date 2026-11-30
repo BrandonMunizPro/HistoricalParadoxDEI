@@ -2,6 +2,10 @@ extends Node3D
 ## Renderer only. No campaign state or historical data is written by this project.
 const RADIUS = 6371.0088
 const ORIGIN = Vector2(13.5,41.5)
+var terrain_surface_authority
+var terrain_migration_registry
+var terrain_coverage_guard
+var native_campaign_viewport
 var manifest = {}
 var sites = []
 var research = []
@@ -27,6 +31,9 @@ var strategic_camera
 var goal_focus = Vector2(13.0,37.0)
 var selected = ""
 var markers = []
+var actor_revision=preload("res://terrain_campaign_owner_revision.gd").new()
+var actor_revision_set=preload("res://terrain_campaign_revision_set.gd").new()
+func source_actor_revision():return actor_revision.revision()
 var marker_root: Node3D
 var vegetation_root: Node3D
 var city_root: Node3D
@@ -136,6 +143,7 @@ func unproject(p):
 
 func _ready():
 	set_process(false)
+	initialize_terrain_surface_service()
 	visual_settings=read_json("data/visual-settings.json")
 	strategic_camera=preload("res://strategic_camera.gd").new(visual_settings.camera)
 	var presentation_mode=read_json("data/foundation-settings.json").rendering
@@ -502,6 +510,91 @@ func mesh_vertex_height(e,gx,gy):
 	return h
 
 func elevation(lon,lat):
+	initialize_terrain_surface_service()
+	var sample=terrain_surface_authority.sample_surface(lon,lat)
+	return sample.elevation_metres*.001 if sample.status=="ready" else NAN
+
+func initialize_terrain_surface_service():
+	if terrain_surface_authority!=null:return
+	var coordinates=preload("res://terrain_coordinate_frame.gd").new(ORIGIN.x,ORIGIN.y)
+	terrain_surface_authority=preload("res://terrain_surface_authority.gd").new(coordinates)
+	# Bind the virtual final legacy implementation, never the public wrapper.
+	var provider=preload("res://terrain_legacy_provider.gd").new(Callable(self,"legacy_surface_elevation"))
+	terrain_surface_authority.register_provider("campaign-legacy-v1",provider,true)
+	terrain_migration_registry=preload("res://terrain_migration_registry.gd").new(terrain_surface_authority)
+
+func terrain_publication_revision():
+	return terrain_surface_authority.publication_revision if terrain_surface_authority!=null else 0
+func create_native_campaign_viewport():
+	initialize_terrain_surface_service()
+	if is_instance_valid(native_campaign_viewport) and not native_campaign_viewport.is_queued_for_deletion():return native_campaign_viewport
+	var candidate=preload("res://terrain_campaign_viewport.gd").new();add_child(candidate)
+	if not candidate.configure(self):
+		push_error(candidate.last_error);candidate.free();return null
+	native_campaign_viewport=candidate;return candidate
+func native_campaign_actor_sources():
+	# Evaluate at refresh time: research and streamed scenery roots can appear
+	# after the initial snapshot. Required systems may not be silently omitted.
+	if settlements==null or settlements.visual_pipeline==null or settlements.building_system==null:return null
+	var result={"settlement-markers":marker_root,"vegetation":vegetation_root,"settlement-population":settlements.root,"settlement-pipeline":settlements.visual_pipeline.root,"building-displays":settlements.building_system.root}
+	for source in result.values():
+		if not is_instance_valid(source):return null
+	if is_instance_valid(city_root):result["city-environment"]=city_root
+	if is_instance_valid(research_root):result["research-markers"]=research_root
+	if political_map!=null and is_instance_valid(political_map.points):result["political-markers"]=political_map.points
+	return result
+func native_campaign_actor_revision():
+	var status=native_campaign_actor_revision_status()
+	return status.revision if status.get("productionCoverageAccepted",false) else -1
+func native_campaign_actor_revision_status():
+	var selected_sources=native_campaign_actor_sources();var registered={}
+	if selected_sources==null:return actor_revision_set.sample(null,{})
+	for group in selected_sources:
+		var producers={"world":Callable(self,"source_actor_revision")}
+		match group:
+			"vegetation":
+				if scenery!=null:producers["regional-scenery"]=Callable(scenery,"source_revision")
+				else:producers["regional-scenery"]=Callable()
+			"settlement-population":producers["settlement-population"]=Callable(settlements,"source_revision")
+			"settlement-pipeline":producers["settlement-pipeline"]=Callable(settlements.visual_pipeline,"source_revision")
+			"building-displays":producers["building-displays"]=Callable(settlements.building_system,"source_revision")
+			"settlement-markers":producers["population-labels"]=Callable(settlements,"source_revision")
+			"city-environment","research-markers","political-markers":pass
+			_:continue
+		if group in ["vegetation","city-environment","settlement-population","settlement-markers","political-markers"]:
+			producers["political-map"]=Callable(political_map,"source_revision") if political_map!=null else Callable()
+		registered[group]={"root":selected_sources[group],"producers":producers}
+	var status=actor_revision_set.sample(selected_sources,registered)
+	status["productionCoverageAccepted"]=false
+	status["scope"]="Diagnostic explicit producer/root revisions; no automatic driver activation or certification of external/manual source writes"
+	status["auditedObligations"]=["world marker/research/city/vegetation writes","regional scenery and population","visual pipeline/building/nested environment writes","political point/visibility/transparency writes","faction and northern-label marker suppression"]
+	return status
+func guard_native_footprint(point,size_km,yaw=0.):
+	initialize_terrain_surface_service()
+	if terrain_surface_authority.regions.is_empty():return {"status":"legacy"}
+	if terrain_coverage_guard==null or terrain_coverage_guard.authority!=terrain_surface_authority:terrain_coverage_guard=preload("res://terrain_coverage_guard.gd").new(terrain_surface_authority)
+	var geo=unproject(point);var center=terrain_surface_authority.frame.geo_to_local(geo.x,geo.y)
+	var bounds=terrain_coverage_guard.extent(terrain_coverage_guard.corners(center,size_km*1000.,yaw))
+	if not terrain_coverage_guard.needed(bounds):return {"status":"legacy"}
+	return terrain_coverage_guard.footprint(geo.x,geo.y,size_km*1000.,yaw)
+func terrain_sample_is_current(sample):
+	if terrain_surface_authority==null or sample.get("publication_revision",-1)!=terrain_surface_authority.publication_revision:return false
+	var provider=terrain_surface_authority.providers.get(sample.get("provider",""))
+	return provider!=null and provider.is_ready() and provider.can_use_frame(terrain_surface_authority.frame)
+
+func sample_placement_surface(lon,lat,legacy_policy:Callable):
+	initialize_terrain_surface_service()
+	var sample=terrain_surface_authority.sample_placement(lon,lat,legacy_policy)
+	sample["height"]=sample.elevation_metres*.001 if sample.status=="ready" else NAN
+	sample["land"]=sample.status=="ready" and sample.land_or_water=="land"
+	return sample
+
+func sample_placement_land(lon,lat,legacy_policy:Callable):
+	initialize_terrain_surface_service()
+	var sample=terrain_surface_authority.sample_placement_land(lon,lat,legacy_policy)
+	return sample.status=="ready" and sample.land_or_water=="land"
+
+func legacy_surface_elevation(lon,lat):
 	var best=resident.context
 	var area=100000.0
 	for id in resident:
@@ -560,6 +653,10 @@ func set_water_animation(enabled):
 	water_material.set_shader_parameter("water_time",water_time)
 
 func make_markers():
+	actor_revision.begin()
+	_make_markers_owned()
+	actor_revision.end()
+func _make_markers_owned():
 	marker_root=Node3D.new()
 	add_child(marker_root)
 	for s in sites:
@@ -591,6 +688,7 @@ func select_list(index):select_site(site_list.get_item_metadata(index))
 
 func select_site(key):
 	if capture_name!="":return
+	if has_meta("settlement_inspection"):remove_meta("settlement_inspection")
 	for s in sites:
 		if s.key==key:
 			if campaign_ui!=null:campaign_ui.show_settlement(s)
@@ -603,6 +701,7 @@ func select_site(key):
 func jump(name):
 	var view=navigation.resolve(name)
 	if view.is_empty():return false
+	if has_meta("settlement_inspection"):remove_meta("settlement_inspection")
 	camera_path="production"
 	resolved_view=name
 	print("PRODUCTION_VIEW_RESOLVED ",name," distance=",view[2])
@@ -729,7 +828,7 @@ func _process(delta):
 	goal_focus=goal_focus.clamp(Vector2(-11.9,12.1),Vector2(74.9,61.9))
 	var camera_aspect=get_viewport().get_visible_rect().size.x/max(1.,get_viewport().get_visible_rect().size.y)
 	var camera_limit=strategic_camera.maximum_at(self,goal_focus,pitch,yaw,camera_aspect)
-	goal_distance=clamp(goal_distance,visual_settings.camera.minimum_distance_km,camera_limit)
+	goal_distance=clamp(goal_distance,minimum_camera_distance(),camera_limit)
 	focus=focus.lerp(goal_focus,1.0-exp(-dt*9))
 	# Vector2 is float32: easing can stall several ULPs short of its endpoint.
 	if focus.distance_to(goal_focus)<.0001:focus=goal_focus
@@ -791,9 +890,9 @@ func _process(delta):
 	scene_environment.fog_depth_curve=atmosphere.fog_depth_curve
 	var haze=atmosphere.fog_color
 	scene_environment.fog_light_color=Color(haze[0],haze[1],haze[2])
-	vegetation_root.visible=distance<190
+	actor_revision.set_property(vegetation_root,"visible",distance<190 and (political_map==null or smoothstep(0.,.45,political_map.weight_at(distance))<1.))
 	scene_environment.ssao_enabled=distance<18
-	city_root.visible=distance<20
+	actor_revision.set_property(city_root,"visible",distance<20)
 	cpu_clock=profile_stage("camera_materials",cpu_clock,stages)
 	tick+=dt
 	if tick>.4 or (detail_loading!=null and detail_loading.refresh_needed()):
@@ -863,21 +962,27 @@ func update_markers():
 			return ap<bp if ap!=bp else a.site.id<b.site.id)
 	for m in ordered:
 		var s=m.site
-		m.label.position=Vector3(s.x,elevation(s.lon,s.lat)+max(.015,distance*.002),s.z)
-		m.label.pixel_size=max(.0003,distance*.00025)
-		m.label.offset=Vector2(0.,political_weight*30.)
-		m.label.visible=distance>8 or m.label.position.distance_to(target)<distance*1.2
-		if camera.is_position_behind(m.label.position):m.label.visible=false
+		actor_revision.set_property(m.label,"position",Vector3(s.x,elevation(s.lon,s.lat)+max(.015,distance*.002),s.z))
+		var marker_size=max(.0003,distance*.00025)
+		if settlements!=null and settlements.roma_enabled and (s.key=="roma" or settlements.identity_models.has(s.key)) and distance<3.:marker_size=max(.00004,distance*.00025)
+		actor_revision.set_property(m.label,"pixel_size",marker_size)
+		actor_revision.set_property(m.label,"offset",Vector2(0.,political_weight*30.))
+		var marker_visible=distance>8 or m.label.position.distance_to(target)<distance*1.2
+		if camera.is_position_behind(m.label.position):marker_visible=false
 		var screen=camera.unproject_position(m.label.position)
 		var width=lerp(90.,max(60.,s.name.length()*7.5),political_weight)
 		var rect=Rect2(screen-Vector2(lerp(38.,width*.5,political_weight),10),Vector2(width,25))
 		var viewport_size=get_viewport().get_visible_rect().size
-		if screen.x<20 or screen.x>viewport_size.x-20 or screen.y<20 or screen.y>viewport_size.y-20:m.label.visible=false
-		if campaign_ui!=null and campaign_ui.obscures_marker(screen):m.label.visible=false
+		if screen.x<20 or screen.x>viewport_size.x-20 or screen.y<20 or screen.y>viewport_size.y-20:marker_visible=false
+		if campaign_ui!=null and campaign_ui.obscures_marker(screen):marker_visible=false
 		for r in occupied:
-			if rect.intersects(r):m.label.visible=false
-		if m.label.visible:occupied.append(rect)
-		m.label.modulate=Color("ffdc80") if s.key==selected else Color("f0e4c3")
+			if rect.intersects(r):marker_visible=false
+		var layout_visible=marker_visible
+		if political_map!=null and not political_map.marker_allowed(s):marker_visible=false
+		if has_method("uses_northern_labels") and call("uses_northern_labels") and get("cartographic_rollout").contains(Vector2(s.lon,s.lat)):marker_visible=false
+		actor_revision.set_property(m.label,"visible",marker_visible)
+		if layout_visible:occupied.append(rect)
+		actor_revision.set_property(m.label,"modulate",Color("ffdc80") if s.key==selected else Color("f0e4c3"))
 
 func _unhandled_input(event):
 	if automation_input_locked or capture_name!="" or (detail_loading!=null and detail_loading.covering) or (campaign_ui!=null and is_instance_valid(campaign_ui.modal)):return
@@ -900,8 +1005,15 @@ func _unhandled_input(event):
 			p+=Vector3(-event.relative.x,0,-event.relative.y).rotated(Vector3.UP,deg_to_rad(yaw))*distance*.0007
 			goal_focus=unproject(p)
 
+func minimum_camera_distance():
+	var normal=float(visual_settings.camera.minimum_distance_km)
+	if not has_meta("settlement_inspection"):return normal
+	var inspection=get_meta("settlement_inspection")
+	if goal_focus.distance_to(inspection.focus)>.004 or goal_distance>normal*1.25:
+		remove_meta("settlement_inspection");return normal
+	return min(normal,.12)
 func zoom_at(screen,ratio):
-	var next=clamp(goal_distance*ratio,visual_settings.camera.minimum_distance_km,visual_settings.camera.maximum_distance_km)
+	var next=clamp(goal_distance*ratio,minimum_camera_distance(),visual_settings.camera.maximum_distance_km)
 	var ray=camera.project_ray_normal(screen)
 	if ray.y<-.01:
 		var origin=camera.project_ray_origin(screen)
@@ -1100,8 +1212,12 @@ func exercise_navigation():
 	get_tree().quit()
 
 func toggle_research(enabled):
+	actor_revision.begin()
+	_toggle_research_owned(enabled)
+	actor_revision.end()
+func _toggle_research_owned(enabled):
 	research_enabled=enabled
-	if research_root!=null:research_root.queue_free()
+	if research_root!=null:actor_revision.retire(research_root)
 	research_root=Node3D.new()
 	add_child(research_root)
 	if not enabled:return
@@ -1130,6 +1246,10 @@ func box_at(parent,pos,size,mat,angle=0.0):
 	city_batches[key].transforms.append(Transform3D(Basis(Vector3.UP,angle).scaled(size),pos))
 
 func build_catana():
+	actor_revision.begin()
+	_build_catana_owned()
+	actor_revision.end()
+func _build_catana_owned():
 	var center=project(15.088142,37.502959)
 	var stone=material("c6b791")
 	var roof=material("91533a")
@@ -1180,6 +1300,10 @@ func build_catana():
 	print("CATANA_SCENERY_READY buildings=",city_root.get_child_count()," interpretive=true")
 
 func build_vegetation():
+	actor_revision.begin()
+	await _build_vegetation_owned()
+	actor_revision.end()
+func _build_vegetation_owned():
 	var rng=RandomNumberGenerator.new()
 	rng.seed=278101
 	var mesh=SphereMesh.new()

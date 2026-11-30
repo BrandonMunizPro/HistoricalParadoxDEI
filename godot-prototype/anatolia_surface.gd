@@ -39,17 +39,7 @@ func _init(owner):
 	bind(world.base_material)
 	for t in [world.context_node,world.regional_node]:bind(t.material_override)
 	for id in world.resident:bind(world.resident[id].node.material_override)
-	var water_shader=Shader.new();var code=world.water_material.shader.code
-	var helpers=FileAccess.get_file_as_string("res://anatolia_scope.gdshaderinc")+FileAccess.get_file_as_string("res://anatolia_water.gdshaderinc")
-	code=code.replace("uniform sampler2D strategic_land",helpers+"\nuniform sampler2D strategic_land")
-	code=code.replace("float envelope=","if(anatolia_detail_enabled&&anatolia_scope(geo)>.001){land=textureLod(anatolia_land,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_land,0)),0.).r;shore=textureLod(anatolia_shore,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_shore,0)),0.).r*63.75;}\n float envelope=")
-	code=code.replace("if(camera_distance>2800.0)land=","if(anatolia_detail_enabled&&anatolia_scope(geo)>.001)land=texture(anatolia_ocean,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_ocean,0))).r;\n if(camera_distance>2800.0)land=")
-	code=code.replace("if(camera_distance>2800.0){","if(anatolia_detail_enabled&&anatolia_scope(geo)>.001){ground=anatolia_coverage(geo);source_ground=texture(anatolia_land,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_land,0))).r;}\n if(camera_distance>2800.0){")
-	code=code.replace("float shallow=exp","if(anatolia_detail_enabled&&anatolia_scope(geo)>.001)d=texture(anatolia_shore,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_shore,0))).r*63.75;\n float shallow=exp")
-	# Reapply source masks after the inherited distant-water fallback. The same
-	# coast/lake classification must survive the 2800–4000 km transition.
-	code=code.replace("if(land>.5&&source_ground<.5)discard;","if(anatolia_detail_enabled&&anatolia_scope(geo)>.001){land=texture(anatolia_ocean,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_ocean,0))).r;ground=anatolia_coverage(geo);source_ground=texture(anatolia_land,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_land,0))).r;}\n if(land>.5&&source_ground<.5)discard;")
-	water_shader.code=code
+	var water_shader=Shader.new();water_shader.code=decorate_water(world.water_material.shader.code)
 	for m in [world.water_material] if world.ocean_renderer==null else world.ocean_renderer.materials:
 		m.shader=water_shader;m.set_shader_parameter("anatolia_detail_enabled",true)
 		for key in ["anatolia_land","anatolia_ocean","anatolia_shore"]:m.set_shader_parameter(key,textures[key])
@@ -115,3 +105,15 @@ func sample_height(geo:Vector2,step):
 	var x=clamp((geo.x-25.)*128./step,0.,float(manifest.width-1)/step-.0001);var y=clamp((43.-geo.y)*128./step,0.,float(manifest.height-1)/step-.0001);var i=int(x)*int(step);var j=int(y)*int(step);var u=x-floor(x);var v=y-floor(y);var w=int(manifest.width);var s=int(step)
 	var a=heights[j*w+i];var b=heights[j*w+i+s];var c=heights[(j+s)*w+i];var d=heights[(j+s)*w+i+s]
 	return max(.001,(a+(b-a)*u+(c-a)*v if u+v<1. else d+(c-d)*(1.-u)+(b-d)*(1.-v))*.0015)
+
+static func decorate_water(code:String)->String:
+	var helpers=FileAccess.get_file_as_string("res://anatolia_scope.gdshaderinc")+FileAccess.get_file_as_string("res://anatolia_water.gdshaderinc")
+	code=code.replace("uniform sampler2D strategic_land",helpers+"\nuniform sampler2D strategic_land")
+	code=code.replace("float envelope=","if(anatolia_detail_enabled&&anatolia_scope(geo)>.001){land=textureLod(anatolia_land,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_land,0)),0.).r;shore=textureLod(anatolia_shore,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_shore,0)),0.).r*63.75;}\n float envelope=")
+	code=code.replace("if(camera_distance>2800.0)land=","if(anatolia_detail_enabled&&anatolia_scope(geo)>.001)land=texture(anatolia_ocean,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_ocean,0))).r;\n if(camera_distance>2800.0)land=")
+	code=code.replace("if(camera_distance>2800.0){","if(anatolia_detail_enabled&&anatolia_scope(geo)>.001){ground=anatolia_coverage(geo);source_ground=texture(anatolia_land,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_land,0))).r;}\n if(camera_distance>2800.0){")
+	code=code.replace("float shallow=exp","if(anatolia_detail_enabled&&anatolia_scope(geo)>.001)d=texture(anatolia_shore,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_shore,0))).r*63.75;\n float shallow=exp")
+	# Reapply source masks after the inherited distant-water fallback. The same
+	# coast/lake classification must survive the 2800–4000 km transition.
+	code=code.replace("if(land>.5&&source_ground<.5)discard;","if(anatolia_detail_enabled&&anatolia_scope(geo)>.001){land=texture(anatolia_ocean,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_ocean,0))).r;ground=anatolia_coverage(geo);source_ground=texture(anatolia_land,anatolia_texel(anatolia_uv(geo),textureSize(anatolia_land,0))).r;}\n if(land>.5&&source_ground<.5)discard;")
+	return code

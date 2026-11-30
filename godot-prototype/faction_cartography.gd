@@ -165,4 +165,4 @@ func update():
 		layer.visible=political.blend>.01
 		if political.blend>=1. and world.distance>=600.:
 			for marker in world.markers:
-				if marker.site.key!=world.selected:marker.label.visible=false
+				if marker.site.key!=world.selected:political.actor_revision.set_property(marker.label,"visible",false)
