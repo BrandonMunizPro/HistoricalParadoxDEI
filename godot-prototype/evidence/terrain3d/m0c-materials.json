@@ -1,0 +1,76 @@
+{
+  "checks": 132,
+  "disabledPropertyCount": 123,
+  "failures": [],
+  "materialProfile": {
+    "adapt_total": {
+      "calls": 2,
+      "maxUsec": 21996,
+      "totalUsec": 22172,
+      "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+    },
+    "material_next_pass": {
+      "calls": 2,
+      "maxUsec": 1,
+      "totalUsec": 2,
+      "worstSource": "StandardMaterial3D:"
+    },
+    "shader_layout": {
+      "calls": 1,
+      "maxUsec": 118,
+      "totalUsec": 118,
+      "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+    },
+    "shader_material_bind": {
+      "calls": 1,
+      "maxUsec": 20413,
+      "totalUsec": 20413,
+      "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+    },
+    "shader_material_create": {
+      "calls": 1,
+      "maxUsec": 4,
+      "totalUsec": 4,
+      "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+    },
+    "shader_material_metadata": {
+      "calls": 1,
+      "maxUsec": 6,
+      "totalUsec": 6,
+      "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+    },
+    "shader_native_origin": {
+      "calls": 1,
+      "maxUsec": 7,
+      "totalUsec": 7,
+      "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+    },
+    "shader_parameters": {
+      "calls": 1,
+      "maxUsec": 17,
+      "totalUsec": 17,
+      "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+    },
+    "shader_review": {
+      "calls": 1,
+      "maxUsec": 1315,
+      "totalUsec": 1315,
+      "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+    },
+    "standard_duplicate": {
+      "calls": 1,
+      "maxUsec": 93,
+      "totalUsec": 93,
+      "worstSource": "StandardMaterial3D:"
+    },
+    "state_capture": {
+      "calls": 2,
+      "maxUsec": 52,
+      "totalUsec": 70,
+      "worstSource": "StandardMaterial3D:"
+    }
+  },
+  "passed": true,
+  "plainPropertyCount": 123,
+  "scope": "Material feature-layout freshness, exact stored standard-property preservation, unit conversion and optional material operation profiling. No campaign performance acceptance."
+}

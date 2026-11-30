@@ -1,0 +1,38 @@
+{
+  "checks": 43,
+  "driverTiming": {
+    "animation": {
+      "calls": 512,
+      "maxUsec": 26,
+      "totalUsec": 3349
+    },
+    "camera": {
+      "calls": 512,
+      "maxUsec": 6,
+      "totalUsec": 199
+    },
+    "hiddenStage": {
+      "calls": 5,
+      "maxUsec": 16,
+      "totalUsec": 46
+    },
+    "publication": {
+      "calls": 3,
+      "maxUsec": 129,
+      "totalUsec": 295
+    },
+    "sourceSelection": {
+      "calls": 512,
+      "maxUsec": 2,
+      "totalUsec": 212
+    },
+    "tick": {
+      "calls": 513,
+      "maxUsec": 674,
+      "totalUsec": 32186
+    }
+  },
+  "failures": [],
+  "passed": true,
+  "scope": "GPU component fixtures for cooperative preparation/validation/retirement, source generation cancellation, opt-in automatic tick behavior and dynamic source groups. Budgets are soft around atomic renderer/resource calls. Authoritative edit notifications are required; no live campaign cutover."
+}

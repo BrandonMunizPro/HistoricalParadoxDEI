@@ -1,0 +1,744 @@
+{
+  "absentOptionalGroups": [
+    "research-markers"
+  ],
+  "actorSnapshot": {
+    "actors": 397,
+    "errors": [],
+    "frame": "campaign-local@12.491258174555,41.889976986485#0",
+    "instances": 33045,
+    "ready": true
+  },
+  "auditCompleted": true,
+  "bindings": {
+    "res://data/terrain3d/actor-material-review.json": "b675164a51cdabf5a236627ed1706ad5ee067a034249b96a4e68c04f7657a81e",
+    "res://political_map.gd": "cf513efa0f528e1c6d3d6321f911096a5fe8a0951ff60959d8635b535148f1cc",
+    "res://regional_scenery.gd": "bd92d2608014b9c23011fe7193caf89646c8efa03ab0abb06013798756b99300",
+    "res://scenery_buffers.gd": "21037c0124582d69c59e3fee2b877d676038cebd5a1be518d8577512ccc97c02",
+    "res://settlement_population.gd": "9c5532ec66d3cde84889cd5a0444b05fea49a923125cbd909ff1ec461485734e",
+    "res://terrain_campaign_actor_job.gd": "c99645a9158a5b0018e49733e183a947590a0410b644a77324c9445bb2d78cd6",
+    "res://terrain_campaign_actors.gd": "722278e670c1630b3b2302fe3c190b4cbcef0d1bd4cd649a111e7a8070e65140",
+    "res://terrain_campaign_materials.gd": "612f1c7c23f94aae25a861934ca3428a0eb7064b7e686059b551eda14643b754",
+    "res://terrain_campaign_origin.gd": "bd43369c9635f8fd7c0713d29fb7922c93c6aed5a8dbd1b323b7dc7f9e0a7341",
+    "res://terrain_campaign_owner_revision.gd": "2b0ec22b2b7a7154b829c63cac61ffdcd528bcd31fe9e2ace25884c6b4cf4467",
+    "res://terrain_campaign_revision_set.gd": "7ebe313e1464302ec09965971e6bf27e1da9ed566cde3be50155eac0119d671d",
+    "res://terrain_campaign_update_driver.gd": "ddd1a595f98dcf9c11869645e39b17b3499eac566d7bf332721e8cef45ab523f",
+    "res://terrain_campaign_viewport.gd": "1db74f65ad68c51f59921c2137a5deb5f04d281e2985c8c8c5c53a41c4700037",
+    "res://terrain_instance_source.gd": "177acba8ec9918d5e7b94304f0b691b509fc2ed3fe9a36a1f9b374499482a686",
+    "res://terrain_multimesh_readback.gd": "74bd51c3b4c066ac8d47364cf12fcbea436db14dbdc97a4f879060d97262124a",
+    "res://terrain_shader_preparation.gd": "5b6ae81d3cc31d1347b8086bfcad37c45158737f0b8ca790f2c19f49b120238e",
+    "res://world.gd": "2a88165eec3d7829f55612f8d440dda67c0cd947458044d42e9651a8a39884f2"
+  },
+  "cooperativeJob": {
+    "actors": {
+      "actors": 397,
+      "errors": [],
+      "frame": "campaign-local@12.491258174555,41.889976986485#0",
+      "instances": 33045,
+      "ready": true
+    },
+    "attachmentMode": "hidden empty root before paged construction in isolated disabled viewport",
+    "began": true,
+    "diagnosticOwnerAggregate": {
+      "auditedObligations": [
+        "world marker/research/city/vegetation writes",
+        "regional scenery and population",
+        "visual pipeline/building/nested environment writes",
+        "political point/visibility/transparency writes",
+        "faction and northern-label marker suppression"
+      ],
+      "blockers": [],
+      "generation": 1,
+      "groups": [
+        "building-displays",
+        "city-environment",
+        "political-markers",
+        "settlement-markers",
+        "settlement-pipeline",
+        "settlement-population",
+        "vegetation"
+      ],
+      "owners": {
+        "building-displays": 20,
+        "political-map": 218,
+        "population-labels": 2,
+        "regional-scenery": 15582,
+        "settlement-pipeline": 0,
+        "settlement-population": 2,
+        "world": 484
+      },
+      "productionCoverageAccepted": false,
+      "ready": true,
+      "revision": 1,
+      "scope": "Diagnostic explicit producer/root revisions; no automatic driver activation or certification of external/manual source writes"
+    },
+    "emptyRootAttachmentUsec": 4,
+    "hiddenRootDetachmentUsec": 448,
+    "isolatedDriver": {
+      "actors": {
+        "actors": 397,
+        "errors": [],
+        "frame": "campaign-local@12.491258174555,41.889976986485#0",
+        "instances": 33045,
+        "ready": true
+      },
+      "baselineReady": true,
+      "calls": 633,
+      "configured": true,
+      "driver": {
+        "dirtyGroups": {},
+        "enabled": true,
+        "error": "",
+        "generation": 2,
+        "job": {
+          "budgetOverruns": 282,
+          "buildProfile": {
+            "attach_transform": {
+              "calls": 397,
+              "maxUsec": 69,
+              "totalUsec": 5669,
+              "worstSource": "/root/CampaignWorld/ApprovedPoliticalSettlementPoints"
+            },
+            "clone": {
+              "calls": 431,
+              "maxUsec": 798,
+              "totalUsec": 63317,
+              "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MultiMeshInstance3D@810"
+            },
+            "clone_resources": {
+              "calls": 431,
+              "maxUsec": 707,
+              "totalUsec": 32136,
+              "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MultiMeshInstance3D@810"
+            },
+            "geometry_overlay_bind": {
+              "calls": 397,
+              "maxUsec": 17,
+              "totalUsec": 224,
+              "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@762/@MultiMeshInstance3D@764"
+            },
+            "geometry_override_bind": {
+              "calls": 397,
+              "maxUsec": 23,
+              "totalUsec": 375,
+              "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MeshInstance3D@813"
+            },
+            "geometry_properties": {
+              "calls": 397,
+              "maxUsec": 258,
+              "totalUsec": 11076,
+              "worstSource": "/root/CampaignWorld/ApprovedPoliticalSettlementPoints"
+            },
+            "geometry_reveal_read": {
+              "calls": 397,
+              "maxUsec": 38,
+              "totalUsec": 3459,
+              "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@742/@MultiMeshInstance3D@751"
+            },
+            "geometry_reveal_write": {
+              "calls": 397,
+              "maxUsec": 19,
+              "totalUsec": 586,
+              "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@766/@MultiMeshInstance3D@779"
+            },
+            "geometry_scalar_properties": {
+              "calls": 397,
+              "maxUsec": 35,
+              "totalUsec": 2796,
+              "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@685/@MultiMeshInstance3D@687"
+            },
+            "mesh_duplicate": {
+              "calls": 46,
+              "maxUsec": 276,
+              "totalUsec": 7249,
+              "worstSource": "ArrayMesh:"
+            },
+            "mesh_instance_bind": {
+              "calls": 3,
+              "maxUsec": 11,
+              "totalUsec": 29,
+              "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MeshInstance3D@813"
+            },
+            "mesh_instance_create": {
+              "calls": 3,
+              "maxUsec": 8,
+              "totalUsec": 20,
+              "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MeshInstance3D@814"
+            },
+            "mesh_surface_material_bind": {
+              "calls": 67,
+              "maxUsec": 23,
+              "totalUsec": 406,
+              "worstSource": "ArrayMesh:"
+            },
+            "mesh_surface_override_bind": {
+              "calls": 3,
+              "maxUsec": 2,
+              "totalUsec": 5,
+              "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MeshInstance3D@813"
+            },
+            "multimesh_allocate": {
+              "calls": 353,
+              "maxUsec": 83,
+              "totalUsec": 6970,
+              "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@519/@MultiMeshInstance3D@528"
+            },
+            "multimesh_bounds": {
+              "calls": 353,
+              "maxUsec": 23,
+              "totalUsec": 635,
+              "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@766/@MultiMeshInstance3D@779"
+            },
+            "multimesh_instance_bind": {
+              "calls": 353,
+              "maxUsec": 69,
+              "totalUsec": 1848,
+              "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@451/@MultiMeshInstance3D@466"
+            },
+            "multimesh_instance_create": {
+              "calls": 353,
+              "maxUsec": 68,
+              "totalUsec": 1665,
+              "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@502/@MultiMeshInstance3D@515"
+            },
+            "multimesh_upload": {
+              "calls": 353,
+              "maxUsec": 23,
+              "totalUsec": 2703,
+              "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@685/@MultiMeshInstance3D@696"
+            },
+            "primitive_material_bind": {
+              "calls": 1,
+              "maxUsec": 0,
+              "totalUsec": 0,
+              "worstSource": ""
+            },
+            "record_stamp": {
+              "calls": 397,
+              "maxUsec": 163,
+              "totalUsec": 12085,
+              "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@502/@MultiMeshInstance3D@515"
+            },
+            "watch": {
+              "calls": 431,
+              "maxUsec": 284,
+              "totalUsec": 9472,
+              "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MultiMeshInstance3D@810"
+            }
+          },
+          "buildStage": "clone",
+          "captureProfile": {
+            "merge": {
+              "calls": 54,
+              "maxUsec": 9,
+              "totalUsec": 178
+            },
+            "poll": {
+              "calls": 54,
+              "maxUsec": 56,
+              "totalUsec": 666
+            },
+            "request": {
+              "calls": 54,
+              "maxUsec": 37,
+              "totalUsec": 981
+            }
+          },
+          "cpuSourceBuffers": 332,
+          "error": "",
+          "materialProfile": {
+            "adapt_total": {
+              "calls": 68,
+              "maxUsec": 185,
+              "totalUsec": 4030,
+              "worstSource": "StandardMaterial3D:"
+            },
+            "material_next_pass": {
+              "calls": 41,
+              "maxUsec": 1,
+              "totalUsec": 18,
+              "worstSource": "StandardMaterial3D:"
+            },
+            "shader_layout": {
+              "calls": 34,
+              "maxUsec": 10,
+              "totalUsec": 153,
+              "worstSource": "ShaderMaterial: shader=res://political_marker.gdshader"
+            },
+            "shader_material_bind": {
+              "calls": 34,
+              "maxUsec": 3,
+              "totalUsec": 55,
+              "worstSource": "ShaderMaterial: shader=res://political_marker.gdshader"
+            },
+            "shader_material_create": {
+              "calls": 34,
+              "maxUsec": 4,
+              "totalUsec": 86,
+              "worstSource": "ShaderMaterial: shader=res://political_marker.gdshader"
+            },
+            "shader_material_metadata": {
+              "calls": 34,
+              "maxUsec": 4,
+              "totalUsec": 62,
+              "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+            },
+            "shader_native_origin": {
+              "calls": 34,
+              "maxUsec": 24,
+              "totalUsec": 153,
+              "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+            },
+            "shader_parameters": {
+              "calls": 34,
+              "maxUsec": 35,
+              "totalUsec": 599,
+              "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+            },
+            "shader_review": {
+              "calls": 34,
+              "maxUsec": 32,
+              "totalUsec": 424,
+              "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+            },
+            "standard_duplicate": {
+              "calls": 7,
+              "maxUsec": 118,
+              "totalUsec": 674,
+              "worstSource": "StandardMaterial3D:"
+            },
+            "state_capture": {
+              "calls": 41,
+              "maxUsec": 54,
+              "totalUsec": 748,
+              "worstSource": "StandardMaterial3D:"
+            }
+          },
+          "maxPhaseUsec": {
+            "build": 3160,
+            "validate": 3732
+          },
+          "maxReadbackCallbackUsec": 12556,
+          "maxStepUsec": 3732,
+          "phase": "ready",
+          "readbackBatches": 54,
+          "readbackTotalUsec": 550301,
+          "shaderPreparation": {
+            "cancelled": false,
+            "compiled": 5,
+            "done": true,
+            "elapsedUsec": 76412,
+            "error": "",
+            "failed": false,
+            "shaderCount": 5,
+            "taskReclaimed": true
+          },
+          "sourceRevision": 2,
+          "steps": 516,
+          "validationDone": 1222,
+          "validationProfile": {
+            "actor": {
+              "calls": 397,
+              "maxUsec": 150,
+              "totalUsec": 9129
+            },
+            "buffer": {
+              "calls": 353,
+              "maxUsec": 32,
+              "totalUsec": 2019
+            },
+            "material": {
+              "calls": 41,
+              "maxUsec": 112,
+              "totalUsec": 661
+            },
+            "node": {
+              "calls": 431,
+              "maxUsec": 26,
+              "totalUsec": 1888
+            }
+          },
+          "validationTotal": 1222
+        },
+        "maxItems": 8,
+        "pending": false,
+        "publications": 1,
+        "retiring": 0,
+        "softBudgetUsec": 2000,
+        "timing": {
+          "animation": {
+            "calls": 633,
+            "maxUsec": 1075,
+            "totalUsec": 296078
+          },
+          "camera": {
+            "calls": 633,
+            "maxUsec": 327,
+            "totalUsec": 60625
+          },
+          "hiddenStage": {
+            "calls": 1,
+            "maxUsec": 28,
+            "totalUsec": 28
+          },
+          "publication": {
+            "calls": 1,
+            "maxUsec": 721,
+            "totalUsec": 721
+          },
+          "sourceSelection": {
+            "calls": 633,
+            "maxUsec": 23,
+            "totalUsec": 1199
+          },
+          "tick": {
+            "calls": 633,
+            "maxUsec": 5157,
+            "totalUsec": 1091556
+          }
+        }
+      },
+      "passed": true,
+      "sourceCurrent": true,
+      "wallMs": 7901.797
+    },
+    "job": {
+      "budgetOverruns": 78,
+      "buildProfile": {
+        "attach_transform": {
+          "calls": 397,
+          "maxUsec": 96,
+          "totalUsec": 4760,
+          "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@621/@MultiMeshInstance3D@638"
+        },
+        "clone": {
+          "calls": 431,
+          "maxUsec": 689,
+          "totalUsec": 50999,
+          "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827"
+        },
+        "clone_resources": {
+          "calls": 431,
+          "maxUsec": 615,
+          "totalUsec": 24241,
+          "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827"
+        },
+        "geometry_overlay_bind": {
+          "calls": 397,
+          "maxUsec": 90,
+          "totalUsec": 278,
+          "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@587/@MultiMeshInstance3D@596"
+        },
+        "geometry_override_bind": {
+          "calls": 397,
+          "maxUsec": 18,
+          "totalUsec": 251,
+          "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MeshInstance3D@813"
+        },
+        "geometry_properties": {
+          "calls": 397,
+          "maxUsec": 212,
+          "totalUsec": 9598,
+          "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MeshInstance3D@813"
+        },
+        "geometry_reveal_read": {
+          "calls": 397,
+          "maxUsec": 34,
+          "totalUsec": 3162,
+          "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@451/@MultiMeshInstance3D@458"
+        },
+        "geometry_reveal_write": {
+          "calls": 397,
+          "maxUsec": 13,
+          "totalUsec": 505,
+          "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@536/@MultiMeshInstance3D@547"
+        },
+        "geometry_scalar_properties": {
+          "calls": 397,
+          "maxUsec": 34,
+          "totalUsec": 2093,
+          "worstSource": "/root/CampaignWorld/@Node3D@7/@Label3D@42"
+        },
+        "mesh_duplicate": {
+          "calls": 46,
+          "maxUsec": 322,
+          "totalUsec": 4329,
+          "worstSource": "ArrayMesh:"
+        },
+        "mesh_instance_bind": {
+          "calls": 3,
+          "maxUsec": 8,
+          "totalUsec": 19,
+          "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MeshInstance3D@813"
+        },
+        "mesh_instance_create": {
+          "calls": 3,
+          "maxUsec": 4,
+          "totalUsec": 9,
+          "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MeshInstance3D@813"
+        },
+        "mesh_surface_material_bind": {
+          "calls": 67,
+          "maxUsec": 20,
+          "totalUsec": 256,
+          "worstSource": "ArrayMesh:"
+        },
+        "mesh_surface_override_bind": {
+          "calls": 3,
+          "maxUsec": 1,
+          "totalUsec": 3,
+          "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MeshInstance3D@814"
+        },
+        "multimesh_allocate": {
+          "calls": 353,
+          "maxUsec": 101,
+          "totalUsec": 5427,
+          "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@570/@MultiMeshInstance3D@586"
+        },
+        "multimesh_bounds": {
+          "calls": 353,
+          "maxUsec": 15,
+          "totalUsec": 482,
+          "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@519/@MultiMeshInstance3D@526"
+        },
+        "multimesh_instance_bind": {
+          "calls": 353,
+          "maxUsec": 85,
+          "totalUsec": 1470,
+          "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@642/@MultiMeshInstance3D@654"
+        },
+        "multimesh_instance_create": {
+          "calls": 353,
+          "maxUsec": 70,
+          "totalUsec": 1073,
+          "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@502/@MultiMeshInstance3D@518"
+        },
+        "multimesh_upload": {
+          "calls": 353,
+          "maxUsec": 113,
+          "totalUsec": 2352,
+          "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@621/@MultiMeshInstance3D@624"
+        },
+        "primitive_material_bind": {
+          "calls": 1,
+          "maxUsec": 0,
+          "totalUsec": 0,
+          "worstSource": ""
+        },
+        "record_stamp": {
+          "calls": 397,
+          "maxUsec": 159,
+          "totalUsec": 10434,
+          "worstSource": "/root/CampaignWorld/InterpretiveVegetation/@Node3D@485/@MultiMeshInstance3D@497"
+        },
+        "watch": {
+          "calls": 431,
+          "maxUsec": 183,
+          "totalUsec": 7685,
+          "worstSource": "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@827/RomaRepublicanPrototype/@MultiMeshInstance3D@810"
+        }
+      },
+      "buildStage": "clone",
+      "captureProfile": {
+        "merge": {
+          "calls": 54,
+          "maxUsec": 12,
+          "totalUsec": 221
+        },
+        "poll": {
+          "calls": 54,
+          "maxUsec": 40,
+          "totalUsec": 834
+        },
+        "request": {
+          "calls": 54,
+          "maxUsec": 45,
+          "totalUsec": 1200
+        }
+      },
+      "cpuSourceBuffers": 332,
+      "error": "",
+      "materialProfile": {
+        "adapt_total": {
+          "calls": 68,
+          "maxUsec": 203,
+          "totalUsec": 3032,
+          "worstSource": "StandardMaterial3D:"
+        },
+        "material_next_pass": {
+          "calls": 41,
+          "maxUsec": 1,
+          "totalUsec": 10,
+          "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+        },
+        "shader_layout": {
+          "calls": 34,
+          "maxUsec": 6,
+          "totalUsec": 127,
+          "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+        },
+        "shader_material_bind": {
+          "calls": 34,
+          "maxUsec": 2,
+          "totalUsec": 34,
+          "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+        },
+        "shader_material_create": {
+          "calls": 34,
+          "maxUsec": 3,
+          "totalUsec": 52,
+          "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+        },
+        "shader_material_metadata": {
+          "calls": 34,
+          "maxUsec": 2,
+          "totalUsec": 46,
+          "worstSource": "ShaderMaterial: shader=res://political_marker.gdshader"
+        },
+        "shader_native_origin": {
+          "calls": 34,
+          "maxUsec": 12,
+          "totalUsec": 88,
+          "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+        },
+        "shader_parameters": {
+          "calls": 34,
+          "maxUsec": 18,
+          "totalUsec": 380,
+          "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+        },
+        "shader_review": {
+          "calls": 34,
+          "maxUsec": 12,
+          "totalUsec": 309,
+          "worstSource": "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+        },
+        "standard_duplicate": {
+          "calls": 7,
+          "maxUsec": 128,
+          "totalUsec": 634,
+          "worstSource": "StandardMaterial3D:"
+        },
+        "state_capture": {
+          "calls": 41,
+          "maxUsec": 58,
+          "totalUsec": 710,
+          "worstSource": "StandardMaterial3D:"
+        }
+      },
+      "maxPhaseUsec": {
+        "build": 2974,
+        "validate": 2160
+      },
+      "maxReadbackCallbackUsec": 12439,
+      "maxStepUsec": 2974,
+      "phase": "ready",
+      "readbackBatches": 54,
+      "readbackTotalUsec": 561686,
+      "shaderPreparation": {
+        "cancelled": false,
+        "compiled": 5,
+        "done": true,
+        "elapsedUsec": 70967,
+        "error": "",
+        "failed": false,
+        "shaderCount": 5,
+        "taskReclaimed": true
+      },
+      "sourceRevision": 1,
+      "steps": 353,
+      "validationDone": 1222,
+      "validationProfile": {
+        "actor": {
+          "calls": 397,
+          "maxUsec": 129,
+          "totalUsec": 9978
+        },
+        "buffer": {
+          "calls": 353,
+          "maxUsec": 23,
+          "totalUsec": 1979
+        },
+        "material": {
+          "calls": 41,
+          "maxUsec": 142,
+          "totalUsec": 901
+        },
+        "node": {
+          "calls": 431,
+          "maxUsec": 40,
+          "totalUsec": 2146
+        }
+      },
+      "validationTotal": 1222
+    },
+    "maxRetirementUsec": 1570,
+    "partialOwnerRevisions": {
+      "populationPending": 0,
+      "regionalPending": 0,
+      "regionalScenery": 15582,
+      "settlementPopulation": 2
+    },
+    "passed": true,
+    "productionActorRevision": -1,
+    "retirementSteps": 116,
+    "rootHideUsec": 15,
+    "rootRevealUsec": 65,
+    "sourceCurrent": true,
+    "wallMs": 4401.783
+  },
+  "declaredGroups": [
+    "settlement-markers",
+    "vegetation",
+    "settlement-population",
+    "settlement-pipeline",
+    "building-displays",
+    "city-environment",
+    "political-markers"
+  ],
+  "errors": [],
+  "incremental": {
+    "attempted": true,
+    "elapsedMs": 57.274,
+    "passed": true,
+    "planMs": 27.258,
+    "sameRoot": true,
+    "shaderOnlyMs": 0.821,
+    "shaderOnlyPassed": true,
+    "shaderOnlyStats": {
+      "geometryFreshnessChecked": false,
+      "instanceBuffersCloned": 0,
+      "meshesCloned": 0,
+      "shaderMaterialsUpdated": 30
+    },
+    "stats": {
+      "instanceBuffersCloned": 0,
+      "materialsUpdated": 0,
+      "meshesCloned": 0,
+      "nodesUpdated": 0
+    },
+    "uniformChanges": 30,
+    "uniformStats": {
+      "instanceBuffersCloned": 0,
+      "materialsUpdated": 30,
+      "meshesCloned": 0,
+      "nodesUpdated": 0
+    },
+    "uniformUpdateMs": 58.754,
+    "uniformUpdatePassed": true
+  },
+  "readyForStaging": true,
+  "research": 687,
+  "scope": "Isolated actual campaign Roma 1.5km declared actor audit, including hidden cached actors, property updates and cooperative staging/retirement with source world processing frozen. No development-save writes, exhaustive layer census, live edit-notification proof, native renderer cutover or performance acceptance.",
+  "shaderPaths": [
+    "res://vegetation_impostor.gdshader",
+    "res://roma_roof.gdshader",
+    "res://roma_ground.gdshader",
+    "res://roma_stone.gdshader",
+    "res://political_marker.gdshader"
+  ],
+  "sites": 35,
+  "snapshotPrepareMs": 172.489,
+  "sourceSnapshotCurrent": true,
+  "viewSettled": true
+}

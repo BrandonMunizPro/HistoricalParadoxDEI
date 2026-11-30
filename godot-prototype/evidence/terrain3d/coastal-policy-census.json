@@ -1,0 +1,225 @@
+{
+  "auditCompleted": true,
+  "classifierBinding": {
+    "cells": 39,
+    "eligibleForPublication": false,
+    "policyScope": "tiber-base-raster-plus-fixed-coast-clearance",
+    "privateOnly": true,
+    "raster": {
+      "cropSha256": "21be0927adaa266ffd3ebd8d44f5f9108ccade0bb4689e8b361e4ba94ca99588",
+      "cropSize": [
+        63,
+        53
+      ],
+      "path": "res://data/regional/land.png",
+      "pixelsPerDegree": 512.0,
+      "policyScope": "source-raster-only",
+      "policySha256": "2a88165eec3d7829f55612f8d440dda67c0cd947458044d42e9651a8a39884f2",
+      "revision": 1,
+      "sampling": "nearest-roundi",
+      "sha256": "72a9e89c05470c47f5e6f5924644b2289875a98c1b22272bbe8898990491be87",
+      "sourceBounds": {
+        "east": 20.0,
+        "north": 49.0,
+        "south": 35.0,
+        "west": 6.0
+      },
+      "sourcePixelOffset": [
+        3174,
+        3686
+      ],
+      "threshold": 0.5,
+      "workBounds": {
+        "east": 12.32,
+        "north": 41.8,
+        "south": 41.7,
+        "west": 12.2
+      }
+    },
+    "schemaVersion": 1,
+    "segments": 361,
+    "sourceHashes": {
+      "res://coast_catalog.gd": "b90ca6c16820cdcdf975f81ffcef755aceed2a0e7ce5977fdbf32b8ef2b8f994",
+      "res://data/coastal-focus/pellaro.json": "8f2619931a9ce513017542522d6a6444b17d503c64228acfcd64c9fb632edfcb",
+      "res://data/regional/land.png": "72a9e89c05470c47f5e6f5924644b2289875a98c1b22272bbe8898990491be87",
+      "res://data/world-coasts/cells.bin": "1f948828da11504c2de6e9d27d75f40fb5b74cce5ba225c7ab3ab93c2a5f8475",
+      "res://data/world-coasts/indices.bin": "cc0d44ad10408813112a4c6710ac09fc709942730eb3e2f58e9d05f6913977a5",
+      "res://data/world-coasts/manifest.json": "5a0be3957ddd470917cc5ee444c3dcac0e97cb22a3ce7a2aa10604504dc0ad25",
+      "res://data/world-coasts/segments-2.bin": "10c2374f99b136e22fbc4a037a33a4a708b156a73a7f49aa7f3b0b949c00d7eb",
+      "res://northern_italy_world.gd": "d45234fa44be5f99fc63081b981e4a423cd93d46a4dac67d5618c2eaadb2bfd1",
+      "res://terrain_candidate_land_mask.gd": "404966a3e613cbbc93081d7dfb5b38249cec93ce940bb17d1486d3b3c0465a36",
+      "res://terrain_coordinate_frame.gd": "cefe3e73345d5128b803ff8940d8b4f12a5d79011992f48f0fe329c8261d3163",
+      "res://terrain_tiber_land_classifier.gd": "8ad22c1171079c6945d9f4c6249618b185b11839c81de6939fa2a77a25baab32",
+      "res://world.gd": "2a88165eec3d7829f55612f8d440dda67c0cd947458044d42e9651a8a39884f2",
+      "res://world_coast.gd": "b6a847ac4a49285462cb71f9bd3ee89b5b3348f005faf894275c61fe84b8144a"
+    }
+  },
+  "compiledMismatches": 0,
+  "counts": {
+    "baseLand": 1568,
+    "derivedLand": 1552,
+    "probes": 2601
+  },
+  "edgeProbes": 110,
+  "mismatchCount": 26,
+  "mismatches": [
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.798,
+      "lon": 12.2144
+    },
+    {
+      "baseLand": false,
+      "derivedLand": true,
+      "lat": 41.776,
+      "lon": 12.2192
+    },
+    {
+      "baseLand": false,
+      "derivedLand": true,
+      "lat": 41.778,
+      "lon": 12.2192
+    },
+    {
+      "baseLand": false,
+      "derivedLand": true,
+      "lat": 41.788,
+      "lon": 12.2192
+    },
+    {
+      "baseLand": false,
+      "derivedLand": true,
+      "lat": 41.744,
+      "lon": 12.2216
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.76,
+      "lon": 12.2216
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.746,
+      "lon": 12.224
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.748,
+      "lon": 12.224
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.742,
+      "lon": 12.2336
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.742,
+      "lon": 12.2384
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.744,
+      "lon": 12.2408
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.744,
+      "lon": 12.2432
+    },
+    {
+      "baseLand": false,
+      "derivedLand": true,
+      "lat": 41.734,
+      "lon": 12.2528
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.728,
+      "lon": 12.2696
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.726,
+      "lon": 12.2768
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.724,
+      "lon": 12.2792
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.724,
+      "lon": 12.2816
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.722,
+      "lon": 12.2864
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.72,
+      "lon": 12.2912
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.718,
+      "lon": 12.296
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.718,
+      "lon": 12.2984
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.716,
+      "lon": 12.3008
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.714,
+      "lon": 12.308
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.712,
+      "lon": 12.3128
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.712,
+      "lon": 12.3152
+    },
+    {
+      "baseLand": true,
+      "derivedLand": false,
+      "lat": 41.71,
+      "lon": 12.3176
+    }
+  ],
+  "passed": true,
+  "scope": "Actual derived world_coast clearance versus base raster and private compiled Tiber classifier at Ostia. Query-only diagnostic; no full coastal candidate acceptance or terrain publication."
+}

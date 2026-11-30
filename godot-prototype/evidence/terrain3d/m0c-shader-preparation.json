@@ -1,0 +1,84 @@
+{
+  "checks": 23,
+  "failures": [],
+  "passed": true,
+  "preparedMaterialProfile": {
+    "adapt_total": {
+      "calls": 3,
+      "maxUsec": 1188,
+      "totalUsec": 2088,
+      "worstSource": "ShaderMaterial: shader=res://roma_stone.gdshader"
+    },
+    "material_next_pass": {
+      "calls": 2,
+      "maxUsec": 918,
+      "totalUsec": 919,
+      "worstSource": "ShaderMaterial: shader=res://roma_stone.gdshader"
+    },
+    "shader_layout": {
+      "calls": 1,
+      "maxUsec": 104,
+      "totalUsec": 104,
+      "worstSource": "ShaderMaterial: shader=res://roma_stone.gdshader"
+    },
+    "shader_material_bind": {
+      "calls": 1,
+      "maxUsec": 3,
+      "totalUsec": 3,
+      "worstSource": "ShaderMaterial: shader=res://roma_stone.gdshader"
+    },
+    "shader_material_create": {
+      "calls": 1,
+      "maxUsec": 6,
+      "totalUsec": 6,
+      "worstSource": "ShaderMaterial: shader=res://roma_stone.gdshader"
+    },
+    "shader_material_metadata": {
+      "calls": 1,
+      "maxUsec": 5,
+      "totalUsec": 5,
+      "worstSource": "ShaderMaterial: shader=res://roma_stone.gdshader"
+    },
+    "shader_native_origin": {
+      "calls": 1,
+      "maxUsec": 3,
+      "totalUsec": 3,
+      "worstSource": "ShaderMaterial: shader=res://roma_stone.gdshader"
+    },
+    "shader_parameters": {
+      "calls": 1,
+      "maxUsec": 12,
+      "totalUsec": 12,
+      "worstSource": "ShaderMaterial: shader=res://roma_stone.gdshader"
+    },
+    "shader_review": {
+      "calls": 1,
+      "maxUsec": 13,
+      "totalUsec": 13,
+      "worstSource": "ShaderMaterial: shader=res://roma_stone.gdshader"
+    },
+    "standard_duplicate": {
+      "calls": 1,
+      "maxUsec": 204,
+      "totalUsec": 204,
+      "worstSource": "StandardMaterial3D:"
+    },
+    "state_capture": {
+      "calls": 2,
+      "maxUsec": 650,
+      "totalUsec": 715,
+      "worstSource": "StandardMaterial3D:"
+    }
+  },
+  "scope": "GPU private converted-shader worker preparation, exact shader/material/pixel equivalence, review/source-change rejection, cancellation and nonblocking task reclamation. Worker wall time includes renderer synchronization; no campaign budget acceptance.",
+  "worker": {
+    "cancelled": false,
+    "compiled": 1,
+    "done": true,
+    "elapsedUsec": 17784,
+    "error": "",
+    "failed": false,
+    "shaderCount": 1,
+    "taskReclaimed": true
+  }
+}

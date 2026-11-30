@@ -1,0 +1,63 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "method": "Fixed views, 90 frame warmup then 180 process-frame wall intervals and Godot viewport render timings. Reference uses upstream demo terrain/materials and our orbit camera; not a recreation of the exact video scene, not a campaign benchmark or a universal FPS guarantee.",
+  "msaa": "4x",
+  "renderer": "Vulkan Forward+",
+  "results": [
+    {
+      "drawCalls": 132.0,
+      "pixels": [
+        1280,
+        720
+      ],
+      "renderCpu": {
+        "maximumMs": 0.298000007867813,
+        "meanMs": 0.177183333535989,
+        "p95Ms": 0.217999994754791
+      },
+      "renderGpu": {
+        "maximumMs": 3.55599999427795,
+        "meanMs": 3.1552388853497,
+        "p95Ms": 3.42899990081787
+      },
+      "sampledVideoBytes": 304575792.0,
+      "samples": 180,
+      "scene": "res://terrain3d_roma.tscn",
+      "screenshot": "roma-comparison.png",
+      "triangles": 846962.0,
+      "wall": {
+        "maximumMs": 4.343,
+        "meanMs": 3.87661111111111,
+        "p95Ms": 4.221
+      }
+    },
+    {
+      "drawCalls": 208.0,
+      "pixels": [
+        1280,
+        720
+      ],
+      "renderCpu": {
+        "maximumMs": 1.13499999046326,
+        "meanMs": 0.35996111035347,
+        "p95Ms": 0.458999991416931
+      },
+      "renderGpu": {
+        "maximumMs": 13.5170001983643,
+        "meanMs": 11.6364444785648,
+        "p95Ms": 12.625
+      },
+      "sampledVideoBytes": 307817888.0,
+      "samples": 180,
+      "scene": "res://terrain3d_reference.tscn",
+      "screenshot": "reference.png",
+      "triangles": 10065802.0,
+      "wall": {
+        "maximumMs": 14.763,
+        "meanMs": 12.4787,
+        "p95Ms": 13.657
+      }
+    }
+  ],
+  "vsync": false
+}
