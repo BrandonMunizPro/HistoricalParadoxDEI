@@ -1,0 +1,28 @@
+[gd_scene format=4]
+
+[ext_resource type="Shader" path="res://grain_wheat.gdshader" id="1_tbw4y"]
+[ext_resource type="Texture2D" path="res://assets/grain-farms/wheat-texture.res" id="2_fyqhv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tant4"]
+render_priority = 0
+shader = ExtResource("1_tbw4y")
+shader_parameter/wheat = ExtResource("2_fyqhv")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_4htc1"]
+_surfaces = [{
+"aabb": AABB(-0.7, 0, -0.60621774, 1.4, 1.1, 1.2124355),
+"attribute_data": PackedByteArray("AAAAAAAAgD8AAAAAAAAAAAAAgD8AAIA/AACAPwAAAAAAAAAAAACAPwAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAIA/AAAAAAAAAAAAAIA/AACAPwAAgD8AAAAA"),
+"format": 34359742487,
+"index_count": 18,
+"index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsA"),
+"material": SubResource("ShaderMaterial_tant4"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 12,
+"vertex_data": PackedByteArray("MzMzvwAAAAAAAAAAMzMzv83MjD8AAAAAMzMzPwAAAAAAAAAAMzMzP83MjD8AAAAAMjOzvgAAAAAWMRs/MjOzvs3MjD8WMRs/MjOzPgAAAAAWMRu/MjOzPs3MjD8WMRu/NDOzPgAAAAAWMRs/NDOzPs3MjD8WMRs/NDOzvgAAAAAWMRu/NDOzvs3MjD8WMRu///////9/AID//////38AgP//////fwCA//////9/AIAAANmuUlnUtAAA2a5SWdS0AADZrlJZ1LQAANmuUlnUtNku/3+sptS02S7/f6ym1LTZLv9/rKbUtNku/3+sptS0")
+}]
+
+[node name="GrainWheat" type="Node3D" unique_id=1834392793]
+
+[node name="GrainWheatLOD0" type="MeshInstance3D" parent="." unique_id=1691797850]
+mesh = SubResource("ArrayMesh_4htc1")

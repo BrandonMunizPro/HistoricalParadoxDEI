@@ -1,0 +1,41 @@
+[gd_resource type="Terrain3DAssets" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/terrain3d/reference-0-albedo-height.res" id="1_aybvf"]
+[ext_resource type="Texture2D" path="res://assets/terrain3d/reference-0-normal-roughness.res" id="2_j4uj8"]
+[ext_resource type="Texture2D" path="res://assets/terrain3d/soil-albedo-height.res" id="3_rere2"]
+[ext_resource type="Texture2D" path="res://assets/terrain3d/soil-normal-roughness.res" id="4_33syo"]
+[ext_resource type="Texture2D" path="res://assets/terrain3d/reference-1-albedo-height.res" id="5_85ybk"]
+[ext_resource type="Texture2D" path="res://assets/terrain3d/reference-1-normal-roughness.res" id="6_vtaxq"]
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_uvrl3"]
+name = "Cliff"
+albedo_texture = ExtResource("1_aybvf")
+normal_texture = ExtResource("2_j4uj8")
+normal_depth = 1.5
+ao_strength = 1.0
+ao_light_affect = 0.8
+roughness = -0.05
+displacement_scale = 0.65
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_fabgs"]
+name = "Soil"
+id = 1
+albedo_texture = ExtResource("3_rere2")
+normal_texture = ExtResource("4_33syo")
+uv_scale = 0.12
+detiling_rotation = 0.2
+detiling_shift = 0.15
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_htjvt"]
+name = "Grass"
+id = 2
+albedo_color = Color(0.67451, 0.74902, 0.686275, 1)
+albedo_texture = ExtResource("5_85ybk")
+normal_texture = ExtResource("6_vtaxq")
+normal_depth = 1.4
+ao_strength = 1.0
+displacement_scale = 0.2
+detiling_rotation = 0.161
+
+[resource]
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_uvrl3"), SubResource("Terrain3DTextureAsset_fabgs"), SubResource("Terrain3DTextureAsset_htjvt")])

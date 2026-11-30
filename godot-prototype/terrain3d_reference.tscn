@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://terrain3d_map_view.gd" id="1"]
+[ext_resource type="Terrain3DMaterial" path="res://demo/data/M_terrain.tres" id="2"]
+[ext_resource type="Terrain3DAssets" path="res://demo/data/assets.tres" id="3"]
+[ext_resource type="Material" path="res://addons/terrain_3d/extras/shaders/M_ocean.tres" id="4"]
+
+[node name="Terrain3DReference" type="Node3D"]
+script = ExtResource("1")
+reference_mode = true
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+data_directory = "res://demo/data"
+material = ExtResource("2")
+assets = ExtResource("3")
+collision_mode = 0
+mesh_size = 96
+tessellation_level = 3
+cull_margin = 450.0
+ocean_enabled = true
+ocean_material = ExtResource("4")
+free_editor_textures = false

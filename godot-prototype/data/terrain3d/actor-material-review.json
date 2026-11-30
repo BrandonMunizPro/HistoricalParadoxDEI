@@ -1,0 +1,144 @@
+{
+    "policy":  "Legacy actor-local mesh coordinates retained; native node transforms convert kilometres to metres",
+    "schemaVersion":  1,
+    "shaders":  {
+                    "res://ocean/ocean_surface.gdshader":  {
+                                                               "sha256":  "1d28170e4b8603288fb1652e9d4d8d059e358413d1c671d4e56b129d412d2128",
+                                                               "mode":  "ocean_world",
+                                                               "dependencies":  {
+                                                                                    "res://shoreline.gdshaderinc":  "88d93a7c8ea125d1dcd0fa1e59874c2154ccdead537ef8952620348453902eb5",
+                                                                                    "res://coastal_focus.gdshaderinc":  "e66a3a80f1d9a143f9e3c2405bcb1cff812641f828eed044f24213efebf3db0e",
+                                                                                    "res://coast_baseline.gdshaderinc":  "7e2bfa8cd2e4574722d8e8377c34b002bb0c5142b47cd640c7e156699002c0b3",
+                                                                                    "res://ocean/coastal_contact.gdshaderinc":  "37996e4d598b1ef05ba38264ee15990af462f44d471bff87263f3f7ec01b2161",
+                                                                                    "res://political_map.gdshaderinc":  "88f93bb3e6cc11b52cfd443a0fe206a654fd030b276df242300c182e3ea5da55"
+                                                                                }
+                                                           },
+                    "res://foliage.gdshader":  {
+                                                   "sha256":  "672d7fdecaa88c4a45253dd137b16f699a79b15f0a9c7fd549b9fc9d306ca7a3",
+                                                   "mode":  "foliage_world"
+                                               },
+                    "res://settlement_identity_ground.gdshader":  {
+                                                                      "sha256":  "4db90c4883878efbf6251eb3eb2429c61dcd0a877ba66de7a705dd972d16abae",
+                                                                      "mode":  "mesh_local"
+                                                                  },
+                    "res://roma_roof.gdshader":  {
+                                                     "sha256":  "f7f9f76a1b663d6dffe403b323c6021ff8206f7e9bf231050299098ec90186a7",
+                                                     "mode":  "mesh_local"
+                                                 },
+                    "res://grain_wheat.gdshader":  {
+                                                       "sha256":  "af17dba38e7d6487d0e992e48e5910c6ed87b3dc96a2e04a4d321b0628d9ec06",
+                                                       "mode":  "mesh_local"
+                                                   },
+                    "res://settlement_composition_ground.gdshader":  {
+                                                                         "sha256":  "0397735f5cef0daa41c3bea3e4f673b00657dfea32291ad53f6b1063d14f1e0c",
+                                                                         "mode":  "mesh_local"
+                                                                     },
+                    "res://political_marker.gdshader":  {
+                                                            "sha256":  "0faecf1a2d5a69936dd40fc521c7395d92a7967c39e43f5ab10195a68d52bc8e",
+                                                            "mode":  "marker_view"
+                                                        },
+                    "res://roma_ground.gdshader":  {
+                                                       "sha256":  "d6b24b5399724b93ae44e175647c20da6861943a4691bbb0e314e198900fb532",
+                                                       "mode":  "mesh_local"
+                                                   },
+                    "res://roma_stone.gdshader":  {
+                                                      "sha256":  "3badc2138baddc050cc7f7ac130c401e3b81f3a46a705c51ea16e00d9d3a454d",
+                                                      "mode":  "mesh_local"
+                                                  },
+                    "res://vegetation_quality.gdshader":  {
+                                                              "sha256":  "2b093d136c09a862368db594998b355933089ec2a68e415cc8dc4ea2a26151a8",
+                                                              "mode":  "vegetation_world"
+                                                          },
+                    "res://roman_district_ground.gdshader":  {
+                                                                 "sha256":  "8b8a0d9de6e98a7d58f45c7b1390a3e723bd5f68d05753858e22b2a74e8a189e",
+                                                                 "mode":  "mesh_local"
+                                                             },
+                    "res://grain_farm_ground.gdshader":  {
+                                                             "sha256":  "420503ffbf00dd14e00ce032a2121dc355587023cfd4d9cd413cde202ddb076e",
+                                                             "mode":  "mesh_local"
+                                                         },
+                    "res://grain_plaster.gdshader":  {
+                                                         "sha256":  "5b392c07a9b773ff0cdad84817299cfd8bd08669adbb425c2beb45773d96588a",
+                                                         "mode":  "mesh_local"
+                                                     },
+                    "res://vegetation_impostor.gdshader":  {
+                                                               "sha256":  "9c047bd2d84d605ba5c1e869d32237a4698659814aa45bea413735fe0880226a",
+                                                               "mode":  "impostor_world"
+                                                           }
+                },
+    "dependencies":  {
+                         "res://scenery_fade.gdshaderinc":  "ad7b67e6cd013920b11a97948dd6e688ee842b5cb98d0eae64a231bf32fe2ba7",
+                         "res://habitat.gdshaderinc":  "812fa9559ceb58ba24e1bb624300e3de8563ca277668afd8802d925bcb9ee16e"
+                     },
+    "derivedOcean":  {
+                         "dependencies":  {
+                                              "res://terrain_ocean_shader_review.gd":  "d247bbb649661c06cf0b6acb07ea7d79ec585810207f00c7a56368c8d12171d5",
+                                              "res://ocean/ocean_surface.gdshader":  "1d28170e4b8603288fb1652e9d4d8d059e358413d1c671d4e56b129d412d2128",
+                                              "res://balkans_surface.gd":  "6d304bad6e3c427a53e70cab30c2da95bf6540e67cb3261220d1c1b149cd8795",
+                                              "res://balkans_surface.gdshaderinc":  "e4edba9da6689cb642e28250b3721aa6979211adb83091ed524b88780a6fb3c5",
+                                              "res://anatolia_surface.gd":  "94e45c74ab7d0029d1cf66f96cc309febe82fbb8f7d1608817cae06f1b0ec20a",
+                                              "res://anatolia_scope.gdshaderinc":  "4c17c284e48348b971adfdf5b8e0ade5f37acf8162bac7fabc908fd5367528d6",
+                                              "res://anatolia_water.gdshaderinc":  "f9af542a810c9619ebe5eda7de4a8f3a2d747efa005c8069de173f6c232bc231",
+                                              "res://eastern_surface.gd":  "857878c49f252df9bc6211b8d544a0466a6ac6449842a6d5aaec990f8752405c",
+                                              "res://cartography_rollout.gd":  "7a19725422d795c6bc313582c56cee606c2afbe997741a5d13830a35aad744bc",
+                                              "res://africa_regions.gd":  "bb8ca0c3f1970091b83c6d52869d98cde584ec91354792f0d2cc28993608a696",
+                                              "res://hispania_regions.gd":  "61c7e34bc59e1d4ae63d698b5d9fce46179bf11f0acc2de9dea33c724e0267dc",
+                                              "res://northern_regions.gd":  "f8d8161a786270af2ece6963398f5a1bf883c4d605ec78f359b17b106d3598f1",
+                                              "res://frontier_regions.gd":  "91d9c206cf9eba54ba6da88345c86e34437fb24cdb9b6d5efe5583002655dd6f",
+                                              "res://data/cartographic-rollout.json":  "c0722716a10508d34910c61b6ea9312ae4bf0a1866abd1fa71a008f64852ff17",
+                                              "res://data/eastern-regions.json":  "8cf3d3d0d8959184786982aa06756bac474c0ece727431594278ae626932ea8d",
+                                              "res://data/africa-regions.json":  "af0d0e2d9ac3429ee92024955f5d566b5c25e210677c63f59dd245e963cce89f",
+                                              "res://data/hispania-region.json":  "111248d8df51a64ffa34a1ebcaca08e62e65287eab67339df98528710856d519",
+                                              "res://data/northern-regions.json":  "8d599841c49aa94accf92ccfc810f9f435f16d505ce89476bd5a6c93e5b6fca4",
+                                              "res://data/frontier-regions.json":  "6152908ad57e73fef04863439a6208814dcb180fdfa63d846a055b491c33deac",
+                                              "res://shoreline.gdshaderinc":  "88d93a7c8ea125d1dcd0fa1e59874c2154ccdead537ef8952620348453902eb5",
+                                              "res://coastal_focus.gdshaderinc":  "e66a3a80f1d9a143f9e3c2405bcb1cff812641f828eed044f24213efebf3db0e",
+                                              "res://coast_baseline.gdshaderinc":  "7e2bfa8cd2e4574722d8e8377c34b002bb0c5142b47cd640c7e156699002c0b3",
+                                              "res://ocean/coastal_contact.gdshaderinc":  "37996e4d598b1ef05ba38264ee15990af462f44d471bff87263f3f7ec01b2161",
+                                              "res://political_map.gdshaderinc":  "88f93bb3e6cc11b52cfd443a0fe206a654fd030b276df242300c182e3ea5da55"
+                                          }
+                     },
+    "derivedGround":  {
+                          "dependencies":  {
+                                               "res://terrain_campaign_ground_shader.gd":  "30b2c29d73b9e913cffa401dc6be66e489fde1248035cfbd55dde2be1e4ab78a",
+                                               "res://terrain.gdshader":  "56a9fd2569c7e6ed79fbe9e71b9d973438ac8705fa2ea74916d341b31f45883b",
+                                               "res://political_map.gdshaderinc":  "88f93bb3e6cc11b52cfd443a0fe206a654fd030b276df242300c182e3ea5da55",
+                                               "res://reference_borders.gdshaderinc":  "7b34169995f47cffaa56bdb01f575df9cc75b6d773df55e7bba38c3f38a22b19",
+                                               "res://balkans_surface.gd":  "6d304bad6e3c427a53e70cab30c2da95bf6540e67cb3261220d1c1b149cd8795",
+                                               "res://alpine_surface.gd":  "06a5bfd3616970e8d05bc7ebc46298db4773d1ae0aab78bb78f32393e97bf9cf",
+                                               "res://data/gaul/manifest.json":  "0adb9de575d9d6c40abe3304bb4eff24549a4409cad67f00b47ca74344e070ce",
+                                               "res://anatolia_surface.gd":  "94e45c74ab7d0029d1cf66f96cc309febe82fbb8f7d1608817cae06f1b0ec20a",
+                                               "res://eastern_surface.gd":  "857878c49f252df9bc6211b8d544a0466a6ac6449842a6d5aaec990f8752405c",
+                                               "res://cartography_rollout.gd":  "7a19725422d795c6bc313582c56cee606c2afbe997741a5d13830a35aad744bc",
+                                               "res://shoreline.gdshaderinc":  "88d93a7c8ea125d1dcd0fa1e59874c2154ccdead537ef8952620348453902eb5",
+                                               "res://habitat.gdshaderinc":  "812fa9559ceb58ba24e1bb624300e3de8563ca277668afd8802d925bcb9ee16e",
+                                               "res://environment.gdshaderinc":  "b9d54908cf94b1e009a40616c44164c1f2d5fa4d8dcfab16e806b5f67a14b439",
+                                               "res://north_africa.gdshaderinc":  "b14f35cdfd10758c0adf53b17f6575040c7fa5f4a5c75fe9e9a3b9d461341b9e",
+                                               "res://landscape_surface.gdshaderinc":  "fe0f3e03ec74530f70a281bb5fa1d7d0490f2b8c6c91f9dfb1a29ae6462a2cdc",
+                                               "res://balkans_surface.gdshaderinc":  "e4edba9da6689cb642e28250b3721aa6979211adb83091ed524b88780a6fb3c5",
+                                               "res://alpine_surface.gdshaderinc":  "c6bafdeaeae313abef868b1e781b0635af5379acd423de49898b9db7fbdcefe8",
+                                               "res://anatolia_scope.gdshaderinc":  "4c17c284e48348b971adfdf5b8e0ade5f37acf8162bac7fabc908fd5367528d6",
+                                               "res://anatolia_surface.gdshader":  "b5925dab96ea2b7ec80260afe5057d5ff949d0d796fb627669e2d9053586decf",
+                                               "res://anatolia_water.gdshaderinc":  "f9af542a810c9619ebe5eda7de4a8f3a2d747efa005c8069de173f6c232bc231",
+                                               "res://data/eastern-regions.json":  "8cf3d3d0d8959184786982aa06756bac474c0ece727431594278ae626932ea8d",
+                                               "res://data/africa-regions.json":  "af0d0e2d9ac3429ee92024955f5d566b5c25e210677c63f59dd245e963cce89f",
+                                               "res://data/hispania-region.json":  "111248d8df51a64ffa34a1ebcaca08e62e65287eab67339df98528710856d519",
+                                               "res://hispania_regions.gd":  "61c7e34bc59e1d4ae63d698b5d9fce46179bf11f0acc2de9dea33c724e0267dc",
+                                               "res://northern_regions.gd":  "f8d8161a786270af2ece6963398f5a1bf883c4d605ec78f359b17b106d3598f1",
+                                               "res://frontier_regions.gd":  "91d9c206cf9eba54ba6da88345c86e34437fb24cdb9b6d5efe5583002655dd6f",
+                                               "res://africa_regions.gd":  "bb8ca0c3f1970091b83c6d52869d98cde584ec91354792f0d2cc28993608a696",
+                                               "res://africa_overview.gdshaderinc":  "a545e5337d1c8659d8717318f737028a5c264271acccd06da9ecca87aef85adf",
+                                               "res://data/africa_nubia/historical-water.json":  "4d2f4810050d0f93fc1a0d49e882a5c31b43481a8640aba40690602bea375698",
+                                               "res://data/hispania/historical-water.json":  "0c511b5c2ac41dcd921210ac4fd7f29c3bc057e10e4b5d4ed3771329c339b748",
+                                               "res://environment_rules.gd":  "8dd41df2b6e16ba05f60c1142003694f3ed5fa3bce721374051c60f2f220f19b",
+                                               "res://data/cartographic-rollout.json":  "c0722716a10508d34910c61b6ea9312ae4bf0a1866abd1fa71a008f64852ff17",
+                                               "res://coastal_focus.gdshaderinc":  "e66a3a80f1d9a143f9e3c2405bcb1cff812641f828eed044f24213efebf3db0e",
+                                               "res://data/northern-regions.json":  "8d599841c49aa94accf92ccfc810f9f435f16d505ce89476bd5a6c93e5b6fca4",
+                                               "res://data/frontier-regions.json":  "6152908ad57e73fef04863439a6208814dcb180fdfa63d846a055b491c33deac",
+                                               "res://data/foundation-settings.json":  "fc70958b71cdfaff505ad22c0ddf70eeee720b3e11b470179404e25dc7bf3b5a",
+                                               "res://data/environment-presentation.json":  "90a102fa828cc84737a333fbff2b7b76a4dc48757a396c3b07042216003de576",
+                                               "res://data/settlement-presentation.json":  "a1e47c480dc64aceba859d60dc34eeab7591df07f5679c1a203cf7efcd0bde24",
+                                               "res://coast_baseline.gdshaderinc":  "7e2bfa8cd2e4574722d8e8377c34b002bb0c5142b47cd640c7e156699002c0b3"
+                                           }
+                      }
+}
