@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "status": "Planning baseline; parity has not been verified on the migrated campaign",
+  "policy": "Preserve implemented behavior and the disabled/placeholder state of future systems. A renderer migration does not implement new campaign gameplay.",
+  "baselineSourceHashes": {
+    "godot-prototype/ui/campaign_ui.gd": "5934c3994004ce72e18bd0ba568f5b1edbf71a79b37a009e0c1a1d310ea7591d",
+    "godot-prototype/ui/campaign_theme.gd": "5da3975e94fa5df901176544516cacf717a6c7770ca3560c5a0f45f82fa956ea",
+    "godot-prototype/ui/faction_browser.gd": "5a37fe18c38a82ba319c4335d924f58388774d9151da6ec0bdd30222da020405",
+    "godot-prototype/ui/faction_article.gd": "80fea30306036c69c721be91502192fbb2679f213bb143bfc78222f1a0d459dc",
+    "godot-prototype/navigation.gd": "ae861946a7f2a1bda6e2436a01388ed191b1a475f00a320e624fec6d4988d3f3",
+    "godot-prototype/world.gd": "ab1eab5c0b7b4f9503fb44f5c360cd6307acbd87950310a50dface01867c825d",
+    "godot-prototype/strategic_camera.gd": "fcc0f9c57024de7a009d5f1b5019a3ca9d704482f7865bb9fb3be530a5b1327c",
+    "godot-prototype/detail_loading.gd": "3ba55ebb2210935999dbea394be716ee2b4235b95ba39236053f435cc61d4cd3",
+    "godot-prototype/political_map.gd": "2b28e9c1881a60c7af60c68bd67a4fe947e8c5a6bacb8cd180c909ffcdc5cd13",
+    "godot-prototype/settlement_population.gd": "e9b0d814257b2465c7751cdaefd98912924343650c081f4401a26eb7b97b8a53",
+    "godot-prototype/settlement_visual_renderer.gd": "a3d9941fb781d331825e6b77c3b55bbef2748c8ecfdb8a93189d22b2a0b7b4c6",
+    "godot-prototype/regional_scenery.gd": "39761e7198c01ac698967dc952232d2c952bce06fcf788e697edb7d403a5fbb4",
+    "godot-prototype/world_coast.gd": "b6a847ac4a49285462cb71f9bd3ee89b5b3348f005faf894275c61fe84b8144a",
+    "godot-prototype/settlement_visual_composition.gd": "bea170cfe5b42036055414f4ae657b8ef7685a618adcf4aae3aa4506a8fe2db0",
+    "godot-prototype/ui/settlement_buildings.gd": "9d6884067cedcda85f5562f8122c091a2734ff29486291a6873406e5a3b83508",
+    "godot-prototype/settlement_building_model.gd": "8ca59cf57c2b35518cde4181a8416dec552d1cd4e336a7cc4900c0569d3b7ca4",
+    "godot-prototype/settlement_building_system.gd": "b246c3213f9237ebacd68773b57d3f533e1d87d324a928de52c27c55d31bc274",
+    "godot-prototype/ui/slot_inspection.gd": "c8307deccf0089c5d4d22d2ee90d7e92db15adcb474501694e15232e9eae8635",
+    "godot-prototype/campaign_boot.gd": "d73577b13de65393f6136587285113c71659ee7e4370c488db8714a1bea532cd",
+    "godot-prototype/startup_preparation.gd": "e12ad29a751403a7721c67c9b1fd471229f0956babf4e8dd7537f555f028dbc6"
+  },
+  "features": [
+    {
+      "id": "ui.chrome",
+      "baselineBehavior": "Campaign header, command bar, rail, theme, retract/expand and resize",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/ui/campaign_ui.gd",
+        "godot-prototype/ui/campaign_theme.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "ui.menu",
+      "baselineBehavior": "Campaign menu, continue, settings, artwork/licenses and disabled-action reasons",
+      "currentAvailability": "mixed",
+      "sourceModules": [
+        "godot-prototype/ui/campaign_ui.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "ui.navigation",
+      "baselineBehavior": "All navigation sections, tabs and present availability states",
+      "currentAvailability": "mixed",
+      "sourceModules": [
+        "godot-prototype/ui/campaign_ui.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "ui.factions",
+      "baselineBehavior": "Faction grouping/search, emblems, detail/article tabs, sources and reading view",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/ui/faction_browser.gd",
+        "godot-prototype/ui/faction_article.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "ui.provinces",
+      "baselineBehavior": "Region presets, settlement search/list and development entry points",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/ui/campaign_ui.gd",
+        "godot-prototype/navigation.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "ui.settlement",
+      "baselineBehavior": "Geographic records, source information, relationships and existing panel tabs",
+      "currentAvailability": "mixed",
+      "sourceModules": [
+        "godot-prototype/ui/campaign_ui.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "ui.records",
+      "baselineBehavior": "Geographic counts, notices, chronicle and unavailable-statistics explanations",
+      "currentAvailability": "mixed",
+      "sourceModules": [
+        "godot-prototype/ui/campaign_ui.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "ui.settings",
+      "baselineBehavior": "Reduced motion, animated/static water, research toggle and reference preview tools",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/ui/campaign_ui.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "ui.focus",
+      "baselineBehavior": "Escape, Tab, scrolling, focus return and modal camera blocking",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/ui/campaign_ui.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "camera.controls",
+      "baselineBehavior": "Pan, rotate, orbit, zoom, overview/Home and inspection return",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/world.gd",
+        "godot-prototype/strategic_camera.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "camera.presets",
+      "baselineBehavior": "Every current named geographic preset and destination readiness",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/navigation.gd",
+        "godot-prototype/detail_loading.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "map.selection",
+      "baselineBehavior": "Picking, labels, search selection and camera focus use stable site IDs",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/world.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "map.political",
+      "baselineBehavior": "Existing ownership colors, boundaries, emblems and zoom transitions",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/political_map.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "map.references",
+      "baselineBehavior": "Research markers and current approval/exclusion rules",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/world.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "map.settlements",
+      "baselineBehavior": "Existing town/rural/hero architecture and terrain contact",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/settlement_population.gd",
+        "godot-prototype/settlement_visual_renderer.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "map.vegetation",
+      "baselineBehavior": "Existing biome/foliage sets, placement, visibility and detail transitions",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/regional_scenery.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "map.water",
+      "baselineBehavior": "Ocean, coast, rivers, lakes, shore approach and animation toggle",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/world.gd",
+        "godot-prototype/world_coast.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "map.streets",
+      "baselineBehavior": "Existing settlement streets/paths and any currently rendered road segments",
+      "currentAvailability": "mixed",
+      "sourceModules": [
+        "godot-prototype/settlement_visual_composition.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "buildings.management",
+      "baselineBehavior": "Slots, construction/upgrades, cancel/refund, demolish, expansion and development turns",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/ui/settlement_buildings.gd",
+        "godot-prototype/settlement_building_model.gd",
+        "godot-prototype/settlement_building_system.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "buildings.persistence",
+      "baselineBehavior": "Existing development save identity, counters, plots and queued work",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/settlement_building_model.gd",
+        "godot-prototype/settlement_building_system.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "buildings.inspection",
+      "baselineBehavior": "Live slot scene, orbit/zoom/reset, previous/next, footprints and return",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/ui/slot_inspection.gd",
+        "godot-prototype/ui/settlement_buildings.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "buildings.catalog",
+      "baselineBehavior": "182 Roman visual studies and preserved preview-only admission status",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/ui/slot_inspection.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "boot.readiness",
+      "baselineBehavior": "Startup cover, warmup, bounded loading, fallbacks and error reporting",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/campaign_boot.gd",
+        "godot-prototype/startup_preparation.gd",
+        "godot-prototype/detail_loading.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    },
+    {
+      "id": "tools.diagnostics",
+      "baselineBehavior": "Existing launch/navigation/capture/validation routes and comparable measurements",
+      "currentAvailability": "implemented",
+      "sourceModules": [
+        "godot-prototype/world.gd",
+        "godot-prototype/navigation.gd"
+      ],
+      "requiredForCutover": true,
+      "migrationStatus": "pending",
+      "validation": {
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    }
+  ]
+}

@@ -1,5 +1,21 @@
 # Roman/Italic visual pipeline: implementation and acceptance status
 
+Latest Roman visuals: [182-composition catalog, native renders and implementation status](ROMAN-VISUAL-CATALOG.md). Open Buildings → Roman building catalog · 3D previews. These are visual studies; final historical admission and perks are separate.
+
+Roman faction tree proposal for review: [settlement cores and building-chain diagrams](ROME-BUILDING-TREES-PROPOSAL.md). Design only; perks and assets await review.
+
+Latest farm work: [grain farms I-IV and 8/4-slot testing guide](GRAIN-FARMS-TESTING.md).
+Settlement foundation follow-up: [Rome II core chains, tiers and faction rules](SETTLEMENT-FOUNDATIONS-RESEARCH.md).
+
+Latest: [normal-game building chains and authored asset integration](BUILDING-SYSTEM-IMPLEMENTATION.md),
+following the [Rome II / Imperator investigation](BUILDING-CHAINS-RESEARCH.md).
+The normal game now has building choices and completed facility displays; the
+older opt-in pipeline reports below describe earlier work, not this new feature.
+
+Follow-up implementation, current validation and final startup captures:
+[16 November revision report](REVISION-REPORT.md). The report below records the
+initial implementation and its earlier measurements.
+
 Implemented the reusable visual pipeline and its development integration. **This
 does not complete the production Roman vertical slice.** There are no approved
 authored Roman architectural assets in this checkout. Real-map placement also

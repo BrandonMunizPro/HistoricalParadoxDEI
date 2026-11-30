@@ -1,0 +1,808 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:historicalgame:terrain3d:region-migration:1",
+  "title": "Regional terrain migration manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "regionId",
+    "name",
+    "revision",
+    "migrationStatus",
+    "geographicExtent",
+    "renderingFrame",
+    "terrainAuthority",
+    "settlements",
+    "inventory",
+    "terrainAssets",
+    "dependencies",
+    "featureParity",
+    "validation",
+    "cutover",
+    "rollback"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "regionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "migrationStatus": {
+      "enum": [
+        "planned",
+        "imported",
+        "technically_migrated",
+        "visually_reviewed",
+        "live",
+        "blocked",
+        "rolled_back",
+        "retired"
+      ]
+    },
+    "geographicExtent": {
+      "type": "object",
+      "required": [
+        "crs",
+        "bounds",
+        "coverageMask",
+        "extentStatus"
+      ],
+      "properties": {
+        "crs": {
+          "const": "WGS84"
+        },
+        "bounds": {
+          "type": "object",
+          "required": [
+            "west",
+            "south",
+            "east",
+            "north"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "west": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "east": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "south": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "north": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            }
+          }
+        },
+        "coverageMask": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extentStatus": {
+          "type": "string"
+        }
+      }
+    },
+    "renderingFrame": {
+      "type": "object",
+      "required": [
+        "units",
+        "originLonLat",
+        "originRevision",
+        "heightPresentationScale"
+      ],
+      "properties": {
+        "units": {
+          "const": "metres"
+        },
+        "originLonLat": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "originRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "heightPresentationScale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "terrainAuthority": {
+      "type": "object",
+      "required": [
+        "contract",
+        "version",
+        "publishedTerrainRevision",
+        "provider",
+        "status"
+      ],
+      "properties": {
+        "contract": {
+          "type": "string"
+        },
+        "version": {
+          "const": 1
+        },
+        "publishedTerrainRevision": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "provider": {
+          "enum": [
+            "legacy",
+            "terrain3d"
+          ]
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "implemented",
+            "validated"
+          ]
+        }
+      }
+    },
+    "settlements": {
+      "type": "object",
+      "required": [
+        "focusIds",
+        "approvedIds",
+        "presentationIds",
+        "researchIds",
+        "censusStatus",
+        "policy"
+      ],
+      "properties": {
+        "focusIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "approvedIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "presentationIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "researchIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "censusStatus": {
+          "enum": [
+            "baseline_only",
+            "reconciled"
+          ]
+        },
+        "policy": {
+          "type": "string"
+        }
+      }
+    },
+    "inventory": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "terrainAssets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "path",
+          "sha256",
+          "status",
+          "coversFullExtent"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "available",
+              "validated",
+              "retired"
+            ]
+          },
+          "coversFullExtent": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "description",
+          "status",
+          "required"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "ready",
+              "blocked"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "featureParity": {
+      "type": "object",
+      "required": [
+        "checklist",
+        "checklistRevision",
+        "checklistSha256",
+        "requiredFeatureIds",
+        "validation"
+      ],
+      "properties": {
+        "checklist": {
+          "type": "string"
+        },
+        "checklistRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checklistSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "requiredFeatureIds": {
+          "type": "array",
+          "minItems": 24,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "ui.chrome",
+              "ui.menu",
+              "ui.navigation",
+              "ui.factions",
+              "ui.provinces",
+              "ui.settlement",
+              "ui.records",
+              "ui.settings",
+              "ui.focus",
+              "camera.controls",
+              "camera.presets",
+              "map.selection",
+              "map.political",
+              "map.references",
+              "map.settlements",
+              "map.vegetation",
+              "map.water",
+              "map.streets",
+              "buildings.management",
+              "buildings.persistence",
+              "buildings.inspection",
+              "buildings.catalog",
+              "boot.readiness",
+              "tools.diagnostics"
+            ]
+          }
+        },
+        "validation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "evidence",
+            "reason"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not_run",
+                "pass",
+                "fail",
+                "not_applicable"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "pass"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "not_applicable"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "overall",
+        "checks"
+      ],
+      "properties": {
+        "overall": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "evidence",
+            "reason"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "not_run",
+                "pass",
+                "fail",
+                "not_applicable"
+              ]
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "reason": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "pass"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "evidence": {
+                    "minItems": 1
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "not_applicable"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "status",
+              "evidence",
+              "reason"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "not_run",
+                  "pass",
+                  "fail",
+                  "not_applicable"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "cutover": {
+      "type": "object",
+      "required": [
+        "eligible",
+        "published",
+        "activeBackend",
+        "blockers"
+      ],
+      "properties": {
+        "eligible": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "activeBackend": {
+          "enum": [
+            "legacy",
+            "terrain3d"
+          ]
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "required": [
+        "previousManifestPath",
+        "previousBackend",
+        "saveSnapshotPath",
+        "uiStateSnapshotPath",
+        "restoreCampaignState",
+        "restoreUiState",
+        "verified"
+      ],
+      "properties": {
+        "previousManifestPath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "previousBackend": {
+          "enum": [
+            "legacy",
+            "terrain3d"
+          ]
+        },
+        "saveSnapshotPath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uiStateSnapshotPath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "restoreCampaignState": {
+          "const": true
+        },
+        "restoreUiState": {
+          "const": true
+        },
+        "verified": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "migrationStatus": {
+            "const": "live"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cutover": {
+            "properties": {
+              "eligible": {
+                "const": true
+              },
+              "published": {
+                "const": true
+              },
+              "activeBackend": {
+                "const": "terrain3d"
+              },
+              "blockers": {
+                "maxItems": 0
+              }
+            }
+          },
+          "terrainAuthority": {
+            "properties": {
+              "provider": {
+                "const": "terrain3d"
+              },
+              "status": {
+                "const": "validated"
+              },
+              "publishedTerrainRevision": {
+                "type": "integer"
+              }
+            }
+          },
+          "settlements": {
+            "properties": {
+              "censusStatus": {
+                "const": "reconciled"
+              }
+            }
+          },
+          "featureParity": {
+            "properties": {
+              "validation": {
+                "properties": {
+                  "status": {
+                    "const": "pass"
+                  }
+                }
+              }
+            }
+          },
+          "validation": {
+            "properties": {
+              "overall": {
+                "properties": {
+                  "status": {
+                    "const": "pass"
+                  }
+                }
+              },
+              "checks": {
+                "minItems": 15,
+                "items": {
+                  "properties": {
+                    "status": {
+                      "enum": [
+                        "pass",
+                        "not_applicable"
+                      ]
+                    }
+                  },
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "status": {
+                            "const": "pass"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "evidence": {
+                            "minItems": 1
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "status": {
+                            "const": "not_applicable"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "reason": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "rollback": {
+            "properties": {
+              "verified": {
+                "const": true
+              }
+            }
+          },
+          "dependencies": {
+            "items": {
+              "if": {
+                "properties": {
+                  "required": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "status": {
+                    "const": "ready"
+                  }
+                }
+              }
+            }
+          },
+          "terrainAssets": {
+            "contains": {
+              "type": "object",
+              "required": [
+                "role",
+                "status",
+                "coversFullExtent",
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "role": {
+                  "const": "planned_campaign_surface"
+                },
+                "status": {
+                  "const": "validated"
+                },
+                "coversFullExtent": {
+                  "const": true
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "$schema": "./region-migration.schema.json",
+  "schemaVersion": 1,
+  "regionId": "01-tiber-pilot",
+  "name": "Roma–Ostia–Aricia pilot",
+  "revision": 1,
+  "migrationStatus": "planned",
+  "geographicExtent": {
+    "crs": "WGS84",
+    "bounds": {
+      "west": 12.2,
+      "south": 41.65,
+      "east": 12.75,
+      "north": 42
+    },
+    "coverageMask": null,
+    "extentStatus": "proposed_work_area_not_political_boundary"
+  },
+  "renderingFrame": {
+    "units": "metres",
+    "originLonLat": [
+      12.491258174554883,
+      41.8899769864849
+    ],
+    "originRevision": 0,
+    "heightPresentationScale": 1.5
+  },
+  "terrainAuthority": {
+    "contract": "TERRAIN-AUTHORITY.md",
+    "version": 1,
+    "publishedTerrainRevision": null,
+    "provider": "legacy",
+    "status": "planned"
+  },
+  "settlements": {
+    "focusIds": [
+      "0f50d3f1-9507-5ef2-b87d-3fd2b88d3bda",
+      "2b6511b3-a6b3-50d2-b158-ceeee25cdbde",
+      "828bcd83-58e1-591b-932f-61a8c972f2c4"
+    ],
+    "approvedIds": [
+      "0f50d3f1-9507-5ef2-b87d-3fd2b88d3bda",
+      "2b6511b3-a6b3-50d2-b158-ceeee25cdbde",
+      "f169c260-233a-52c7-b0a1-ebe4735a858e",
+      "828bcd83-58e1-591b-932f-61a8c972f2c4",
+      "64b04c62-5e8b-54fc-9f4e-eb468e4447aa",
+      "8d38cd10-e143-5335-a0aa-3e365aaa5ef5"
+    ],
+    "presentationIds": [
+      "0f50d3f1-9507-5ef2-b87d-3fd2b88d3bda",
+      "2b6511b3-a6b3-50d2-b158-ceeee25cdbde",
+      "f169c260-233a-52c7-b0a1-ebe4735a858e",
+      "828bcd83-58e1-591b-932f-61a8c972f2c4",
+      "64b04c62-5e8b-54fc-9f4e-eb468e4447aa",
+      "8d38cd10-e143-5335-a0aa-3e365aaa5ef5"
+    ],
+    "researchIds": [
+      "r16-ita-tusculum"
+    ],
+    "censusStatus": "baseline_only",
+    "policy": "All records intersecting active coverage must carry through, including neighboring-wave sites. Focus IDs do not limit coverage obligations."
+  },
+  "inventory": {
+    "path": "migration-inventory.json",
+    "sha256": "aed3bf419eda796db80ecf96711d8ba4fa4efe7e8b64f6c8a3677a63f120ea47"
+  },
+  "terrainAssets": [
+    {
+      "id": "roma-import-fixture",
+      "role": "existing_local_fixture",
+      "path": "godot-prototype/data/terrain3d/roma/manifest.json",
+      "sha256": "f9977e774ded285173461b9f16d15b6f4a8efde2eb4d16abc325d80e97021132",
+      "status": "available",
+      "coversFullExtent": false
+    },
+    {
+      "id": "tiber-corridor-region-set",
+      "role": "planned_campaign_surface",
+      "path": null,
+      "sha256": null,
+      "status": "planned",
+      "coversFullExtent": false
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "00-coordinate-origin-adapter",
+      "description": "coordinate and origin frame",
+      "status": "planned",
+      "required": true
+    },
+    {
+      "id": "00-shared-surface-authority",
+      "description": "shared height/water query contract",
+      "status": "planned",
+      "required": true
+    },
+    {
+      "id": "00-campaign-feature-facade",
+      "description": "existing menu/read-model bindings",
+      "status": "planned",
+      "required": true
+    },
+    {
+      "id": "00-region-streaming",
+      "description": "staged loading and cache",
+      "status": "planned",
+      "required": true
+    },
+    {
+      "id": "00-save-baseline",
+      "description": "existing development save round-trip",
+      "status": "planned",
+      "required": true
+    }
+  ],
+  "featureParity": {
+    "checklist": "feature-parity.json",
+    "checklistRevision": 1,
+    "checklistSha256": "a3bc99d6f6c204237d15247e1f9118496fab495858e1ef872ed2c65a76f5b92b",
+    "requiredFeatureIds": [
+      "ui.chrome",
+      "ui.menu",
+      "ui.navigation",
+      "ui.factions",
+      "ui.provinces",
+      "ui.settlement",
+      "ui.records",
+      "ui.settings",
+      "ui.focus",
+      "camera.controls",
+      "camera.presets",
+      "map.selection",
+      "map.political",
+      "map.references",
+      "map.settlements",
+      "map.vegetation",
+      "map.water",
+      "map.streets",
+      "buildings.management",
+      "buildings.persistence",
+      "buildings.inspection",
+      "buildings.catalog",
+      "boot.readiness",
+      "tools.diagnostics"
+    ],
+    "validation": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": null
+    }
+  },
+  "validation": {
+    "overall": {
+      "status": "not_run",
+      "evidence": [],
+      "reason": null
+    },
+    "checks": [
+      {
+        "id": "source_identity",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "shared_surface_authority",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "terrain_contact",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "terrain_edit_invalidation",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "origin_rebase",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "neighbor_seams",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "water_and_harbors",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "settlement_coverage",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "menu_and_feature_parity",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "save_roundtrip",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "normal_campaign_route",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "cold_warm_loading",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "gpu_cpu_memory",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "visual_review",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      },
+      {
+        "id": "rollback",
+        "status": "not_run",
+        "evidence": [],
+        "reason": null
+      }
+    ]
+  },
+  "cutover": {
+    "eligible": false,
+    "published": false,
+    "activeBackend": "legacy",
+    "blockers": [
+      "Foundation contracts not implemented",
+      "Corridor terrain/water and settlement transfer incomplete",
+      "Required feature parity not verified",
+      "Visual/performance/rollback review not complete"
+    ]
+  },
+  "rollback": {
+    "previousManifestPath": null,
+    "previousBackend": "legacy",
+    "saveSnapshotPath": null,
+    "uiStateSnapshotPath": null,
+    "restoreCampaignState": true,
+    "restoreUiState": true,
+    "verified": false
+  }
+}
