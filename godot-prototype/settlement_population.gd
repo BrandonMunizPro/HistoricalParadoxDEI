@@ -1,4 +1,6 @@
 extends RefCounted
+var actor_revision=preload("res://terrain_campaign_owner_revision.gd").new()
+func source_revision():return actor_revision.revision()
 ## Independent presentation layer; never adds approved sites or simulation state.
 var world
 var records=[]
@@ -19,6 +21,7 @@ var neapolis_trial_enabled=not OS.get_cmdline_user_args().has("--neapolis-neutra
 var neapolis_assets
 var neapolis_composition_enabled=not OS.get_cmdline_user_args().has("--neapolis-housing-baseline")
 var visual_pipeline
+var building_system
 func set_neapolis_trial(value):
 	if neapolis_trial_enabled==value:return
 	neapolis_trial_enabled=value;signature=""
@@ -50,10 +53,13 @@ func _init(owner):
 	visual_pipeline=preload("res://settlement_visual_renderer.gd").new(world)
 	for model in identity_models.values():visual_pipeline.bind_development(model)
 	if world.has_meta("settlement_development") and identity_models.is_empty():visual_pipeline.bind_development(world.get_meta("settlement_development"))
+	building_system=preload("res://settlement_building_system.gd").new(world,visual_pipeline)
 
-func is_ready():return not busy and (visual_pipeline==null or visual_pipeline.is_ready())
+func is_ready():return not busy and (visual_pipeline==null or visual_pipeline.is_ready()) and (building_system==null or not building_system.active or building_system.ready)
 
 func tick():
+	if building_system!=null:building_system.tick()
+	shrink_stale_proxies()
 	if visual_pipeline!=null:visual_pipeline.tick()
 	var owns_roma=false
 	for site in world.sites:
@@ -76,8 +82,29 @@ func tick():
 	if signature==next:return
 	signature=next
 	build(next)
+func shrink_stale_proxies():
+	# Terrain/scenery work can postpone the ordinary settlement refresh. Do not
+	# leave overview-scaled neutral houses over an inspected 100m building plot.
+	if world.distance>=3.:return
+	for node in nodes.values():
+		var previous=float(node.get_meta("footprint",1.))
+		if previous<=1. or node.get_meta("roma_lod","")!="" or node.get_meta("neapolis_lod","")!="":continue
+		var anchor=node.get_meta("anchor");var center=world.project(anchor.x,anchor.y)
+		actor_revision.changed()
+		for i in node.multimesh.instance_count:
+			var transform=node.multimesh.get_instance_transform(i)
+			transform.origin.x=center.x+(transform.origin.x-center.x)/previous
+			transform.origin.z=center.z+(transform.origin.z-center.z)/previous
+			var geo=world.unproject(transform.origin);transform.origin.y=world.elevation(geo.x,geo.y)
+			transform.basis=transform.basis.scaled(Vector3.ONE/previous)
+			node.multimesh.set_instance_transform(i,transform)
+		node.set_meta("footprint",1.);signature=""
 
 func build(request):
+	actor_revision.begin()
+	await _build_owned(request)
+	actor_revision.end()
+func _build_owned(request):
 	busy=true
 	var selection_begin=Time.get_ticks_usec()
 	var candidates=[]
@@ -98,7 +125,7 @@ func build(request):
 	for candidate in candidates.slice(0,int(tuning.max_resident)):retained[candidate.record.id]=true
 	for id in nodes.keys():
 		if not retained.has(id):
-			root.remove_child(nodes[id]);nodes[id].queue_free();nodes.erase(id)
+			actor_revision.retire(nodes[id]);nodes.erase(id)
 	var wanted={};var detailed=0;var total_houses=0
 	var chunk=Time.get_ticks_usec()
 	for candidate in candidates.slice(0,int(tuning.max_resident)):
@@ -164,13 +191,13 @@ func build(request):
 			var ground_height=world.elevation(r.lon,r.lat)
 			label.position=center+Vector3(0,ground_height,0);label.set_meta("ground_height",ground_height)
 			node.add_child(label);node.set_meta("label",label)
-		if nodes.has(r.id):root.remove_child(nodes[r.id]);nodes[r.id].queue_free()
+		if nodes.has(r.id):actor_revision.retire(nodes[r.id])
 		nodes[r.id]=node;root.add_child(node);total_houses+=mm.instance_count
 		placed[r.id]=true
 		if (Time.get_ticks_usec()-chunk)/1000.0>float(tuning.budget_ms):
 			record_chunk(chunk);await world.get_tree().process_frame;chunk=Time.get_ticks_usec()
 	for id in nodes.keys():
-		if not wanted.has(id):nodes[id].queue_free();nodes.erase(id)
+		if not wanted.has(id):actor_revision.retire(nodes[id]);nodes.erase(id)
 	record_chunk(chunk)
 	stats.resident=nodes.size();stats.houses=total_houses;stats.completed+=1;stats["distinctInstantiated"]=placed.size()
 	busy=false
@@ -184,12 +211,13 @@ func update_labels():
 	var occupied=[];var visible_count=0
 	for m in world.markers:
 		if roma_enabled and (m.site.key=="roma" or identity_models.has(m.site.key)) and world.distance<3:
-			m.label.pixel_size=max(.00004,world.distance*.00025)
+			actor_revision.set_property(m.label,"pixel_size",max(.00004,world.distance*.00025))
 		if m.label.visible:occupied.append(Rect2(world.camera.unproject_position(m.label.position)-Vector2(50,14),Vector2(120,30)))
 	for id in nodes:
 		var node=nodes[id]
 		if not node.has_meta("label"):continue
 		var label=node.get_meta("label")
+		var previous=[label.pixel_size,label.position,label.visible]
 		label.pixel_size=max(.0003,world.distance*.00017)
 		label.position.y=label.get_meta("ground_height")+world.distance*.0018
 		var point=label.position
@@ -199,3 +227,4 @@ func update_labels():
 		for other in occupied:
 			if other.intersects(rect):label.visible=false;break
 		if label.visible:visible_count+=1;occupied.append(rect)
+		if previous!=[label.pixel_size,label.position,label.visible]:actor_revision.changed()

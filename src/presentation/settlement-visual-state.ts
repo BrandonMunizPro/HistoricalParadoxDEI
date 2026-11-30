@@ -114,7 +114,9 @@ export function developmentVisualInput(context:Omit<VisualInput,'buildings'|'arc
     demand(catalog.chains.some(c=>c.id===slot.building?.chain),'Unknown development chain');
     return [{chain:slot.building.chain,level:levels[slot.id]??slot.building.startingLevel,condition:'active' as const}];
   });
-  return {...context,settlementId:development.settlementId,architectureCulture:development.architectureCulture,buildings};
+  const infrastructure=(chain:string):number=>buildings.filter(b=>b.chain===chain).reduce((level,b)=>Math.max(level,b.level),0);
+  return {...context,settlementId:development.settlementId,architectureCulture:development.architectureCulture,buildings,
+    portLevel:infrastructure('port'),fortificationLevel:infrastructure('walls')};
 }
 export function rankProfile(state:SettlementVisualState,policy:VisualPolicy):RankProfile|null {
   const family=policy.cultures[state.graphicalCultureId];
@@ -148,7 +150,7 @@ export function resolveVisualAsset(manifest:AssetManifest,id:string,lod:0|1|2|3,
 export function visualLayerKeys(s:SettlementVisualState):Record<VisualLayer,string> {
   const layout=[s.graphicalCultureId,s.rank,s.seed,s.terrain].join('|');
   const special=[...districts.map(k=>Math.round(s.weights[k]*1000)),...s.monuments,s.capital].join('|');
-  const parcels=[layout,s.roadLevel,s.coastal && s.portLevel>0].join('|');
+  const parcels=[layout,s.roadLevel,s.coastal,s.portLevel,s.fortificationLevel].join('|');
   return {layout,residential:[parcels,s.populationBand??'unknown',s.prosperityBand??'unknown',special].join('|'),
     districts:[parcels,...districts.map(k=>Math.round(s.weights[k]*1000)),...s.monuments,s.capital].join('|'),
     fortifications:[layout,s.fortificationLevel,s.coastal && s.portLevel>0].join('|'),harbor:[layout,s.coastal,s.portLevel,s.fortificationLevel].join('|'),

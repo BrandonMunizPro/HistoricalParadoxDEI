@@ -24,6 +24,8 @@ var nav={}
 var modal:Control
 var modal_box:VBoxContainer
 var reading_modal=false
+var inspection_modal=false
+var terrain_map_window:Window
 var restore_focus:WeakRef
 var reduced_motion=false
 var transition:Tween
@@ -150,7 +152,9 @@ func layout():
 	rail.position=Vector2(0,40. if top_collapsed else HEADER_HEIGHT);rail.size=Vector2(68,min(350.,size.y-rail.position.y-HUD_HEIGHT-12.))
 	panel.position=panel_origin();panel.size=Vector2(min(490.,size.x-100),max(140.,size.y-panel.position.y-(40. if bottom_collapsed else HUD_HEIGHT+12.)))
 	if is_instance_valid(modal_card):
-		modal_card.size=Vector2(min(980. if reading_modal else 680.,size.x-48),min(900. if reading_modal else 650.,size.y-48));modal_card.position=(size-modal_card.size)*.5
+		var maximum_width=1600. if inspection_modal else (980. if reading_modal else 680.)
+		var maximum_height=1020. if inspection_modal else (900. if reading_modal else 650.)
+		modal_card.size=Vector2(min(maximum_width,size.x-48),min(maximum_height,size.y-48));modal_card.position=(size-modal_card.size)*.5
 func toggle_top():set_chrome_collapsed(true,not top_collapsed)
 func toggle_bottom():set_chrome_collapsed(false,not bottom_collapsed)
 func set_chrome_collapsed(header,value):
@@ -202,6 +206,7 @@ func open_panel(name):
 	for key in nav_labels:nav_labels[key].modulate=Design.GILT if key==name else Design.PAPER
 	clear(tab_row)
 	var tabs=SECTIONS.get(name,["Geography","Future systems"])
+	if name=="Settlement":tabs=["Geography","Buildings","Future systems"]
 	for tab in tabs:
 		var b=button(tab_row,tab,select_tab.bind(tab));b.toggle_mode=true;b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	select_tab(tabs[0]);animate(panel);tab_row.get_child(0).grab_focus()
@@ -224,7 +229,13 @@ func select_tab(tab):
 			section("EXPLORE THE CAMPAIGN","Choose a geographic camera preset. Region names describe navigation areas and do not assign political control.")
 			for key in world.navigation.presets:button(content,str(key).capitalize(),func():world.jump(key))
 		elif tab=="Settlements":settlement_browser()
-		else:future("Settlement development")
+		else:
+			section("SETTLEMENT DEVELOPMENT","Choose a settlement to manage its building slots and construction.")
+			var buildings=world.get_meta("settlement_building_system",null)
+			if buildings!=null and buildings.active:
+				for id in buildings.sites:
+					var site=buildings.sites[id]
+					button(content,site.name,func():show_settlement(site);select_tab("Buildings"))
 	elif active_section=="Records":
 		if tab=="Statistics":section("GEOGRAPHIC REGISTER","%d approved sites\n%d research references\nCampaign gameplay statistics are not yet available."%[world.sites.size(),world.research.size()])
 		elif tab=="Events":button(content,"Read geographic campaign notice",func():show_dialog("The campaign atlas","This campaign presents the geographic foundation. Terrain and approved settlement coordinates are available for exploration; historical events are not simulated."))
@@ -254,8 +265,18 @@ func settlement_browser():
 func show_settlement(site):
 	selected_site=site;open_panel("Settlement");title.text=site.name
 func render_settlement(tab):
+	if tab=="Buildings":
+		var buildings=world.get_meta("settlement_building_system",null)
+		if buildings==null or not buildings.active or not buildings.model.settlements.has(selected_site.id):
+			section("SETTLEMENT SLOTS","Select a slot to inspect its 3D view. Building data for this settlement is awaiting configuration.")
+			var capacity=4
+			for start in world.read_json("data/settlement-identity-starts.json").settlements:
+				if start.settlementId==selected_site.id:capacity=4 if start.class=="minor" else 8
+			for index in capacity:button(content,"Slot %d · Preview"%(index+1),inspect_slot.bind(buildings,selected_site.duplicate(),index))
+			return
+		var view=preload("res://ui/settlement_buildings.gd").new();content.add_child(view);view.setup(self,buildings,selected_site.id);return
 	if tab=="Future systems":
-		for name in ["Ownership","Garrison","Population","Buildings","Culture","Trade"]:future(name)
+		for name in ["Ownership","Garrison","Population","Culture","Trade"]:future(name)
 		return
 	section("GEOGRAPHIC RECORD",selected_site.name+"\n%.6f° longitude  ·  %.6f° latitude"%[selected_site.lon,selected_site.lat])
 	if selected_site.has("region"):section("REGION",str(selected_site.region))
@@ -272,8 +293,15 @@ func render_settlement(tab):
 	if selected_site.has("sources"):
 		for source in selected_site.sources:section("SOURCE REFERENCE",str(source))
 	button(content,"Focus settlement on map",func():world.select_site(selected_site.key))
+func inspect_slot(buildings,site,index,preview_catalog=false):
+	create_modal(site.name+" · District inspection",true)
+	inspection_modal=true;layout()
+	var view=preload("res://ui/slot_inspection.gd").new();modal_box.add_child(view)
+	view.setup(self,buildings,site,index)
+	if preview_catalog:view.toggle_catalog()
 func create_modal(heading,reading=false):
 	if is_instance_valid(modal):close_modal()
+	inspection_modal=false
 	reading_modal=reading
 	restore_focus=weakref(get_viewport().gui_get_focus_owner()) if get_viewport().gui_get_focus_owner()!=null else null
 	modal=Control.new();modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT);root.add_child(modal)
@@ -303,17 +331,37 @@ func show_art_credits():
 	button(modal_box,"Return to campaign",close_modal).grab_focus()
 func show_settings():
 	create_modal("Campaign settings")
+	button(modal_box,"Open Terrain3D map preview · Roma",show_terrain3d_map)
+	button(modal_box,"Open Terrain3D reference demo",show_terrain3d_map.bind("res://terrain3d_reference.tscn"))
 	var motion=CheckButton.new();motion.text="Reduced UI motion";motion.button_pressed=reduced_motion;motion.toggled.connect(func(value):reduced_motion=value);modal_box.add_child(motion)
 	var water=CheckButton.new();water.text="Animated water";water.button_pressed=world.water_animation_enabled;water.toggled.connect(world.set_water_animation);modal_box.add_child(water)
 	var research=CheckButton.new();research.text="Show research reference markers";research.button_pressed=world.research_enabled;research.toggled.connect(world.toggle_research);modal_box.add_child(research)
 	label(modal_box,"WASD / arrows: pan · Q/E: rotate\nWheel: zoom · right drag: orbit · middle drag: pan\nHome: overview · Escape: close the topmost window\nSettings apply to this session.")
 	button(modal_box,"Done",close_modal).grab_focus()
+func show_terrain3d_map(scene_path="res://terrain3d_roma.tscn"):
+	if is_instance_valid(terrain_map_window):terrain_map_window.grab_focus();return
+	close_modal()
+	terrain_map_window=Window.new();terrain_map_window.title="Terrain3D · Roma map preview"
+	terrain_map_window.own_world_3d=true;terrain_map_window.size=Vector2i(1280,800);terrain_map_window.min_size=Vector2i(800,600)
+	terrain_map_window.msaa_3d=Viewport.MSAA_4X
+	root.add_child(terrain_map_window)
+	var preview=load(scene_path).instantiate()
+	if preview.reference_mode:terrain_map_window.title="Terrain3D · Upstream reference demo"
+	var restore_processing=world.is_processing();world.set_process(false)
+	var restore_3d=get_viewport().disable_3d;get_viewport().disable_3d=true
+	var close_view=func():
+		world.set_process(restore_processing)
+		get_viewport().disable_3d=restore_3d
+		terrain_map_window.queue_free();terrain_map_window=null
+	terrain_map_window.close_requested.connect(close_view);preview.return_requested.connect(close_view)
+	terrain_map_window.add_child(preview);terrain_map_window.popup_centered()
 func close_modal():
 	if not is_instance_valid(modal):return
 	root.remove_child(modal);modal.queue_free();modal=null;modal_card=null
+	inspection_modal=false
 	if restore_focus!=null and is_instance_valid(restore_focus.get_ref()):restore_focus.get_ref().grab_focus()
 func blocks_camera():
-	return is_instance_valid(modal) or (get_viewport().gui_get_focus_owner()!=null and panel.visible and panel.is_ancestor_of(get_viewport().gui_get_focus_owner()))
+	return is_instance_valid(terrain_map_window) or is_instance_valid(modal) or (get_viewport().gui_get_focus_owner()!=null and panel.visible and panel.is_ancestor_of(get_viewport().gui_get_focus_owner()))
 func _input(event):
 	if event is InputEventKey and event.pressed:
 		if event.keycode==KEY_ESCAPE:

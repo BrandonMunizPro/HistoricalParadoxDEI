@@ -43,6 +43,19 @@ describe('settlement visual read model',()=>{
     expect(changedVisualLayers(a,b)).toEqual(['residential','districts','roads','lod']);
     expect(visualLayerKeys(a).fortifications).toBe(visualLayerKeys(b).fortifications);
   });
+  it('reserves housing again when an existing harbor gains extra warehouses',()=>{
+    const a=resolveSettlementVisual({...input(),coastal:true,portLevel:1},policy);
+    const changed=changedVisualLayers(a,{...a,portLevel:3});
+    for(const layer of ['residential','districts','harbor','roads','lod'])expect(changed).toContain(layer);
+  });
+  it('removes stale port and wall levels when development buildings are removed',()=>{
+    const catalog=JSON.parse(readFileSync('godot-prototype/data/settlement-development-catalog.json','utf8')) as DevelopmentCatalog;
+    const starts=JSON.parse(readFileSync('godot-prototype/data/settlement-development-starts.json','utf8')) as {settlements:SettlementDevelopment[]};
+    const empty=structuredClone(starts.settlements[0]!);
+    for(const slot of empty.slots)slot.building=null;
+    const result=developmentVisualInput({...input(),coastal:true,portLevel:3,fortificationLevel:2},empty,catalog);
+    expect(result.portLevel).toBe(0);expect(result.fortificationLevel).toBe(0);
+  });
   it('adapts actual development levels without adding asset references to gameplay',()=>{
     const catalog=JSON.parse(readFileSync('godot-prototype/data/settlement-development-catalog.json','utf8')) as DevelopmentCatalog;
     const starts=JSON.parse(readFileSync('godot-prototype/data/settlement-development-starts.json','utf8')) as {settlements:SettlementDevelopment[]};

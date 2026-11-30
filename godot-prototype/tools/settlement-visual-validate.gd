@@ -12,6 +12,10 @@ func read(name):return JSON.parse_string(FileAccess.get_file_as_string("res://da
 func flat(p):return {"land":p.x<water_limit,"height":.002}
 func steep(p):return {"land":true,"height":p.x*.5+.1}
 func no_land(_p):return {"land":false,"height":0.}
+func gentle(p):return {"land":true,"height":.002+p.x*.02}
+func blocked(p):return {"land":not (p.x>.04 and p.x<.06 and abs(p.y)<.009),"height":.002}
+func jetty_island(p):return {"land":p.x<.4 or (p.x>.424 and p.x<.436),"height":.002}
+func gate_hole(p):return {"land":not (p.x>.095 and p.y>.002),"height":.002}
 func stable(plan):
 	var value=plan.duplicate(true);value.erase("timing");return JSON.stringify(value)
 func run():
@@ -32,7 +36,11 @@ func run():
 		if state.fortificationLevel>0:
 			check(plan.walls.valid and plan.walls.gates.size()==2,"Complete connected enclosure "+fixture.caseId)
 			for gate in plan.walls.gates:check(plan.roads.any(func(r):return r.gate==gate.id and (r.a.distance_to(gate.position)<.0001 or r.b.distance_to(gate.position)<.0001)),"Gate has a connected road")
-		if state.portLevel>0:check(plan.harbor.valid and plan.harbor.requested,"Validated shore-attached harbor "+fixture.caseId)
+		if state.portLevel>0:
+			check(plan.harbor.valid and plan.harbor.requested,"Validated shore-attached harbor "+fixture.caseId)
+			for road in plan.harbor.roads:
+				for part in plan.harbor.pieces:
+					if part.domain=="land":check(not Composer.road_intersects(Composer.rect(part),road.a,road.b,road.width),"Harbor road stops outside waterfront buildings")
 		check(JSON.stringify(Model.decode(JSON.stringify(state)))==JSON.stringify(state),"Visual-only serialization round trip")
 	var input=fixtures.cases[0].input.duplicate(true);input.architectureCulture="greek-hellenistic";input.erase("graphicalCultureOverride")
 	check(Model.profile(Model.resolve(input,policy).state,policy).is_empty(),"Ownership does not Romanize a graphical culture")
@@ -59,6 +67,21 @@ func run():
 	var narrow=states[3].duplicate(true);narrow.roadLevel=0
 	var path=await Composer.plan(narrow,Model.profile(narrow,policy),assets,Callable(self,"flat"))
 	check(path.roads[0].width<strengthened.roads[0].width,"Road level changes approach width")
+	var parcel={"position":Vector2.ZERO,"angle":0.,"footprint":Vector2(.060,.060),"assetFootprint":Vector2(.010,.010)}
+	var placement_policy=Composer.geometry_policy(Model.profile(states[0],policy))
+	check(Composer.building_contact(parcel,Callable(self,"gentle"),placement_policy).valid,"Foundation uses authored footprint instead of empty district reservation")
+	check(not Composer.Contact.contact(parcel,Callable(self,"gentle"),placement_policy).valid,"Regression fixture has unbuildable reservation relief")
+	var detour=Composer.route(Vector2.ZERO,Vector2(.1,0),.003,Callable(self,"blocked"),placement_policy)
+	check(detour.size()>2,"Connected road detours around a blocked straight approach")
+	for i in range(1,detour.size()):check(Composer.Contact.road_valid(detour[i-1],detour[i],.003,Callable(self,"blocked"),placement_policy),"Every detour segment respects land and slope")
+	check(Composer.route(Vector2.ZERO,Vector2.ZERO,.003,Callable(self,"flat"),placement_policy).is_empty(),"Reject zero-length roads before sampling")
+	var port_state=states[1];var port_profile=Model.profile(port_state,policy)
+	var island_port=Composer.harbor(port_state,port_profile,[{"point":Vector2(.4,0),"tangent":Vector2.DOWN,"water":Vector2.RIGHT,"sourceId":1}],Callable(self,"jetty_island"),[],[],placement_policy)
+	check(not island_port.valid,"Jetty rejects an intervening island even when its far socket is water")
+	var boundary=PackedVector2Array([Vector2(-.1,-.1),Vector2(.1,-.1),Vector2(.1,.1),Vector2(-.1,.1)])
+	var gate={"id":"gate_test","position":Vector2(.1,0),"edge":1,"angle":PI*.5}
+	var wall=Composer.wall_plan(boundary,[gate],1,Callable(self,"gate_hole"),placement_policy,"roman_italic.")
+	check(not wall.valid and wall.pieces.is_empty(),"Unsafe fortification footprint rejects the entire enclosure")
 	var dir="res://evidence/roman-settlement-slice";DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	FileAccess.open(dir+"/headless.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":failures.is_empty(),"checks":checks,"failures":failures,"states":states,"layerKeys":states.map(func(s):return Model.layer_keys(s)),"plans":plans},"  "))
 	print("SETTLEMENT_VISUAL_VALIDATION ","PASS" if failures.is_empty() else failures," checks=",checks);quit(0 if failures.is_empty() else 1)

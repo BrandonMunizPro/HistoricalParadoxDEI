@@ -9,6 +9,11 @@ func run():
 	var mode="preview" if preview else "legacy"
 	if full_startup:mode+="-startup"
 	output="res://evidence/roman-settlement-slice/"+mode
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--evidence-label="):
+			var label=argument.trim_prefix("--evidence-label=")
+			assert(label.is_valid_identifier(),"Evidence label must be an identifier")
+			output+="-"+label
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output))
 	root.mode=Window.MODE_WINDOWED;root.size=Vector2i(1280,720)
 	var start=Time.get_ticks_msec()
@@ -16,7 +21,11 @@ func run():
 	world.capture_done=true;world.automation_input_locked=true
 	var pipeline=world.settlements.visual_pipeline
 	if full_startup:
-		while world.detail_loading.covering and Time.get_ticks_msec()-start<300000:await process_frame
+		while world.detail_loading.covering and Time.get_ticks_msec()-start<300000:
+			await process_frame
+			# Normal startup waits for a warmup draw as well. The automated
+			# native window may be occluded while tools are running.
+			RenderingServer.force_draw()
 		check(not world.detail_loading.covering,"Actual startup cover completes")
 	else:
 		await world.coastal_focus.catalog.preload_all(self)
@@ -46,7 +55,9 @@ func run():
 			for i in 60:
 				await process_frame
 				var now=Time.get_ticks_usec();samples.append((now-previous)/1000.);previous=now
-			await RenderingServer.frame_post_draw
+			# A native window can become occluded during automated work. Waiting
+			# for a spontaneous post-draw signal can then hang forever.
+			RenderingServer.force_draw()
 			var file=fixture.caseId+"-"+str(distance)+".png"
 			root.get_texture().get_image().save_png(output+"/"+file)
 			views.append({"case":fixture.caseId,"distanceKm":distance,"settlementRefreshMs":Time.get_ticks_msec()-begin,"frames":statistics(samples),"drawCalls":Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),"videoBytes":RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED),"staticBytes":OS.get_static_memory_usage(),"screenshot":file})

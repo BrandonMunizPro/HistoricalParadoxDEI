@@ -2,13 +2,20 @@ extends SceneTree
 var world
 var ui
 var failures=[]
+var checks=0
 func _initialize():call_deferred("run")
 func check(value,message):
+	checks+=1
 	if not value:failures.append(message);push_error(message)
 func run():
 	world=load("res://world.tscn").instantiate();root.add_child(world);world.capture_done=true
 	ui=world.campaign_ui
-	for i in 120:await process_frame
+	var loading_started=Time.get_ticks_msec()
+	while world.detail_loading!=null and world.detail_loading.covering and Time.get_ticks_msec()-loading_started<90000:await process_frame
+	check(world.detail_loading==null or not world.detail_loading.covering,"Startup screen releases before UI input checks")
+	if world.detail_loading!=null and world.detail_loading.covering:
+		push_error("Campaign UI validation timed out waiting for startup readiness");quit(1);return
+	for i in 4:await process_frame
 	check(world.sites.size()==35,"Approved sites retained")
 	check(world.research.size()==687,"Research retained")
 	check(ui.top.get_child(0).mouse_filter==Control.MOUSE_FILTER_IGNORE,"Sculptural header decoration cannot intercept input")
@@ -35,7 +42,9 @@ func run():
 		check(ui.content.get_child_count()>0,"Panel content exists")
 	world.select_site("roma");check(ui.selected_site.name=="Roma" and world.selected=="roma","Settlement selection connected")
 	check(world.goal_focus.distance_to(Vector2(world.sites[0].lon,world.sites[0].lat))<.0001,"Canonical camera focus retained")
-	ui.select_tab("Future systems");check(ui.content.get_child_count()==6,"All unimplemented settlement systems labelled")
+	ui.select_tab("Future systems")
+	# Construction moved to the Buildings tab; these five remain future systems.
+	check(ui.content.get_child_count()==5,"All current unimplemented settlement systems labelled")
 	ui.open_panel("Military");ui.nav.Military.grab_focus()
 	ui.show_menu();await process_frame
 	check(is_instance_valid(ui.modal) and ui.blocks_camera(),"Modal blocks camera")
@@ -103,7 +112,7 @@ func run():
 		await create_timer(.35).timeout
 		check(ui.top_collapsed and ui.bottom_collapsed and not ui.top.visible and not ui.hud.visible,"Rapid independent collapse animations settle")
 		await RenderingServer.frame_post_draw;root.get_texture().get_image().save_png(output+"/both-collapsed.png")
-	FileAccess.open(output+"/validation.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":failures.is_empty(),"failures":failures,"sites":world.sites.size(),"research":world.research.size()},"  "))
+	FileAccess.open(output+"/validation.json",FileAccess.WRITE).store_string(JSON.stringify({"passed":failures.is_empty(),"checks":checks,"failures":failures,"sites":world.sites.size(),"research":world.research.size(),"scope":"Existing campaign UI regression on legacy renderer; not full Terrain3D feature parity"},"  "))
 	print("CAMPAIGN_UI_VALIDATION ","PASS" if failures.is_empty() else failures)
 	world.queue_free()
 	for i in 30:await process_frame

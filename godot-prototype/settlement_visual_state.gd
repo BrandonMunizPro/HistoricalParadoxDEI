@@ -52,7 +52,7 @@ static func layer_keys(s):
 	var weights=[]
 	for district in DISTRICTS:weights.append(str(roundi(s.weights[district]*1000.)))
 	var special="|".join(weights+s.monuments+[str(s.capital)])
-	var parcels=layout+"|%d|%s"%[s.roadLevel,s.coastal and s.portLevel>0]
+	var parcels=layout+"|%d|%s|%d|%d"%[s.roadLevel,s.coastal,s.portLevel,s.fortificationLevel]
 	return {"layout":layout,"residential":parcels+"|"+population+"|"+prosperity+"|"+special,"districts":parcels+"|"+special,"fortifications":layout+"|"+str(int(s.fortificationLevel))+"|"+str(s.coastal and s.portLevel>0),"harbor":layout+"|"+str(s.coastal)+"|"+str(int(s.portLevel))+"|"+str(int(s.fortificationLevel)),"roads":layout+"|%d|%d|%s|%d|"%[s.roadLevel,s.fortificationLevel,s.coastal,s.portLevel]+population+"|"+prosperity+"|"+special,"condition":s.damage+"|"+s.construction,"lod":layout+"|"+population+"|"+prosperity+"|%d|%d|"%[s.fortificationLevel,s.portLevel]+special}
 static func changed_layers(previous,next):
 	if previous.is_empty():return LAYERS.duplicate()
@@ -62,8 +62,12 @@ static func changed_layers(previous,next):
 	return changed
 static func development_input(context,model):
 	var input=context.duplicate(true);input.settlementId=model.settlement.settlementId;input.architectureCulture=model.settlement.architectureCulture;input.buildings=[]
+	input.portLevel=0;input.fortificationLevel=0
 	for slot in model.settlement.slots:
-		if slot.building!=null:input.buildings.append({"chain":slot.building.chain,"level":model.levels[slot.id],"condition":"active"})
+		if slot.building!=null:
+			var level=model.levels[slot.id];input.buildings.append({"chain":slot.building.chain,"level":level,"condition":"active"})
+			if slot.building.chain=="port":input.portLevel=max(input.portLevel,level)
+			if slot.building.chain=="walls":input.fortificationLevel=max(input.fortificationLevel,level)
 	return input
 static func asset_path(asset,lod,allow_development=false):
 	if asset.get("quality")=="production" and asset.get("periodReviewed",false) and asset.get("uvReviewed",false) and asset.get("normalsReviewed",false) and asset.get("pbrReviewed",false) and asset.fromBce>=278 and asset.toBce<=278:

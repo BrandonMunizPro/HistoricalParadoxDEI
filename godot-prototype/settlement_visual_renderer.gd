@@ -1,8 +1,12 @@
 extends RefCounted
+var actor_revision=preload("res://terrain_campaign_owner_revision.gd").new()
+func source_revision():return -1 if preparing or busy else actor_revision.revision()
 ## Adapter owned/ticked by SettlementPopulation. No separate map streamer.
 const Model=preload("res://settlement_visual_state.gd")
 const Composer=preload("res://settlement_visual_composition.gd")
 const ROOT="res://data/settlement-visuals/"
+const Placement=preload("res://terrain_placement_bridge.gd")
+var surface_revision=0
 var world
 var policy
 var assets={}
@@ -23,6 +27,7 @@ var height_order=[]
 var height_bytes=0
 var height_budget=64*1024*1024
 var height_tiles=[]
+var include_presentation_terrain=false
 var coast_cells={}
 var initialized=false
 var current_center=Vector3.ZERO
@@ -57,9 +62,6 @@ func bind_development(model):
 	development_changed(model)
 func development_changed(model):
 	var input=Model.development_input(contexts[model.settlement.settlementId],model)
-	for building in input.buildings:
-		if building.chain=="port":input.portLevel=building.level
-		if building.chain=="walls":input.fortificationLevel=building.level
 	register_input(input)
 func register_input(input):
 	var site={}
@@ -77,6 +79,7 @@ func register_input(input):
 	for key in changed:
 		if not key in entry.pendingLayers:entry.pendingLayers.append(key)
 	entries[id]=entry;stats.registered=entries.size()
+	if entry.baseline!=null:update_baseline(entry)
 	if active and not preparing and not id in queue:queue.append(id)
 	return result
 func owns(id):return active and entries.has(id) and entries[id].baseline!=null
@@ -88,7 +91,7 @@ func source_height(geo):
 		if surface.weight(geo)>.001:return surface.sample_height(geo,true)
 	var best={};var best_span=INF
 	for descriptor in height_tiles:
-		if descriptor.get("romaDetail",false) or descriptor.kind=="context":continue
+		if (descriptor.get("romaDetail",false) and not include_presentation_terrain) or descriptor.kind=="context":continue
 		var b=descriptor.bounds
 		if geo.x<b.west or geo.x>b.east or geo.y<b.south or geo.y>b.north:continue
 		var span=b.east-b.west
@@ -104,7 +107,15 @@ func source_height(geo):
 		return world.sample_entry({"descriptor":best,"heights":fine_heights[best.id],"reveal":1.},geo.x,geo.y)
 	return world.elevation(geo.x,geo.y)
 func sample(point):
-	if samples.has(point):return samples[point]
+	sync_surface_revision()
+	if samples.has(point):
+		if not world.has_method("terrain_sample_is_current") or world.terrain_sample_is_current(samples[point]):return samples[point]
+		samples.erase(point)
+	var p=current_center+Vector3(point.x,0,point.y);var geo=world.unproject(p)
+	var result=Placement.sample(world,geo.x,geo.y,Callable(self,"legacy_placement_sample").bind(point))
+	if result.status=="ready":samples[point]=result
+	return result
+func legacy_placement_sample(point):
 	var p=current_center+Vector3(point.x,0,point.y);var geo=world.unproject(p)
 	var land=world.is_land(geo.x,geo.y);var height=source_height(geo)
 	if world.coastal_focus!=null:
@@ -112,7 +123,16 @@ func sample(point):
 		if coast!=null:
 			# Placement uses the physical shoreline, not vegetation's beach setback.
 			land=coast.distance>.0002;height=world.coastal_focus.profile_sample_height(coast)
-	var result={"land":land,"height":height};samples[point]=result;return result
+	return {"land":land,"height":height}
+func sync_surface_revision():
+	var current=Placement.revision(world)
+	if current==surface_revision:return
+	surface_revision=current;samples.clear();coast_cells.clear()
+	resources.clear();mesh_order.clear();cached_bytes=0
+	for id in entries:
+		var entry=entries[id];entry.revision+=1;entry.plan={}
+		entry.pendingLayers=["residential","districts","fortifications","harbor","roads"]
+		if not id in queue:queue.append(id)
 func placement_coast_sample(geo,point):
 	var coast=world.coastal_focus
 	if coast.local_contains(point):return coast.coastal_sample(geo.x,geo.y)
@@ -158,8 +178,8 @@ func prepare_baselines(tree):
 		await tree.process_frame
 	preparing=false;initialized=true;queue.clear();stats.baselines=entries.values().filter(func(e):return e.baseline!=null).size()
 	print("SETTLEMENT_BASELINES_READY ",JSON.stringify(stats))
-func lod_for(distance,previous):
-	var limits=[2.5,15.,160.];var target=0
+func lod_for(distance,previous,limits=[2.5,15.,160.]):
+	var target=0
 	for limit in limits:
 		if distance>=limit:target+=1
 	if previous>=0 and previous!=target:
@@ -167,6 +187,7 @@ func lod_for(distance,previous):
 		if abs(distance-boundary)<boundary*.08:return previous
 	return target
 func tick():
+	sync_surface_revision()
 	if not active or preparing or not initialized:return
 	for id in entries:
 		var entry=entries[id]
@@ -174,12 +195,15 @@ func tick():
 			if not id in queue:queue.append(id)
 			continue
 		var point=world.project(entry.site.lon,entry.site.lat);var separation=Vector2(point.x-world.target.x,point.z-world.target.z).length()
-		var lod=lod_for(max(world.distance,separation),entry.lod)
+		var profile=Model.profile(entry.state,policy)
+		var lod=lod_for(max(world.distance,separation),entry.lod,profile.get("lodDistancesKm",[2.5,15.,160.]))
 		if lod!=entry.lod and not id in queue:queue.append(id)
 		entry["wantedLod"]=lod
-		var label=entry.baseline.get_meta("label");label.visible=lod==3 or int(entry.get("render",{}).get("groups",0))==0
-		label.pixel_size=max(.00004,world.distance*.00010)
-		label.position.y=world.elevation(entry.site.lon,entry.site.lat)+world.distance*.0015
+		var label=entry.baseline.get_meta("label")
+		actor_revision.set_property(label,"visible",lod==3 or int(entry.get("render",{}).get("groups",0))==0)
+		actor_revision.set_property(label,"pixel_size",max(.00004,world.distance*.00010))
+		var position=label.position;position.y=world.elevation(entry.site.lon,entry.site.lat)+world.distance*.0015
+		actor_revision.set_property(label,"position",position)
 	if not busy and not queue.is_empty():
 		var id=queue.pop_front();rebuild(id,int(entries[id].get("wantedLod",3)),entries[id].baseline==null)
 func mesh_for(path):
@@ -220,12 +244,15 @@ func collect_meshes(node,transform,parts):
 		parts.append({"mesh":mesh,"transform":transform,"override":node.material_override})
 	for child in node.get_children():collect_meshes(child,transform,parts)
 func baseline_node(entry):
+	actor_revision.changed()
 	var node=Node3D.new();node.name="RetainedSettlementBaseline";var p=world.project(entry.site.lon,entry.site.lat)
 	var label=Label3D.new();label.position=Vector3(p.x,world.elevation(entry.site.lon,entry.site.lat),p.z);label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.no_depth_test=false;label.font_size=24
-	var glyph={"rural":"·","town":"⌂","city":"▤","major":"▣","capital":"▲"}.get(entry.state.rank,"·")
-	label.text=glyph+" "+entry.site.name+(" ⚑" if entry.state.fortificationLevel>0 else "")+(" ⚓" if entry.state.portLevel>0 else "")
 	label.modulate=Color("e7d1a1");label.outline_size=6;node.add_child(label);node.set_meta("label",label);root.add_child(node)
+	entry.baseline=node;update_baseline(entry)
 	return node
+func update_baseline(entry):
+	var glyph={"rural":"·","town":"⌂","city":"▤","major":"▣","capital":"▲"}.get(entry.state.rank,"·")
+	actor_revision.set_property(entry.baseline.get_meta("label"),"text",glyph+" "+entry.site.name+(" ⚑" if entry.state.fortificationLevel>0 else "")+(" ⚓" if entry.state.portLevel>0 else ""))
 func diagnostics(node,entry,plan):
 	if not preview:return
 	var mesh=ImmediateMesh.new();var material=StandardMaterial3D.new();material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED;material.albedo_color=Color("c9b37a")
@@ -242,19 +269,23 @@ func diagnostics(node,entry,plan):
 	mesh.surface_end();var line=MeshInstance3D.new();line.name="DevelopmentPlanNotAuthoredRoadOrQuay";line.mesh=mesh;line.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF;node.add_child(line)
 func rebuild(id,lod,initial=false):
 	if not entries.has(id):return
+	if busy:
+		if not id in queue:queue.append(id)
+		return
+	actor_revision.begin()
+	await _rebuild_owned(id,lod,initial)
+	actor_revision.end()
+func _rebuild_owned(id,lod,initial=false):
+	if not entries.has(id):return
+	if busy:
+		if not id in queue:queue.append(id)
+		return
 	busy=true;var entry=entries[id];var revision=entry.revision;var state=entry.state;var profile=Model.profile(state,policy)
 	if entry.baseline==null:entry.baseline=baseline_node(entry);stats.baselines+=1
 	if profile.is_empty():
-		if entry.node!=null:entry.node.queue_free();entry.node=null
-		entry.baseline.get_meta("label").text=entry.site.name+" · graphical profile unavailable";entry.pendingLayers.clear();busy=false;return
-	current_center=world.project(entry.site.lon,entry.site.lat);samples.clear();coast_cells.clear()
-	# The catalog contains thousands of unrelated descriptors. Filter once per
-	# settlement, not once per 5m contact sample. Keep every intersecting source.
-	height_tiles.clear()
-	var margin=.08
-	for descriptor in world.tiles.values():
-		var b=descriptor.bounds
-		if entry.site.lon+margin>=b.west and entry.site.lon-margin<=b.east and entry.site.lat+margin>=b.south and entry.site.lat-margin<=b.north:height_tiles.append(descriptor)
+		if entry.node!=null:actor_revision.retire(entry.node);entry.node=null
+		entry.baseline.get_meta("label").text=entry.site.name+" · graphical profile unavailable";entry.pendingLayers.clear();entry.lod=lod;busy=false;return
+	configure_sampling(entry.site)
 	var dirty=entry.pendingLayers.duplicate()
 	if dirty==["condition"] and entry.node!=null:
 		entry.node.set_meta("damage",state.damage);entry.node.set_meta("construction",state.construction)
@@ -267,6 +298,22 @@ func rebuild(id,lod,initial=false):
 		stats.generationMs+=entry.plan.timing.activeMs;stats.maxGenerationChunkMs=max(stats.maxGenerationChunkMs,entry.plan.timing.longestChunkMs)
 		entry["lastRefreshLayers"]=entry.pendingLayers.duplicate();entry.pendingLayers.clear();stats.rebuilds+=1
 	if revision!=entries[id].revision:busy=false;return
+	await attach_plan(id,lod,initial,dirty,revision,state,profile,entry)
+func configure_sampling(site,presentation_terrain=false):
+	include_presentation_terrain=presentation_terrain
+	current_center=world.project(site.lon,site.lat);samples.clear();coast_cells.clear()
+	# The catalog contains thousands of unrelated descriptors. Filter once per
+	# settlement, not once per 5m contact sample. Keep every intersecting source.
+	height_tiles.clear()
+	var margin=.08
+	for descriptor in world.tiles.values():
+		var b=descriptor.bounds
+		if site.lon+margin>=b.west and site.lon-margin<=b.east and site.lat+margin>=b.south and site.lat-margin<=b.north:height_tiles.append(descriptor)
+func attach_plan(id,lod,initial,dirty,revision,state,profile,entry):
+	actor_revision.begin()
+	await _attach_plan_owned(id,lod,initial,dirty,revision,state,profile,entry)
+	actor_revision.end()
+func _attach_plan_owned(id,lod,initial,dirty,revision,state,profile,entry):
 	var rebuild_all=initial or entry.node==null or lod!=entry.lod
 	var refreshed=["residential","districts","fortifications","harbor","roads"] if rebuild_all else dirty
 	var staging=Node3D.new();staging.name="ComposedSettlementLOD%d"%lod
@@ -311,12 +358,15 @@ func rebuild(id,lod,initial=false):
 			var layer=Node3D.new();layer.name="layer_roads";staging.add_child(layer);diagnostics(layer,entry,entry.plan)
 	if revision!=entries[id].revision:staging.free();busy=false;return
 	root.add_child(staging)
+	# Baseline stays until the replacement has participated in a render frame.
+	await pause_frame()
+	# Gameplay may change during upload. Never commit a stale revision or move
+	# retained groups away from the still-valid old node before this check.
+	if revision!=entries[id].revision:actor_revision.retire(staging);busy=false;return
 	if entry.node!=null and not rebuild_all:
 		for layer in entry.node.get_children():
 			if not str(layer.name).trim_prefix("layer_") in refreshed:layer.reparent(staging)
-	# Baseline stays until the replacement has participated in a render frame.
-	await pause_frame()
-	if entry.node!=null:entry.node.queue_free()
+	if entry.node!=null:actor_revision.retire(entry.node)
 	entry.node=staging;entry.lod=lod;stats.lodSwitches+=1
 	var all_groups=0
 	for layer in staging.get_children():

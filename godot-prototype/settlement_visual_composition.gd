@@ -17,15 +17,30 @@ static func district_for(weights,index,count):
 		cumulative+=weights[key]
 		if target<=cumulative:return key
 	return "civic"
-static func route(a,b,width,sampler,policy):
-	if a.distance_to(b)<.001:return [a,b]
+static func route(a,b,width,sampler,policy,boundary=PackedVector2Array()):
+	if a.distance_to(b)<.001:return []
 	var options=[[a,b],[a,Vector2(a.x,b.y),b],[a,Vector2(b.x,a.y),b]]
+	# Bounded, deterministic alternatives around a blocked direct approach.
+	# Each segment still passes the full terrain/road-width policy.
+	var normal=Vector2(-(b-a).y,(b-a).x).normalized()
+	for offset in [.12,-.12,.25,-.25,.45,-.45]:
+		options.append([a,(a+b)*.5+normal*a.distance_to(b)*offset,b])
 	for option in options:
 		var valid=true
 		for i in range(1,option.size()):
+			if not boundary.is_empty():
+				var steps=maxi(1,ceili(option[i-1].distance_to(option[i])/.004))
+				for j in range(1,steps):
+					if not Geometry2D.is_point_in_polygon(option[i-1].lerp(option[i],float(j)/steps),boundary):valid=false;break
 			if option[i-1].distance_to(option[i])>.0001 and not Contact.road_valid(option[i-1],option[i],width,sampler,policy):valid=false;break
 		if valid:return option
 	return []
+static func building_contact(piece,sampler,policy):
+	# District reservations include empty yards/clearance. Only the physical
+	# authored footprint needs a level foundation; validating the reservation
+	# wrongly rejected small houses on otherwise buildable terrain.
+	var physical=piece.duplicate();physical.footprint=piece.get("assetFootprint",piece.footprint)
+	return Contact.contact(physical,sampler,policy)
 static func segment_distance(p,a,b):
 	var delta=b-a
 	return p.distance_to(a+delta*clamp((p-a).dot(delta)/max(.00000001,delta.length_squared()),0.,1.))
@@ -57,7 +72,10 @@ static func wall_plan(boundary,gates,level,sampler,policy,prefix):
 				var ground=Contact.contact(piece,sampler,policy)
 				if not ground.valid:return {"valid":false,"pieces":[],"gates":gates,"reason":"wall_terrain"}
 				piece.ground=ground;result.pieces.append(piece)
-		result.pieces.append({"id":"corner_%d"%i,"assetId":prefix+"wall_corner","position":a,"angle":0.,"footprint":Vector2(.006,.006),"category":"fortifications","layer":"fortifications","ground":sampler.call(a)})
+		var corner={"id":"corner_%d"%i,"assetId":prefix+"wall_corner","position":a,"angle":atan2((b-a).x,(b-a).y),"footprint":Vector2(.006,.006),"category":"fortifications","layer":"fortifications"}
+		var corner_ground=Contact.contact(corner,sampler,policy)
+		if not corner_ground.valid:return {"valid":false,"pieces":[],"gates":gates,"reason":"corner_terrain"}
+		corner.ground=corner_ground;result.pieces.append(corner)
 		# Stronger defenses add authored towers, never scale the wall mesh.
 		if level>=2:
 			var towers=1 if level==2 else 2
@@ -68,13 +86,18 @@ static func wall_plan(boundary,gates,level,sampler,policy,prefix):
 				var ground=Contact.contact(record,sampler,policy)
 				if not ground.valid:return {"valid":false,"pieces":[],"gates":gates,"reason":"tower_terrain"}
 				record.ground=ground;result.pieces.append(record)
-	for gate in gates:result.pieces.append({"id":gate.id,"assetId":prefix+"gate","position":gate.position,"angle":gate.angle,"footprint":Vector2(.012,.008),"category":"fortifications","layer":"fortifications","ground":sampler.call(gate.position)})
+	for gate in gates:
+		var piece={"id":gate.id,"assetId":prefix+"gate","position":gate.position,"angle":gate.angle,"footprint":Vector2(.012,.008),"category":"fortifications","layer":"fortifications"}
+		var ground=Contact.contact(piece,sampler,policy)
+		if not ground.valid:return {"valid":false,"pieces":[],"gates":gates,"reason":"gate_terrain"}
+		piece.ground=ground;result.pieces.append(piece)
 	return result
 static func harbor(state,profile,candidates,sampler,roads,gates,policy):
 	if state.portLevel==0:return {"valid":true,"requested":false,"pieces":[],"roads":[]}
 	if not state.coastal:return {"valid":false,"requested":true,"pieces":[],"roads":[],"reason":"inland_port"}
 	var rejected={}
 	for coast in candidates:
+		if coast.tangent.length_squared()<.000001 or coast.water.length_squared()<.000001:continue
 		var point=coast.point;var tangent=coast.tangent.normalized();var water=coast.water.normalized()
 		if point.length()*1000.>profile.harborSearchM:continue
 		if abs(tangent.dot(water))>.1:continue
@@ -93,7 +116,13 @@ static func harbor(state,profile,candidates,sampler,roads,gates,policy):
 					var reason=part.id+":"+ground.reason;rejected[reason]=rejected.get(reason,0)+1;valid=false;break
 				part.ground=ground
 			else:
-				if sampler.call(point+water*.055).land or not sampler.call(point-water*.006).land:valid=false;break
+				# Validate both edges along the whole water socket, not one distant
+				# point that can miss an intervening island or shoreline bend.
+				if not sampler.call(point-water*.006).land:valid=false;break
+				for distance in [.006,.018,.030,.042,.055,.065]:
+					for side in [-.003,0.,.003]:
+						if sampler.call(point+water*distance+tangent*side).land:valid=false
+				if not valid:rejected["jetty_water_socket"]=rejected.get("jetty_water_socket",0)+1;break
 				part.ground={"low":0.,"height":0.}
 		if not valid:continue
 		var connection=Vector2.ZERO;var gate_id="civic"
@@ -102,7 +131,10 @@ static func harbor(state,profile,candidates,sampler,roads,gates,policy):
 			var best=INF
 			for gate in gates:
 				if gate.position.distance_to(warehouse)<best:best=gate.position.distance_to(warehouse);connection=gate.position;gate_id=gate.id
-		var path=route(connection,warehouse,.005,sampler,policy)
+		# The approach terminates outside the landward warehouse entrance,
+		# rather than continuing under its centre.
+		var entrance=warehouse-water*(.025*.5+.003)
+		var path=route(connection,entrance,.005,sampler,policy)
 		if path.is_empty():rejected["road_terrain"]=rejected.get("road_terrain",0)+1;continue
 		var added=[]
 		for i in range(1,path.size()):added.append({"id":"harbor_road_%d"%i,"a":path[i-1],"b":path[i],"width":.005,"gate":gate_id,"layer":"roads"})
@@ -132,7 +164,7 @@ static func plan(state,profile,assets,sampler,coasts=[],pause=Callable()):
 		var tangent=(boundary[(edge+1)%boundary.size()]-boundary[edge]).normalized();var outward=Vector2(-tangent.y,tangent.x)
 		if outward.dot(p)<0:outward=-outward
 		var gate={"id":"gate_%d"%edge,"position":p,"edge":edge,"angle":atan2(outward.x,outward.y),"outward":outward}
-		var path=route(Vector2.ZERO,p,road_width,sampler,policy)
+		var path=route(Vector2.ZERO,p,road_width,sampler,policy,boundary)
 		if path.is_empty():rejected.append({"id":gate.id,"reason":"approach_terrain"});continue
 		gates.append(gate)
 		for i in range(1,path.size()):roads.append({"id":gate.id+"_%d"%i,"a":path[i-1],"b":path[i],"width":road_width,"gate":gate.id,"layer":"roads"})
@@ -191,7 +223,7 @@ static func plan(state,profile,assets,sampler,coasts=[],pause=Callable()):
 		for prior in occupied:
 			if bounds.intersects(prior):reason="building_overlap";break
 		var ground={}
-		if reason=="":ground=Contact.contact(piece,sampler,policy);reason="" if ground.valid else ground.reason
+		if reason=="":ground=building_contact(piece,sampler,policy);reason="" if ground.valid else ground.reason
 		# Access starts at the parcel boundary and ends at a connected road.
 		var half=bounds.size*.5;var factor=min(half.x/max(abs(direction.x),.000001),half.y/max(abs(direction.y),.000001))
 		var connected_gate=""

@@ -19,6 +19,8 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:settlement-evidence": "node --test tests/settlement-visual-acceptance.test.mjs && node godot-prototype/tools/settlement-visual-contract.mjs",
+    "settlements:acceptance": "node godot-prototype/tools/settlement-visual-acceptance.mjs",
     "lint": "eslint .",
     "validate": "npm run typecheck && npm run lint && npm run test && npm run build",
     "map:terrain": "node scripts/import-italy-terrain.mjs",
