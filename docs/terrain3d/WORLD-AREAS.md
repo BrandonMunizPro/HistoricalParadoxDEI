@@ -6,7 +6,10 @@ requested split-commit/push checkpoint, prioritize the whole-map Terrain3D rende
 then transfer those existing details section by section. The base's successful
 technical checks do not constitute acceptance of its current visual detail.
 
-Open `Open-Terrain3D-World.cmd` in the repository root. It starts directly in Italy.
+Open `Open-Terrain3D-World.cmd` in the repository root. It starts with the whole
+existing map. The original campaign's common terrain shader and actual texture/
+climate/relief bindings now shade the native terrain; the coarse baked colors are
+retained in the data, but no longer supply the land surface appearance.
 From the existing campaign, open the campaign menu and select **Terrain3D world
 map · choose an area**. Settings also has an entry. The old Roma patch and the
 upstream fictional reference remain separately labelled.
@@ -41,8 +44,16 @@ mapping is explicit in every manifest and applies to terrain, camera and labels.
 Do not mount this strategic dataset through the stock metre-native contact
 provider or publish it as a certified local campaign surface.
 
-The base currently implements native terrain/relief, source coastline/sea color,
-biome colors, regional navigation and settlement identity labels. Detailed city
+The base currently implements native terrain/relief, original common ground/rock/
+climate and relief material bindings, source-resolution coastline/sea color,
+regional navigation and settlement identity labels. It adapts geographic fragment
+coordinates back to original kilometres and leaves native geometry untouched.
+World texture clamping is bounded to the existing geographic extent; padded native
+tiles outside that extent show sea. This does not increase the native grid's
+9,600 m world / 1,600 m Italy spacing. Detailed native terrain and streaming remain
+necessary for the established close-up scene detail.
+
+Regional shader decorators, political UI, animated ocean, detailed city
 geometry, farms/crops, trees, rivers/harbors, political materials and full campaign
 interaction still need migration. Existing gameplay and shared campaign elevation
 authority continue in the existing campaign. A visible base is not a live cutover.
@@ -60,4 +71,8 @@ census instead of regenerating planning/runtime manifests.
 
 GPU validation uses `res://tools/terrain-world-areas-validate.gd`. Evidence is
 stored in `godot-prototype/evidence/terrain3d/world-areas/`, including rendered
-captures and exact test outcomes. Consult RESUME.md for the latest accepted state.
+captures and exact test outcomes. Original-material acceptance is separately kept
+under `world-original-material/final/`, with 6,110 passing checks and seven GPU
+captures; its parent `window-validation.json` records 12 passing window-method
+checks. Initial material screenshots in the parent folder retain the rejected
+texture-clamping attempt. Consult RESUME.md for the latest accepted state.

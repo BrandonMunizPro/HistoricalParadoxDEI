@@ -15,6 +15,47 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**3 December checkpoint: full-map entry and original common surface transferred.**
+The prior ten-commit checkpoint was pushed and verified clean at `b31f7f10`.
+The full-map renderer milestone is separately pushed as `40f6fe8b`; its accepted
+evidence and documentation are kept in the following focused checkpoint commit.
+The new view/launcher now opens the whole map. A native fragment bridge reuses
+`world.gd.make_material()` and the actual common `terrain.gdshader`, preserving
+original ground/rock/climate/river-corridor/relief assets and parameters with an
+explicit 0.1 km/render-unit coordinate conversion. Native terrain vertices and
+height maps are unchanged. The bridge does not claim regional decorators or
+city/farm/tree/river geometry migration. Geographic extent fitting reduces empty
+padding and reserves space for the area controls.
+
+Final GPU validation passes **6,110 checks** over all 27 areas, exit 0; **12**
+actual UI window-method checks pass over two full-world open/return cycles,
+exit 0. Zero script/shader/renderer errors; existing source image-import warnings
+remain (the existing raw-image loading path is not an export acceptance).
+Checks include the original ground/relief texture references and explicit shader
+coordinate scale, plus all previous native hashes/source/identity/height checks.
+All exact native vertex errors remain **0 m**. Final world and Italy screenshots
+visually inspected; the map now fills the usable viewport with the controls clear.
+
+Initial technical run also passed but visual inspection caught source texture
+clamping beyond the world extent. That initial render is not accepted. The final
+bridge restricts land response to the actual -12..75 / 12..62 bounds, with sea
+outside, and retains full-resolution source coast masks at whole-map distance.
+Accepted evidence: `godot-prototype/evidence/terrain3d/world-original-material/final/`
+(`validation.json` and seven captures), plus parent `window-validation.json`.
+Logs: `world-original-material-final.log`, `world-original-material-window.log`.
+Final `delivery.json` binds implementation, reports, native index and captures by
+SHA-256. The initial parent-folder captures remain explicitly rejected.
+Earlier `world-areas/` records and native manifests are preserved.
+
+**Next concrete action: migrate the original city/building visuals into Italy,
+then farms, vegetation and river/coast geometry, followed by other work areas.**
+The common surface-material transfer is not regional-decorator, political UI,
+animated ocean, geometry-resolution/streaming or full gameplay acceptance. World
+native spacing remains 9,600 m; selecting Italy retains its 1,600 m base until
+finer native terrain is built. Texture detail does not add geometric resolution.
+No native data, canonical source assets, save state or campaign authority
+publication changes. No region live.
+
 **3 December latest steering: commit/push first, then whole-map render and original detail.**
 The user explicitly finds the new strategic base too coarse compared with the
 established campaign. It is not accepted as final visual detail. First checkpoint
@@ -82,7 +123,7 @@ derivative, not the stock metre-native contact provider; no authority publicatio
 or local contact certification is inferred. Detailed cities/buildings, farms,
 rivers and campaign parity still require migration into these areas. This is a
 usable visible regional base, not a certified local/contact or live cutover.
-**Next concrete action: finish the requested focused commit/push checkpoint, then
+**Earlier steering (Git checkpoint completed at `b31f7f10`):** finish the requested focused commit/push checkpoint, then
 establish the whole-map Terrain3D rendering view and migrate the established
 original map detail section by section, beginning with Italy.** Bring existing
 city/building visuals, farms, vegetation, rivers/coast details and political
