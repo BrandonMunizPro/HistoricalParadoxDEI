@@ -13,6 +13,7 @@ var support_vertices=0
 var floors=[]
 var grounded_scenery=0
 var environment=preload("res://terrain_world_city_environment.gd").new()
+var coast=preload("res://terrain_world_ostia_coast.gd").new()
 func vector(value):
 	if value is Array:return Vector3(value[0],value[1],value[2])
 	var numbers=str(value).trim_prefix("(").trim_suffix(")").split(",")
@@ -61,14 +62,17 @@ func open(view):
 	if FileAccess.get_sha256(manifest.actorScene)!=manifest.actorSha256:last_error="Roma actor snapshot changed";return false
 	for file in manifest.nativeHashes:
 		if FileAccess.get_sha256(manifest.nativeDirectory+"/"+file)!=manifest.nativeHashes[file]:last_error="Roma native tile changed";return false
+	if manifest.key=="ostia" and not coast.prepare(view.frame):last_error=coast.last_error;return false
 	var s=manifest.startRenderUnits;var size=manifest.imageSize;var spacing=manifest.spacingRenderUnits
+	if manifest.key=="ostia":s=coast.manifest.startRenderUnits;size=coast.manifest.imageSize
 	rect=Rect2(s[0]+spacing,s[1]+spacing,(size[0]-3)*spacing,(size[1]-3)*spacing)
-	terrain=Terrain3D.new();terrain.name=manifest.key.capitalize()+"NativeDetail";terrain.region_size=256;terrain.vertex_spacing=spacing;terrain.mesh_lods=10;terrain.mesh_size=64;terrain.collision_mode=0;terrain.free_editor_textures=false;terrain.data_directory=manifest.nativeDirectory
+	terrain=Terrain3D.new();terrain.name=manifest.key.capitalize()+"NativeDetail";terrain.region_size=256;terrain.vertex_spacing=spacing;terrain.mesh_lods=10;terrain.mesh_size=64;terrain.collision_mode=0;terrain.free_editor_textures=false;terrain.data_directory=coast.manifest.nativeDirectory if manifest.key=="ostia" else manifest.nativeDirectory
 	terrain.material=Terrain3DMaterial.new();terrain.material.world_background=0;view.add_child(terrain);terrain.set_camera(view.camera)
 	var shader=Shader.new();shader.code=view.surface_material.patch(view.area_shader());terrain.material.shader_override=shader;terrain.material.shader_override_enabled=true;terrain.material.show_checkered=false
 	view.surface_material.bind(terrain.material,shader,view.frame)
 	var bounds=Vector4(rect.position.x,rect.position.y,rect.size.x,rect.size.y)
 	terrain.material.set_shader_param("area_detail_rect",bounds);terrain.material.set_shader_param("area_detail_clip",true)
+	if manifest.key=="ostia":coast.open(view);coast.bind(terrain.material)
 	actors=load(manifest.actorScene).instantiate();actors.name="TransferredRomaBuildingsAndScenery"
 	# Source actor mesh/instance coordinates remain kilometres. Apply one exact
 	# uniform conversion and origin subtraction to the complete frozen layout.
@@ -78,12 +82,15 @@ func open(view):
 	if not environment.open(view,manifest.key):last_error=environment.last_error;close();return false
 	return true
 func contains(point):return is_instance_valid(terrain) and rect.has_point(Vector2(point.x,point.z))
-func height(point):return terrain.data.get_surface_height(point)
+func height(point):
+	var native=terrain.data.get_surface_height(point);var shore=coast.surface(point,native*100.)
+	return shore.height/100. if shore.ready else native
 func update(distance,surface):
 	if is_instance_valid(terrain):surface.update_camera(terrain.material,distance)
 	if is_instance_valid(actors):actors.visible=distance<600.
 	environment.update(distance)
 func close():
+	coast.close()
 	environment.close()
 	if is_instance_valid(actors):actors.free()
 	if is_instance_valid(terrain):terrain.free()

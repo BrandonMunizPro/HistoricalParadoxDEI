@@ -14,4 +14,9 @@ func sample_surface(lon,lat,include_normal=false):
 	var detail=view.detail_for_point(point);var terrain=detail.terrain if detail!=null else view.terrain
 	var height=terrain.data.get_surface_height(point)
 	if not is_finite(height):return {"status":"out_of_coverage","reason":"No finite native view height"}
-	return {"status":"ready","elevation_metres":height*100.,"normal_local":terrain.data.get_normal(point) if include_normal else null,"land_or_water":"land" if view.surface_material.land_at(lon,lat) else "water"}
+	if detail!=null:
+		var shore=detail.coast.surface(point,height*100.)
+		if shore.ready:return {"status":"ready","elevation_metres":shore.height,"normal_local":shore.normal if include_normal else null,"land_or_water":"land" if shore.land else "water"}
+	var land=view.surface_material.land_at(lon,lat)
+	if detail!=null:land=detail.coast.land_at(point,land)
+	return {"status":"ready","elevation_metres":height*100.,"normal_local":terrain.data.get_normal(point) if include_normal else null,"land_or_water":"land" if land else "water"}

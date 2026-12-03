@@ -40,6 +40,7 @@ func patch(native_code):
 	# native coverage needs the original full-resolution geographic coast instead.
 	body=body.replace("if(camera_distance>2800.0)land=mix(land,texture(strategic_land,coast_uv).r,smoothstep(2800.0,4000.0,camera_distance));","")
 	body=body.replace("if(land<.5)discard;","if(land>=.5&&all(greaterThanEqual(area_geo,vec2(-12.,12.)))&&all(lessThanEqual(area_geo,vec2(75.,62.)))){")
+	body=body.replace("if(land>=.5&&all(","land=focus_coast_terrain_land(world_pos.xz,land);if(land>=.5&&all(")
 	body+="\n}else{ALBEDO=vec3(.012,.075,.125);ROUGHNESS=.35;SPECULAR=.4;NORMAL_MAP=vec3(.5,.5,1.);NORMAL_MAP_DEPTH=0.;}\n"
 	var end=native_code.rfind("}")
 	var prefix="\nvec3 world_pos=vec3(v_vertex.x*area_km_per_render_unit+area_surface_origin_km.x,v_vertex.y*area_km_per_render_unit,v_vertex.z*area_km_per_render_unit+area_surface_origin_km.y);\nvec3 ground_normal=normalize(w_normal);\nvec2 area_geo=coast_geographic(world_pos.xz);\nvec2 area_geographic_uv=vec2((area_geo.x+12.)/87.,(62.-area_geo.y)/50.);\n"

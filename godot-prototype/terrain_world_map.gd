@@ -81,6 +81,7 @@ func make_ui():
 	var cities=HBoxContainer.new();box.add_child(cities)
 	for key in ["ostia","aricia"]:
 		var city_button=Button.new();city_button.text="Inspect "+key.capitalize();city_button.pressed.connect(inspect_city.bind(key));cities.add_child(city_button)
+	var coast_button=Button.new();coast_button.text="Inspect Ostia coast";coast_button.pressed.connect(inspect_ostia_coast);box.add_child(coast_button)
 	building_box=VBoxContainer.new();box.add_child(building_box);building_box.visible=false
 	building_status=Label.new();building_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;building_status.custom_minimum_size.x=285;building_box.add_child(building_status)
 	farm_build=Button.new();farm_build.text="Build / upgrade grain farm";farm_build.pressed.connect(build_farm);building_box.add_child(farm_build)
@@ -231,6 +232,11 @@ func activate_buildings(city):
 	busy=false;selector.disabled=false;return ready
 func inspect_roma():
 	await inspect_city("roma")
+func inspect_ostia_coast():
+	if busy:return
+	await inspect_city("ostia")
+	var position=ostia_detail.coast.manifest.focusLonLat
+	focus=to_render(position[0],position[1]);focus.y=native_height(focus);distance=30.;pitch=52.;update_camera()
 func inspect_city(city):
 	if busy:return
 	if current_area.id!="italy":await select_area("italy")
@@ -278,6 +284,7 @@ func update_camera():
 	declutter_labels()
 func _process(delta):
 	if busy or current_area.is_empty():return
+	ostia_detail.coast.tick(delta)
 	var input=Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-float(Input.is_physical_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),float(Input.is_physical_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))-float(Input.is_physical_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)))
 	if input!=Vector2.ZERO:
 		focus+=Vector3(input.x,0,input.y).rotated(Vector3.UP,deg_to_rad(yaw))*distance*.65*delta
