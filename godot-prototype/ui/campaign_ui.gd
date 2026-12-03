@@ -349,6 +349,9 @@ func show_terrain3d_map(scene_path="res://terrain3d_roma.tscn"):
 	root.add_child(terrain_map_window)
 	var preview=load(scene_path).instantiate()
 	if scene_path=="res://terrain3d_world.tscn":terrain_map_window.title="Terrain3D · Campaign world areas"
+	if scene_path=="res://terrain3d_world.tscn" and world.has_meta("settlement_building_system"):
+		preview.building_session=world.get_meta("settlement_building_system").model.encode()
+		preview.building_plot_anchors=world.get_meta("settlement_building_system").sockets.duplicate(true)
 	if preview.reference_mode:terrain_map_window.title="Terrain3D · Upstream reference demo"
 	var restore_processing=world.is_processing();world.set_process(false)
 	var restore_3d=get_viewport().disable_3d;get_viewport().disable_3d=true

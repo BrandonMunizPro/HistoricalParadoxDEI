@@ -24,8 +24,24 @@ var error=""
 var labels_enabled=true
 var surface_material=preload("res://terrain_world_surface_material.gd").new()
 var roma_detail=preload("res://terrain_world_roma_detail.gd").new()
+var ostia_detail=preload("res://terrain_world_roma_detail.gd").new("res://data/terrain3d/italy-details/ostia-v1/manifest.json")
+var aricia_detail=preload("res://terrain_world_roma_detail.gd").new("res://data/terrain3d/italy-details/aricia-v1/manifest.json")
+func city_details():return [roma_detail,ostia_detail,aricia_detail]
+func detail_for_point(point):
+	for layer in city_details():
+		if layer.contains(point):return layer
+	return null
 var surface_authority
 var sun:DirectionalLight3D
+var building_context
+var building_session=""
+var building_plot_anchors={}
+var building_box:VBoxContainer
+var building_status:Label
+var farm_build:Button
+var farm_turn:Button
+var controls_scroll:ScrollContainer
+var controls_box:VBoxContainer
 func _ready():
 	var path=Sources.ROOT+"index.json"
 	if not FileAccess.file_exists(path):
@@ -51,7 +67,9 @@ func make_ui():
 	var canvas=CanvasLayer.new();add_child(canvas)
 	var panel=PanelContainer.new();panel.position=Vector2(18,18);panel.custom_minimum_size.x=305;canvas.add_child(panel)
 	var style=StyleBoxFlat.new();style.bg_color=Color(.055,.07,.075,.96);style.border_color=Color("9f8553");style.set_border_width_all(1);style.set_content_margin_all(14);panel.add_theme_stylebox_override("panel",style)
-	var box=VBoxContainer.new();box.add_theme_constant_override("separation",10);panel.add_child(box)
+	controls_scroll=ScrollContainer.new();controls_scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED;panel.add_child(controls_scroll)
+	var box=VBoxContainer.new();controls_box=box;box.custom_minimum_size.x=285;box.add_theme_constant_override("separation",10);controls_scroll.add_child(box)
+	get_viewport().size_changed.connect(resize_controls)
 	var title=Label.new();title.text="TERRAIN3D · CAMPAIGN AREAS";title.add_theme_color_override("font_color",Color("dfc58e"));box.add_child(title)
 	selector=OptionButton.new();selector.custom_minimum_size.x=285;box.add_child(selector)
 	for area in areas:selector.add_item(area.group+" · "+area.name)
@@ -60,11 +78,24 @@ func make_ui():
 	settlement_selector=OptionButton.new();settlement_selector.clip_text=true;settlement_selector.custom_minimum_size.x=285;box.add_child(settlement_selector)
 	settlement_selector.item_selected.connect(focus_settlement)
 	var inspect=Button.new();inspect.text="Inspect Roma";inspect.pressed.connect(inspect_roma);box.add_child(inspect)
+	var cities=HBoxContainer.new();box.add_child(cities)
+	for key in ["ostia","aricia"]:
+		var city_button=Button.new();city_button.text="Inspect "+key.capitalize();city_button.pressed.connect(inspect_city.bind(key));cities.add_child(city_button)
+	building_box=VBoxContainer.new();box.add_child(building_box);building_box.visible=false
+	building_status=Label.new();building_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;building_status.custom_minimum_size.x=285;building_box.add_child(building_status)
+	farm_build=Button.new();farm_build.text="Build / upgrade grain farm";farm_build.pressed.connect(build_farm);building_box.add_child(farm_build)
+	var farm_row=HBoxContainer.new();building_box.add_child(farm_row)
+	farm_turn=Button.new();farm_turn.text="Advance turn";farm_turn.pressed.connect(advance_building_turn);farm_row.add_child(farm_turn)
+	var focus_farm=Button.new();focus_farm.text="Inspect farm";focus_farm.pressed.connect(inspect_farm);farm_row.add_child(focus_farm)
 	var labels=CheckButton.new();labels.text="Settlement labels";labels.button_pressed=true;box.add_child(labels)
 	labels.toggled.connect(func(value):labels_enabled=value;if_valid_markers())
 	var reset=Button.new();reset.text="Show entire area";reset.pressed.connect(reset_view);box.add_child(reset)
 	var controls=Label.new();controls.text="WASD / arrows: pan\nRight drag: orbit · Wheel: zoom\nHome: entire area · Escape: return";box.add_child(controls)
 	var close=Button.new();close.text="Return to campaign";close.pressed.connect(leave);box.add_child(close)
+	call_deferred("resize_controls")
+func resize_controls():
+	if not is_inside_tree() or get_viewport()==null:return
+	if is_instance_valid(controls_scroll):controls_scroll.custom_minimum_size.y=minf(controls_box.get_combined_minimum_size().y,maxf(200.,get_viewport().get_visible_rect().size.y-64.))
 func if_valid_markers():
 	if is_instance_valid(marker_root):marker_root.visible=labels_enabled
 func select_area(id):
@@ -73,7 +104,9 @@ func select_area(id):
 	if found.is_empty():error="Unknown terrain area: "+id;return false
 	busy=true;selector.disabled=true;detail.text="Loading "+found[0].name+"…"
 	await get_tree().process_frame
-	roma_detail.close()
+	if is_instance_valid(building_context):building_context.preserve_session();building_context.free();building_context=null
+	building_box.visible=false
+	for layer in city_details():layer.close()
 	if is_instance_valid(marker_root):marker_root.free()
 	if is_instance_valid(terrain):terrain.free()
 	current_area=found[0];frame=Frame.new(current_area.originLonLat[0],current_area.originLonLat[1])
@@ -91,7 +124,19 @@ func select_area(id):
 	terrain.material.show_checkered=false
 	surface_authority=preload("res://terrain_surface_authority.gd").new(frame)
 	surface_authority.register_provider("private-strategic-native",preload("res://terrain_world_native_surface.gd").new(self,frame),true)
-	if not roma_detail.open(self) and not roma_detail.last_error.is_empty():error=roma_detail.last_error;detail.text=error;busy=false;selector.disabled=false;return false
+	for layer in city_details():
+		if not layer.open(self) and not layer.last_error.is_empty():error=layer.last_error;detail.text=error;busy=false;selector.disabled=false;return false
+	var detail_rects=[]
+	for layer in city_details():
+		if is_instance_valid(layer.terrain):detail_rects.append(Vector4(layer.rect.position.x,layer.rect.position.y,layer.rect.size.x,layer.rect.size.y))
+	terrain.material.set_shader_param("area_detail_count",detail_rects.size());terrain.material.set_shader_param("area_detail_hole",not detail_rects.is_empty())
+	while detail_rects.size()<3:detail_rects.append(Vector4.ZERO)
+	terrain.material.set_shader_param("area_detail_rects",detail_rects)
+	if is_instance_valid(roma_detail.actors):
+		building_context=preload("res://terrain_world_building_context.gd").new();building_context.name="NativeBuildingSession";add_child(building_context)
+		if not await building_context.configure(self):error="Native building session could not prepare";detail.text=error;busy=false;selector.disabled=false;return false
+		building_context.system.model.changed.connect(func():call_deferred("refresh_building_ui"))
+		building_box.visible=true;refresh_building_ui()
 	marker_root=Node3D.new();marker_root.name="SettlementIdentities";add_child(marker_root)
 	settlement_selector.clear();settlement_selector.add_item("Find a settlement…")
 	var records=current_area.settlements
@@ -99,7 +144,7 @@ func select_area(id):
 	for i in areas.size():
 		if areas[i].id==id:selector.select(i)
 	reset_view();refresh_markers();if_valid_markers()
-	detail.text=current_area.name+"\n"+str(records.size())+" existing settlement identities\n"+("Roma buildings and nearby scenery available" if is_instance_valid(roma_detail.actors) else "Original terrain materials")
+	detail.text=current_area.name+"\n"+str(records.size())+" existing settlement identities\n"+("Roma, Ostia and Aricia detail available" if is_instance_valid(roma_detail.actors) and is_instance_valid(ostia_detail.actors) and is_instance_valid(aricia_detail.actors) else "Original terrain materials")
 	error="";busy=false;selector.disabled=false;area_loaded.emit(id);print("TERRAIN_WORLD_AREA_READY ",id," regions=",terrain.data.get_regions_active().size())
 	return true
 static func area_shader():
@@ -168,17 +213,57 @@ func declutter_labels():
 func focus_settlement(index):
 	if index<=0 or busy:return
 	var record=current_area.settlements[index-1]
-	if record.get("key","")=="roma" and current_area.id!="italy":await select_area("italy")
+	var city=record.get("key","")
+	if city in ["roma","ostia","aricia"] and current_area.id!="italy":await select_area("italy")
+	if city in ["roma","ostia","aricia"] and is_instance_valid(building_context) and building_context.sites[0].key!=city:await activate_buildings(city)
 	for i in current_area.settlements.size():
 		if current_area.settlements[i].id==record.id:settlement_selector.select(i+1);break
 	focus=to_render(record.lon,record.lat);focus.y=native_height(focus)
 	distance=maxf(350.,overview_distance*.08);pitch=52.;update_camera()
-	if record.get("key","")=="roma" and is_instance_valid(roma_detail.terrain):distance=15.;update_camera()
+	if city in ["roma","ostia","aricia"] and detail_for_point(focus)!=null:distance=15.;update_camera()
+func activate_buildings(city):
+	if busy:return false
+	busy=true;selector.disabled=true
+	if is_instance_valid(building_context):building_context.preserve_session();building_context.free();building_context=null
+	building_context=preload("res://terrain_world_building_context.gd").new();add_child(building_context)
+	var ready=await building_context.configure(self,city)
+	building_context.system.model.changed.connect(func():call_deferred("refresh_building_ui"));refresh_building_ui()
+	busy=false;selector.disabled=false;return ready
 func inspect_roma():
+	await inspect_city("roma")
+func inspect_city(city):
 	if busy:return
 	if current_area.id!="italy":await select_area("italy")
 	for i in current_area.settlements.size():
-		if current_area.settlements[i].get("key","")=="roma":await focus_settlement(i+1);return
+		if current_area.settlements[i].get("key","")==city:await focus_settlement(i+1);return
+func farm_target():
+	if not is_instance_valid(building_context):return ""
+	var state=building_context.system.model.settlements[building_context.sites[0].id].slots[1]
+	return {"":"agriculture_1","agriculture_1":"grain_2","grain_2":"grain_3","grain_3":"grain_4"}.get(state.node,"")
+func refresh_building_ui():
+	if not is_instance_valid(building_context) or not building_context.system.ready:return
+	var system=building_context.system;var id=building_context.sites[0].id;var slot=system.model.slot_at(id,1);var target=farm_target()
+	var description="Empty grain plot" if slot.node=="" else system.model.nodes[slot.node].name
+	if not slot.queue.is_empty():description+="\n"+str(slot.queue.remaining)+" turns to "+system.model.nodes[slot.queue.target].name
+	var reason=system.reason(id,1,target) if target!="" else "Grain chain complete"
+	building_status.text=building_context.sites[0].name+" building session · not saved\n"+description+"\nTreasury: "+str(system.model.treasury)+" · Turn "+str(system.model.turn)
+	if target!="":building_status.text+="\nNext: "+str(system.model.nodes[target].cost)+" · "+str(system.model.nodes[target].turns)+" turns"
+	if reason!="" and slot.queue.is_empty():building_status.text+="\n"+reason
+	farm_build.disabled=target=="" or reason!=""
+	call_deferred("resize_controls")
+func build_farm():
+	if busy or not is_instance_valid(building_context):return false
+	var target=farm_target()
+	var result=target!="" and building_context.system.construct(building_context.sites[0].id,1,target)
+	refresh_building_ui();return result
+func advance_building_turn():
+	if busy or not is_instance_valid(building_context):return
+	building_context.system.model.advance_turn();building_context.system.tick();refresh_building_ui()
+func inspect_farm():
+	if busy or not is_instance_valid(building_context):return
+	var system=building_context.system;var id=building_context.sites[0].id;var anchor=system.sockets[id][1]
+	var point=building_context.project(building_context.sites[0].lon,building_context.sites[0].lat)+Vector3(anchor.x,0,anchor.y)
+	focus=frame.legacy_to_local(point)/100.;focus.y=native_height(focus);distance=3.;pitch=42.;yaw=0.;update_camera()
 func update_camera():
 	if camera==null:return
 	var direction=Vector3(0,sin(deg_to_rad(pitch)),cos(deg_to_rad(pitch))).rotated(Vector3.UP,deg_to_rad(yaw))
@@ -189,7 +274,7 @@ func update_camera():
 	var viewport_size=get_viewport().get_visible_rect().size
 	camera.h_offset=-distance*tan(deg_to_rad(camera.fov)*.5)*350./maxf(1.,viewport_size.y)
 	if is_instance_valid(terrain):surface_material.update_camera(terrain.material,distance)
-	roma_detail.update(distance,surface_material)
+	for layer in city_details():layer.update(distance,surface_material)
 	declutter_labels()
 func _process(delta):
 	if busy or current_area.is_empty():return

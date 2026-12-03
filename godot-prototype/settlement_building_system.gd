@@ -33,7 +33,7 @@ var dirty=true
 var autosave=true
 var placement_policy={"sampleSpacingM":5.,"maxGrade":.14,"maxReliefM":1.2,"clearanceM":4.}
 var stats={"authoredMeshes":0,"groups":0,"instances":0,"landscapeDraws":0,"preparationMs":0,"rebuildMs":0.,"planCalls":0,"planCpuMs":0.,"maxPlanMs":0.,"rejections":{},"saveError":""}
-func _init(owner,placement_sampler):
+func _init(owner,placement_sampler,private_session=false):
 	world=owner;sampler=placement_sampler
 	active=not OS.get_cmdline_user_args().has("--no-building-chains") and not OS.get_cmdline_user_args().has("--settlement-visual-slice")
 	model=Model.new(world.read_json("data/settlement-building-chains.json"))
@@ -41,7 +41,7 @@ func _init(owner,placement_sampler):
 		if model.settlements.has(site.id):sites[site.id]=site
 	root=Node3D.new();root.name="SettlementBuildingDisplays";world.add_child(root)
 	world.set_meta("settlement_building_system",self)
-	autosave=not OS.get_cmdline_user_args().has("--building-test-no-save")
+	autosave=not private_session and not OS.get_cmdline_user_args().has("--building-test-no-save")
 	if active and autosave and FileAccess.file_exists(SAVE):
 		if not model.restore(FileAccess.get_file_as_string(SAVE)):stats.saveError=model.last_error
 	model.changed.connect(state_changed)
