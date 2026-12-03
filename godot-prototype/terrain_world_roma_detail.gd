@@ -12,6 +12,7 @@ var grounded_instances=0
 var support_vertices=0
 var floors=[]
 var grounded_scenery=0
+var environment=preload("res://terrain_world_city_environment.gd").new()
 func vector(value):
 	if value is Array:return Vector3(value[0],value[1],value[2])
 	var numbers=str(value).trim_prefix("(").trim_suffix(")").split(",")
@@ -74,13 +75,16 @@ func open(view):
 	actors.transform=Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*10.),Vector3(-view.frame.origin_projected_km[0]*10.,0,-view.frame.origin_projected_km[1]*10.))
 	view.add_child(actors)
 	if not ground_actors(view):close();return false
+	if not environment.open(view,manifest.key):last_error=environment.last_error;close();return false
 	return true
 func contains(point):return is_instance_valid(terrain) and rect.has_point(Vector2(point.x,point.z))
 func height(point):return terrain.data.get_surface_height(point)
 func update(distance,surface):
 	if is_instance_valid(terrain):surface.update_camera(terrain.material,distance)
 	if is_instance_valid(actors):actors.visible=distance<600.
+	environment.update(distance)
 func close():
+	environment.close()
 	if is_instance_valid(actors):actors.free()
 	if is_instance_valid(terrain):terrain.free()
 	actors=null;terrain=null
