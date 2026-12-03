@@ -9,17 +9,23 @@ func check(value,message):
 func _initialize():call_deferred("run")
 func run():
 	var out="res://evidence/terrain3d/world-areas/"
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--world-area-output="):out=arg.trim_prefix("--world-area-output=").trim_suffix("/")+"/"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
 	var index=Sources.read(Sources.ROOT+"index.json")
 	check(index.areas.size()==Sources.catalog().size(),"Every existing terrain source work area has a generated manifest")
 	var presentation=Sources.read("res://data/settlement-presentation.json").records
 	var view=load("res://terrain3d_world.tscn").instantiate();root.add_child(view)
 	while view.busy or view.current_area.is_empty():await process_frame
+	check(view.current_area.id=="world","Whole existing map is the default entry")
 	view.set_process(false);view.set_process_unhandled_input(false)
 	for area in index.areas:
 		check(await view.select_area(area.id),"Area switches: "+area.id)
 		check(view.terrain.data.get_regions_active().size()==area.nativeRegionHashes.size(),"Cold native region count: "+area.id)
 		check(not view.terrain.material.show_checkered,"Native diagnostic checker cannot overwrite geographic colors: "+area.id)
+		check(view.terrain.material.get_shader_param("quality_ground")==view.surface_material.source_material.get_shader_parameter("quality_ground"),"Original campaign ground texture is bound: "+area.id)
+		check(view.terrain.material.get_shader_param("strategic_relief")==view.surface_material.source_material.get_shader_parameter("strategic_relief"),"Original strategic relief texture is bound: "+area.id)
+		check(is_equal_approx(view.terrain.material.get_shader_param("area_km_per_render_unit"),.1),"Original shader coordinate scale remains geographic kilometres: "+area.id)
 		for file in area.nativeRegionHashes:check(FileAccess.get_sha256(area.dataDirectory+"/"+file)==area.nativeRegionHashes[file],"Native region hash: "+area.id+"/"+file)
 		for source in area.sources:check(FileAccess.get_sha256(source.path)==source.sha256,"Source unchanged: "+area.id+"/"+source.path)
 		var ids={}
@@ -54,7 +60,7 @@ func run():
 	check(await view.select_area("italy"),"Area revisit releases and reloads native resources")
 	view.focus_settlement(1);check(view.distance<view.overview_distance,"Settlement lookup changes camera focus")
 	view.reset_view();check(view.distance==view.overview_distance,"Area overview resets camera")
-	var report={"schemaVersion":1,"passed":failures.is_empty(),"checks":checks,"failures":failures,"areas":records,"regionCutovers":[],"scope":"GPU cold loads, all generated native hashes and source fingerprints, identity census, exact native vertex queries, area switching/revisit, camera lookup/reset and seven captures. Strategic visual base only; cities, crops, rivers and campaign gameplay/publication parity remain pending."}
+	var report={"schemaVersion":1,"passed":failures.is_empty(),"checks":checks,"failures":failures,"areas":records,"material":view.surface_material.snapshot(),"regionCutovers":[],"scope":"GPU cold loads, all generated native hashes and source fingerprints, identity census, exact native vertex queries, original ground/relief texture binding and coordinate scale, area switching/revisit, camera lookup/reset and seven captures. Regional decorators, cities, crops, rivers and campaign gameplay/publication parity remain pending."}
 	FileAccess.open(out+"validation.json",FileAccess.WRITE).store_string(JSON.stringify(report,"  "))
 	print("WORLD_AREAS_VALIDATION ",JSON.stringify({"passed":report.passed,"checks":checks,"areas":records.size(),"failures":failures}))
 	view.free();quit(0 if failures.is_empty() else 1)

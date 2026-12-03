@@ -19,12 +19,12 @@ func run():
 		check(not world.is_processing() and root.disable_3d,"Campaign processing/rendering pauses")
 		var view=window.get_child(0)
 		while view.busy or view.current_area.is_empty():await process_frame
-		check(view.current_area.id=="italy" and view.terrain.data.get_regions_active().size()==16,"Native Italy loads inside the campaign window")
+		check(view.current_area.id=="world" and view.terrain.data.get_regions_active().size()==20,"Whole native map loads inside the campaign window")
 		ui.show_terrain3d_map("res://terrain3d_world.tscn")
 		check(ui.terrain_map_window==window,"Repeated open keeps the existing window")
 		view.return_requested.emit();await process_frame
 		check(ui.terrain_map_window==null,"Return releases the map window")
 		check(world.is_processing() and root.disable_3d==before_disabled,"Return restores exact prior campaign processing/rendering")
 	var report={"passed":failures.is_empty(),"checks":checks,"failures":failures,"scope":"Actual campaign UI map-window methods, two open/load/reopen/return cycles with a minimal processing owner; not a full campaign or gameplay parity test"}
-	FileAccess.open("res://evidence/terrain3d/world-areas/window-validation.json",FileAccess.WRITE).store_string(JSON.stringify(report,"  "))
+	FileAccess.open("res://evidence/terrain3d/world-original-material/window-validation.json",FileAccess.WRITE).store_string(JSON.stringify(report,"  "))
 	print("WORLD_WINDOW_VALIDATION ",JSON.stringify(report));ui.free();world.free();quit(0 if failures.is_empty() else 1)

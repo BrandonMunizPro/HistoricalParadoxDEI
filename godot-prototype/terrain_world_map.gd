@@ -22,19 +22,23 @@ var overview_distance=14000.
 var busy=false
 var error=""
 var labels_enabled=true
+var surface_material=preload("res://terrain_world_surface_material.gd").new()
 func _ready():
 	var path=Sources.ROOT+"index.json"
 	if not FileAccess.file_exists(path):
 		error="Regional terrain has not been built. Run tools/terrain3d-build-world-areas.gd.";push_error(error);return
 	areas=Sources.read(path).areas
-	camera=Camera3D.new();camera.near=1.;camera.far=250000.;add_child(camera);camera.current=true
+	camera=Camera3D.new();camera.fov=42.;camera.near=1.;camera.far=250000.;add_child(camera);camera.current=true
 	var env=WorldEnvironment.new();var settings=Environment.new()
 	settings.background_mode=Environment.BG_COLOR;settings.background_color=Color("102734")
 	settings.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;settings.ambient_light_color=Color("b5c6d1");settings.ambient_light_energy=.72
 	settings.tonemap_mode=Environment.TONE_MAPPER_FILMIC;env.environment=settings;add_child(env)
 	var sun=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-38,-35,0);sun.light_energy=1.65;sun.light_color=Color("fff1dc");add_child(sun)
 	make_ui()
-	var initial="italy"
+	detail.text="Loading original campaign terrain materials…"
+	await get_tree().process_frame
+	if not surface_material.prepare(sun):error=surface_material.last_error;detail.text=error;return
+	var initial="world"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--terrain-area="):initial=arg.trim_prefix("--terrain-area=")
 	await select_area(initial)
@@ -71,7 +75,10 @@ func select_area(id):
 	terrain.collision_mode=0;terrain.free_editor_textures=false;terrain.data_directory=current_area.dataDirectory
 	terrain.material=Terrain3DMaterial.new();terrain.material.world_background=0
 	add_child(terrain);terrain.set_camera(camera)
-	var shader=Shader.new();shader.code=area_shader();terrain.material.shader_override=shader;terrain.material.shader_override_enabled=true
+	var shader=Shader.new();shader.code=surface_material.patch(area_shader())
+	if shader.code.is_empty():error=surface_material.last_error;detail.text=error;busy=false;selector.disabled=false;return false
+	terrain.material.shader_override=shader;terrain.material.shader_override_enabled=true
+	surface_material.bind(terrain.material,shader,frame)
 	# Native initialization enables its diagnostic checker when no texture assets
 	# are assigned. This shader deliberately uses the imported color maps instead.
 	terrain.material.show_checkered=false
@@ -82,7 +89,7 @@ func select_area(id):
 	for i in areas.size():
 		if areas[i].id==id:selector.select(i)
 	reset_view();refresh_markers();if_valid_markers()
-	detail.text=current_area.name+"\n"+str(current_area.nativeRegionHashes.size())+" native terrain tiles · "+str(records.size())+" existing settlement identities\nStrategic terrain base · detailed city migration continues"
+	detail.text=current_area.name+"\n"+str(records.size())+" existing settlement identities\nOriginal terrain materials · city and scenery layers next"
 	error="";busy=false;selector.disabled=false;area_loaded.emit(id);print("TERRAIN_WORLD_AREA_READY ",id," regions=",terrain.data.get_regions_active().size())
 	return true
 static func area_shader():
@@ -98,10 +105,22 @@ func native_height(point):
 	return height if is_finite(height) else 0.
 func reset_view():
 	if current_area.is_empty():return
-	var size=current_area.imageSize;var spacing=current_area.vertexSpacingRenderUnits;var start=current_area.startRenderUnits
-	focus=Vector3(start[0]+size[0]*spacing*.5,0,start[1]+size[1]*spacing*.5)
-	overview_distance=maxf(size[0]*spacing,size[1]*spacing)*.9
-	distance=overview_distance;yaw=0.;pitch=62.;update_camera()
+	# Fit the geographic work extent, rather than its padded native tile rectangle.
+	var b=current_area.bounds;var points=[];var low=Vector2(INF,INF);var high=Vector2(-INF,-INF)
+	for i in 33:
+		var f=float(i)/32.
+		for geo in [Vector2(lerpf(b.west,b.east,f),b.south),Vector2(lerpf(b.west,b.east,f),b.north),Vector2(b.west,lerpf(b.south,b.north,f)),Vector2(b.east,lerpf(b.south,b.north,f))]:
+			var point=to_render(geo.x,geo.y);points.append(point);low=low.min(Vector2(point.x,point.z));high=high.max(Vector2(point.x,point.z))
+	focus=Vector3((low.x+high.x)*.5,0,(low.y+high.y)*.5)
+	distance=maxf(high.x-low.x,high.y-low.y)*2.;yaw=0.;pitch=62.
+	var viewport_size=get_viewport().get_visible_rect().size
+	var fit=Rect2(350.,30.,maxf(300.,viewport_size.x-380.),maxf(300.,viewport_size.y-60.))
+	for attempt in 70:
+		update_camera()
+		if points.any(func(point):return camera.is_position_behind(point) or not fit.has_point(camera.unproject_position(point))):
+			distance/=.96;break
+		distance*=.96
+	overview_distance=distance;update_camera()
 func refresh_markers():
 	# Labels obey original approval/reference status; no records are promoted.
 	for child in marker_root.get_children():child.free()
@@ -141,6 +160,9 @@ func update_camera():
 	if camera==null:return
 	var direction=Vector3(0,sin(deg_to_rad(pitch)),cos(deg_to_rad(pitch))).rotated(Vector3.UP,deg_to_rad(yaw))
 	camera.position=focus+direction*distance;camera.look_at(focus)
+	var viewport_size=get_viewport().get_visible_rect().size
+	camera.h_offset=-distance*tan(deg_to_rad(camera.fov)*.5)*350./maxf(1.,viewport_size.y)
+	if is_instance_valid(terrain):surface_material.update_camera(terrain.material,distance)
 	declutter_labels()
 func _process(delta):
 	if busy or current_area.is_empty():return
