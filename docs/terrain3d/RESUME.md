@@ -15,6 +15,53 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**3 December checkpoint: Ostia/Aricia surrounding scenery and Ostia river.**
+Integration is committed as `1a29fc3e`; Ostia and Aricia source derivatives have
+separate data commits `c14b2f2a` / `f421d7ae`. Evidence/documentation follow in
+their own commit, with all four commits pushed together after delivery review.
+Runtime now transfers **7,777 original Ostia scenery instances and 396 original
+river vertices**, plus **10,904 original Aricia scenery instances**. These are
+the settled source 1.5 km-view regional vegetation/rock batches inside each
+existing 25 m native city patch, not newly invented distributions. Original node
+transforms, instance XZ/bases/colors/custom data, river XZ/topology/UVs and materials
+are retained. Vertical placement uses the shared private native surface, including
+source scenery ground offsets and the original river's 3 m bank clearance.
+Ostia has 114 source parts; Aricia has 144. No Aricia river exists in this captured
+source subset, so none is fabricated. Static captured water ripple shading is
+retained; live RenderingDevice FFT textures are explicitly unavailable.
+
+Accepted GPU validation: **557 checks**, exit 0, zero script/shader/renderer
+errors (`city-environment-validation-accepted.log`). Maximum scenery API-target
+error is **0.000059575 m**; minimum sampled river-bank clearance is
+**2.999999374 m**. Isolated river visibility changes 8,231 sampled pixels.
+Source-layout/attribute/byte checks, actual rendered contribution, area release
+and revisit pass. Actual campaign map-window fixture: **14 checks**, exit 0,
+zero errors (`city-environment-window.log`), two open/Inspect Roma/return cycles.
+Both source builders and final editor import also exit 0 with zero errors.
+Existing raw-image/export warnings remain. Captures of Ostia, its river and
+Aricia visually inspected. Data: `data/terrain3d/italy-environment/`.
+Accepted evidence: `evidence/terrain3d/italy-environment/validation.json`,
+`window-validation.json`, three captures and SHA-256 `delivery.json`.
+See [environment transfer details](ITALY-ENVIRONMENT.md).
+
+Aricia grain parity is now **verified**, not an unresolved migration regression:
+original and native reject all four grain stages with the same
+`Landscape exceeds allocated slot plot` result and same ~140/150 m anchor and
+100 x 100 m plot. No placement rules were changed. The stricter intermediate
+validator initially rejected int/float JSON dictionary types; numeric comparison
+was corrected before final acceptance. That failed log is not accepted evidence.
+An initial unaccepted Ostia capture used triangle rather than complete-quad
+filtering; scratch data is retained in `.runtime/terrain3d/rejected-environments/`.
+The accepted builder/capture preserves complete original river quads.
+
+**Next concrete action: transfer the established Ostia beach/surf coastline and
+shoreline/harbor approaches, then original Roma river/regional environment and
+the remaining Italy details.** Coast render ownership and queried surface must
+agree; do not add shader-only height deformation. Harbor sockets remain disabled.
+Regional streaming, animated ocean, broader city/building catalog, source-save
+adoption, raster-contact/normal certification and regional live cutover remain
+open. This is a frozen visual layer milestone; no region is live.
+
 **3 December checkpoint: original grain chain and three Italy settlement views.**
 Code/session integration is pushed as `d930dc22`; Ostia and Aricia native/source
 data are separately pushed as `8412f464` and `82c55b7e`. Accepted evidence and
