@@ -6,6 +6,10 @@ func check(value,message):
 	if not value:failures.append(message);push_error(message)
 func _initialize():call_deferred("run")
 func run():
+	var output="res://evidence/terrain3d/world-original-material/window-validation.json"
+	var inspect_roma="--inspect-roma" in OS.get_cmdline_user_args()
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--window-evidence="):output=arg.trim_prefix("--window-evidence=")
 	# Exercise the real campaign UI window methods with only their processing
 	# owner supplied; this does not certify full gameplay inside the new map.
 	var world=Node3D.new();root.add_child(world);world.set_process(true)
@@ -20,11 +24,13 @@ func run():
 		var view=window.get_child(0)
 		while view.busy or view.current_area.is_empty():await process_frame
 		check(view.current_area.id=="world" and view.terrain.data.get_regions_active().size()==20,"Whole native map loads inside the campaign window")
+		if inspect_roma:
+			await view.inspect_roma();check(is_instance_valid(view.roma_detail.actors) and view.roma_detail.grounded_instances==121,"Roma city loads inside the actual campaign map window")
 		ui.show_terrain3d_map("res://terrain3d_world.tscn")
 		check(ui.terrain_map_window==window,"Repeated open keeps the existing window")
 		view.return_requested.emit();await process_frame
 		check(ui.terrain_map_window==null,"Return releases the map window")
 		check(world.is_processing() and root.disable_3d==before_disabled,"Return restores exact prior campaign processing/rendering")
 	var report={"passed":failures.is_empty(),"checks":checks,"failures":failures,"scope":"Actual campaign UI map-window methods, two open/load/reopen/return cycles with a minimal processing owner; not a full campaign or gameplay parity test"}
-	FileAccess.open("res://evidence/terrain3d/world-original-material/window-validation.json",FileAccess.WRITE).store_string(JSON.stringify(report,"  "))
+	FileAccess.open(output,FileAccess.WRITE).store_string(JSON.stringify(report,"  "))
 	print("WORLD_WINDOW_VALIDATION ",JSON.stringify(report));ui.free();world.free();quit(0 if failures.is_empty() else 1)
