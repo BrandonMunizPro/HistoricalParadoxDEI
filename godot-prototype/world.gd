@@ -87,6 +87,7 @@ var peak_frame_ms=0.0
 var visual_settings={}
 var water_time=0.0
 var inland_water_material:ShaderMaterial
+var inland_lake_node:MeshInstance3D
 var nile_material:ShaderMaterial
 var water_animation_enabled=true
 var navigation=preload("res://navigation.gd").new()
@@ -542,6 +543,15 @@ func native_campaign_actor_sources():
 	if is_instance_valid(city_root):result["city-environment"]=city_root
 	if is_instance_valid(research_root):result["research-markers"]=research_root
 	if political_map!=null and is_instance_valid(political_map.points):result["political-markers"]=political_map.points
+	return result
+func native_campaign_hydrology_sources():
+	# Explicit source identities for private migration staging. Production owner
+	# coverage remains unaccepted until river rebuilding/streaming is integrated.
+	var result={"hydrology/lakes":inland_lake_node,"hydrology/strategic-world":strategic_world_rivers,"hydrology/strategic-regional":strategic_regional_rivers}
+	for source in result.values():
+		if not is_instance_valid(source):return null
+	if river_building:return null
+	if is_instance_valid(regional_river):result["hydrology/regional-ribbons"]=regional_river
 	return result
 func native_campaign_actor_revision():
 	var status=native_campaign_actor_revision_status()
@@ -1065,6 +1075,7 @@ func make_lakes():
 	node.mesh=mesh
 	node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(node)
+	inland_lake_node=node
 
 func river_view_signature():
 	return str(resident.keys())+str(Vector2i(floori(focus.x),floori(focus.y)))+str(distance<presentation.settings.river_rendering.near_distance_km)

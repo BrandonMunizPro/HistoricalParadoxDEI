@@ -5,6 +5,14 @@ var frame
 var cache={}
 var shaders={}
 var shader_sources={}
+var shader_identities={}
+var shader_identity_hits=0
+func remember_shader(source,converted,policy,derived,resolved_path):
+	var dependencies=review.get("dependencies",{}).duplicate()
+	dependencies.merge(policy.get("dependencies",{}),true)
+	if not derived:dependencies[resolved_path]=policy.sha256
+	shader_identities[source.get_instance_id()]={"source":weakref(source),"path":source.resource_path,"code":source.code.replace("\r\n","\n"),"review":review.duplicate(true),"dependencies":dependencies,"converted":converted,"convertedCode":converted.code}
+	return converted
 var visiting={}
 var last_error=""
 var review
@@ -112,6 +120,15 @@ func patch_once(code,before,after):
 func shader_for(source):
 	if shader_preparation_started and not shader_preparation_ready:return reject("Converted shader preparation is pending or canceled")
 	if shader_preparation_cancelled:return reject("Converted shader preparation was canceled")
+	var identity=shader_identities.get(source.get_instance_id(),{})
+	if not identity.is_empty() and identity.source.get_ref()==source and identity.path==source.resource_path and identity.code==source.code.replace("\r\n","\n") and identity.review==review:
+		# Discovery already resolved this exact immutable source. Keep every file
+		# fingerprint check, but do not regenerate the derived source just to find
+		# the same converted shader again during each material clone.
+		for dependency in identity.dependencies:
+			if FileAccess.get_sha256(dependency)!=identity.dependencies[dependency]:return reject("Reviewed shader dependency changed: "+dependency)
+		if identity.converted.code!=identity.convertedCode:return reject("Prepared converted shader was modified")
+		shader_identity_hits+=1;return identity.converted
 	var path=source.resource_path
 	# Resource duplication can strip a shader's file path. Accept only exact reviewed
 	# source or reproducible reviewed regional ocean decoration, then run all normal
@@ -127,9 +144,16 @@ func shader_for(source):
 	if path.is_empty() and review is Dictionary:
 		derived=preload("res://terrain_ocean_shader_review.gd").resolve(source.code,review.get("derivedOcean",{}))
 		if not derived.is_empty():path=derived.path
+	if path.is_empty() and review is Dictionary:
+		derived=preload("res://terrain_inland_water_shader.gd").resolve(source.code,review.get("derivedInland",{}))
+		if not derived.is_empty():path=derived.path
+	if path.is_empty() and review is Dictionary:
+		derived=preload("res://terrain_coast_shader_review.gd").resolve(source.code,review.get("derivedCoast",{}))
+		if not derived.is_empty():path=derived.path
 	if shaders.has(path):
 		if source.code.replace("\r\n","\n")!=shader_sources[path]:return reject("Runtime shader conflicts with reviewed path cache")
-		return shaders[path]
+		var cached_policy=review.shaders[path] if derived.is_empty() else derived
+		return remember_shader(source,shaders[path],cached_policy,not derived.is_empty(),path)
 	if shader_preparation_started:return reject("Actor shader was not collected before preparation")
 	if not review is Dictionary or not review.get("shaders") is Dictionary or (not review.shaders.has(path) and derived.is_empty()):return reject("Actor shader has no metre-space review: "+path)
 	for dependency in review.get("dependencies",{}):
@@ -159,10 +183,26 @@ func shader_for(source):
 		code=patch_once(code,"world_pos=VERTEX;wave_height=displacement.y*1000.;","world_pos=VERTEX;wave_height=displacement.y*1000.;\n VERTEX=(VERTEX-vec3(native_frame_origin_km.x,0.,native_frame_origin_km.y))*1000.;")
 		if code==null:return null
 		code=patch_once(code,"vec3 sea_position=render_patch?world_pos:CAMERA_POSITION_WORLD+ray_world*(-CAMERA_POSITION_WORLD.y/min(-.000001,ray_world.y));","vec3 native_camera_km=CAMERA_POSITION_WORLD*.001+vec3(native_frame_origin_km.x,0.,native_frame_origin_km.y);\n vec3 sea_position=render_patch?world_pos:native_camera_km+ray_world*(-native_camera_km.y/min(-.000001,ray_world.y));")
+	elif policy.mode=="inland_world":
+		code=patch_once(code,"world_pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;","world_pos=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz*.001+vec3(native_frame_origin_km.x,0.,native_frame_origin_km.y);")
+	elif policy.mode=="coast_world":
+		code=patch_once(code,"void vertex(){","void vertex(){VERTEX=VERTEX*.001+vec3(native_frame_origin_km.x,0.,native_frame_origin_km.y);NORMAL=normalize(NORMAL);")
+		if code==null:return null
+		var conversion="VERTEX=(VERTEX-vec3(native_frame_origin_km.x,0.,native_frame_origin_km.y))*1000.;"
+		if path=="res://coastal_beach.gdshader":code=patch_once(code,"style=COLOR.rg;}","style=COLOR.rg;"+conversion+"}")
+		else:
+			var wave="VERTEX.y+=.00015+.00030*pow(max(0.,cos(phase)),4.)*smoothstep(0.,12.,offshore);"
+			code=patch_once(code,wave,wave+conversion)
+	elif policy.mode=="coast_encoded":
+		# Dedicated coast nodes keep identity transforms and share immutable
+		# encoded instance assets. Preserve every matrix attribute bit; convert
+		# only the decoded geographic position and use native culling bounds.
+		code=patch_once(code,"VERTEX=(VIEW_MATRIX*vec4(point,1.)).xyz;","VERTEX=(VIEW_MATRIX*vec4((point-vec3(native_frame_origin_km.x,0.,native_frame_origin_km.y))*1000.+vec3(native_frame_origin_residual_m.x,0.,native_frame_origin_residual_m.y),1.)).xyz;")
+		if code!=null:code=code.replace("shader_type spatial;","shader_type spatial;\nuniform vec2 native_frame_origin_residual_m;\nconst bool migration_coast_identity_frame=true;")
 	elif policy.mode!="mesh_local":return reject("Unknown actor shader review mode")
 	if code==null:return null
-	if policy.mode in ["foliage_world","vegetation_world","impostor_world","ocean_world"]:code=code.replace("shader_type spatial;","shader_type spatial;\nuniform vec2 native_frame_origin_km;")
-	var converted=Shader.new();converted.code=code;shaders[path]=converted;return converted
+	if policy.mode in ["foliage_world","vegetation_world","impostor_world","ocean_world","inland_world","coast_world","coast_encoded"]:code=code.replace("shader_type spatial;","shader_type spatial;\nuniform vec2 native_frame_origin_km;")
+	var converted=Shader.new();converted.code=code;shaders[path]=converted;return remember_shader(source,converted,policy,not derived.is_empty(),path)
 func adapt(source):
 	var started=Time.get_ticks_usec()
 	var result
@@ -207,6 +247,9 @@ func adapt_internal(source):
 		profile_operation("shader_parameters",parameters_started,source)
 		var origin_started=Time.get_ticks_usec()
 		if "native_frame_origin_km" in shader.code:converted.set_shader_parameter("native_frame_origin_km",Vector2(frame.origin_projected_km[0],frame.origin_projected_km[1]))
+		if "native_frame_origin_residual_m" in shader.code:
+			var origin_float=Vector2(frame.origin_projected_km[0],frame.origin_projected_km[1])
+			converted.set_shader_parameter("native_frame_origin_residual_m",Vector2((float(origin_float.x)-frame.origin_projected_km[0])*1000.,(float(origin_float.y)-frame.origin_projected_km[1])*1000.))
 		profile_operation("shader_native_origin",origin_started,source)
 	elif source is StandardMaterial3D:
 		if source.uv1_world_triplanar or source.uv2_world_triplanar:visiting.erase(id);return reject("World-triplanar material requires explicit adaptation")

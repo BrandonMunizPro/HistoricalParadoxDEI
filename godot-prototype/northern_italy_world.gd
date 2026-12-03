@@ -10,6 +10,10 @@ var eastern_surfaces=[]
 var reference_labels
 var regional_cpu_ms={}
 var coastal_focus
+func native_campaign_refined_coast_sources():
+	if coastal_focus==null:return null
+	if not is_instance_valid(coastal_focus.beach) or not is_instance_valid(coastal_focus.surf):return null
+	return {"coast/refined-beach":coastal_focus.beach,"coast/refined-surf":coastal_focus.surf}
 var reference_faction_ids=["boii","insubres","cenomani","veneti-italy","ligurian-polities","etruscan-polities","rome","samnites","lucanians","bruttians","messapians","daunians","tarentum","rhegion","croton","syracuse"]
 func uses_northern_labels():
 	return cartographic_rollout.contains(focus) and distance>=30. and distance<=1400. and political_map.enabled and political_map.factions!=null and political_map.factions.enabled and political_map.blend>.01

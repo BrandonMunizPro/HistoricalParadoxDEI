@@ -66,7 +66,7 @@ func discover_step(max_items,max_usec):
 		var mesh=null
 		if source is MeshInstance3D:mesh=source.mesh
 		elif source is MultiMeshInstance3D and source.multimesh!=null:mesh=source.multimesh.mesh
-		if mesh is ArrayMesh and not capture_ids.has(mesh.get_instance_id()):
+		if (mesh is ArrayMesh or mesh is ImmediateMesh) and not capture_ids.has(mesh.get_instance_id()):
 			candidate.watch(mesh)
 			capture_ids[mesh.get_instance_id()]=true;capture_resources.append(mesh)
 		if discovered.size()+discovery_queue.size()+source.get_child_count()>Actors.MAX_NODES:return fail("Actor discovery node budget exceeded")

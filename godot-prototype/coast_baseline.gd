@@ -49,27 +49,7 @@ func prepare(tree):
 		var format=Image.FORMAT_RGBAF if int(spec.channels)==4 else (Image.FORMAT_RGF if int(spec.channels)==2 else Image.FORMAT_RF)
 		textures[key]=ImageTexture.create_from_image(Image.create_from_data(int(spec.width),int(spec.height),false,format,bytes))
 		await tree.process_frame
-	var shader=Shader.new();var code=owner.beach.material_override.shader.code
-	code=code.replace("render_mode world_vertex_coords,cull_disabled;","render_mode skip_vertex_transform,cull_disabled;")
-	code=code.replace("void vertex(){point=VERTEX;shore=UV.y;beach_normal=NORMAL;style=COLOR.rg;}","""
-void vertex(){
- vec4 ends=vec4(MODEL_MATRIX[0].x,MODEL_MATRIX[1].x,MODEL_MATRIX[2].x,MODEL_MATRIX[3].x);
- vec4 basis=vec4(MODEL_MATRIX[0].y,MODEL_MATRIX[1].y,MODEL_MATRIX[2].y,MODEL_MATRIX[3].y);
- style=mix(INSTANCE_CUSTOM.rg,INSTANCE_CUSTOM.ba,UV.x);
- float cut=mix(.008,.10,style.x),t=UV.x;
- float d=UV.y<0.?UV.y:(UV.y<=1.?UV.y*cut:cut+.020);
- vec2 offset=mix(COLOR.rg*4.-2.,COLOR.ba*4.-2.,t);
- vec2 p=mix(ends.xy,ends.zw,t)+offset*d;
- float join=mix(MODEL_MATRIX[2].z,MODEL_MATRIX[3].z,t);
- float h=d<=0.?d*mix(.7,.08,style.x):mix(d*.055,join,smoothstep(cut*.25,cut,d));
- point=vec3(p.x,h,p.y);shore=d;
- beach_normal=normalize(vec3(-basis.x*join/max(.008,cut),1.,-basis.y*join/max(.008,cut)));
- UV=vec2(basis.z+t*basis.w,d);VERTEX=(VIEW_MATRIX*vec4(point,1.)).xyz;
-}
-""")
-	code=code.replace("void fragment(){","void fragment(){\n if(focus_coast_local_weight(point.xz)>.999)discard;")
-	code=code.replace("if(focus_coast_streamed){","if(true){")
-	shader.code=code
+	var shader=Shader.new();shader.code=decorate_beach(owner.beach.material_override.shader.code)
 	var mat=owner.beach.material_override.duplicate();mat.shader=shader
 	material=mat
 	owner.bind(mat)
@@ -103,3 +83,25 @@ func tick():
 	for entry in owner.materials:
 		var mat=entry.get_ref()
 		if mat!=null:mat.set_shader_parameter("coast_baseline_enabled",wanted)
+
+static func decorate_beach(code:String)->String:
+	code=code.replace("render_mode world_vertex_coords,cull_disabled;","render_mode skip_vertex_transform,cull_disabled;")
+	code=code.replace("void vertex(){point=VERTEX;shore=UV.y;beach_normal=NORMAL;style=COLOR.rg;}","""
+void vertex(){
+ vec4 ends=vec4(MODEL_MATRIX[0].x,MODEL_MATRIX[1].x,MODEL_MATRIX[2].x,MODEL_MATRIX[3].x);
+ vec4 basis=vec4(MODEL_MATRIX[0].y,MODEL_MATRIX[1].y,MODEL_MATRIX[2].y,MODEL_MATRIX[3].y);
+ style=mix(INSTANCE_CUSTOM.rg,INSTANCE_CUSTOM.ba,UV.x);
+ float cut=mix(.008,.10,style.x),t=UV.x;
+ float d=UV.y<0.?UV.y:(UV.y<=1.?UV.y*cut:cut+.020);
+ vec2 offset=mix(COLOR.rg*4.-2.,COLOR.ba*4.-2.,t);
+ vec2 p=mix(ends.xy,ends.zw,t)+offset*d;
+ float join=mix(MODEL_MATRIX[2].z,MODEL_MATRIX[3].z,t);
+ float h=d<=0.?d*mix(.7,.08,style.x):mix(d*.055,join,smoothstep(cut*.25,cut,d));
+ point=vec3(p.x,h,p.y);shore=d;
+ beach_normal=normalize(vec3(-basis.x*join/max(.008,cut),1.,-basis.y*join/max(.008,cut)));
+ UV=vec2(basis.z+t*basis.w,d);VERTEX=(VIEW_MATRIX*vec4(point,1.)).xyz;
+}
+""")
+	code=code.replace("void fragment(){","void fragment(){\n if(focus_coast_local_weight(point.xz)>.999)discard;")
+	code=code.replace("if(focus_coast_streamed){","if(true){")
+	return code

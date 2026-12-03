@@ -18,6 +18,7 @@ var dirty=false
 var material_stamps={}
 var declared_roots={}
 var multimesh_states={}
+var immediate_mesh_states={}
 var changed_resources={}
 var update_serial=0
 var last_update_error=""
@@ -151,6 +152,8 @@ func watch(resource):
 	if resource is Material:
 		material_stamps[resource.get_instance_id()]={"source":weakref(resource),"stamp":Materials.state_stamp(resource)}
 		watch(resource.next_pass)
+	if resource is ImmediateMesh:
+		immediate_mesh_states[resource.get_instance_id()]={"source":weakref(resource),"surfaces":resource.get_surface_count()}
 	if resource is MultiMesh:
 		var id=resource.get_instance_id()
 		var data=preloaded_buffers[id] if preloaded_buffers.has(id) else resource.buffer.duplicate()
@@ -158,6 +161,10 @@ func watch(resource):
 		if resource.transform_format!=MultiMesh.TRANSFORM_3D or data.size()!=resource.instance_count*stride:fail("Captured source instance layout changed");return
 		multimesh_states[id]={"source":weakref(resource),"buffer":data,"aabb":resource.custom_aabb}
 func buffers_current():
+	for item in immediate_mesh_states.values():
+		var source=item.source.get_ref()
+		# ImmediateMesh.clear_surfaces does not reliably emit Resource.changed.
+		if source==null or source.get_surface_count()!=item.surfaces:return false
 	for item in multimesh_states.values():
 		var source=item.source.get_ref()
 		if source==null or source.buffer!=item.buffer or source.custom_aabb!=item.aabb:return false
@@ -184,6 +191,7 @@ func topology_current(sources):
 	return true
 func plan_incremental(sources):
 	last_update_error=""
+	if is_instance_valid(root) and root.has_meta("private_grounding_stage"):last_update_error="Private grounded actors require restoration before incremental updates";return {}
 	if prepared_frame_id!=frame.frame_id():last_update_error="Actor frame changed";return {}
 	if not is_instance_valid(root) or not topology_current(sources):last_update_error="Actor topology changed";return {}
 	for id in changed_resources:
@@ -213,6 +221,7 @@ func plan_incremental(sources):
 		nodes.append({"key":key,"transform":transform,"visible":source.is_visible_in_tree(),"properties":properties,"reveal":current[2],"revealChanged":current[2]!=record.stamp[2]})
 	return {"owner":get_instance_id(),"serial":update_serial,"frame":frame.frame_id(),"sources":sources.duplicate(),"stamps":stamps,"nodes":nodes,"materials":updates}
 func commit_incremental(plan):
+	if is_instance_valid(root) and root.has_meta("private_grounding_stage"):return false
 	if plan.is_empty() or plan.owner!=get_instance_id() or plan.serial!=update_serial or plan.frame!=frame.frame_id() or not topology_current(plan.sources) or not buffers_current():return false
 	for id in changed_resources:
 		if not watched[id] is Material:return false
@@ -256,7 +265,19 @@ func converted_mesh(source):
 	if meshes.has(id):return meshes[id]
 	var started=Time.get_ticks_usec()
 	var copy
-	if source is ArrayMesh and source.get_script()==null and preloaded_buffers.has(id):
+	if source is ImmediateMesh:
+		if source.get_script()!=null:return fail("Scripted immediate meshes require explicit preparation")
+		copy=ArrayMesh.new();copy.resource_name=source.resource_name;copy.resource_local_to_scene=source.resource_local_to_scene
+		var surfaces=preloaded_buffers[id].duplicate(true) if preloaded_buffers.has(id) else []
+		if not preloaded_buffers.has(id):
+			# Synchronous diagnostic preparation only. Scheduled jobs use the
+			# retained RID worker capture, including its source-layout guards.
+			for index in source.get_surface_count():surfaces.append(preload("res://terrain_multimesh_readback.gd").surface_data(source.get_rid(),index))
+		if surfaces.size()!=source.get_surface_count():return fail("Captured immediate mesh surface layout changed")
+		for index in surfaces.size():surfaces[index]["material"]=source.surface_get_material(index)
+		copy.set("_surfaces",surfaces)
+		if copy.get_surface_count()!=source.get_surface_count():return fail("Immediate mesh reconstruction failed")
+	elif source is ArrayMesh and source.get_script()==null and preloaded_buffers.has(id):
 		copy=ArrayMesh.new()
 		# Same stored-property contract as Resource.duplicate, with the expensive
 		# surface getter replaced by the render-thread capture from this job.
@@ -273,7 +294,7 @@ func converted_mesh(source):
 		if copy.get_surface_count()!=source.get_surface_count():return fail("Captured mesh reconstruction failed")
 	else:copy=source.duplicate(false)
 	profile_operation("mesh_duplicate",started,source)
-	if source is ArrayMesh:
+	if source is ArrayMesh or source is ImmediateMesh:
 		for index in source.get_surface_count():
 			var original=source.surface_get_material(index);var material=materials.adapt(original)
 			if original!=null and material==null:return fail(materials.last_error)
@@ -299,6 +320,7 @@ func geometry_properties(source,copy):
 	copy.visibility_range_fade_mode=source.visibility_range_fade_mode;copy.lod_bias=source.lod_bias
 	profile_operation("geometry_scalar_properties",scalar_started,source)
 	var adapted_override=materials.adapt(source.material_override)
+	if adapted_override is ShaderMaterial and "migration_coast_identity_frame" in adapted_override.shader.code:return fail("Encoded coast instances require the dedicated identity-frame coast layer")
 	var binding_started=Time.get_ticks_usec()
 	copy.material_override=adapted_override
 	profile_operation("geometry_override_bind",binding_started,source)
@@ -403,7 +425,7 @@ func clear():
 		if resource.changed.is_connected(callback):resource.changed.disconnect(callback)
 	watched.clear()
 	material_stamps.clear()
-	multimesh_states.clear();changed_resources.clear();declared_roots.clear();update_serial+=1
+	multimesh_states.clear();immediate_mesh_states.clear();changed_resources.clear();declared_roots.clear();update_serial+=1
 	if is_instance_valid(root):root.free()
 	root=null;records.clear();meshes.clear();seen.clear();materials=null;instances=0;dirty=false;prepared_frame_id="";preparing=false;prepare_queue.clear();preloaded_buffers.clear()
 func snapshot():return {"ready":not preparing and errors.is_empty() and is_instance_valid(root),"actors":records.size(),"instances":instances,"errors":errors.duplicate(),"frame":frame.frame_id()}

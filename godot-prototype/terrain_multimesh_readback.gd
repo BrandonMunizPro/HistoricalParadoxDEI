@@ -1,5 +1,5 @@
 extends RefCounted
-## Render-thread RID-only MultiMesh/ArrayMesh batch. No scene nodes or Resource
+## Render-thread RID-only MultiMesh/ArrayMesh/ImmediateMesh batch. No scene nodes or Resource
 ## properties are accessed off the main thread; retained resources protect RIDs.
 var mutex=Mutex.new()
 var held=[]
@@ -27,11 +27,11 @@ func reap_completed():
 func request(resources:Array):
 	if started or cancelled or resources.is_empty() or resources.size()>8:return false
 	for resource in resources:
-		if not resource is MultiMesh and not resource is ArrayMesh:return false
+		if not resource is MultiMesh and not resource is ArrayMesh and not resource is ImmediateMesh:return false
 	started=true
 	for resource in resources:
 		held.append(resource);ids.append(resource.get_instance_id());rids.append(resource.get_rid())
-		surface_counts.append(resource.get_surface_count() if resource is ArrayMesh else -1)
+		surface_counts.append(-1 if resource is MultiMesh else resource.get_surface_count())
 	# Dispatch can synchronously wait for renderer work. Keep that wait off the
 	# main thread; only captured RIDs/counts are accessed by the callback.
 	keep_alive=self
@@ -52,21 +52,23 @@ func _read():
 					values.clear();break
 				var surfaces=[]
 				for surface in surface_counts[index]:
-					var data=RenderingServer.mesh_get_surface(rids[index],surface)
-					data["2d"]=(int(data.get("format",0))&Mesh.ARRAY_FLAG_USE_2D_VERTICES)!=0
-					# RenderingServer uses LOD dictionaries; ArrayMesh's stored
-					# property uses alternating distance/packed-index entries.
-					if data.has("lods"):
-						var lods=[]
-						for lod in data.lods:lods.append(lod.edge_length);lods.append(lod.index_data)
-						data.lods=lods
-					if data.has("blend_shape_data"):data["blend_shapes"]=data.blend_shape_data;data.erase("blend_shape_data")
-					surfaces.append(data)
+					surfaces.append(surface_data(rids[index],surface))
 				values[ids[index]]=surfaces
 	mutex.lock()
 	if not cancelled:result=values
 	elapsed_usec=Time.get_ticks_usec()-started;done=true
 	mutex.unlock()
+static func surface_data(rid,surface):
+	var data=RenderingServer.mesh_get_surface(rid,surface)
+	data["2d"]=(int(data.get("format",0))&Mesh.ARRAY_FLAG_USE_2D_VERTICES)!=0
+	# RenderingServer uses LOD dictionaries; ArrayMesh storage uses alternating
+	# distance/packed-index entries. Both immediate and array captures use this.
+	if data.has("lods"):
+		var lods=[]
+		for lod in data.lods:lods.append(lod.edge_length);lods.append(lod.index_data)
+		data.lods=lods
+	if data.has("blend_shape_data"):data["blend_shapes"]=data.blend_shape_data;data.erase("blend_shape_data")
+	return data
 func poll():
 	reap_completed()
 	mutex.lock()

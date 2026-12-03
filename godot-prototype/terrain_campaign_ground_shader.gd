@@ -1,6 +1,6 @@
 extends RefCounted
 ## Pure existing campaign terrain decoration, shared with private shader review.
-static func decorate(code:String,rollout)->String:
+static func decorate(code:String,rollout,regional_overlays=true)->String:
 	# Terrain coverage no longer controls material opacity: all delivered sections
 	# share the same response, including the older Italian parent at their joins.
 	code=code.replace("political_blend","northern_political_blend")
@@ -34,15 +34,17 @@ static func decorate(code:String,rollout)->String:
 	code=code.replace("float wide=noise(p*.035),middle=noise(p*.24);","float wide=.5+(noise(p*.035)-.5)*mix(1.,.25,northern_weight),middle=.5+(noise(p*.24)-.5)*mix(1.,.2,northern_weight);")
 	code=code.replace("landscape*=.65+habitat_noise(p*.8)*.50+middle*.15;","landscape*=mix(.65+habitat_noise(p*.8)*.50+middle*.15,.94+habitat_noise(p*.8)*.07+middle*.04,northern_weight);")
 	code=code.replace("ALBEDO=mix(macro*.57,regional,region_weight);","ALBEDO=regional;")
-	code=preload("res://balkans_surface.gd").decorate_shader(code)
-	code=preload("res://alpine_surface.gd").decorate_shader(code)
-	if not OS.get_cmdline_user_args().has("--northern-baseline") and FileAccess.file_exists("res://data/gaul/manifest.json"):
+	if regional_overlays:
+		code=preload("res://balkans_surface.gd").decorate_shader(code)
+		code=preload("res://alpine_surface.gd").decorate_shader(code)
+	if regional_overlays and not OS.get_cmdline_user_args().has("--northern-baseline") and FileAccess.file_exists("res://data/gaul/manifest.json"):
 		# Retiring the Alpine mesh also retires its clip in every inherited
 		# material, including the Balkan overlay. Otherwise both can discard
 		# the same Adriatic fragments and expose the background through land.
 		code=code.replace("if(alpine_detail_enabled&&camera_distance<3300.){float aw=alpine_scope(coast_geo);if(alpine_overlay_mesh){if(aw<.0005)discard;}else{if(aw>.001)discard;}}else if(alpine_overlay_mesh){discard;}","")
-	code=preload("res://anatolia_surface.gd").decorate_shader(code)
-	code=preload("res://eastern_surface.gd").decorate_shader(code)
+	if regional_overlays:
+		code=preload("res://anatolia_surface.gd").decorate_shader(code)
+		code=preload("res://eastern_surface.gd").decorate_shader(code)
 	code=code.replace("if(land<.5)discard;","vec2 shore_surface=focus_coast_terrain_surface(world_pos.xz,land);land=shore_surface.x;if(shore_surface.y>.5)discard;\n if(land<.5)discard;")
 	return code
 

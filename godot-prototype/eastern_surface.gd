@@ -154,18 +154,13 @@ func _init(owner,region_name):
 	if region=="africa_nubia" and FileAccess.file_exists("res://data/africa_nubia/historical-water.json"):
 		var water_history=world.read_json("data/africa_nubia/historical-water.json");var b=water_history.bounds
 		var inland=world.inland_water_material;var inland_code=inland.shader.code
-		inland_code=inland_code.replace('#include "res://political_map.gdshaderinc"','#include "res://political_map.gdshaderinc"\n#include "res://shoreline.gdshaderinc"\nuniform sampler2D africa_reservoir_mask:filter_nearest,repeat_disable;\nuniform vec4 africa_reservoir_rect;')
-		inland_code=inland_code.replace("void fragment(){","void fragment(){vec2 ag=coast_geographic(world_pos.xz);vec2 aq=vec2((ag.x-africa_reservoir_rect.x)/africa_reservoir_rect.z,(africa_reservoir_rect.y+africa_reservoir_rect.w-ag.y)/africa_reservoir_rect.w);if(all(greaterThanEqual(aq,vec2(0.)))&&all(lessThanEqual(aq,vec2(1.)))){vec2 sz=vec2(textureSize(africa_reservoir_mask,0));if(texture(africa_reservoir_mask,(aq*(sz-1.)+.5)/sz).r>.5)discard;}")
+		inland_code=preload("res://terrain_inland_water_shader.gd").africa(inland_code)
 		var inland_shader=Shader.new();inland_shader.code=inland_code;inland.shader=inland_shader
 		inland.set_shader_parameter("africa_reservoir_mask",ImageTexture.create_from_image(Image.load_from_file("res://data/africa_nubia/reservoir-mask.png")))
 		inland.set_shader_parameter("africa_reservoir_rect",Vector4(b.west,b.south,b.east-b.west,b.north-b.south))
 	if region=="hispania" and FileAccess.file_exists("res://data/hispania/historical-water.json"):
 		var inland=world.inland_water_material;var hispania_water_code=inland.shader.code
-		if not hispania_water_code.contains('#include "res://shoreline.gdshaderinc"'):hispania_water_code=hispania_water_code.replace('#include "res://political_map.gdshaderinc"','#include "res://political_map.gdshaderinc"\n#include "res://shoreline.gdshaderinc"')
-		hispania_water_code=hispania_water_code.replace("void fragment(){","uniform sampler2D hispania_reservoir_mask:filter_nearest,repeat_disable;\nvoid fragment(){vec2 hg=coast_geographic(world_pos.xz);vec2 hq=hispania_water_uv(hg);if(all(greaterThanEqual(hq,vec2(0.)))&&all(lessThanEqual(hq,vec2(1.)))){vec2 hs=vec2(textureSize(hispania_reservoir_mask,0));if(texture(hispania_reservoir_mask,(hq*(hs-1.)+.5)/hs).r>.5)discard;}")
-		var b=manifest.bounds
-		var helper="vec2 hispania_water_uv(vec2 g){return vec2((g.x-(%.6f))/%.6f,(%.6f-g.y)/%.6f);}\n"%[b.west,b.east-b.west,b.north,b.north-b.south]
-		hispania_water_code=hispania_water_code.replace("void fragment(){",helper+"void fragment(){")
+		hispania_water_code=preload("res://terrain_inland_water_shader.gd").hispania(hispania_water_code,manifest.bounds)
 		var water_shader=Shader.new();water_shader.code=hispania_water_code;inland.shader=water_shader
 		inland.set_shader_parameter("hispania_reservoir_mask",ImageTexture.create_from_image(Image.load_from_file("res://data/hispania/reservoir-mask.png")))
 	tick()
