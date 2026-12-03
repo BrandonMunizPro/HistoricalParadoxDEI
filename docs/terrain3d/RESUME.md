@@ -15,6 +15,63 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**3 December checkpoint: original Ostia beach/surf visibly transferred.**
+Implementation: `2c90c968`; frozen coast/native bed: `ff8e503f`; evidence and
+checkpoint are in their following separate commit. Push all three after review.
+Use `Open-Terrain3D-World.cmd` then **Inspect Ostia coast**. The accepted V3
+derivative captures the actual source beach/surf meshes and portable source coast
+field from the settled existing 3 km view at 12.235 / 41.75. Both source vertex
+buffers remain unchanged (117,720 vertices each); each selected complete-quad
+subset has 484,176 indices / 161,392 triangles. The original sand/ground/rock,
+bank styles, wash and surf shaders are retained with the strategic coordinate
+conversion. Wash/surf animation now follows the private view's pausable clock.
+
+Ostia's native detail footprint extends one 6.4 km region west to include the main
+sea-facing beach: **six 25 m native tiles**, rather than four. Roma/Aricia patches
+remain separate and unchanged. The V3 derivative retains the original four-tile
+source and adds a source-sampled western extension with a 500 m parent-edge blend.
+9,265 native presentation-bed vertices are lowered beneath the shoreline, by at
+most 11.719742715 m; this is presentation accommodation, not measured bathymetry.
+Source beach vertices are unchanged. Both rendered native land response and
+geographic land/water queries use the same captured original coast field.
+Shared queries resolve the highest displayed native/beach/sea surface; no
+shader-only ground displacement is introduced. The existing native sea response
+continues under the surf with corrected flat-water normals. Full original ocean
+FFT remains a separate pending layer. Source city/environment manifests and all
+previous accepted data/evidence are preserved.
+
+Accepted GPU coast validation: **8,687 checks**, exit 0, zero script/shader/renderer
+errors (`ostia-coast-validation-v3.log`): 2,606 land + 1,720 water triangle/sea
+samples; maximum geographic-vs-mesh/API height error **0 m** at sampled points.
+Rendered shoreline changes 8,744 sampled pixels; advancing original surf/wash
+time by five seconds changes 1,996. Native hashes, original vertices/quad indices,
+portable field/material binding, area release/revisit and gated harbor pass.
+Overview and close beach captures visually inspected after V3 corrections.
+Additional GPU regressions: **557 environment**, **45 original farm**, **14
+actual campaign-window method** checks, all exit 0 with zero errors. Source save
+unchanged. Corresponding `ostia-coast-*-regression.log` files are accepted.
+Final builder and editor import also exit 0, zero errors; existing raw-image/export
+and intentional scaled-height-map warnings remain. Data:
+`data/terrain3d/italy-coast/ostia-v3/`; evidence:
+`evidence/terrain3d/ostia-coast/` (validation, captures, regression subfolders,
+window report and delivery SHA-256 bindings). See [coast transfer](OSTIA-COAST.md).
+
+V1 passed 3,868 technical checks but failed visual coverage: the previous city AOI
+cut off the main beach. V2 extended the AOI but still used the old native coast
+mask and sloped beach normals on the temporary native sea plane. Neither is
+accepted. Their unversioned data are retained in
+`.runtime/terrain3d/rejected-coast-captures/`. V3 fixes coverage, shared coast-mask
+routing and sea normals. Do not regenerate these scratch versions into runtime.
+
+**Next concrete action: reuse the existing source shoreline candidates and harbor
+land-approach/footprint policy against this native coast, validate original harbor
+building-chain placement and expose it in the isolated view.** Harbor candidates
+remain gated until that evidence passes. Then continue Roma's river/regional
+environment and the remaining Italy details. Dynamic source streaming, full ocean,
+building catalog, source-save adoption and raster-contact/normal/live gates remain
+open; no region is live. Keep separate implementation/data/evidence commits and
+push the accepted checkpoint, as previously authorized.
+
 **3 December checkpoint: Ostia/Aricia surrounding scenery and Ostia river.**
 Integration is committed as `1a29fc3e`; Ostia and Aricia source derivatives have
 separate data commits `c14b2f2a` / `f421d7ae`. Evidence/documentation follow in
