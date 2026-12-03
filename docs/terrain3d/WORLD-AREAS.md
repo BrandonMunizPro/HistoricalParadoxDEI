@@ -19,6 +19,15 @@ wheel zooms, and Home restores the area overview. The settlement selector focuse
 an existing identity. Approved settlement labels use gold; other references remain
 references and appear on approach. Escape returns to the campaign.
 
+Press **Inspect Roma** for the first transferred city. This opens the original
+121-building Roma layout, wall and 479 nearby scenery instances inside the Italy
+view, over two native 25 m terrain tiles. Source horizontal layouts and textures
+are preserved; vertical placement/supports follow the shared private native view
+surface. The 500 m patch-edge blend meets the coarse Italy terrain. Zoom and orbit
+normally to inspect the city. Selecting another area releases the detail layer;
+Inspect Roma loads it again. This is the existing 1.5 km-view presentation, not a
+new Roman redesign or the separate building-chain/showcase scene.
+
 The regional terrain base covers the whole current map, Italy, and all 25 existing
 physical-source sections. Groups separate Europe, Africa and the eastern map.
 Spain/Portugal, Gaul, Britain, the Alps, central/northern Europe, the Balkans and
@@ -53,7 +62,8 @@ tiles outside that extent show sea. This does not increase the native grid's
 9,600 m world / 1,600 m Italy spacing. Detailed native terrain and streaming remain
 necessary for the established close-up scene detail.
 
-Regional shader decorators, political UI, animated ocean, detailed city
+Beyond Roma's transferred layout, regional shader decorators, political UI,
+animated ocean, other detailed city
 geometry, farms/crops, trees, rivers/harbors, political materials and full campaign
 interaction still need migration. Existing gameplay and shared campaign elevation
 authority continue in the existing campaign. A visible base is not a live cutover.

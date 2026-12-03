@@ -15,6 +15,68 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**3 December checkpoint: original Roma city and nearby scenery visibly transferred.**
+Renderer integration is separately backed up as `7cbf6e13`; the frozen city and
+native tiles are backed up as `95afad4e`. Accepted evidence/documentation follow
+in their own commit, preserving the user's split-commit/push workflow.
+Open `Open-Terrain3D-World.cmd`, then press **Inspect Roma**. This keeps the normal
+whole-map entry and opens Roma within the Italy Terrain3D area. Actual original
+close-up scene data is captured from the settled campaign, not rebuilt as a new
+layout: **21 geometry parts / 600 instances**, comprising **121 buildings** and
+**479 nearby original scenery instances**. Original roofs, textures, wall and
+horizontal poses/bases are retained. No Roman art redesign was started.
+
+Two new native tiles provide **25 m** effective terrain spacing beneath Roma,
+sampled from the original settled campaign elevation service, with a **500 m**
+blend to the surrounding 1,600 m Italy base. Complementary fragment ownership
+removes the parent only under the detail footprint. One private geographic
+`TerrainSurfaceAuthority` selects the visible native surface for camera, labels,
+building/scenery grounding and support geometry; outputs stay in metres despite
+the strategic 100 m/render-unit display. This does not publish to the campaign
+registry. Instance Y is adapted to the new surface; **all source XZ positions and
+bases remain exact**. Original source buffers are preserved in the frozen scene.
+The **4,356 foundation + 1,086 wall vertices** retain horizontal layout/topology
+while their vertical supports follow the same view surface.
+
+Accepted GPU validation: **46 checks**, exit 0, zero script/shader/renderer errors
+(`roma-world-detail-final-v3.log`). All 121 building targets agree within
+**0.000003422 m**; sampled fine/parent boundary error **0 m**. Source instance
+buffer hashes, native tile hashes, canonical source hashes, camera focus, Spain
+switch/removal and Roma revisit pass. Both `roma-city.png` and `roma-close.png`
+visually inspected and contain real rendered buildings/scenery. Evidence:
+`godot-prototype/evidence/terrain3d/roma-world-detail/validation.json` and captures.
+Runtime derivative: `data/terrain3d/italy-details/roma-v3/manifest.json`,
+`actors.scn` and `regions/`. Builder: `tools/terrain3d-build-roma-detail.gd`.
+Additional actual campaign UI map-window fixture: **14 checks**, exit 0, zero
+script/shader/renderer errors (`roma-world-window-final.log`), including Inspect
+Roma and return over two complete window cycles with a minimal processing owner.
+This does not certify full gameplay inside the transferred city.
+
+This is the original **1.5 km-view Roma presentation**, transferred as a frozen
+visual derivative. It is not every building-chain/identity showcase or all of
+Italy. Native API height targets/screenshots are not GPU raster-contact
+certification, general seam-normal acceptance, source-animation scheduling,
+save/building interaction or live cutover. The 25 m mesh regrids existing source
+data; it adds no new geographic measurements. Source assets/saves, original
+settlement identities and the immutable Roma guard bundle remain unchanged.
+
+Rejected attempts: v1 lacked complete buffer evidence; v2's buffer-hash method
+was invalid and its partial census is rejected. Both new, unversioned scratch
+derivatives were moved inside the workspace to
+`.runtime/terrain3d/rejected-city-derivatives/`; accepted/runtime manifests were
+not overwritten. V3 guards the complete census and uses full-precision contact
+coordinates. Initial close-camera near/far precision produced an empty capture
+and light-frustum errors despite passing placement checks. Projection ranges now
+follow view scale, shadows enable only nearby, startup projection is conditioned,
+and the final validator also requires visible image variation. Earlier errored
+logs are not accepted. Existing raw-image import and intentionally scaled native
+height-map warnings remain; export readiness is not claimed.
+
+**Next concrete action: expand the visible transfer to the existing Roma farm /
+building-chain layers and other Italy settlements, starting with Ostia/Aricia;
+then continue section by section.** Preserve the existing scene detail and shared
+surface routing. Whole-map native view remains the starting point; no region live.
+
 **3 December checkpoint: full-map entry and original common surface transferred.**
 The prior ten-commit checkpoint was pushed and verified clean at `b31f7f10`.
 The full-map renderer milestone is separately pushed as `40f6fe8b`; its accepted

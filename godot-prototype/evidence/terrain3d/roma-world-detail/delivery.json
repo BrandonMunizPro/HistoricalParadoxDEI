@@ -1,0 +1,76 @@
+{
+    "schemaVersion":  1,
+    "status":  "original_roma_visual_transfer",
+    "previousPublishedCheckpoint":  "688bdea039ba4f7b6281eeb09957c3f25f06c90d",
+    "settlementKey":  "roma",
+    "buildings":  121,
+    "sceneryInstances":  479,
+    "originalGeometryParts":  21,
+    "nativeSpacingMetres":  25,
+    "nativeTiles":  2,
+    "groundingAndVisualChecks":  46,
+    "windowMethodChecks":  14,
+    "acceptedExitCodes":  [
+                              0,
+                              0,
+                              0
+                          ],
+    "scriptShaderRendererErrors":  0,
+    "sourceAssetsChanged":  false,
+    "regionCutovers":  [
+
+                       ],
+    "bindings":  [
+                     {
+                         "path":  "godot-prototype/terrain_world_map.gd",
+                         "sha256":  "1e7ed6945fa70b6990eb671d53aa441cfaf3c99005c0858627d8057563c9ee7c"
+                     },
+                     {
+                         "path":  "godot-prototype/terrain_world_roma_detail.gd",
+                         "sha256":  "08eb0b109664035b2e6cc65286c158fb4ac6bd9e14fcbebecd6efe23a48c285a"
+                     },
+                     {
+                         "path":  "godot-prototype/terrain_world_native_surface.gd",
+                         "sha256":  "c747056a27d65922bce3411988ee5753e918f05116a796eec307a2e450e100cc"
+                     },
+                     {
+                         "path":  "godot-prototype/terrain_world_surface_material.gd",
+                         "sha256":  "1c623a58af48504adbb73124b67414d8e6e3d7c3179691f4501ecba02454a657"
+                     },
+                     {
+                         "path":  "godot-prototype/tools/terrain3d-build-roma-detail.gd",
+                         "sha256":  "86c40bca5df855c6c9e172069806d5dbff79853e0d07cd54d96d0236c94612a6"
+                     },
+                     {
+                         "path":  "godot-prototype/tools/terrain-world-roma-detail-validate.gd",
+                         "sha256":  "68bb630ef5ff35512a291f5a41716c8a08d286aa54f4f82a707d9f911e6f3997"
+                     },
+                     {
+                         "path":  "godot-prototype/tools/terrain-world-window-validate.gd",
+                         "sha256":  "b2a5b526a80f3ad38f81b1603ff5f5fa6ae6314ee35885c783f514e8a913c82b"
+                     },
+                     {
+                         "path":  "godot-prototype/data/terrain3d/italy-details/roma-v3/manifest.json",
+                         "sha256":  "0824946788daf1d5d90879086fcc4911a8d86748cdf470ab534bc05d2b3381d4"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/roma-world-detail/validation.json",
+                         "sha256":  "6b1eaa1b7cb8451b4daa1b7dd9aad94e64e89d5898e8976e6d161d60b46f04a5"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/roma-world-detail/window-validation.json",
+                         "sha256":  "4424086e19ecf6adf322659f81056bb9b1a1b7a8db0b8674f350dc94484f26a9"
+                     }
+                 ],
+    "captures":  [
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/roma-world-detail/roma-city.png",
+                         "sha256":  "06576b715e3591f0a25f5af4b7d134b08abaa14a3b577a5cf8a2fc751247a5c6"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/roma-world-detail/roma-close.png",
+                         "sha256":  "b28c59b9ac2eb36fd889d2b9dc313351953111f9e4c7fc08fe0f7d532efaf1f9"
+                     }
+                 ],
+    "limits":  "Original 1.5 km-view Roma visual derivative, not all Italy or separate identity/building-chain/showcase state. Native API height targets are not GPU raster contacts. Source animation, LOD streaming, general seam-normal and live campaign acceptance remain pending."
+}
