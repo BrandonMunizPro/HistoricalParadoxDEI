@@ -1,0 +1,63 @@
+# Visible Terrain3D world areas
+
+The user rejected the current coarse base as insufficient visual detail on
+3 December. The established original campaign is the detail baseline. After the
+requested split-commit/push checkpoint, prioritize the whole-map Terrain3D render,
+then transfer those existing details section by section. The base's successful
+technical checks do not constitute acceptance of its current visual detail.
+
+Open `Open-Terrain3D-World.cmd` in the repository root. It starts directly in Italy.
+From the existing campaign, open the campaign menu and select **Terrain3D world
+map · choose an area**. Settings also has an entry. The old Roma patch and the
+upstream fictional reference remain separately labelled.
+
+Choose an area in the top-left selector. WASD/arrows pan, right drag orbits, the
+wheel zooms, and Home restores the area overview. The settlement selector focuses
+an existing identity. Approved settlement labels use gold; other references remain
+references and appear on approach. Escape returns to the campaign.
+
+The regional terrain base covers the whole current map, Italy, and all 25 existing
+physical-source sections. Groups separate Europe, Africa and the eastern map.
+Spain/Portugal, Gaul, Britain, the Alps, central/northern Europe, the Balkans and
+Mediterranean islands have individual work areas. African work areas include both
+Maghrebs, Tripolitania, Cyrenaica, Egypt, Nubia and western/central Sahara. Existing
+eastern coverage continues through Anatolia, the Levant, Arabia, Mesopotamia,
+Caucasus, Iran/Afghanistan, the steppe and the Indus.
+
+These are overlapping geographic work areas, not newly assigned political
+boundaries. The entire-map view supplies a continuous geographic overview.
+
+Each area's `godot-prototype/data/terrain3d/world-areas/v1/<id>/manifest.json`
+records bounds, geographic origin, source hashes, native tile hashes, terrain
+resolution and the exact existing settlement IDs/coordinates/approval status.
+`index.json` contains the completed generated areas. No existing pilot manifest,
+immutable Roma bundle or campaign registry is rewritten.
+
+The renderer uses the existing precise projection and source elevation with the
+existing 1.5 height presentation. Strategic coordinates uniformly represent 100
+metres per render unit in X, Y and Z, fitting continent-scale data within the
+native Terrain3D spacing limit. The native region transform stays identity. This
+mapping is explicit in every manifest and applies to terrain, camera and labels.
+Do not mount this strategic dataset through the stock metre-native contact
+provider or publish it as a certified local campaign surface.
+
+The base currently implements native terrain/relief, source coastline/sea color,
+biome colors, regional navigation and settlement identity labels. Detailed city
+geometry, farms/crops, trees, rivers/harbors, political materials and full campaign
+interaction still need migration. Existing gameplay and shared campaign elevation
+authority continue in the existing campaign. A visible base is not a live cutover.
+
+Build/resume the new derivative with:
+
+```powershell
+& 'C:/Users/brand/tools/godot/4.7.2-stable/Godot_v4.7.2-stable_win64_console.exe' --path godot-prototype --script res://tools/terrain3d-build-world-areas.gd -- --building-test-no-save --automation-input-lock
+```
+
+Use `--area=italy` for a single work area. Completed manifests are retained; use
+a new derivative version for algorithm/source changes. No elevation downloads,
+save writes or settlement promotions occur. The builder reads the existing source
+census instead of regenerating planning/runtime manifests.
+
+GPU validation uses `res://tools/terrain-world-areas-validate.gd`. Evidence is
+stored in `godot-prototype/evidence/terrain3d/world-areas/`, including rendered
+captures and exact test outcomes. Consult RESUME.md for the latest accepted state.

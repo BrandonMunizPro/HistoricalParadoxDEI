@@ -1,0 +1,100 @@
+{
+    "schemaVersion":  1,
+    "status":  "strategic_visual_base",
+    "areas":  27,
+    "nativeTiles":  456,
+    "worldPresentationIdentities":  581,
+    "gpuChecks":  6028,
+    "gpuExitCode":  0,
+    "windowMethodChecks":  12,
+    "windowExitCode":  0,
+    "scriptShaderRendererErrors":  0,
+    "regionCutovers":  [
+
+                       ],
+    "bindings":  [
+                     {
+                         "path":  "godot-prototype/terrain_world_map.gd",
+                         "sha256":  "6f2ea0974d6eb50525c722514e0ab94d0e475e49da6065670eedba8d6a007780"
+                     },
+                     {
+                         "path":  "godot-prototype/terrain_world_area_sources.gd",
+                         "sha256":  "7982572636fa39d0ee8de1f1d584ac7f5802b0cd909f3d8f14667b24818b4d2c"
+                     },
+                     {
+                         "path":  "godot-prototype/terrain3d_world.tscn",
+                         "sha256":  "b04f0ba526da7aaf9d7a80d98595a3547f430561d09230c3610c615e91c8df49"
+                     },
+                     {
+                         "path":  "godot-prototype/tools/terrain3d-build-world-areas.gd",
+                         "sha256":  "2a1973e5a542f253b4d54fcbce6994835d3a7cdd91fd500b3f7540508ffa3235"
+                     },
+                     {
+                         "path":  "godot-prototype/tools/terrain-world-areas-validate.gd",
+                         "sha256":  "d22bd7200b99a5e789f694c82b9b38cb21468c39fb3cf5e3c43e6d45e64c8b95"
+                     },
+                     {
+                         "path":  "godot-prototype/tools/terrain-world-window-validate.gd",
+                         "sha256":  "7cb4cca9ba2d5c80f38305b4bbd86d3e7468f8f9752a599b5a283c505bae9d55"
+                     },
+                     {
+                         "path":  "godot-prototype/ui/campaign_ui.gd",
+                         "sha256":  "3fb6c0552d9944e8ddc5569d135967bd96526c4546e9f768894c0be4bb02aebc"
+                     },
+                     {
+                         "path":  "godot-prototype/data/terrain3d/world-areas/v1/index.json",
+                         "sha256":  "d10dac9c69b72945d973fe7d8984c92f32379afb948e3ab566a6f66eeeff8436"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/world-areas/validation.json",
+                         "sha256":  "1f8b5c710f52dbe54a5894fa6a225d06cb68d23daa23ca13b81212b77aa25e18"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/world-areas/window-validation.json",
+                         "sha256":  "76f25b8791ddd015f3ca774bd25440c3b7559fc718c908ebeb0194c6f6b95a8f"
+                     },
+                     {
+                         "path":  "Open-Terrain3D-World.cmd",
+                         "sha256":  "da4d06d851110d8003303eec837d8142e88867f53bbfab28f6badb65e31cc5d2"
+                     }
+                 ],
+    "captures":  [
+                     {
+                         "area":  "italy",
+                         "path":  "godot-prototype/evidence/terrain3d/world-areas/italy.png",
+                         "sha256":  "701e168570647a67d62f8fa60eb46e620f049bb9ac1d09eee5353f4d2acd9303"
+                     },
+                     {
+                         "area":  "hispania",
+                         "path":  "godot-prototype/evidence/terrain3d/world-areas/hispania.png",
+                         "sha256":  "5ffac22ce83ccd4d4e858d276fa47e09b2b56db2befa0faf8fac66e8e9cc0ac1"
+                     },
+                     {
+                         "area":  "gaul",
+                         "path":  "godot-prototype/evidence/terrain3d/world-areas/gaul.png",
+                         "sha256":  "1f10a39ba2cc2268766608feb1afa553aa02d89f4162db952731cc13e2c1ee3e"
+                     },
+                     {
+                         "area":  "africa_maghreb_east",
+                         "path":  "godot-prototype/evidence/terrain3d/world-areas/africa_maghreb_east.png",
+                         "sha256":  "44e699bebb71b5e377e2db568c263366a0e0bcbeeb399227dc4b26e35403aff5"
+                     },
+                     {
+                         "area":  "egypt",
+                         "path":  "godot-prototype/evidence/terrain3d/world-areas/egypt.png",
+                         "sha256":  "796b0394d281dcb0c8a1105b8679017a17dcd78ccc56f6e9134b6561d2af0ec9"
+                     },
+                     {
+                         "area":  "iran_afghanistan",
+                         "path":  "godot-prototype/evidence/terrain3d/world-areas/iran_afghanistan.png",
+                         "sha256":  "4d8fd2bfa086ae1ef5f45e74a3f8b0878c0dc32581529f66d40a8fc06e65fd60"
+                     },
+                     {
+                         "area":  "world",
+                         "path":  "godot-prototype/evidence/terrain3d/world-areas/world.png",
+                         "sha256":  "87462fd5a18506f1c5bcb19896b8412a64b41422083da86817868b4cb0b92f87"
+                     }
+                 ],
+    "nextAction":  "Migrate existing city/building geometry into Italy, then farm/tree/river/political layers and expand across work areas while preserving the shared campaign authority and exact identities.",
+    "limits":  "Uniform strategic 100 m/render-unit visual derivative. Detailed local contacts and full campaign feature/live publication parity remain pending. Window fixture uses actual UI methods with a minimal processing owner."
+}

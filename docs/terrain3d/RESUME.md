@@ -15,6 +15,1550 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**3 December latest steering: commit/push first, then whole-map render and original detail.**
+The user explicitly finds the new strategic base too coarse compared with the
+established campaign. It is not accepted as final visual detail. First checkpoint
+all current changes in focused commits and push them; then prioritize the whole
+map in Terrain3D and transfer the original build's existing detail section by
+section. Preserve terrain relief/material detail, cities/buildings, vegetation,
+farms, water/coasts/rivers and existing features/identities. The existing map is
+the detail baseline. Do not substitute more isolated profiling milestones for
+that visible work. The deferred Roman art redesign remains separate.
+
+**Split Git checkpoint:** publication target is `origin/main`, starting from
+`fc2c0f50`. Nine focused code/data commits have been pushed successfully through
+`723f84e1`; migration documentation and visual evidence form the tenth commit.
+Groups: runtime foundation (`506c41e8`), validation tools (`5e9e217c`), campaign
+evidence (`a5f80bbc`), world renderer/launcher (`9680221d`), Italy/Spain
+(`4969cdc0`), remaining Europe (`cb7332d9`), Africa (`4a4fad95`), eastern map
+(`7e6e15cf`), whole-map overview/index (`723f84e1`), then documentation/evidence.
+The generated native batches are separately reviewable; no individual changed
+file exceeds 3 MiB. `.gitattributes` retains raw bytes for fingerprinted migration
+inputs/evidence so Windows line-ending conversion cannot invalidate their hashes.
+Ignored `.runtime` scratch/cache data remains outside version control. Resume
+visible whole-map work next, followed by established-detail transfer by section.
+
+**3 December user steering: visible whole-map area rebuilding takes priority.**
+The user explicitly requested Italy, Spain, the rest of Europe, Africa and every
+currently rendered map area. Defer further isolated performance tuning while
+building the visible regional terrain base. Existing correctness evidence and
+remaining campaign-publication gates are retained; this does not approve silently
+changing settlement identities, shared campaign authority or saves.
+
+**Completed visible base: 27 areas / 456 native Terrain3D tiles.**
+The whole existing extent (-12..75 longitude, 12..62 latitude), Italy, and all 25
+physical source sections now have built native terrain datasets, not planning
+templates. Individual European/African/eastern areas and a whole-map overview
+render from the existing source relief and coastline. Each generated manifest
+records source/native hashes and settlement census under
+`data/terrain3d/world-areas/v1/`. Whole-map census preserves **581** existing
+presentation identities within the current map bounds; Italy includes 155.
+Overlapping work areas retain original IDs, coordinates and approval status.
+
+Open **`Open-Terrain3D-World.cmd`** at repository root, or campaign menu >
+**Terrain3D world map - choose an area** (also in Settings). New
+`terrain3d_world.tscn` supplies area selection, settlement lookup, decluttered labels,
+pan/orbit/zoom, Home reset and Return. Existing Roma/reference entries remain.
+Instructions and geographic groups: [WORLD-AREAS.md](WORLD-AREAS.md).
+
+Accepted GPU validation: **6,028 checks**, all 27 cold native loads, all native
+tile/source fingerprints, exact settlement identities/status/coordinates, native
+vertex height queries (maximum error **0 m**), area revisit and camera focus/reset,
+plus seven screenshots. Additional **12** actual campaign UI map-window method
+checks pass across two open/reopen/return cycles, with a minimal processing owner;
+this is not full campaign gameplay parity. Both runs exit 0 with zero
+script/shader/renderer errors. Logs: `world-areas-validation-final.log`,
+`world-areas-window-final.log`; evidence:
+`godot-prototype/evidence/terrain3d/world-areas/validation.json`,
+`window-validation.json`, and Italy/Spain/Gaul/Africa/Egypt/eastern/world captures.
+`delivery.json` records exact implementation/index/report/screenshot hashes and
+the verified 456-tile count for this milestone.
+Italy, Spain and eastern Maghreb captures visually inspected.
+
+Strategic XYZ uses uniform 100 metres per render unit to fit continental coverage
+within Terrain3D's 100-unit spacing limit, with the existing precise geographic
+projection and 1.5 height presentation. This is an explicitly scaled visual
+derivative, not the stock metre-native contact provider; no authority publication
+or local contact certification is inferred. Detailed cities/buildings, farms,
+rivers and campaign parity still require migration into these areas. This is a
+usable visible regional base, not a certified local/contact or live cutover.
+**Next concrete action: finish the requested focused commit/push checkpoint, then
+establish the whole-map Terrain3D rendering view and migrate the established
+original map detail section by section, beginning with Italy.** Bring existing
+city/building visuals, farms, vegetation, rivers/coast details and political
+materials across Spain, Europe, Africa and the eastern areas. Retain settlement
+identities and explicit scale/frame conversion, tie every geometry-dependent
+consumer to the shared authority, and preserve campaign controls/saves.
+Performance refinements remain deferred behind this visible-area work unless
+they prevent displaying or navigating the areas. No region live; legacy startup
+and campaign terrain authority remain unchanged.
+
+Rejected attempts retained in logs: initial uninitialized native material; first
+atlas validation found JSON's default float serialization lost final coordinate
+digits, and native initialization appended its default gray checker over the
+color shader. Builder now writes full-precision JSON. A targeted identity repair
+restored canonical coordinates without changing terrain bytes/hashes; native
+checker is explicitly disabled after initialization. Final validation uses exact
+coordinate equality and geographic land-color checks, not weaker tolerances.
+
+**3 December checkpoint: repeated shader review reduced; performance gate open.**
+The matched before/after full GPU audits both pass **281 checks**, exit 0.
+The after log `campaign-rebuild-profile-after.log` has zero script/shader/renderer
+errors (existing image-import warnings remain). Nine focused shader-cache guard
+checks also pass, exit 0; the headless platform certificate-store diagnostic is
+unrelated. Initial derived fixture used an unsupported decoration variant and was
+corrected; that attempt is not accepted evidence.
+
+An exact shader-object identity cache avoids reconstructing reviewed derived
+source during material cloning after discovery. It retains exact source object,
+path, normalized code, review policy, all dependency-file hashes, private converted
+code and cancellation guards. No geometry/freshness/proof rules changed.
+`--contact-rebuild-profile` enables detailed actor/material/capture profiling;
+boundary snapshots record construction, source extension, shader/stage preparation
+and commit/retirement timings.
+
+| Request | Shader review maximum before / after | Review total before / after | Actor step maximum before / after |
+| --- | --- | --- | --- |
+| 2 (cancelled capture) | 66.717 / 9.583 ms | 477.715 / 165.691 ms | 77.283 / 192.862 ms |
+| 3 (edited inputs) | 67.093 / 9.609 ms | 470.183 / 166.989 ms | 86.698 / 171.390 ms |
+| 4 (original restored) | 64.211 / 9.695 ms | 458.455 / 163.917 ms | 72.832 / 183.699 ms |
+
+This accepts the measured reduction in repeated review work, **not overall frame
+performance**. Actor maxima regressed in this run: requests 2/3 spend their worst
+step outside individually profiled clone operations (discovery needs finer
+instrumentation), and request 4 records a 181.421 ms MultiMesh allocation. GPU
+synchronization remains a possible contributor, not a demonstrated root cause.
+Boundary construction remains synchronous: 634-779 ms, source extension
+133-147 ms, shader/stage preparation 648-692 ms, commit/retirement 43-54 ms.
+
+Evidence: `m0c-rebuild-profile-before.json`, `m0c-shader-identity-cache.json`,
+`m0c-rebuild-performance.json` (full records, comparison and all nine matching
+region-file hashes). Bundle remains
+`6e663037d235c438a04371678f1cf0970b27104ed4ac5fba94ca1326e7129a92`.
+After full-report SHA-256:
+`45d1762ed42ecdf98fb7d29e68fc28093052766a873d6cbbf1b9357798186dc1`,
+archived under `.runtime/terrain3d/campaign-audit-reports/`.
+Immutable before/after runs:
+`.runtime/terrain3d/campaign-audits/run-1796314798-39104-156130140` and
+`.runtime/terrain3d/campaign-audits/run-1796315459-347604-146285710`.
+No region live; M0C remains in progress. Legacy startup, source assets, immutable
+native bundle and user saves remain unchanged.
+
+**3 December checkpoint: automatic same-frame regeneration verified, 281/281.**
+The completed 2 December GPU run
+`.runtime/terrain3d/campaign-automatic-boundary-final.log` passes **281 checks**,
+exit 0, zero script/shader/renderer errors (existing image-import warnings remain).
+Results and full-report archive were verified after server recovery; no completed
+tests were rerun. Actual source/native edits now drive one retained request loop:
+
+- Request 1 starts boundary preparation for a +10 mm source mesh, then cancels
+  when a +20 mm replacement supersedes it. No contact job starts for request 1.
+- Request 2 commits the newer boundary but cancels its contact capture when an
+  actual native vertex is raised 25 cm. It publishes no contact generation.
+- Request 3 automatically rebuilds the parent again and publishes only the latest
+  certified edited geometry. Its legacy query domain measures **0.019998693500 m**
+  source displacement; native height includes the actual +25 cm edit.
+- Request 4 restores original source mesh identity and native height through the
+  same saved loop. Final state is ready, four attempts/four boundary attempts,
+  no pending/running work, final contact **generation 3**.
+
+All native/camera/floor/support/crop and final renderer/query/visibility/origin
+checks pass. All **35** site heights unchanged (0 m), **1,253 coast chunks /
+2,757,887 instances** preserved. All **9** immutable region-file hashes match;
+bundle hash remains `6e663037d235c438a04371678f1cf0970b27104ed4ac5fba94ca1326e7129a92`.
+No source/native asset or save writes. Supporting tests pass **22 controlled
+request checks**, **83 GPU lifecycle checks**, **2 changed-origin guard checks**.
+Source producers are otherwise frozen during this audit: continuous live animation
+and published scheduling are not accepted. Maximum actor steps: **75.015 ms** for
+cancelled request 2, **73.696 ms** for request 3, **109.366 ms** for restored request 4.
+Synchronous boundary construction and these spikes leave performance gates open.
+
+Evidence: `m0c-campaign-automatic-boundary.json`, `m0c-contact-requests.json`,
+`m0c-contact-lifecycle.json`, `m0c-boundary-restage-guards.json`, final
+`campaign-origin-audit.json` and SHA-256 archive recorded in automatic-boundary
+evidence. Immutable run
+`.runtime/terrain3d/campaign-audits/run-1796245338-733500-132374892`, under
+`focus-window-48/automatic-boundary`, with per-request proofs and recorded outputs.
+This run has different cases from earlier independent 283-check runs; their
+archived evidence remains valid.
+
+**Deferred performance action (superseded by visible-area steering above):** instrument discovery shader resolution and isolate the
+MultiMesh allocation stall; cooperatively prepare expensive initial shader review
+and boundary construction without weakening input checks. Recheck full actor step
+maxima after each measured change, then exercise continuous source processing.
+Establish geometry-only invalidation contracts before allowing cosmetic/animated
+uniform updates to avoid unnecessary geometry rebuilds; do not weaken freshness
+checks or reuse proofs without evidence. Keep shader/uniform ownership coherent
+while a replacement boundary is active. Whole-viewport origin changes remain
+blocked pending coherent native/frame restaging. Moving-focus/streaming,
+normal/visual/save/performance and regional gates remain open. M0C stays in progress;
+no region live. Whole-map migration remains the objective.
+
+**Work log for the completed automatic regeneration milestone:**
+The saved contact request specification can now supply a stable boundary-stage
+facade and a current source selector. A stale surface automatically starts guarded
+same-frame boundary regeneration, retains its owning request loop (no self-wait),
+rereads the specification after commit, then starts fresh certified contacts.
+New notifications cancel either stage and retain only the latest pending request.
+Stopping/discarding drains both stages; failures wait for a fresh event.
+
+**22 controlled async request checks passed**, exit 0
+(`contact-boundary-requests.log`, `m0c-contact-requests.json`). Cases include newer
+geometry during parent preparation, an edit during contact capture, fresh facade
+surface selection, parent failure and stop/drain. Initial fixture runs had a test
+lambda formatting error and are not accepted; corrected fixture passes. The
+headless Windows certificate-store diagnostic is unrelated to local scheduling.
+Full GPU rerun `.runtime/terrain3d/campaign-automatic-boundary-final.log` is
+**accepted privately**, 281 checks passed. It replaces source geometry by +10 mm, supersedes it
+with +20 mm during parent preparation, edits a native vertex +25 cm during contact
+capture, and requires only the latest generation to publish. It then restores
+original mesh/height through the same saved loop. Origin changes remain blocked;
+Exact real mutation/cancellation/restoration outcomes are recorded above.
+Previous independent source/native run remains 283 checks below.
+Initial `campaign-automatic-boundary.log` run rejected before the new mutation
+sequence: an audit-only provider expectation was reassigned for the mesh-256
+baseline merely because the automatic-boundary flag existed, although that baseline
+does not replace its boundary. It now reassigns the expected provider only when
+the actual boundary-surface identity changes. No readiness thresholds weakened.
+Rerun: `.runtime/terrain3d/campaign-automatic-boundary-final.log`.
+The tool runtime reset during the first restart. Saved code/checkpoint were
+verified, no old Godot process remained, and the corrected final-log run was
+started cleanly. Do not treat interrupted tool output as completed evidence.
+
+**2 December latest: actual source/native boundary regeneration passes 283 checks.**
+Final `.runtime/terrain3d/campaign-boundary-regeneration.log`: **283 checks passed**,
+exit 0, zero script/shader/renderer errors (existing image-import warnings remain).
+This is a different accepted run from the earlier 283-check notification test.
+The actual runtime Roma source mesh is replaced by a copied mesh with +10 mm
+vertex heights. Old boundary/contacts become unavailable. Prepared regeneration
+is cancelled once without adoption; teardown is blocked until it drains. A fresh
+boundary then adopts the replacement mesh, and its legacy query domain measures
+**0.009999835826 m** displacement. The reconnected request loop completes one fresh
+actor/contact rebuild with all **121** floor origins and original supports.
+
+An actual private native vertex at **(384,0,0) m** is raised **25 cm** in memory.
+Boundary regeneration at the new epoch and fresh dense GPU proof pass:
+**36,864 heights / 18,432 normals / 9,216 cells**, maximum errors
+**0.000068188 m / 0.031673 degrees**, native epoch 3. Original source mesh identity
+and native height are then restored exactly; boundary epoch advances monotonically
+to 5 and fresh original-input actors/contacts adopt **generation 3**. Final private
+geometry/query/visibility, camera/target/shader and origin restoration pass. All
+**35** site heights unchanged (0 m), **1,253 coast chunks / 2,757,887 instances**
+preserved. Bundle SHA-256 remains
+`6e663037d235c438a04371678f1cf0970b27104ed4ac5fba94ca1326e7129a92`;
+all **9** region-file hashes still match. No native data or source asset was saved.
+
+Regression: **83 GPU lifecycle checks** pass. Two headless guard checks verify a
+changed origin is refused before native preparation; the Windows certificate-store
+diagnostic is unrelated. This worker is same-frame only, not whole-viewport rebase
+acceptance. Boundary geometry construction currently runs synchronously around its
+asynchronous drain/commit checkpoints; production performance remains open.
+
+Evidence: `m0c-campaign-boundary-regeneration.json`,
+`m0c-boundary-restage-guards.json`, final `campaign-origin-audit.json` and full-report
+SHA-256 archive recorded there. Immutable run
+`.runtime/terrain3d/campaign-audits/run-1796235891-589364-132420697`, under
+`focus-window-48/source-replacement-contacts`, `native-height-edit`, and
+`restored-contacts`. This run does not repeat the six-notification sequence; its
+previous independent evidence remains valid.
+
+**Next concrete action:** connect `boundary_required` to automatic coalesced
+same-frame boundary regeneration and resume the saved contact-request specification
+after commit. Currently the parent regeneration is explicitly requested, then the
+caller reconnects contacts. Test superseding source/native edits during parent
+preparation and contact capture. Whole-viewport origin changes remain explicitly
+blocked until a coherent native/frame restage exists. Profile and budget boundary
+construction and actor-step spikes before live scheduling. Moving-focus/streaming,
+normal/visual/save/performance and regional gates remain open. M0C in progress,
+no region live; whole-map migration remains the goal. User saves unchanged.
+
+**Work log for the completed same-frame boundary milestone:**
+`terrain_campaign_boundary_restage.gd` now drains contact work, retires queries,
+prepares a fresh source/native boundary and source-compatible native skin, restores
+the current shader while awaiting its commit checkpoint, rejects cancellation or
+stale dependencies, then replaces the existing stable boundary-stage facade.
+Replacement uses fresh clip shaders and keeps the first stage's full rollback
+baseline; retired meshes/surface watches are released. Fresh boundaries require
+new GPU-certified contacts afterward. Origin changes explicitly require coherent
+whole-viewport restaging first and are not accepted by this same-frame worker.
+
+Existing lifecycle regression: **83 GPU checks passed**, exit 0
+(`boundary-restage-lifecycle-regression.log`). **Private path accepted:**
+completed `.runtime/terrain3d/campaign-boundary-regeneration.log` with
+`--boundary-restage`. The audit temporarily replaces the actual runtime Roma source
+mesh with a copied 10 mm height displacement, cancels prepared boundary work, then
+regenerates and reconnects the request loop. It edits an in-memory native boundary
+vertex by 25 cm and captures fresh dense proof, restores original mesh identity and
+height, then regenerates/certifies original inputs again. Native revision advances
+monotonically; no assets or saves are written. Exact mutation/cancellation/query/
+actor/restoration results are above. Previous notification run remains 283 checks below.
+
+**2 December latest: coalesced contact requests pass 283 campaign checks.**
+Final `.runtime/terrain3d/campaign-contact-requests.log`: **283 checks passed**,
+exit 0, zero script/shader/renderer errors (existing image-import warnings remain).
+The actual inactive compositor receives six notifications in two bursts. Exactly
+**two** requests run: **request 3** cancels during native capture and drains with
+renderer restoration and no publication; **request 6** prepares fresh actors,
+recertifies all 9,216 cells and adopts **generation 2**. Requests 1/2/4/5 do not
+run. Final loop state ready, pending/running false. Queries/old actors remain
+unavailable/hidden while work drains; only the latest certified stages publish.
+Source producers remain frozen in this diagnostic; no actual campaign source or
+terrain mutation is claimed by the notification sequence.
+
+**13 controlled async scheduler checks** pass (coalescing, supersession/drain,
+stale boundaries, failure/stop and factory-side source events). **83 real-compositor
+GPU lifecycle checks** pass, including queuing a poll-detected stale source exactly
+once and blocking the invalid boundary before launching any work. Full campaign
+retains all native/camera/floor/support/crop proofs and final restoration. All
+**35** site heights unchanged (0 m), **1,253 coast chunks / 2,757,887 instances**
+preserved. Latest actor job: **410 steps**, maximum **84.408 ms**, 256 soft-budget
+overruns; cancelled request 3 maximum **190.462 ms**. Performance remains unaccepted.
+
+Evidence: `m0c-contact-requests.json`, `m0c-contact-lifecycle.json`,
+`m0c-campaign-contact-requests.json`, final `campaign-origin-audit.json` and full
+SHA-256 report archive (path/hash in request evidence). Immutable run
+`.runtime/terrain3d/campaign-audits/run-1796234453-501096-160548723`; request proof
+directories are under `focus-window-48/contact-requests`, exact paths in records.
+
+**Next concrete action:** implement coherent boundary-renderer regeneration for
+actual source/terrain/frame invalidation, then notify this request loop when a
+fresh boundary is ready. Current loop correctly blocks with `boundary_required`
+and waits for a fresh event instead of retrying stale geometry. Exercise actual
+source replacement/terrain edits/origin changes and cancellation while the parent
+boundary is rebuilding. Keep strict frame/source/raster checks. Profile and reduce
+measured actor-step spikes before live scheduling. Moving-focus/streaming,
+normal/visual/save/performance and regional gates remain open. M0C in progress;
+no region live, source asset/bundle/save changes. Whole-map migration remains the goal.
+
+**Work log for the completed request-loop milestone:**
+`terrain_campaign_contact_requests.gd` now queues private restages through the
+compositor. Bursts collapse to the latest request; newer events cancel running
+work and wait for probe restoration before launching another job. Poll-detected
+staleness also queues a request. Stale boundaries block without spinning; failures
+wait for a new event; stop/discard cancels and drains. Normal startup stays opt-in.
+**13 scheduler checks passed**, exit 0 (`contact-requests.log`,
+`m0c-contact-requests.json`), using a controlled asynchronous worker. Headless
+Windows root-certificate-store diagnostic is unrelated to these local scheduler tests.
+
+**Full-campaign private acceptance complete:** the audit accepts `--contact-requests`.
+It sends three initial compositor notifications, supersedes the first GPU proof
+with three more, and requires exactly two attempts with only request 6 adopted.
+Completed `.runtime/terrain3d/campaign-contact-requests.log`, 283 checks passed.
+Existing 279-check run remains historical evidence below. Current boundary is still
+required; whole-boundary regeneration, actual source replacement, moving focus,
+performance and live/regional gates remain open. No region live or save changes.
+Real compositor lifecycle regression now passes **83 GPU checks**, including
+automatic queuing from poll-detected source staleness and stale-boundary blocking.
+The scheduler also preserves a newer event emitted during specification creation.
+In-progress full run directory:
+`.runtime/terrain3d/campaign-audits/run-1796234453-501096-160548723`.
+Request 3 has drained its GPU capture and request 6 has started; intermediate
+requests were coalesced. Final latest-generation/contact/restoration results now
+pass in the completed 283-check run.
+
+**2 December latest: certified private restaging passes 279/279.**
+Final `.runtime/terrain3d/campaign-contact-restage.log`: **279 checks passed**,
+exit 0, zero script/shader/renderer errors (existing image-import warnings remain).
+The actual campaign cancels one restage during GPU capture: capture drains and
+restores the renderer, teardown is blocked while busy, no actor/query generation
+publishes and the old private root remains hidden. A second requested job builds
+fresh actors, captures new **36,864 height / 18,432 normal / 9,216-cell** proof
+(maximum **0.000068188 m / 0.031673 degrees**), prepares all **121** Roma floors
+and foundation/wall supports, then atomically adopts **generation 2**. New actor
+identity differs from the retired snapshot; private queries are ready only after
+publication. Fresh composition image inspected. No certificate is reused.
+
+Successful actor preparation: **422 cooperative steps / 1,287 validations / 56
+readback batches**, 332 CPU-source buffers. Maximum step **78.572 ms**, 240 soft
+2 ms-budget overruns, maximum readback callback **34.667 ms**. This is correctness
+evidence, not accepted live performance. Cancelled attempt had a 200.998 ms maximum
+step and did not publish. Final support/floor/query resources, actor visibility,
+camera/target/shader and origin restore. All **35** site heights unchanged (0 m),
+**1,253 coast chunks / 2,757,887 instances** preserved. Existing 81-check lifecycle
+regression still passes.
+
+Evidence: `m0c-campaign-contact-restage.json`, final `campaign-origin-audit.json`
+and SHA-256 full-report archive (path/hash in restage evidence). Immutable run:
+`.runtime/terrain3d/campaign-audits/run-1796233156-456060-134359208`, under
+`focus-window-48/cancelled-restage` and `fresh-restage`; latter includes
+`triangle-certificate.json` and `fresh-grounded-composed.png`.
+
+**Next concrete action:** connect automatic source notifications to a coalesced,
+cancellable restage request loop and test superseding requests. The worker currently
+requires an explicit request and an already-current boundary renderer. Actual
+source/terrain/frame changes that invalidate that renderer need coherent boundary
+regeneration before contact restaging; do not retry stale boundaries or weaken
+revision/geometry checks. Profile and reduce measured work-step spikes before
+live scheduling. Moving-focus/streaming, visual/normal/save/performance and regional
+gates remain open; M0C in progress, no region live. Whole-map migration remains
+the goal. Source assets, immutable bundles and user saves unchanged.
+
+**Work log for the completed restaging milestone:**
+`terrain_campaign_contact_restage.gd` now prepares a fresh cooperative actor job,
+binds reviewed ground ownership, captures a new all-cell native GPU proof, prepares
+source-policy floor/low supports and original foundation/wall geometry, then
+atomically adopts the fresh actors and second contact generation. It requires a
+current already-prepared boundary renderer; no old raster proof is reused. Pending
+work keeps prior contacts retired and actors hidden. Notifications cancel in-flight
+work; certification drains its camera/material restoration before cleanup. Teardown
+refuses while busy, foreign ownership blocks cleanup. Normal startup is unchanged.
+
+Existing compositor lifecycle regression still passes **81 GPU checks**, exit 0
+(`contact-restage-parse.log`). **Worker accepted privately:** completed full campaign
+`.runtime/terrain3d/campaign-contact-restage.log` with `--contact-restage`. It cancels
+one job during GPU capture, verifies unavailable/hidden state and safe teardown
+blocking, then runs a fresh successful actor/contact generation and retains an image.
+Current API explicitly requests a restage; automatic notification-driven retry,
+whole-boundary regeneration, actual source/terrain replacement and moving focus
+remain pending. Exact actor-job/raster/contact/restoration results are above.
+Prior accepted full campaign was
+271 checks below; M0C in progress, no region live or save changes.
+
+**2 December latest: private contact lifecycle passes 271 campaign / 81 fixture checks.**
+Final `.runtime/terrain3d/campaign-contact-lifecycle.log`: **271 checks passed**,
+exit 0, zero script/shader/renderer errors (existing image-import warnings remain).
+Both actual mesh-256 and fixed-focus mesh-48 Roma compositions adopt contact
+ownership and retire through the compositor. Queries become unavailable first,
+then wall and foundation meshes restore, then floor buffers. The stale private
+root is hidden until detach or fresh publication. Source resources remain intact;
+camera/target, shader/query state, private visibility and origin restore. All
+**35** site heights unchanged (0 m error), **1,253 coast chunks / 2,757,887
+instances** preserved. Existing dense native/camera/121-floor/1,066-crop/support
+geometry proofs still pass. No region is live.
+
+Real compositor/actor-bridge fixture: **81 GPU checks passed**, exit 0. Seven cases
+cover visibility/material changes, source buffer edit/replacement, terrain epoch,
+shifted coordinate frame `(13.501,41.501)#2`, and explicit notifications. Every
+case retires safely, refuses old-stage reuse and accepts a fresh second generation.
+Foreign support replacement blocks floor restoration and destructive discard;
+repair of expected ownership permits recovery. These mutation/rebuild events are
+synthetic inputs, not full live-world source replacement acceptance.
+
+Evidence: `m0c-contact-lifecycle.json`, `m0c-campaign-contact-lifecycle.json`, final
+`campaign-origin-audit.json`; full report archived by SHA-256 as recorded in the
+lifecycle evidence. Immutable run
+`.runtime/terrain3d/campaign-audits/run-1796231975-394268-166835619`, including
+`focus-window-48/focus-window-campaign.json` and the mesh-256 contact report.
+
+**Next concrete action:** implement the private restaging worker that prepares
+fresh certified query/contact stages and hands them to this lifecycle after source
+changes. Current rebuilding supplies fresh stages explicitly; no automatic GPU
+certification worker or published scheduler integration is implemented. Keep
+queries unavailable and old actors hidden throughout asynchronous rebuild, cancel
+stale work, and exercise actual source replacement/terrain/frame events. Determine
+which changes affect geometry before reusing any raster proof; do not weaken
+source/frame/geometry checks for speed. Moving-focus/streaming, visual/normal,
+save/performance and pilot/regional gates remain open. M0C in progress; whole-map
+migration remains the objective. Source assets, immutable bundles and saves unchanged.
+
+**Work log for the completed lifecycle milestone:**
+`terrain_campaign_contact_lifecycle.gd` is now attached through the actual
+compositor's opt-in private contact methods. Source notifications, polling or
+discard retire queries first, hide the stale private root, restore support meshes
+in reverse order, then restore floor buffers. Foreign edits leave restoration
+failed and block discard; repair permits retry. Retired stages cannot republish;
+only fresh current floor/support stages restore query readiness. Normal renderer
+publication remains unavailable while private contacts are attached.
+
+**81 GPU checks passed**, exit 0 (`contact-lifecycle.log`,
+`m0c-contact-lifecycle.json`). Real compositor/actor bridge with synthetic input
+events verifies visibility/material changes, source buffer edits/replacement,
+terrain epoch edits, origin rebase, explicit notifications and fresh generation
+rebuilds, plus foreign-edit protection and discard recovery. Rebuilding supplies
+fresh prepared stages explicitly; no automatic GPU certification worker or live
+scheduler adoption is claimed. Full campaign audit now accepts
+`--contact-lifecycle`, adopting actual grounded Roma actors/supports and proving
+query retirement, visibility suppression, restoration order and clean detach.
+**Completed verification:** `.runtime/terrain3d/campaign-contact-lifecycle.log`,
+271 checks passed. Previous
+accepted campaign run remains 265 checks below; no region live or save changes.
+In-progress actual campaign ownership evidence now passes mesh-256 retirement:
+trace `published:1 -> queries-retired -> support-restored:1 -> support-restored:0
+-> floors-restored`, phase `rebuild_required`, queries unavailable, actor visibility
+restored on detach. Source meshes/buffers remain intact. Immutable run
+`.runtime/terrain3d/campaign-audits/run-1796231975-394268-166835619`.
+Mesh-48 moved-view/retirement and final source restoration now pass in the
+completed run. Origin fixture uses a genuinely shifted frame
+`(13.501,41.501)#2`, followed by fresh actors and contact stages.
+
+**2 December latest: private Roma support geometry passes 265/265.**
+Final `.runtime/terrain3d/campaign-roma-supports-locked.log`: **265 checks passed**,
+exit 0, zero script/shader/renderer errors (existing image-import warnings remain).
+Actual **121 foundation boxes / 4,356 vertices** follow prepared building floors
+and low supports within **0.000006372482 m**; original landscape wall **1,086
+vertices** follows its source centerline support policy within **0.000005789820 m**.
+Both the mesh-256 comparison and fixed-focus mesh-48 experiment pass. All three
+moved views recheck both support meshes alongside the existing 121 building floors,
+1,066 crops and full native raster proofs. Original source geometry, horizontal
+positions, encoded attributes and material bindings are preserved. Support meshes
+restore by exact identity before building buffers; final target/camera, shader,
+query ownership and origin restore. All **35** site heights unchanged (0 m error),
+**1,253 coast chunks / 2,757,887 instances** preserved. Close-view image inspected;
+this does not close visual/normal-continuity gates.
+
+Evidence: `m0c-campaign-roma-supports.json`, `m0c-roma-skirt-stage.json` (15 GPU
+lifecycle checks), final `campaign-origin-audit.json`. Immutable run:
+`.runtime/terrain3d/campaign-audits/run-1796231114-287680-151612800`, including
+`focus-window-48/focus-window-campaign.json` and moved-camera composition images.
+Full report snapshot is also archived by SHA-256 under
+`.runtime/terrain3d/campaign-audit-reports` (path/hash in support evidence).
+
+**Next concrete action:** integrate private grounding/support ownership with the
+campaign actor update lifecycle. On source/terrain/frame invalidation, retire
+queries and restore support meshes before floor buffers, then rebuild from current
+source identities and revisions. Exercise source replacement, visibility/material
+updates, terrain edits and origin rebase; preserve unavailable behavior during
+rebuild. Moving-focus/streaming and live handoff remain open. Enabled roads retain
+their existing terrain-shader paint; hidden source street meshes stay hidden.
+M0C remains in progress; no region live. Whole-map migration, visual/save/performance
+and pilot/regional release gates remain. Source assets, immutable bundles and user
+saves unchanged.
+
+**Work log for the completed support milestone:**
+`terrain_roma_skirt_stage.gd` prepares private replacements for the existing
+36-vertices-per-contact foundation boxes and the landscape wall curtain. It uses
+the same composed terrain query context as grounded buildings, preserving original
+horizontal vertices, topology, encoded normal/tangent/UV buffers and material
+bindings. Only height bytes and bounding boxes change. Source resources receive
+no writes; stale inputs/foreign replacements reject and original private mesh
+identities restore. Skirts keep the original minimum 30 cm depth and low-support
+minus 30 cm policy. Wall base/top offsets remain -40 cm/original authored height.
+Initial decoded-array rebuild failed exact normal/tangent preservation due to
+encoding roundoff; rejected. Direct copied surface-buffer height edits now pass
+**15 GPU lifecycle checks**, exit 0 (`roma-skirt-stage.log`,
+`m0c-roma-skirt-stage.json`). This is fixture evidence, not actual campaign acceptance.
+
+Full campaign audit now has `--roma-support-contacts`, explicitly matching the
+original source skirt/wall mesh resources to private actor copies. It exercises
+both the mesh-256 comparison and fixed-focus mesh-48 view proofs, checks all
+support vertices at every moved view and restores support meshes before building
+buffers. Existing enabled roads remain terrain-shader paint; hidden street meshes
+are not promoted. **Completed verification:**
+`.runtime/terrain3d/campaign-roma-supports-locked.log`, 265 checks passed.
+Previous accepted campaign run remains 249 checks below. M0C in progress; no live
+region, source asset, immutable bundle or save changes.
+First `campaign-roma-supports.log` run rejected before support preparation: site
+height drift after frame preparation and expected Roma tile unavailable. No new
+geometry was accepted. Source code hash remains unchanged; audit had left desktop
+camera input enabled while asynchronous source producers settled. The audit now
+enables the existing `world.automation_input_locked` flag before initialization,
+preserving scripted camera tests and production behavior. Height/coverage
+criteria are unchanged; drift diagnostics added if it recurs. Rerun log:
+`.runtime/terrain3d/campaign-roma-supports-locked.log`.
+Locked run now passes actual support preparation and all three focus-camera
+support checks: **121 boxes / 4,356 vertices**, maximum height error
+**0.000006372482 m**; original landscape wall **1,086 vertices**, maximum
+**0.000005789820 m**. Both private mesh identities restore, as do target/camera and
+building buffers. Evidence directory:
+`.runtime/terrain3d/campaign-audits/run-1796231114-287680-151612800`, including
+`focus-window-48/focus-window-campaign.json`. Final origin/producer restoration
+passes in the completed 265-check run.
+
+**1 December latest: full campaign focus-window audit passes 249/249.**
+Final `.runtime/terrain3d/campaign-focus-window-final.log`: **249 checks passed**,
+exit 0, zero script/shader/renderer errors (existing image-import warnings remain).
+Accepted private evidence: `m0c-campaign-focus-window.json`, final full report
+`campaign-origin-audit.json`, immutable run
+`.runtime/terrain3d/campaign-audits/run-1796162773-645816-228415817/focus-window-48`.
+Native mesh **48** with fixed focus at origin supports original view plus three
+camera orbit/zoom poses. Each independently certifies **36,864 heights / 18,432
+normals / 9,216 cells**, maximum errors **0.000068188 m / 0.031673 degrees**.
+Each moved view retains all **121** existing Roma private floors within
+**0.000009239367 m**, and all **1,066** crops within **0.000003724145 m**.
+Farm domains remain **0 native / 405 ring / 661 legacy**; no farm relocation.
+Inner-edge GPU/collar height maximum **0.000075341 m** at 3,072 samples;
+geometric-normal jump **4.850797 degrees** remains an open continuity gate.
+
+Full-composition submitted primitives: default camera-following mesh 48
+**1,399,392**; experimental mesh 256 **2,113,880**; fixed-focus mesh 48 at the
+original camera **1,455,504** (31.15% below mesh 256). Focus moved-view counts
+**1,553,030 / 1,338,232 / 1,593,498**, draw calls **167 / 95 / 211**.
+Forced-draw wall times include other viewports/driver stalls and are not accepted
+GPU timings or production performance budgets. Close-view composition inspected.
+Original target/camera, mesh/process mode, shader/parameters, query provider,
+private buffers and origin restore; all **35** site heights unchanged (0 m error),
+all **1,253 coast chunks / 2,757,887 instances** preserved. Source producers were
+frozen for measurements; this is not live camera-driven source replacement.
+
+**Next concrete action:** adapt the existing Roma foundation skirts and any
+explicit road/wall support geometry to the same composed query authority in
+private copies, preserving source layout/material identities and exact rollback.
+Landscape-enabled roads are primarily painted by the shared terrain shader;
+inspect actual source geometry before treating hidden street meshes as live roads.
+Then integrate source-update/rebase/streaming invalidation and rebuilding for the
+focus provider and grounded actors before live handoff. Moving the focus itself,
+normal continuity, full visual/save/performance/pilot/regional gates remain open.
+M0C stays in progress; no region live. Whole-map migration remains the objective.
+Canonical source resources, immutable bundles and user saves unchanged.
+
+**Work log for the completed focus-window audit:**
+The campaign audit now accepts `--campaign-focus-window` with the native-grid
+collar. It temporarily anchors native mesh **48** to a private focus target,
+measures actual inner-edge GPU/collar agreement, and runs the existing source
+support preparation/121-instance grounding/1,066-crop checks with policy
+`focus-window-48`. While overrides are active, three orbit/zoom camera poses each
+independently recertify the full native interior, measure submitted geometry,
+recheck floors and every crop, and retain composition images. Camera, geometry
+target/mesh/process mode, query ownership and private buffers restore afterwards.
+**Completed:** GPU run `.runtime/terrain3d/campaign-focus-window-final.log`
+passes 249 checks. The initial `campaign-focus-window.log` run was deliberately stopped
+during source preparation to add fresh composition draws after raster probes;
+it is not completed evidence. Previous accepted campaign run remains 218 checks.
+Next action is the support-geometry work above. No live region
+or save changes; movement of the focus itself and streaming remain unaccepted.
+In-progress focus evidence now completes in immutable run
+`.runtime/terrain3d/campaign-audits/run-1796162773-645816-228415817/focus-window-48`:
+baseline plus three camera poses each certify 36,864 heights / 18,432 normals,
+maximum errors 0.000068188 m / 0.031673 degrees. Each pose preserves all 121
+building floors (0.000009239367 m error) and 1,066 crops (0.000003724145 m).
+Inner edge: 3,072 samples, height maximum 0.000075341 m; geometric-normal maximum
+4.850797 degrees remains an open continuity gate. Focus target/camera/mesh and
+buffers restore. Full audit final origin restoration/census checks now pass.
+
+**1 December latest: private Roma grounding verified; full audit 218/218.**
+Final `.runtime/terrain3d/campaign-private-grounding.log`: **218 checks passed**,
+exit 0, **zero script/shader/renderer errors** (existing import warnings remain).
+All **121/121** existing Roma private building instances use source-style floors,
+maximum error **0.000009239367 m**, with exact buffer rollback. Original camera,
+mesh 48, shader/parameters, query ownership and origin restore. All **35** site
+heights remain unchanged (maximum error **0 m**); coast census and other source
+features preserved. Immutable run and contact/image paths are recorded below.
+The image was inspected; floor origins pass, roads/skirts and visual acceptance
+remain open. This campaign run uses the frozen mesh-256 experiment for contacts;
+the separately verified mesh-48 focus policy is not adopted there yet.
+
+**Next concrete action:** integrate the focus-window policy into the full private
+campaign composition, repeat dense raster/contact checks across camera orbit/zoom
+and measure geometry costs while retaining normal mesh 48. Then resolve road/skirt
+support and safe source-update/rebase/streaming lifecycle for grounded actors.
+Whole-map migration remains the objective; M0C stays in progress. Roma/Ostia/Aricia
+and regional release gates remain pending; no region live. Source resources,
+immutable bundle and user saves unchanged.
+
+**Earlier this checkpoint: focus-window cold proof and grounding implementation.**
+`m0c-focus-triangle-provider.json`: **46 checks passed**, exit 0, log
+`.runtime/terrain3d/focus-triangle-provider.log`. Explicit fixed focus at origin,
+mesh **48**, spacing 8 m, bounded 768 m interior: baseline plus three moved
+view-camera poses each certify **36,864 heights / 18,432 normals**. Maximum errors
+**0.000068188 m / 0.031673 degrees**. Actual material `_target_pos` and target pose
+must remain current; focus movement, unsupported mesh, stale epochs and excess
+coverage reject. Camera motion is permitted only by this explicit private policy.
+Default frozen-camera mesh-256 policy remains separate. Immutable cold run
+`.runtime/terrain3d/native-triangle-fixtures/run-513296-3597793`.
+This is cold fixture evidence, not full campaign focus or performance acceptance.
+
+Private `terrain_actor_grounding_stage.gd` now prepares exact support-to-instance
+matches and reversible height-only overrides on independent compatibility actor
+buffers. Horizontal coordinates/bases/colors/custom data are retained; source
+resources never receive writes. Incremental actor publication is blocked while
+the private stage owns overrides. Full campaign audit attempts all 121 floors,
+a composition image, millimetre contact measurement and exact rollback.
+**Verification completed:** `.runtime/terrain3d/campaign-private-grounding.log`.
+Campaign contact result: **121/121** independent private Roma
+instances applied, maximum floor error **0.000009239367 m**, exact buffer
+rollback true. Retained `grounded-private-roma.png` inspected; this verifies floor
+origins, not road/skirt rebuilding or visual acceptance. Immutable run
+`.runtime/terrain3d/campaign-audits/run-1796161223-567956-232276895`, under
+`boundary-inner-mesh-256/triangle-contacts`. Final restoration/census checks pass
+in the 218-check completed run above.
+Grounding lifecycle fixture: **17 GPU checks passed**, exit 0, report
+`m0c-actor-grounding.json`, log `actor-grounding.log`. Covers partial/duplicate
+support rejection, explicit culling-bound rejection, stale query/source data,
+source buffers and instance channels, publication lock and foreign-edit-safe
+rollback. Real GPU buffers are required; the first headless attempt used dummy
+renderer buffers and is not accepted. Default frozen-camera policy regression
+also passed **35 checks**, exit 0 (`native-triangle-regression.log`).
+Next action is the full campaign focus-policy integration described above.
+Camera/streaming/save/performance/visual/pilot/regional gates remain open;
+M0C in progress, no region live. The 214-check run below is the prior accepted run.
+
+**1 December latest: actual campaign queries and authored support records pass.**
+Final `.runtime/terrain3d/campaign-source-support-contacts.log`: **214 checks
+passed**, exit 0, no script/shader/renderer errors (existing image-import warnings
+remain). Actual frozen native skin/camera verifies the complete 768 m interior:
+**36,864 heights / 18,432 normals / 9,216 cells**, maximum errors
+**0.000068188 m / 0.031673 degrees**. Temporary private combined query ownership
+uses certified native triangles inside, the actual ring triangles in the band,
+and explicitly bounded original source triangles outside. The original query
+provider, full native shader/parameters, mesh **48**, camera and origin restore.
+All 35 site heights are unchanged; original actor/coast/hydrology census retained.
+
+All **121 existing Roma visual support records** prepare at their unchanged
+positions under their existing center-or-maximum support policy and +15 cm floor
+offset. This does not impose chain-building relief rules on Roma's visual kit;
+there are zero active chain-display parts in this fresh no-save baseline.
+The authored agriculture template at the existing allocated plot
+**(268.230110,521.769643) m** builds its private meshes/crop buffers. All **1,066
+crops** match the composed surface plus original -6 cm offset within
+**0.000003725 m**. Domains: **0 native interior / 405 ring / 661 legacy exterior**.
+The farm was not moved or mislabeled fully native; its outlying source geometry
+is queried explicitly through a bounded 3 km source-triangle extent.
+These are private support preparations, not yet applied height overrides to all
+cloned building actors or live contact/publication acceptance.
+
+Immutable run `.runtime/terrain3d/campaign-audits/run-1796154930-426272-176755395`:
+`boundary-inner-mesh-256/triangle-contacts/triangle-certificate.json` and
+`authored-triangle-contacts.json`, full rasters and composition images. Current
+full report: `godot-prototype/evidence/terrain3d/campaign-origin-audit.json`.
+Source 3D drawing is temporarily paused only during immutable coast-buffer
+readback and restored before visual/camera checks; all **1,253 chunks / 2,757,887
+instances** still undergo full source/GPU identity validation. Initial rejected
+audit attempts and reasons remain below as history, not accepted evidence.
+
+**Previous checkpoint next action:** validate a bounded focus-anchored native geometry policy
+so ordinary camera orbit/zoom can retain verified triangle queries, preferably
+without globally increasing mesh 48 to 256. The installed native API exposes
+`set_clipmap_target` separately from viewing camera; pinned shader/mesher source
+has been inspected, but no new policy is implemented or accepted. Measure dense
+GPU heights/normals and costs while moving the viewing camera before changing
+provider readiness rules. Then apply the prepared source-style support heights
+to private cloned Roma instances and verify complete terrain contact/rollback.
+Camera/streaming/save/performance/visual/full-pilot/regional gates remain open.
+M0C stays in progress. No live region; normal startup, canonical identities,
+immutable assets and user saves unchanged. Whole existing map remains the goal.
+
+**1 December in progress: authored campaign contacts on certified native triangles.**
+The private full-startup audit now has `--native-triangle-contacts`, requiring
+the existing collar/LOD experiment. At mesh 256 it prepares the new triangle
+provider against the actual frozen native skin/camera and source revisions,
+then `terrain_native_triangle_raster.gd` captures all-cell GPU proof before any
+contact preparation. It reads existing authored Roma display-part footprints/
+positions and the original agriculture plot/template, records explicit rejected
+footprints, and checks every private crop buffer against triangle height.
+All materials/camera/viewport/visibility state restore before certification;
+private contacts never enter live authority. Initial
+`.runtime/terrain3d/campaign-triangle-contacts.log` failed the 90-second post-origin
+source settle allowance (regional-scenery owner still busy); do not accept it.
+The diagnostic allowance is now 240 seconds and initial/rebased source waits
+fail fast if still unsettled. Readiness/contact conditions were not relaxed.
+That rerun verified actual native raster queries but failed full-coast readback
+timing and authored-contact assumptions. It is **not accepted** (210 checks,
+six failures). Roma's live visual support records are under population node
+metadata, not the currently empty chain-display parts; its unchanged farm plot
+at roughly `(100,380)` m extends into the ring beyond the native-only rectangle.
+The boundary surface now supports an explicit temporary verified-native query
+handoff plus restoration, preserving native/ring/source domains and source land
+classification. Authored contact audit reads existing Roma support records and
+keeps the source support envelopes/positions; farm queries cross the ring.
+During immutable coast-buffer verification only, source viewport 3D drawing is
+temporarily paused (source processing/resources unchanged) and then restored;
+all census/hash checks remain required, with a 600-second diagnostic allowance.
+That combined run completed full coast/raster preservation but still failed two
+farm checks; it is not accepted. It read 121 existing Roma visual records, with
+nine rejected by an inappropriate new 10 m relief rule. The source Roma visual
+does not impose that chain-building admission rule: it uses its existing five
+support samples and center-or-maximum floor mode +15 cm. The revised audit now
+preserves that exact source support policy, with finite/land/coverage checks.
+The boundary query service can explicitly extend its original-source triangle
+coverage to a bounded 3 km rectangle for unchanged outlying farm plots, keeping
+renderer ownership unchanged. Farm crop-domain counts distinguish native, ring
+and original legacy ground; no exterior farm is mislabeled native.
+Running `.runtime/terrain3d/campaign-source-support-contacts.log`.
+Inspect completion and
+restoration next. Cold provider/consumer fixture below has passed; actual authored
+full-campaign acceptance is not yet claimed. No normal-startup/save/cutover edits.
+
+**1 December latest: full-interior triangle authority and private contacts verified.**
+`terrain_native_triangle_provider.gd` builds explicit 8 m a-d triangles in a
+bounded window, unavailable until actual native raster samples verify every
+cell. Fine mesh **256**, exact LOD camera pose, identity terrain, frame, source/
+native revisions, shader code and data pointers are checked; native map/region
+signals permanently invalidate retained geometry. No silent bilinear fallback.
+Publication eligibility remains false; no startup integration.
+
+Cold real-Roma/immutable-guard fixture **35 checks passed**, exit 0,
+`.runtime/terrain3d/native-triangle-provider-lifecycle.log`; evidence
+`godot-prototype/evidence/terrain3d/m0c-native-triangle-provider.json`.
+The complete **768 m interior** has **9,216 cells / 9,409 vertices / 18,432
+triangles**. All **36,864 GPU heights** (four per cell) agree within
+**0.000068188 m**, with **18,432 strictly interior geometric-normal samples**
+within **0.031673 degrees**. Source land-raster/coast classification is captured
+with its original fingerprints. Existing private building contact, footprint,
+farm meshes and crop buffers pass; original 6 cm crop offset retained. This
+uses small component footprints/layouts, not full authored Roma district proof.
+Missing/bad raster evidence, unknown/water land, out-of-window coordinates,
+camera/resolution/origin/revision changes and mid-query mutation reject. An
+actual in-memory height edit invalidates the provider; restoring the original
+height does not revive its stale certificate. Retained authority unchanged.
+No script/shader/renderer errors in final log. Captures:
+`.runtime/terrain3d/native-triangle-fixtures/run-304340-2598767`.
+
+The old API's full-interior error now measures **0.150558472 m** maximum, p95
+**0.016342164 m**, over those 36,864 points; prior 45 mm result covered only
+the boundary-adjacent cells. Native fine-triangle queries remove this measured
+discrepancy in the fixed private fixture, not yet in live gameplay.
+
+**Next concrete action:** integrate verified triangle queries into the private
+full-startup campaign collar audit, using the actual frozen native material/
+camera/source versions and authored Roma building/farm records. Capture full
+interior evidence before contact preparation, verify existing authored geometry
+and crop buffers, then discard/restore the original renderer and authority.
+Moving-camera/LOD recertification or a bounded fine-window policy, streaming/save,
+outer coverage, transition-band normals, full pilot/visual/performance and regional
+publication gates remain open. No live region; source/immutable assets and user
+saves unchanged. Whole-map migration remains the approved objective.
+
+**1 December latest: full campaign collar integration measured and restored.**
+User reaffirmed that the goal is migrating the entire existing map into the
+new Terrain3D presentation; Roma is only the pilot, not the total scope. Keep
+the approved regional plan and existing geography/settlement identities.
+`tools/terrain-campaign-origin-audit.gd --native-grid-collar` now opts into the
+validated collar only when the private boundary LOD sweep is requested. It
+retains live source/actor/coast/water/material bindings, measures the inner join
+at sizes 48/128/256, and additionally measures the 784 m collar-to-blend edge at
+256 using boundary heights and transition-side normals. Native probe supports
+that explicit rectangle; no normal-startup or publication wiring changed.
+Corrected full-startup audit **202 instrumentation/preservation checks passed**,
+exit 0, `.runtime/terrain3d/boundary-collar-campaign-draw.log`. Actual capture:
+`.runtime/terrain3d/campaign-audits/run-1796152112-260672-213486997`.
+At mesh 256, **3,072 inner-edge samples** have maximum height difference
+**0.000075341 m**, geometric-normal difference **4.850797 degrees** (native's
+existing grid discontinuities remain). The **3,136 collar-to-blend samples**
+also match height within **0.000075341 m**, while transition-side geometric
+normal difference reaches **5.934107 degrees**. These are diagnostic bounds,
+not full seam/contact/visual acceptance. At default 48, height mismatch still
+**0.733405590 m**; larger mesh setting is not adopted. Size **48**, process mode,
+camera, native shader/parameters/skin and shared authority restored; 35 site
+heights unchanged, all original actors/coast/hydrology preserved. Corrected log
+has no script/shader/renderer errors; existing image-import warnings remain.
+Full report `godot-prototype/evidence/terrain3d/campaign-origin-audit.json`.
+Initial `.runtime/terrain3d/boundary-collar-campaign.log` failed before captures
+with repeated ocean FFT rendering-device timestamp exhaustion while the audit
+awaited frames; do not accept that run. Its exact created processes were stopped.
+The diagnostic harness now explicitly forces drawing during startup and producer
+settle waits, without changing normal game startup. The corrected run also
+needed its own occluded diagnostic window exposed without keyboard focus before
+post-draw capture resumed. The five screenshot waits have now been changed to
+explicit force draws for future runs; that final capture-only edit was parse
+checked, while the completed campaign run used the earlier waits. Independent
+collar-rectangle analytic calibration **19 checks passed**, exit 0,
+`rendered-boundary-collar-calibration.log` (784 m rectangle, 3,136 samples,
+height <1 mm, normal <0.1 degrees, restoration).
+
+**Next concrete action:** implement a private native fine-triangle height/query
+provider from explicit 8 m vertices and the verified diagonal, with dependency,
+frame and supported-render-LOD checks. Compare its off-grid heights/normals with
+the actual size-256 GPU rasters before routing private building/farm contacts
+through it. The existing bilinear/native surface API's measured 45 mm off-grid
+discrepancy must not enter live contacts. Continue collar-to-blend/outer coverage
+and visual checks alongside a bounded zoom/performance policy. Streaming/save,
+full pilot and regional gates remain open. No live region or user-save changes.
+
+**1 December latest: opt-in native-aligned collar implemented and privately validated.**
+`terrain_boundary_surface.gd.configure(..., native_grid_collar=true)` now builds
+an explicit **8 m** collar with the raster-verified native a-d cell diagonal.
+It keeps original inner ownership `[-384,384]`, starts the source blend at
+`[-392,392]`, and keeps the original outer source join `[-512,512]`. Mesh/query
+buffers remain shared; default construction/campaign path is unchanged.
+New variant: **15,214 vertices / 26,736 triangles**, no production adoption.
+
+Against actual campaign raster-fitted exterior triangles, all **3,072** inner
+edge positions now have additional slope difference at most **0.000054426
+degrees** (previously **4.628567 degrees**), and height difference under
+**0.000000010 m**. Inner height change under **0.000007614 m**; original source
+outer join preserved at **4,096** positions within **0.000004077 m**.
+Normal/collar audit **20 checks passed**, exit 0,
+`.runtime/terrain3d/boundary-collar-normals.log`; evidence
+`godot-prototype/evidence/terrain3d/m0c-boundary-normals.json`.
+
+New variant GPU/lifecycle fixture **55 checks passed**, exit 0,
+`.runtime/terrain3d/boundary-collar-gpu-interior.log`; evidence
+`godot-prototype/evidence/terrain3d/m0c-boundary-collar.json`. **28,161** height
+samples match shared mesh queries within **0.000807908 m**; base normals within
+**0.035630 degrees**. **10,654 strictly interior same-triangle derivative quads**
+agree within **0.034831 degrees**. An earlier collar run failed geometric-normal
+calibration on exact triangle-edge samples; final filter requires every quad
+point's minimum barycentric weight >0.01. Height/base-normal sampling and the
+0.1-degree normal tolerance were retained, not relaxed. Earlier failed log
+`boundary-collar-gpu.log` remains historical. Final captures:
+`.runtime/terrain3d/boundary-surface-rasters/run-336960-5839123`.
+Ownership, source material preservation, unknown-land contact rejection and
+automatic renderer rollback pass. No script/shader/renderer errors in final logs.
+
+**Next concrete action:** stage this opt-in collar in the private full-startup
+campaign audit, repeat actual height/normal/coverage capture including the
+collar-to-blend edge, and restore original renderer/size 48. Retain native's
+existing geometric-normal discontinuities; do not claim smoothness across the
+whole blend band from this inner-edge result. The native-interior API's measured
+45 mm off-grid query discrepancy still requires explicit triangle authority.
+Bounded LOD/zoom performance, contacts, streaming/save/full-pilot/visual and
+publication gates remain open. M0A/M0B complete, M0C active, M1-M4 pending;
+no regional cutovers or later rollout waves started. Normal startup legacy;
+source/immutable terrain assets and user saves unchanged.
+
+**1 December latest: normal cause isolated; off-grid query discrepancy measured.**
+`tools/terrain-boundary-normal-validate.gd` **15 checks passed**, exit 0,
+`.runtime/terrain3d/boundary-normal-audit.log`, evidence
+`godot-prototype/evidence/terrain3d/m0c-boundary-normals.json`. It reads immutable
+actual size-256 campaign rasters and cold-loads the same source/guard, never
+modifying geometry. **764 native cells** fit by off-grid raster heights alone;
+**437 unambiguous cells all use the same a-d diagonal**, 327 near-coplanar cells
+height-ambiguous. Independent **6,912 complete same-triangle 2x2 quads** match
+native GPU heights within **0.000074864 m**, geometric normals **0.031473 degrees**.
+All **3,072** edge positions reproduce the prior **4.673521-degree** result.
+
+Intrinsic native normals jump up to **4.834174 degrees** across this grid edge.
+Ring-vs-native-exterior change still reaches **4.628567 degrees**: at south
+`(336.5,384)` metres the two native sides have identical normals but the ring
+triangle differs 4.628567 degrees. This is an added ring slope, not wholly a
+derivative-raster artifact or pre-existing native discontinuity. Ring first-row
+triangles span skewed radial samples across native cells; exact worst vertices
+are recorded in the evidence. No geometry change/adoption yet.
+
+**Additional contact blocker:** at 764 off-grid cell positions, the native
+surface API differs from height-fitted actual fine triangles by up to
+**0.045285583 m**. Its agreement along the grid-aligned boundary does not prove
+interior contact agreement, even at mesh 256. Preserve explicit query authority;
+do not silently accept native API heights as exact rendered triangle heights.
+
+**Next concrete action:** privately construct an explicit native-aligned 8 m
+triangle collar at the ring's inner edge, with the verified fine-grid diagonal
+and queries from those same triangles. Compare against actual raster-fitted
+exterior normals/heights so no additional slope is introduced at the join;
+retain native's own existing grid discontinuities. Validate interpolation/query
+behavior, original source outer join and GPU parity before campaign staging.
+Native-interior triangle queries, LOD/zoom performance, outer coverage, contacts,
+visual/streaming/full-pilot/publication gates remain open. Startup legacy, no live
+region, source/immutable assets and user saves unchanged.
+
+**1 December latest: corrected inner LOD/cost sweep complete; normal seam remains open.**
+Full-startup corrected run **201 instrumentation/preservation checks passed**,
+exit 0, `.runtime/terrain3d/boundary-inner-lod-corrected.log`. All three sizes
+measure **3,072** inner-edge positions with original camera, ring and materials.
+Native/ring height maxima: mesh 48 **0.733405590 m**, 128 **0.192184942 m**,
+256 **0.000075472 m** (under 0.1 mm). Geometric-normal maxima respectively
+**5.889539 / 6.330550 / 4.673522 degrees**; base-normal maxima **0.030174 degrees**.
+Fine geometry closes the measured height mismatch at this camera, not the full
+normal/coverage/contact/visual gate. No new production setting adopted.
+
+Full private composition submitted primitives: **1,399,428 / 1,660,308 /
+2,113,916** at sizes 48/128/256 (128 +18.64%, 256 +51.06% vs original).
+Draw calls **170 / 166 / 162**, objects **186 / 174 / 167**. These include
+legacy actors/coast/ring, not isolated native-only geometry or production
+performance. Five forced-draw wall-time observations per size are retained but
+include other viewports/driver stalls; do not present them as GPU timing/FPS.
+Original **48**, process mode, LOD camera, native shader/parameters/skin and
+authority restored; all 35 site heights unchanged, original origin restored.
+No script/shader/renderer errors in corrected run; existing image-import warnings.
+
+Immutable corrected run:
+`.runtime/terrain3d/campaign-audits/run-1796146721-679088-159808686`.
+`boundary-composition.json` includes costs, both inner experiments and restoration;
+per-size `boundary-inner-mesh-128/256` contain composed images/raster reports.
+Current full report: `godot-prototype/evidence/terrain3d/campaign-origin-audit.json`.
+Earlier `.runtime/terrain3d/boundary-inner-lod-campaign.log` had a counter API
+signature error/null costs; its passed flag is not valid cost evidence and is
+superseded. Source-image comparison confirms the pale line east of Roma also
+exists in original `source.png`; it is not a newly introduced seam indicator.
+
+**Next concrete action:** isolate the remaining geometric-normal difference at
+size 256: compare native fine-grid normals on each side of the inner edge with
+ring triangles, using complete same-triangle derivative quads away from exact
+grid boundaries. Separate normal discontinuities already present in native
+geometry from ring-introduced changes before modifying edge topology. Then
+validate outer-edge coverage and a bounded supported-zoom/performance policy.
+Visual/contact/streaming/full-pilot gates remain open. No live region, normal
+startup integration, save changes or immutable terrain asset edits.
+
+**30 November latest: full-startup boundary composition measured; seam still fails.**
+`tools/terrain-campaign-origin-audit.gd --boundary-surface` now temporarily
+prepares the ring from the live frozen Roma tile, creates fresh source-compatible
+native skin with transition on `[-384,384]`, and composes it with existing
+reviewed exterior/coast/hydrology actors. Duplicate exterior clone is hidden.
+The probe now supports the reviewed 768 m inner rectangle (3,072 positions),
+comparing actual frozen native LOD raster against the ring's triangle queries.
+All temporary native overrides/parameters are restored before normal audit
+checks resume. Final audit **189 instrumentation/preservation checks passed**,
+exit 0, `.runtime/terrain3d/boundary-composition-campaign.log`. This is not seam
+acceptance. At original native mesh size **48**, all **3,072** inner-edge samples
+are available: native GPU/ring height maximum **0.733405590 m**, p95
+**0.274707079 m**; geometric-normal maximum **5.889539 degrees**, base-normal
+maximum **0.030174 degrees**. Native GPU/data API maximum **0.733406067 m**.
+The ring matches the native data edge, but current rendered clipmap LOD does not.
+The composed image retains a pale line east of Roma; later source-image comparison
+confirms that line also exists in original terrain, so it is not new seam evidence.
+Visual acceptance remains false. No script/shader/renderer errors; existing image-import
+warnings remain. Complete prior native shader/parameters/skin, source authority,
+coast/hydrology/actors, original origin and 35 site heights restored/preserved.
+Actual run: `.runtime/terrain3d/campaign-audits/run-1796075833-217320-149091380`,
+with `boundary-composed.png`, `boundary-composition.json` and
+`boundary-inner-default/rendered-boundary.json`. Current audit report:
+`godot-prototype/evidence/terrain3d/campaign-origin-audit.json`.
+Independent analytic probe calibration **18 checks passed**, exit 0,
+`rendered-boundary-inner-calibration.log`, including the new 768 m rectangle and
+explicit comparison callback (height <1 mm, normals <0.1 degrees, restoration).
+
+**Next concrete action:** run a controlled inner-edge mesh-size 128/256 experiment
+with this same live composition and original camera, restore 48, and measure
+height/normal agreement and geometry cost. Do not adopt a larger global mesh
+setting without supported-zoom/performance evidence. If rendered-edge agreement
+requires a different geometry/LOD policy, resolve that explicitly before claiming
+a seam. Actual separate-mesh outer-edge coverage, geometric-normal continuity,
+visual/contact/streaming/performance/pilot gates remain open. No campaign
+publication, user-save changes or normal-startup integration.
+
+**30 November latest: private three-renderer staging and rollback, 55 checks passed.**
+`terrain_boundary_ownership.gd` clips legacy exterior / ring / native interior
+through one GLSL predicate. Legacy/ring ownership uses the actual projected
+metre position, avoiding cancellation through kilometre material coordinates.
+`terrain_boundary_stage.gd` prepares detached private exterior/ring nodes,
+preserves the entire reviewed source fragment except its ownership discard,
+copies current source uniforms, and retains native shader override/enabled/full
+parameter dictionary. Explicit rollback, stale dependency rollback, rejected
+stale commit and automatic per-frame ring-transform invalidation all restore it.
+Original source/retained authority remain unchanged. Cold immutable guard test
+renders the committed composition but does not accept its campaign appearance.
+
+Final fixture **55 checks passed**, exit 0,
+`.runtime/terrain3d/boundary-stage-gpu.log`; report
+`godot-prototype/evidence/terrain3d/m0c-boundary-surface.json`.
+Neutral ring GPU geometry results remain within **0.715 mm** query agreement.
+Separate synthetic clipping fixture: **22,057 positions / 66,171 domain
+comparisons**, **0 gaps, 0 overlaps, 0 off-edge mismatches**. There are **920
+exact mathematical edge CPU/GPU classification disagreements** from raster
+interpolation; each such position still has exactly one GPU owner in the flat
+fixture. This is explicitly recorded, not a claim of exact-edge campaign seam
+acceptance. Real separately tessellated geometry still needs edge coverage tests.
+Captures: `.runtime/terrain3d/boundary-surface-rasters/run-168932-6498403`.
+
+**Next concrete action:** attach this stage only to the private full-startup
+campaign audit after preparing source-compatible native skin with its material
+transition recentered on the inner rectangle. Measure actual native inner-edge
+rendered LOD geometry, ring/exterior coverage (including exact-edge roundoff),
+geometric normals and material/road/crop/coast response, then restoration.
+The fixture uses cold source data/default material bindings; live-material
+visual parity, classified contacts, streaming replacement and performance remain
+unaccepted. No normal startup wiring, region publication or user-save changes.
+
+**30 November latest: private boundary mesh/query and GPU prototype, 37 checks passed.**
+`terrain_boundary_surface.gd` cold-builds a ring between native interior
+`[-384,384]` and existing outer `[-512,512]` metre bounds. Its 14,064 vertices /
+26,772 triangles include original source-edge intersections and native 8 m edge
+vertices. `terrain_mesh_surface.gd` supplies queries from the same triangle buffers.
+Against the original Roma mesh and immutable guard, 8,196 paired edge samples
+show maximum outer/inner height differences **0.000003894 / 0.000007321 m**.
+All 26,772 triangle centroid queries pass; maximum height error **0.000015242 m**.
+ArrayMesh vertex/index roundtrip and dependency/frame/closure invalidation pass.
+Neutral ring GPU raster/query comparison: **28,161 heights**, maximum
+**0.000714353 m**, p95 **0.000256287 m**; base-normal maximum **0.035246 degrees**.
+**11,356** complete single-triangle derivative quads show geometric-normal maximum
+**0.033033 degrees**. No missing samples; **36,864** interior samples remain clear.
+Existing private contact context binds successfully but correctly rejects the
+unclassified real ring's footprints/building contacts. Revision, frame, source
+deformation/transform/additional-pass and rendered-mesh changes invalidate it;
+closure never changes the retained authority or falls back to a different provider.
+Evidence: `godot-prototype/evidence/terrain3d/m0c-boundary-surface.json`, log
+`.runtime/terrain3d/boundary-surface-gpu.log`, exit 0, **37 checks**. Original source
+geometry/material/transform preserved. Captures:
+`.runtime/terrain3d/boundary-surface-rasters/run-716072-6734911`.
+Read [boundary prototype evidence and limits](RENDERED-BOUNDARY.md#private-boundary-surface-prototype).
+This is cold source/native data plus a neutral ring raster, not composed campaign
+rendering. Three-renderer ownership, accepted land/contact footprints, smooth
+geometric-normal seam, production material, performance and adoption remain open.
+**Next concrete action:** privately compose legacy exterior, ring and native
+interior with complementary clipping and transactional restoration; preserve the
+reviewed source material/road/crop/coast response on the ring and measure the new
+native inner edge against actual rendered LOD geometry. Do not assume the 8 m
+data-edge match proves native clipmap agreement at its default mesh size 48.
+Normal startup legacy; no live region or changes to saves/immutable guard.
+
+**30 November latest: boundary causes isolated; physical seam remains blocked.**
+Final full-startup resolution experiment **184 instrumentation/preservation
+checks passed**, exit 0, `roma-rendered-boundary-lod-sweep.log`. This **does not
+mean the seam passed**. Measured native GPU/source triangle maximum difference:
+mesh 48 **1.148503 m**, mesh 128 **0.405227 m**, mesh 256 **0.256545 m**. Native
+rendered/query maximum: **0.981731 m / 0.267494 m / 0.0000763 m** respectively.
+Default **48 was restored**; no larger production setting adopted. At 256,
+geometric normals still differ by up to **7.911957 degrees**, base normals
+**4.099364 degrees**. Contact and both diagnostic seam bounds remain unaccepted.
+
+Cold source-grid cross-check **6 checks passed**: 516 exact boundary vertices
+match original source heights within **0.0000037758693 m**, whereas 4,096
+fractional points differ up to **0.2567740 m**. Original imported samples are
+preserved; between-vertex resampling/interpolation remains after finer geometry
+reduces the LOD contribution. Source triangles agree with the actual shared
+legacy authority within **0.000763536 m**. Do not overwrite/reimport immutable
+guard assets to conceal these findings.
+
+Read [rendered-boundary contract, evidence and limits](RENDERED-BOUNDARY.md).
+Actual captures and three geometry reports:
+`.runtime/terrain3d/campaign-audits/run-1796072708-479348-161109659`.
+Calibrated native GPU/source triangle fixture **17 checks passed** (0.122 mm
+height and under 0.01-degree normal error); original renderer, full coast,
+hydrology, crops, authority, material state and origin restoration passed.
+No script/shader/renderer errors in final actual log; existing image-export
+warnings remain. Source side is triangle/vertex reconstruction, **not** successful
+source GPU raster parity; failed early calibrations below are historical.
+
+**Next concrete action:** implement a private boundary-surface prototype that
+reconciles original source triangles and native grid through one explicit
+height/query authority and nonoverlapping renderer ownership. Validate geometry,
+normals, footprint/contact and restoration before considering adoption. A larger
+mesh size also needs performance/zoom evidence. Native-interior political relief,
+full pilot coverage and feature/save/streaming/visual/publication gates remain
+open. No region live; normal startup legacy; user saves and immutable terrain
+bundles untouched.
+
+**30 November latest: real rendered boundary mismatch measured; geometry experiment pending.**
+Full-startup audit **181 checks passed**, exit 0,
+`roma-rendered-boundary-campaign.log`, including completed/restored measurement
+instrumentation. **This is not seam acceptance.** Across **4,096 samples** around
+the 1024 m Roma ownership rectangle: native GPU versus reconstructed source
+triangles maximum height difference **1.1485032233 m**, p95 **0.27584199 m**;
+geometric-normal difference maximum **8.349812 degrees**, base-normal difference
+**4.099364 degrees**. Native rendered height versus its surface API differs by
+up to **0.9817314148 m**. Source triangles versus shared legacy authority differ
+by at most **0.00076353594 m**. Both diagnostic seam limits fail; publication and
+contacts remain explicitly unaccepted.
+
+Immutable captures/measurement:
+`.runtime/terrain3d/campaign-audits/run-1796072353-445132-143897304`.
+Native is measured by GPU; source is reviewed vertex/triangle reconstruction,
+not a successful source GPU raster comparison. Original renderer, authority,
+material bindings, height maps and origin restoration passed. Calibration
+fixture **14 checks** passed; 0.122 mm height and under 0.01-degree normal error.
+
+Next test is native geometry resolution, without rewriting data or selecting a
+new live provider. Running `roma-rendered-boundary-lod-sweep.log` compares the
+default mesh size with **128 and 256** in a frozen private campaign view, then
+restores the original geometry setting. Exact native camera/mesh bindings are
+now recorded in each measurement. Inspect experiment results next; reducing
+sampling error does not waive source-resampling, contact or performance gates.
+Normal startup legacy, no live region, user saves/immutable bundles untouched.
+
+**30 November resumed: boundary probe calibrated; actual measurement running.**
+Revised measurement compares native GPU-rendered vertices/normals against a
+read-only reconstruction of the reviewed source mesh triangles and vertex
+deformation. It explicitly does **not** claim legacy GPU raster parity; the
+earlier blank-source capture calibration failed and is retained below.
+New `terrain_legacy_triangle_probe.gd` preserves triangle diagonals, parent
+reveal/normal blending and source lake-bed vertex rules; extra passes/mesh LODs
+reject rather than being silently ignored.
+
+Final fixture **14 GPU/geometry checks passed**, exit 0,
+`rendered-boundary-calibration-final.log`. Across 4,096 independent plane samples:
+maximum native raster height error **0.0001220703125 m**; geometric normal error
+**0.0094447 degrees**, base-normal error **0.0098536 degrees**. Nonplanar source
+diagonals and three parent-reveal values pass. Export uses exact native
+`v_vertex+displacement`, avoiding an inaccurate inverse-view roundtrip. Shader,
+debug flags, parameter dictionary, visibility, viewport and LOD camera restore.
+
+Actual full-startup combined audit running:
+`.runtime/terrain3d/roma-rendered-boundary-campaign.log`, with
+`--material-transition --rendered-boundary`. Next inspect measured maxima and
+restoration; distinguish successful instrumentation from physical seam acceptance.
+No contact/publication eligibility, live region, normal startup or save change.
+
+**30 November in progress: rendered-boundary measurement calibration.**
+Resumed after accidental voice-mode interruption. New
+`terrain_rendered_boundary_probe.gd` instruments private shader copies to encode
+rendered height and geometric/base normals while retaining native LOD camera and
+frozen processing. New analytic calibration script is
+`tools/terrain-rendered-boundary-validate.gd`. It is **not passing yet** and has
+not been integrated into the campaign audit. Latest failed fixture:
+`rendered-boundary-explicit-camera.log`; output
+`.runtime/terrain3d/rendered-boundary-fixtures/run-333132-2915973`.
+
+Native encoded raster works after disabling/restoring Terrain3D debug overlays
+(otherwise the checkerboard was appended after diagnostic output). Synthetic
+legacy source pass remains blank; isolated minimal source mesh renderer draws
+correctly, so source capture logic still needs diagnosis. Current fixture reports
+**0 complete sample pairs**, `completed=false`, and restores original shader,
+parameter dictionary, visibility, camera and viewport state. Do not claim seam
+measurements or calibration success from these failed records. Separate minimal
+tests/logs remain under `.runtime/terrain3d`; immutable terrain bundles, normal
+campaign and user saves untouched. Next isolate the source-pass render state,
+complete independent analytic height/normal calibration, then add actual Roma
+boundary measurement to the private campaign audit. Previous 179-check campaign
+result below remains the latest passing actual integration evidence.
+
+**30 November latest: private Roma material transition verified.**
+Final live-source full-startup campaign audit **179 GPU checks passed**, exit
+**0**, `.runtime/terrain3d/roma-native-material-live-source-v2.log`. Transition
+uses the actual `legacy-ground/roma-local` material at **1.5 km camera distance**
+(base template remains **1000 km**), with all four ownership corners inside its
+source tile. A **128 m band inside solid rectangular native ownership** evaluates
+reviewed source material response on native geometry and blends toward native
+PBR inward. No legacy ground overlap or terrain/ownership edits are introduced.
+
+Viewed frozen `native.png` and `native-without-material-transition.png` in
+`.runtime/terrain3d/campaign-audits/run-1796068158-96096-454321094`: the sharp
+rectangular color edge is visibly softened and Roma roads remain present. This
+is scoped material improvement, not accepted height/normal seams or final visual
+parity. Full coast census, hydrology, lighting, crop transforms, source renderer,
+all 35 anchor heights and monotonic origin restoration passed. Final log has no
+script/shader/renderer errors; existing image-export warnings remain.
+
+Dedicated material fixture **15 GPU checks passed**,
+`native-material-transition-map-modes.log`: unchanged measured native interior,
+edge response, live textures/political colors, natural-mode restoration,
+width/hole rejection, disable/restore, height/mask isolation and frame invalidation.
+Ground-stage lifecycle regression **29 GPU checks passed**,
+`material-ground-stage-regression.log`, including replacement and rollback.
+Irregular ownership/hole-edge transitions are explicitly unsupported and reject.
+Performance of the added material evaluation remains unaccepted.
+
+The final audit temporarily stalled while its window was minimized, awaiting
+`frame_post_draw`; confirmed via window state. Restoring only that diagnostic
+window without focus allowed capture and completion. Keep GPU audit windows
+restored for current capture harness; do not interpret minimized elapsed time as
+performance evidence. Earlier template-bound/failed harness runs below are
+superseded by this final result. See [surface compatibility](SURFACE-COMPATIBILITY.md).
+**Next concrete action:** quantify live legacy/native rendered height and normal
+agreement along the ownership boundary, then complete native-interior political
+relief shading and full pilot coverage. Contact, feature/save/streaming,
+performance, full visual/publication gates remain open. No region live; normal
+startup legacy; user saves and immutable terrain bundles untouched.
+
+**30 November in progress: native/source material boundary transition.**
+New `terrain_native_material_transition.gd` evaluates reviewed campaign material
+response on native geometry within an explicit ownership-edge band and blends
+to untouched native PBR inward. It extracts the source natural/political response
+and reconstructs original geographic UVs; no legacy mesh is added and no terrain
+height/ownership data are modified. Skin/compositor expose an inactive opt-in.
+Currently restricted to solid rectangular ownership; holes reject explicitly.
+
+Dedicated fixture **12 GPU checks passed**, exit 0,
+`native-material-transition-clean.log`: edge changes, exactly unchanged measured
+interior pixels, source texture identity/live updates, width rejection, hole
+rejection, height/mask isolation, disable/restore and origin invalidation.
+Restricted first run passed checks but had shader-cache write errors; clean
+desktop/cache rerun has none. Full-startup actual run pending: session **48980**,
+`.runtime/terrain3d/roma-native-material-campaign.log`, `--material-transition`
+(128 m band). Next inspect final result and frozen with/without-transition images
+before claiming actual boundary improvement. Normal/contact seam, complete
+political relief parity, performance, full pilot/feature/save/streaming and live
+publication gates remain open. No region live; user saves untouched.
+
+Material transition follow-up: source inspection found the original base material
+is a template, while resident Roma ground receives live camera distance/detail
+uniforms. The actual audit now explicitly selects `legacy-ground/roma-local`,
+checks that all ownership corners lie within that tile, and verifies its camera
+distance before binding. Running session 48980 predates that source-selection
+correction, so repeat with the corrected audit before accepting integration.
+Ground-stage lifecycle regression **29 GPU checks passed** in
+`material-ground-stage-regression.log`, including callback/manual/scheduled
+replacement with the transition retained and active reconfiguration rejected.
+Initial actual run exited 0 with **173 GPU checks passed**, but viewed capture
+still has a bright edge band under template-distance material settings; this is
+not accepted boundary parity. First live-source audit hit an audit-only invalid
+dictionary access (`tile.bounds`) before material staging; its diagnostic
+processes were stopped. Bounds now come from `world.tiles["roma-local"].bounds`,
+with explicit fail-fast corner/distance checks before expensive native/coast
+staging. Corrected run pending: `roma-native-material-live-source-v2.log`, session
+**88692**. Inspect that result and frozen comparisons next. Latest retained
+campaign JSON still belongs to the earlier 173-check template-bound run; do not
+use it as proof of corrected source selection.
+
+**30 November latest: Roma terrain road/ground paint restored in private native view.**
+Full-startup combined campaign audit **169 GPU checks passed**, exit **0**,
+`.runtime/terrain3d/roma-native-paint-campaign.log`. Actual source paint texture
+and kilometre bounds are retained; frozen native comparison with paint disabled
+and restored changes **161,731 pixels**, mean maximum-channel contribution
+**0.0035547065**, with unchanged sampled native height and restored source binding.
+Viewed `native.png` and `native-without-paint.png` in
+`.runtime/terrain3d/campaign-audits/run-1796056252-19660-207851671`: the missing
+Roma roads/paths are visibly restored across the patch. This is paint-contribution
+verification, not full source/native pixel parity or terrain-contact acceptance.
+Source renderer, full coast census, hydrology, lighting, crop transforms, all 35
+anchor heights and monotonic origin restoration passed. No script/shader/renderer
+errors in the final campaign log; existing image-export warnings remain.
+
+Native-surface fixture **41 GPU checks passed**, `native-surface-roma-paint-v2.log`;
+ground ownership/replacement/rollback regression **25 GPU checks passed**,
+`paint-ground-stage-regression.log`. Source paint block is extracted unchanged
+from reviewed legacy shader; native PBR base, geometry and terrain authority are
+retained. The conspicuous rectangular material boundary remains unaccepted.
+**Next concrete action:** inspect native/source base-material contributions at
+the ownership edge and implement a coherent geographic material transition
+without concealing height/contact disagreement; complete political relief shading
+and full pilot coverage afterward. Contact, feature/save/streaming/performance/
+visual/publication gates remain open. No region live; normal startup legacy;
+user saves untouched.
+
+**30 November in progress: restoring Roma source terrain paint.**
+Identified missing markings as the existing `roma_landscape_mask` fragment
+contribution, not missing road actors. Native surface skin now extracts the exact
+reviewed source paint block and its foundation-photo/mask/rectangle uniforms,
+applies it over generated native PBR before political tint, and retains original
+kilometre sampling and crop/tilled/road/path channels. Source shader and terrain
+height authority are unchanged. **41 GPU checks passed**, exit 0,
+`native-surface-roma-paint-v2.log`: stripe alignment, unpainted preservation,
+photograph modulation, moved bounds, all paint channels and live texture clearing.
+First fixture run had a test image/texture size mismatch, corrected before v2;
+restricted shader-cache writes required desktop/cache access for clean rerun.
+
+Full-startup combined campaign audit running: session **38475**, log
+`.runtime/terrain3d/roma-native-paint-campaign.log`. New frozen native comparison
+temporarily clears only the private paint bounds, restores source uniforms and
+retains `native-without-paint.png` beside source/native captures. Actual markings
+and final integration are **pending inspection**, not yet accepted. Next inspect
+result and images, record contribution/unchanged-height checks, then continue
+material seams and political relief shading. No region live, normal startup
+legacy, user saves untouched.
+
+**30 November latest: campaign source lighting integration verified privately.**
+Final full-startup run **165 GPU checks passed**, exit **0**, log
+`.runtime/terrain3d/roma-native-lighting-final.log`. Explicit actual depth-opacity
+assertion passed; original campaign sun/environment are staged independently in
+metres. Full coastline **1,253 chunks / 2,757,887 instances / 220,630,960 bytes**,
+four hydrology surfaces / 133,070 vertices, 14 ground roots, 1,066 native crop
+transforms, all 35 anchor heights and monotonic origin restoration passed.
+No native coast instance-buffer duplication. Native contacts/publication remain
+unaccepted; this is resource/conversion integration, not final visual parity.
+
+Final lighting fixture **18 checks passed**, with zero pixel error in both
+paired GPU fog modes. Native-surface/controller fixture **33 GPU**, ground-stage
+regression **25 GPU** and viewport regression **87 GPU** passed. Read
+[surface/lighting evidence and limits](SURFACE-COMPATIBILITY.md).
+Viewed both final images in
+`.runtime/terrain3d/campaign-audits/run-1796055441-2236-198813247`: native patch
+still has a conspicuous material rectangle and lacks source road/ground markings
+visible inside Roma in the source image. Source includes UI/different viewport
+size; these are qualitative findings, not pixel-exact campaign comparisons.
+**Next concrete action:** identify and preserve the source terrain road/paint
+contribution in native PBR without replacing native terrain authority; then
+complete political relief shading, material/height/contact seam and full pilot
+coverage gates. Earlier origin-restoration timeout remains undiagnosed, although
+subsequent runs passed under the unchanged bound; timeout diagnostics retained.
+Feature/save/streaming/performance/publication gates remain open. No live region,
+normal startup legacy, user saves untouched.
+
+**30 November resumed: surface integration and controller borders verified;
+campaign lighting in progress.** Full-startup reproduction
+`roma-native-surface-resume.log` exited **0**, **159 GPU checks passed**,
+including origin restoration under the unchanged 90-second bound. Earlier
+restoration timeout has **not reproduced or been diagnosed**; diagnostic output
+is retained. Native surface fixture now **33 GPU checks passed** in
+`native-surface-controller-borders.log`: nonuniform territory IDs, equal-color
+different owners, same-owner suppression, disabled borders and live transfers.
+
+New private `terrain_campaign_lighting.gd` and compositor `stage_lighting`
+preserve campaign environment/sun settings, converting fog attenuation inversely
+and fog/AO/shadow distances to metres. Reference environment/light are disabled
+only in the staged view; source resources remain untouched. **12 headless
+property/lifecycle checks passed** (`campaign-lighting-fixture.log`), not GPU
+pixel parity. Actual combined GPU run is pending: session **74499**, log
+`roma-native-lighting-campaign.log`. Next inspect its result and frozen image,
+then address remaining political relief shading/material seams and full pilot
+coverage/contact gates. No region live; normal startup legacy; no save writes.
+
+Lighting follow-up: **18 checks passed** with GPU pairs for both fog modes and
+zero measured pixel error (`campaign-lighting-paired-fog-final.log`); ground-stage
+regression **25 GPU checks passed**. Depth fog opacity must remain dimensionless;
+only exponential fog density scales inversely. Corrected this distinction after
+launching session 74499, so that earlier campaign run cannot certify the final
+fog conversion even if it passes. Repeat the actual audit with the corrected
+bridge and explicit depth-opacity assertion before accepting integration.
+Read [surface/lighting evidence and limits](SURFACE-COMPATIBILITY.md).
+
+**30 November resumed: investigating actual origin-restoration timeout.**
+The interrupted `roma-native-surface-campaign.log` finished **159 GPU checks,
+one failure**: `Actual producers settle after origin restoration`. Native source
+surface compatibility, full coastline and private contact/crop staging checks
+passed, but the combined audit is **not passing**. Viewed its native capture:
+Roma retains the conspicuous rectangular native material seam; visual acceptance
+remains false. Added timeout producer/queue/process diagnostics to the actual
+audit without relaxing its 90-second readiness bound. Reproduction running in
+`roma-native-surface-resume.log`, session **10851**, with guard bundle, ground,
+ocean, hydrology and full coast. Next inspect timeout diagnostics, fix the actual
+cause, rerun and then complete nonuniform political border/lighting parity.
+No region live; legacy startup and user saves retained.
+
+**30 November in progress: native surface compatibility.** Frozen paired Ostia
+audit completed **163 GPU checks**, zero failures (`ostia-coast-paired-campaign.log`).
+Images in `.runtime/terrain3d/campaign-audits/run-1796052774-20892-214381788`
+show the polygonal coast and blue river ribbon in both original and native
+renderers; source image includes UI/different viewport size, so this is visual
+baseline attribution, not pixel-exact image acceptance.
+
+New `terrain_native_surface_skin.gd` keeps generated Terrain3D PBR and adds
+fingerprinted source water/lake/fixed-coast/near authored-ground exclusions and
+the original political helpers at the configured replacement blend. Native
+compositor opt-in is bounded to Tiber ownership corners and rebinds the same
+complementary ground mask. Shared terrain builder can now omit legacy regional
+overlay ownership clips; its existing default behavior is preserved. Source
+material/frame/shader invalidation, dynamic local samplers and global palettes
+remain checked. Native material/height/contact policy is not accepted by this.
+
+Actual generated Terrain3D fixture **28 GPU checks passed** in
+`native-surface-signed-coast.log`: regional/strategic water, signed floating-point
+coast/refined-strip distance, lake bed, authored exclusions, map mode restoration
+and live faction palette changes. Integrated ground stage **25 GPU checks passed**
+(`ground-stage-surface-skin.log`), including manual/scheduled replacement/rollback.
+Full-startup actual Roma combined run is pending: session **92778**, log
+`roma-native-surface-campaign.log`. Next inspect that result/images, complete
+political border/lighting parity as needed, then advance full pilot coverage
+against the shared source authority. All live/publication/contact/streaming/save/
+performance/visual gates remain open; no save writes or live regions.
+
+**30 November latest: full coastline and visible Ostia resources verified.**
+Full-startup Roma coast run **141 GPU checks passed**, all **1,253 chunks /
+2,757,887 source instances / 220,630,960 bytes** verified in the dedicated layer,
+without duplicate native instance-buffer uploads. Largest captured chunk
+4,673,600 bytes (not a peak-memory measurement). Visible shoreline route near
+Ostia **157 GPU checks passed**, additionally retaining **2 refined beach/surf
+surfaces / 235,440 source vertices** and non-null initialized ocean coast inputs.
+Read [COAST-STAGING.md](COAST-STAGING.md) for exact scope and logs.
+The Ostia image remains legacy ground rendered in metres outside the inland Roma
+guard; it is not an accepted native Ostia terrain region. Viewed capture shows
+polygonal coast and a conspicuous river ribbon; visual acceptance remains false.
+
+Paired sand/rock/surf/encoded shader fixture now **26 GPU checks passed** after
+explicit world-normal normalization. General actor conversion rejects encoded
+coast data; dedicated lifecycle fixture **15 GPU checks passed**. New actual audit
+enhancement freezes one source process frame, reconciles actor visibility/poses,
+mirrors exact source camera and saves both source/native images to a new immutable
+run directory. Run `.runtime/terrain3d/ostia-coast-paired-campaign.log`, session
+39682 pending. Inspect before claiming that enhanced audit passed. Next compare
+its images, then implement native terrain water/lake/ground exclusions and
+political-map behavior before expanding the pilot. All contact/feature/save/
+streaming/performance/visual/publication gates remain open; source renderer and
+user saves are retained. No region live, normal startup legacy.
+
+**30 November in progress: full-startup static coastline staging.**
+New `terrain_campaign_coast_stage.gd` verifies one bounded source chunk at a time
+using retained-RID worker readback and byte comparison against its immutable file.
+Native nodes share the original encoded MultiMesh assets, use identity transforms,
+private reviewed materials and converted culling bounds. No duplicate native
+instance upload. Descriptor/file/frame/layout invalidation, source clock/visibility
+and cancellation/teardown passed **15 GPU checks** in a disposable one-chunk fixture
+(`coast-stage-immutable.log`, `m0c-coast-stage.json`). Compositor now stages,
+advances, synchronizes and discards this dedicated layer separately from actors;
+readiness requires a complete coast stage and correct authority frame.
+
+Actual `--include-coast` audit explicitly requests normal startup preparation.
+Running log `.runtime/terrain3d/full-startup-coast-campaign.log`, session 90642.
+Source full startup has initialized **1,253 chunks / 2,757,887 instances**,
+**220,630,960 instance bytes / 240,995,936 texture bytes**, preparation **5,137 ms**.
+Source loading cover revealed at **47,157 ms**. Do not count these as native
+staging completion: the dedicated native verification run remains pending.
+Next inspect the actual result, verify non-null source coastal bindings, then
+exercise visible shoreline rendering (Roma guard remains inland and not an
+accepted coastal region). Full pilot/contact/features/save/streaming/performance/
+seam/visual gates remain open; original renderer retained and user saves untouched.
+
+**30 November in progress: encoded coastline shader conversion verified.**
+Shared fixed-coast construction extracted unchanged from committed legacy code
+into `coast_baseline.gd.decorate_beach`. Reviewed local beach/surf and fixed
+encoded-instance shaders now preserve original kilometre sampling. Fixed coast
+must use a dedicated identity-transform node, source immutable MultiMesh, native
+culling bounds and decoded-position conversion (with float-origin residual).
+The general spatial actor bridge explicitly rejects encoded coast materials.
+Paired fixture **20 GPU checks passed**, six images/two clocks, log
+`.runtime/terrain3d/coast-shader-identity.log`. Mean colour errors under 0.000052;
+one beach silhouette pixel has high error, and encoded coast max channel error
+0.07059. This is scoped shader/position preservation, not visual acceptance.
+Reviewed-shader viewport regression **87 GPU checks passed**.
+
+Important scope finding: prior origin audits instantiate `world.tscn` directly,
+so they do not request campaign_boot's full startup preparation. Their original
+fixed-coast texture bindings may be null; equality proves binding preservation,
+not initialized coastline parity. Full startup/normal campaign-route gate remains
+open. Before actual dedicated-coast integration, request full startup (or explicitly
+prepare the original coast catalog/baseline), and require non-null initialized
+source texture/batch proofs. Next implement bounded static coast staging for all
+1,253 source chunks / 2,757,887 instances without copying their 220,630,960-byte
+instance assets into the general actor bridge. All publication/visual/full-pilot
+gates remain open; no live region or save writes.
+
+**30 November latest: actual campaign inland hydrology stage passed.**
+Combined ground/ocean/hydrology/crop run **136 GPU checks passed**, exit 0,
+`.runtime/terrain3d/hydrology-ground-ocean-campaign-v2.log`. Native private stage
+now includes **417 actors / 33,045 instances**, four independent lake/river
+surfaces with **133,070 byte-exact source vertices/topology**, including strategic
+world/regional rivers and near ribbons. Ground (14 roots), original ocean/FFT,
+1,066 native crop transforms, source anchor heights, retained original renderer
+and origin restoration passed. No script/shader/renderer errors; only existing
+image-export warnings. This proves staging/resource preservation, not accepted
+water elevation/contact, shoreline/harbor visuals or production water streaming.
+Inland exclusion builders exactly match committed legacy construction after
+variable/return extraction. Paired inland **69 GPU**, viewport **85 GPU**,
+immediate geometry **13 GPU**, array capture **28 GPU**, ground lifecycle/preview
+isolation **22 GPU** checks passed.
+
+Next coastline obstacle: baseline contains **2,757,887** instances, beyond the
+general actor bridge's 65,536-instance diagnostic budget. Its matrices encode
+shoreline data, not ordinary spatial transforms. Do not increase that budget or
+naively transform these matrices. Preserve the immutable source instance assets
+through a dedicated reviewed coast layer with correct shader decoding and bounded
+staging; then verify real coastline integration. Full pilot, contact/features,
+save/streaming/performance/seams/visual gates remain open. No live regions,
+normal startup legacy and user saves/guard archives untouched.
+
+**30 November in progress: inland-water shading and actual hydrology staging.**
+Added reviewed kilometre/metre inland shader adaptation while retaining original
+FFT history/flow/clock units. Existing African and Hispania historical reservoir
+exclusions moved into shared pure `terrain_inland_water_shader.gd` functions used
+by legacy setup and exact derived-source review. Source/include fingerprints
+updated after that extraction; no masks/geometry/history policies replaced.
+Paired fixture **69 GPU checks passed** across four source variants, natural and
+political views, two clocks and visible/excluded masks. Maximum channel error
+approximately **1/255**, maximum mean **0.000030502**. Reviewed-shader viewport
+regression **85 GPU checks passed**. Logs `inland-water-paired.log`,
+`inland-review-viewport.log`; evidence `m0c-inland-water.json`.
+
+World now retains the original lake mesh identity and exposes a read-only
+`native_campaign_hydrology_sources` census for diagnostic staging; production
+actor/owner acceptance remains unchanged. Actual combined audit includes lakes,
+strategic world/regional rivers and settled local ribbons, checking independent
+native copies and byte-exact packed geometry/topology. Run
+`.runtime/terrain3d/hydrology-ground-ocean-campaign-v2.log`, session 23483 pending.
+First launch hit an audit variable-name parse error before campaign startup;
+corrected before v2. Do not claim actual hydrology parity until inspection.
+Next inspect v2, preserve remaining coast/far overlays and continue pilot gates.
+No region live, normal startup legacy, user saves/immutable guard archive intact.
+
+**30 November latest: reusable actual ground stage passed; water geometry support added.**
+Actual combined audit v4 **127 GPU checks passed**, exit 0, log
+`.runtime/terrain3d/ground-ocean-guard-campaign-v4.log`, using reusable compositor
+ground staging: **413 actors / 33,045 instances**, 14 ground roots, original
+ocean/history/coastal bindings and 1,066 exact native crop transforms. No script,
+shader, renderer or timestamp-capacity errors. Counts differ from v3 because
+inline material patching checks were replaced by shared implementation checks.
+Dedicated ground lifecycle fixture **20 GPU** and stock viewport **84 GPU** passed.
+The captured material rectangle remains visually unaccepted; contacts/region
+eligibility remain false and original renderer stays active in the real audit.
+
+Next water obstacle: existing lake/river geometry uses ImmediateMesh. Added exact
+independent ArrayMesh reconstruction for synchronous diagnostics and retained-RID
+worker capture for scheduled jobs. **13 GPU checks passed**, preserving mixed
+triangle/strip topology, attributes/materials, copy isolation and changed-source
+rejection; ArrayMesh regression **28 GPU checks passed**. ImmediateMesh clearing
+does not reliably signal Resource.changed; added cheap explicit surface-count
+freshness checks. Logs `immediate-water-mesh-final.log`,
+`immediate-array-regression.log`; evidence `m0c-immediate-mesh.json`.
+Next adapt/review original inland-water world-coordinate shader and its historical
+reservoir exclusions, then stage actual lakes/rivers. Coast/far overlays, full
+pilot, contact/feature/save/streaming/performance and visual acceptance remain
+open. No region live; normal startup legacy; user saves and immutable guard inputs
+untouched. Backup completed previously at remote main `fc2c0f50`; new migration
+work after that commit is currently local.
+
+**30 November resumed: ocean timing fixed; reusable ground ownership integrated.**
+User reauthorized migration after the eight-commit backup. Combined actual
+ground/ocean/crop audit v3 **141 GPU checks passed**, exit 0, log
+`.runtime/terrain3d/ground-ocean-guard-campaign-v3.log`. Reconciles existing staged
+shader animation after awaited ground rendering; source time/patch comparisons
+now match. Profiler timestamp capacity increased from 256 to 1024; final v3 log
+has no script/shader/renderer/timestamp errors. Private stage: **413 actors /
+33,045 instances**, 14 unique ground roots, 1,066 native crop transforms; no
+region publication or user-save writes. Existing image-export warnings remain.
+Viewed the captured Roma image: native rectangle has an obvious material edge;
+visual seams/contact parity are explicitly unaccepted.
+
+New `terrain_campaign_ground_stage.gd` and compositor `stage_ground_ownership`
+retain one complementary mask through callback/manual/scheduled actor rebuilds,
+validate complete named ground roots and their original global-kilometre frame,
+and reject missing/moved ground while retaining the prior renderer. Dedicated
+fixture **20 GPU checks passed**, log `ground-stage-compositor-frame.log`.
+The actual campaign audit now calls this reusable implementation; v4 is running
+under `.runtime/terrain3d/ground-ocean-guard-campaign-v4.log`, session 36961.
+Do not relabel v3's inline diagnostic as proof of v4 until inspected. Next verify
+v4, preserve remaining regional/water/coast/river overlays and develop full pilot
+coverage/contact/feature/save/streaming/performance/visual acceptance. Normal
+startup legacy, no region live, immutable guard archive untouched.
+
 **30 November: migration paused for the user's requested commit/push backup.**
 No further migration implementation is authorized during this backup step.
 Backup validation: TypeScript typecheck passed; **40 test files / 555 tests

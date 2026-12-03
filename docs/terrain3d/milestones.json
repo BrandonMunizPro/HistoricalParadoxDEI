@@ -31,7 +31,7 @@
                            "id":  "M0C",
                            "name":  "Normal campaign render adapter and UI feature preservation",
                            "status":  "in_progress",
-                           "scope":  "Shared authority, placement, foliage lifecycle and staged camera/viewport/actor adapters implemented; native campaign attachment and full parity remain pending",
+                           "scope":  "Private campaign foundation and automatic parent/contact checks retained. User prioritized visible area rebuilding on 3 December: 27 native strategic work areas / 456 tiles now render the existing entire map extent, with 6028 GPU checks and 12 map-window checks. Region selector, settlement lookup/decluttering and direct launcher implemented. Detailed city/building/farm/tree/river/political layers and campaign publication/parity remain in progress; performance investigation is deferred unless it blocks visible work. Strategic XYZ uses an explicit uniform 100 metres/render-unit mapping, separate from stock metre-native contacts. No live regions. See WORLD-AREAS.md and RESUME.md. Latest user steering: current coarse visual base is not accepted as final detail. Commit/push the checkpoint first, then prioritize whole-map rendering and section-by-section transfer of established original-map detail.",
                            "evidence":  [
                                             "../../godot-prototype/evidence/terrain3d/m0c-campaign-surface.json",
                                             "../../godot-prototype/evidence/campaign-ui-fidelity/validation.json",
@@ -47,7 +47,30 @@
                                             "../../godot-prototype/evidence/terrain3d/m0c-actor-updates.json",
                                             "../../godot-prototype/evidence/terrain3d/m0c-actor-jobs.json",
                                             "../../godot-prototype/evidence/terrain3d/m0c-readback.json",
-                                            "../../godot-prototype/evidence/terrain3d/m0c-instance-source.json"
+                                            "../../godot-prototype/evidence/terrain3d/m0c-instance-source.json",
+                                            "../../godot-prototype/evidence/terrain3d/campaign-origin-audit.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-boundary-surface.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-boundary-normals.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-boundary-collar.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-native-triangle-provider.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-focus-triangle-provider.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-actor-grounding.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-campaign-focus-window.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-roma-skirt-stage.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-campaign-roma-supports.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-contact-lifecycle.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-campaign-contact-lifecycle.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-campaign-contact-restage.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-contact-requests.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-campaign-contact-requests.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-boundary-restage-guards.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-campaign-boundary-regeneration.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-campaign-automatic-boundary.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-rebuild-profile-before.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-shader-identity-cache.json",
+                                            "../../godot-prototype/evidence/terrain3d/m0c-rebuild-performance.json",
+                                            "../../godot-prototype/evidence/terrain3d/world-areas/validation.json",
+                                            "../../godot-prototype/evidence/terrain3d/world-areas/window-validation.json"
                                         ],
                            "steps":  [
                                          {
@@ -193,53 +216,77 @@
                                              "scope":  "Partial scenery-owner integration and isolated frozen-source Roma profile; CPU construction data preserves fresh renderer validation; full owner notifications, allocation spikes, frame-time acceptance and live cutover remain open"
                                          },
                                          {
-                                             "id": "M0C.3g",
-                                             "name": "Mesh allocation breakdown, hidden-root attachment and optional full scheduler timing",
-                                             "status": "complete",
-                                             "completedOn": "2026-11-23",
-                                             "checks": {"actorJobs":39,"manifestGates":48},
-                                             "scope": "Profiling only; actual Roma census/source freshness retained. Mesh duplication and hidden attachment exceed budget. Full campaign driver/adoption measurement, optimization, owner notifications and cutover remain open"
+                                             "id":  "M0C.3g",
+                                             "name":  "Mesh allocation breakdown, hidden-root attachment and optional full scheduler timing",
+                                             "status":  "complete",
+                                             "completedOn":  "2026-11-23",
+                                             "checks":  {
+                                                            "actorJobs":  39,
+                                                            "manifestGates":  48
+                                                        },
+                                             "scope":  "Profiling only; actual Roma census/source freshness retained. Mesh duplication and hidden attachment exceed budget. Full campaign driver/adoption measurement, optimization, owner notifications and cutover remain open"
                                          },
                                          {
-                                             "id": "M0C.3h",
-                                             "name": "Asynchronous packed ArrayMesh capture and private reconstruction",
-                                             "status": "complete",
-                                             "completedOn": "2026-11-23",
-                                             "checks": {"meshCapture":23,"readback":20,"actorJobs":39,"actorUpdates":44,"viewport":73,"manifestGates":48},
-                                             "evidence": ["../../godot-prototype/evidence/terrain3d/m0c-mesh-capture.json","../../godot-prototype/evidence/terrain3d/campaign-actor-audit.json"],
-                                             "scope": "Bounded GPU fidelity/cancellation and isolated Roma optimization; main-thread mesh clone cost reduced, renderer work retained. Budget, material spikes, complete owner notifications, campaign publication and cutover remain open"
+                                             "id":  "M0C.3h",
+                                             "name":  "Asynchronous packed ArrayMesh capture and private reconstruction",
+                                             "status":  "complete",
+                                             "completedOn":  "2026-11-23",
+                                             "checks":  {
+                                                            "meshCapture":  23,
+                                                            "readback":  20,
+                                                            "actorJobs":  39,
+                                                            "actorUpdates":  44,
+                                                            "viewport":  73,
+                                                            "manifestGates":  48
+                                                        },
+                                             "evidence":  [
+                                                              "../../godot-prototype/evidence/terrain3d/m0c-mesh-capture.json",
+                                                              "../../godot-prototype/evidence/terrain3d/campaign-actor-audit.json"
+                                                          ],
+                                             "scope":  "Bounded GPU fidelity/cancellation and isolated Roma optimization; main-thread mesh clone cost reduced, renderer work retained. Budget, material spikes, complete owner notifications, campaign publication and cutover remain open"
                                          },
                                          {
-                                             "id":"M0C.3i",
-                                             "name":"Mesh capture result isolation and stale renderer surface-count rejection",
-                                             "status":"complete",
-                                             "completedOn":"2026-11-23",
-                                             "checks":{"meshCapture":28},
-                                             "scope":"GPU mixed readback, nested container isolation, lifetime and layout-race checks; fixture headless invocation preserves retained GPU evidence"
+                                             "id":  "M0C.3i",
+                                             "name":  "Mesh capture result isolation and stale renderer surface-count rejection",
+                                             "status":  "complete",
+                                             "completedOn":  "2026-11-23",
+                                             "checks":  {
+                                                            "meshCapture":  28
+                                                        },
+                                             "scope":  "GPU mixed readback, nested container isolation, lifetime and layout-race checks; fixture headless invocation preserves retained GPU evidence"
                                          },
                                          {
-                                             "id":"M0C.3j",
-                                             "name":"Partial regional scenery and settlement population source-owner revisions",
-                                             "status":"complete",
-                                             "completedOn":"2026-11-23",
-                                             "checks":{"ownerLifecycleHeadless":12,"campaignUi":83},
-                                             "scope":"First two producers only; async leases, actual structural/property edits and immediate hierarchy retirement. Actual Roma owners stable at audit. Global aggregation and remaining owners unimplemented"
+                                             "id":  "M0C.3j",
+                                             "name":  "Partial regional scenery and settlement population source-owner revisions",
+                                             "status":  "complete",
+                                             "completedOn":  "2026-11-23",
+                                             "checks":  {
+                                                            "ownerLifecycleHeadless":  12,
+                                                            "campaignUi":  83
+                                                        },
+                                             "scope":  "First two producers only; async leases, actual structural/property edits and immediate hierarchy retirement. Actual Roma owners stable at audit. Global aggregation and remaining owners unimplemented"
                                          },
                                          {
-                                             "id":"M0C.3k",
-                                             "name":"Hidden paged tree attachment and full-tick budget accounting",
-                                             "status":"complete",
-                                             "completedOn":"2026-11-23",
-                                             "checks":{"scheduler":43,"viewport":74,"materialFidelity":132},
-                                             "scope":"Bounded GPU fixtures; complete actual Roma diagnostic driver added. Full tick still exceeds target; cold setup, renderer cost and initial publication remain open"
+                                             "id":  "M0C.3k",
+                                             "name":  "Hidden paged tree attachment and full-tick budget accounting",
+                                             "status":  "complete",
+                                             "completedOn":  "2026-11-23",
+                                             "checks":  {
+                                                            "scheduler":  43,
+                                                            "viewport":  74,
+                                                            "materialFidelity":  132
+                                                        },
+                                             "scope":  "Bounded GPU fixtures; complete actual Roma diagnostic driver added. Full tick still exceeds target; cold setup, renderer cost and initial publication remain open"
                                          },
                                          {
-                                             "id":"M0C.3l",
-                                             "name":"Legacy-only shared origin preparation and monotonic restoration",
-                                             "status":"complete",
-                                             "completedOn":"2026-11-23",
-                                             "checks":{"originGpu":24},
-                                             "scope":"Configured inactive compositor only; no staged/published regions, source renderer and camera preserved. Consumer settling/native contact and feature proofs still required"
+                                             "id":  "M0C.3l",
+                                             "name":  "Legacy-only shared origin preparation and monotonic restoration",
+                                             "status":  "complete",
+                                             "completedOn":  "2026-11-23",
+                                             "checks":  {
+                                                            "originGpu":  24
+                                                        },
+                                             "scope":  "Configured inactive compositor only; no staged/published regions, source renderer and camera preserved. Consumer settling/native contact and feature proofs still required"
                                          }
                                      ]
                        },
@@ -273,6 +320,18 @@
                            "status":  "pending",
                            "evidence":  [
 
+                                        ]
+                       },
+                       {
+                           "id":  "V0",
+                           "name":  "Visible whole-map Terrain3D regional base",
+                           "status":  "complete",
+                           "completedOn":  "2026-12-03",
+                           "scope":  "27 native strategic visual work areas, 456 tiles, area navigation and source-preserving settlement labels. All current physical source sections plus Italy and whole-map overview. Visual base only; detailed scene layers and live campaign integration are not complete.",
+                           "evidence":  [
+                                            "../../godot-prototype/evidence/terrain3d/world-areas/validation.json",
+                                            "../../godot-prototype/evidence/terrain3d/world-areas/window-validation.json",
+                                            "../../godot-prototype/data/terrain3d/world-areas/v1/index.json"
                                         ]
                        }
                    ],
