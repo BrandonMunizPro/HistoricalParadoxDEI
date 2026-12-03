@@ -318,6 +318,7 @@ func show_dialog(heading,body):
 func show_menu():
 	create_modal("Campaign menu")
 	button(modal_box,"Continue",close_modal).grab_focus()
+	button(modal_box,"Terrain3D world map · choose an area",show_terrain3d_map.bind("res://terrain3d_world.tscn"))
 	for name in ["New Campaign","Load","Save"]:
 		var b=button(modal_box,name+" — not yet available",func():pass);b.disabled=true;b.tooltip_text="Campaign persistence and creation are not connected to this geographic renderer."
 	button(modal_box,"Settings",show_settings)
@@ -331,6 +332,7 @@ func show_art_credits():
 	button(modal_box,"Return to campaign",close_modal).grab_focus()
 func show_settings():
 	create_modal("Campaign settings")
+	button(modal_box,"Open Terrain3D world map · all regions",show_terrain3d_map.bind("res://terrain3d_world.tscn"))
 	button(modal_box,"Open Terrain3D map preview · Roma",show_terrain3d_map)
 	button(modal_box,"Open Terrain3D reference demo",show_terrain3d_map.bind("res://terrain3d_reference.tscn"))
 	var motion=CheckButton.new();motion.text="Reduced UI motion";motion.button_pressed=reduced_motion;motion.toggled.connect(func(value):reduced_motion=value);modal_box.add_child(motion)
@@ -346,6 +348,7 @@ func show_terrain3d_map(scene_path="res://terrain3d_roma.tscn"):
 	terrain_map_window.msaa_3d=Viewport.MSAA_4X
 	root.add_child(terrain_map_window)
 	var preview=load(scene_path).instantiate()
+	if scene_path=="res://terrain3d_world.tscn":terrain_map_window.title="Terrain3D · Campaign world areas"
 	if preview.reference_mode:terrain_map_window.title="Terrain3D · Upstream reference demo"
 	var restore_processing=world.is_processing();world.set_process(false)
 	var restore_3d=get_viewport().disable_3d;get_viewport().disable_3d=true

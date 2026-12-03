@@ -1,0 +1,165 @@
+extends Node3D
+## Native strategic terrain work areas. Campaign contacts/publication stay separate.
+signal return_requested
+signal area_loaded(id)
+const Sources=preload("res://terrain_world_area_sources.gd")
+const Frame=preload("res://terrain_coordinate_frame.gd")
+var reference_mode=false
+var terrain
+var camera:Camera3D
+var frame
+var current_area={}
+var areas=[]
+var selector:OptionButton
+var settlement_selector:OptionButton
+var detail:Label
+var marker_root:Node3D
+var focus=Vector3.ZERO
+var distance=14000.
+var yaw=0.
+var pitch=62.
+var overview_distance=14000.
+var busy=false
+var error=""
+var labels_enabled=true
+func _ready():
+	var path=Sources.ROOT+"index.json"
+	if not FileAccess.file_exists(path):
+		error="Regional terrain has not been built. Run tools/terrain3d-build-world-areas.gd.";push_error(error);return
+	areas=Sources.read(path).areas
+	camera=Camera3D.new();camera.near=1.;camera.far=250000.;add_child(camera);camera.current=true
+	var env=WorldEnvironment.new();var settings=Environment.new()
+	settings.background_mode=Environment.BG_COLOR;settings.background_color=Color("102734")
+	settings.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;settings.ambient_light_color=Color("b5c6d1");settings.ambient_light_energy=.72
+	settings.tonemap_mode=Environment.TONE_MAPPER_FILMIC;env.environment=settings;add_child(env)
+	var sun=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-38,-35,0);sun.light_energy=1.65;sun.light_color=Color("fff1dc");add_child(sun)
+	make_ui()
+	var initial="italy"
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--terrain-area="):initial=arg.trim_prefix("--terrain-area=")
+	await select_area(initial)
+func make_ui():
+	var canvas=CanvasLayer.new();add_child(canvas)
+	var panel=PanelContainer.new();panel.position=Vector2(18,18);panel.custom_minimum_size.x=305;canvas.add_child(panel)
+	var style=StyleBoxFlat.new();style.bg_color=Color(.055,.07,.075,.96);style.border_color=Color("9f8553");style.set_border_width_all(1);style.set_content_margin_all(14);panel.add_theme_stylebox_override("panel",style)
+	var box=VBoxContainer.new();box.add_theme_constant_override("separation",10);panel.add_child(box)
+	var title=Label.new();title.text="TERRAIN3D · CAMPAIGN AREAS";title.add_theme_color_override("font_color",Color("dfc58e"));box.add_child(title)
+	selector=OptionButton.new();selector.custom_minimum_size.x=285;box.add_child(selector)
+	for area in areas:selector.add_item(area.group+" · "+area.name)
+	selector.item_selected.connect(func(index):select_area(areas[index].id))
+	detail=Label.new();detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;detail.custom_minimum_size.x=285;box.add_child(detail)
+	settlement_selector=OptionButton.new();settlement_selector.clip_text=true;settlement_selector.custom_minimum_size.x=285;box.add_child(settlement_selector)
+	settlement_selector.item_selected.connect(focus_settlement)
+	var labels=CheckButton.new();labels.text="Settlement labels";labels.button_pressed=true;box.add_child(labels)
+	labels.toggled.connect(func(value):labels_enabled=value;if_valid_markers())
+	var reset=Button.new();reset.text="Show entire area";reset.pressed.connect(reset_view);box.add_child(reset)
+	var controls=Label.new();controls.text="WASD / arrows: pan\nRight drag: orbit · Wheel: zoom\nHome: entire area · Escape: return";box.add_child(controls)
+	var close=Button.new();close.text="Return to campaign";close.pressed.connect(leave);box.add_child(close)
+func if_valid_markers():
+	if is_instance_valid(marker_root):marker_root.visible=labels_enabled
+func select_area(id):
+	if busy:return false
+	var found=areas.filter(func(area):return area.id==id)
+	if found.is_empty():error="Unknown terrain area: "+id;return false
+	busy=true;selector.disabled=true;detail.text="Loading "+found[0].name+"…"
+	await get_tree().process_frame
+	if is_instance_valid(marker_root):marker_root.free()
+	if is_instance_valid(terrain):terrain.free()
+	current_area=found[0];frame=Frame.new(current_area.originLonLat[0],current_area.originLonLat[1])
+	terrain=Terrain3D.new();terrain.name="Terrain3D";terrain.region_size=int(current_area.nativeRegionSize)
+	terrain.vertex_spacing=current_area.vertexSpacingRenderUnits;terrain.mesh_lods=10;terrain.mesh_size=64
+	terrain.collision_mode=0;terrain.free_editor_textures=false;terrain.data_directory=current_area.dataDirectory
+	terrain.material=Terrain3DMaterial.new();terrain.material.world_background=0
+	add_child(terrain);terrain.set_camera(camera)
+	var shader=Shader.new();shader.code=area_shader();terrain.material.shader_override=shader;terrain.material.shader_override_enabled=true
+	# Native initialization enables its diagnostic checker when no texture assets
+	# are assigned. This shader deliberately uses the imported color maps instead.
+	terrain.material.show_checkered=false
+	marker_root=Node3D.new();marker_root.name="SettlementIdentities";add_child(marker_root)
+	settlement_selector.clear();settlement_selector.add_item("Find a settlement…")
+	var records=current_area.settlements
+	for record in records:settlement_selector.add_item(record.name+("" if record.approved else " · reference"))
+	for i in areas.size():
+		if areas[i].id==id:selector.select(i)
+	reset_view();refresh_markers();if_valid_markers()
+	detail.text=current_area.name+"\n"+str(current_area.nativeRegionHashes.size())+" native terrain tiles · "+str(records.size())+" existing settlement identities\nStrategic terrain base · detailed city migration continues"
+	error="";busy=false;selector.disabled=false;area_loaded.emit(id);print("TERRAIN_WORLD_AREA_READY ",id," regions=",terrain.data.get_regions_active().size())
+	return true
+static func area_shader():
+	# Keep upstream clipmap geometry, height morphing and normal reconstruction.
+	var code=FileAccess.get_file_as_string("res://addons/terrain_3d/extras/shaders/minimum.gdshader")
+	code=code.replace("//uniform highp sampler2DArray _color_maps", "uniform highp sampler2DArray _color_maps")
+	code=code.replace("ALBEDO = vec3(.2);", "vec4 surface_color=texelFetch(_color_maps,index[0],0)*weights[0]+texelFetch(_color_maps,index[1],0)*weights[1]+texelFetch(_color_maps,index[2],0)*weights[2]+texelFetch(_color_maps,index[3],0)*weights[3];\n ALBEDO=surface_color.rgb;\n SPECULAR=mix(.45,.12,surface_color.a);")
+	code=code.replace("ROUGHNESS = .7;", "ROUGHNESS=mix(.3,.9,surface_color.a);")
+	return code
+func to_render(lon,lat,height=0.):return frame.geo_to_local(lon,lat,height)/Sources.METRES_PER_UNIT
+func native_height(point):
+	var height=terrain.data.get_surface_height(point)
+	return height if is_finite(height) else 0.
+func reset_view():
+	if current_area.is_empty():return
+	var size=current_area.imageSize;var spacing=current_area.vertexSpacingRenderUnits;var start=current_area.startRenderUnits
+	focus=Vector3(start[0]+size[0]*spacing*.5,0,start[1]+size[1]*spacing*.5)
+	overview_distance=maxf(size[0]*spacing,size[1]*spacing)*.9
+	distance=overview_distance;yaw=0.;pitch=62.;update_camera()
+func refresh_markers():
+	# Labels obey original approval/reference status; no records are promoted.
+	for child in marker_root.get_children():child.free()
+	var records=current_area.settlements
+	var ranked=records.duplicate()
+	ranked.sort_custom(func(a,b):return label_priority(a)<label_priority(b))
+	for record in ranked:
+		var point=to_render(record.lon,record.lat);point.y=native_height(point)+maxf(3.,distance*.0015)
+		var label=Label3D.new();label.text=record.name;label.position=point;label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		label.no_depth_test=true;label.fixed_size=true;label.pixel_size=.001;label.font_size=22 if record.approved else 17
+		label.modulate=Color("ffe0a0") if record.approved else Color("b7c5bd")
+		label.outline_size=5
+		# Approved labels remain at overview. Reference labels reveal on approach.
+		label.visibility_range_end=overview_distance*(1.5 if record.approved else .42)
+		label.visibility_range_end_margin=overview_distance*.04
+		marker_root.add_child(label)
+	update_camera()
+static func label_priority(record):
+	if record.get("key","")=="roma":return -1
+	return 0 if record.approved else 1
+func declutter_labels():
+	if not is_instance_valid(marker_root):return
+	var occupied=[]
+	for label in marker_root.get_children():
+		label.visible=false
+		if camera.is_position_behind(label.global_position) or camera.global_position.distance_to(label.global_position)>label.visibility_range_end:continue
+		var point=camera.unproject_position(label.global_position)
+		var size=Vector2(maxf(38.,label.text.length()*label.font_size*.55),label.font_size+6.)
+		var rect=Rect2(point-size*.5,size).grow(4.)
+		if rect.intersects(Rect2(0,0,335,430)) or occupied.any(func(other):return rect.intersects(other)):continue
+		label.visible=true;occupied.append(rect)
+func focus_settlement(index):
+	if index<=0 or busy:return
+	var record=current_area.settlements[index-1];focus=to_render(record.lon,record.lat);focus.y=native_height(focus)
+	distance=maxf(350.,overview_distance*.08);pitch=52.;update_camera()
+func update_camera():
+	if camera==null:return
+	var direction=Vector3(0,sin(deg_to_rad(pitch)),cos(deg_to_rad(pitch))).rotated(Vector3.UP,deg_to_rad(yaw))
+	camera.position=focus+direction*distance;camera.look_at(focus)
+	declutter_labels()
+func _process(delta):
+	if busy or current_area.is_empty():return
+	var input=Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-float(Input.is_physical_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),float(Input.is_physical_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))-float(Input.is_physical_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)))
+	if input!=Vector2.ZERO:
+		focus+=Vector3(input.x,0,input.y).rotated(Vector3.UP,deg_to_rad(yaw))*distance*.65*delta
+		var size=current_area.imageSize;var spacing=current_area.vertexSpacingRenderUnits;var start=current_area.startRenderUnits
+		focus.x=clampf(focus.x,start[0]+spacing,start[0]+(size[0]-2)*spacing)
+		focus.z=clampf(focus.z,start[1]+spacing,start[1]+(size[1]-2)*spacing);focus.y=native_height(focus)
+	update_camera()
+func _unhandled_input(event):
+	if event is InputEventKey and event.pressed:
+		if event.keycode==KEY_ESCAPE:leave();get_viewport().set_input_as_handled()
+		elif event.keycode==KEY_HOME:reset_view();get_viewport().set_input_as_handled()
+	if event is InputEventMouseMotion and event.button_mask&MOUSE_BUTTON_MASK_RIGHT:
+		yaw-=event.relative.x*.25;pitch=clampf(pitch+event.relative.y*.2,15.,88.);get_viewport().set_input_as_handled()
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index==MOUSE_BUTTON_WHEEL_UP:distance=maxf(150.,distance*.85);get_viewport().set_input_as_handled()
+		elif event.button_index==MOUSE_BUTTON_WHEEL_DOWN:distance=minf(overview_distance*1.5,distance/.85);get_viewport().set_input_as_handled()
+func leave():
+	if return_requested.get_connections().is_empty():get_tree().change_scene_to_file("res://campaign_boot.tscn")
+	else:return_requested.emit()
