@@ -1,0 +1,72 @@
+{
+  "checks": 26,
+  "comparisons": [
+    {
+      "clock": 0.0,
+      "kind": "beach",
+      "maximumColorError": 0.831372559070587,
+      "meanColorError": 0.0000515262911881297,
+      "outliersAbove01": 1,
+      "visiblePixels": 11363
+    },
+    {
+      "clock": 17.5,
+      "kind": "beach",
+      "maximumColorError": 0.831372559070587,
+      "meanColorError": 0.0000516528914074514,
+      "outliersAbove01": 1,
+      "visiblePixels": 11363
+    },
+    {
+      "clock": 0.0,
+      "kind": "rock",
+      "maximumColorError": 0.00392156839370728,
+      "meanColorError": 0.00000050640087728658,
+      "outliersAbove01": 0,
+      "visiblePixels": 2930
+    },
+    {
+      "clock": 17.5,
+      "kind": "rock",
+      "maximumColorError": 0.00392156839370728,
+      "meanColorError": 0.000000633001096608225,
+      "outliersAbove01": 0,
+      "visiblePixels": 2930
+    },
+    {
+      "clock": 0.0,
+      "kind": "surf",
+      "maximumColorError": 0.00784313678741455,
+      "meanColorError": 0.0000240540431142777,
+      "outliersAbove01": 0,
+      "visiblePixels": 893
+    },
+    {
+      "clock": 17.5,
+      "kind": "surf",
+      "maximumColorError": 0.0156862735748291,
+      "meanColorError": 0.0000256998462360525,
+      "outliersAbove01": 0,
+      "visiblePixels": 973
+    },
+    {
+      "clock": 0.0,
+      "kind": "encoded",
+      "maximumColorError": 0.070588231086731,
+      "meanColorError": 0.0000351948609714173,
+      "outliersAbove01": 0,
+      "visiblePixels": 13597
+    },
+    {
+      "clock": 17.5,
+      "kind": "encoded",
+      "maximumColorError": 0.070588231086731,
+      "meanColorError": 0.0000354480614100606,
+      "outliersAbove01": 0,
+      "visiblePixels": 13597
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "scope": "Paired GPU local beach/surf and fixed encoded-matrix coast conversion with synthetic catalog/instance data. Shared immutable instance asset; no full campaign coast ownership, visual acceptance or publication."
+}

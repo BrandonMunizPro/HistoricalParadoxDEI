@@ -1,0 +1,644 @@
+{
+    "schemaVersion":  1,
+    "passed":  true,
+    "fullCampaignChecks":  281,
+    "controlledRequestChecks":  22,
+    "lifecycleRegressionChecks":  83,
+    "originGuardChecks":  2,
+    "sourceAuditSha256":  "ca0b004c7965fb166a6662fba1561548965db994976d5803e38e973a12b11c20",
+    "sourceAuditArchive":  ".runtime/terrain3d/campaign-audit-reports/ca0b004c7965fb166a6662fba1561548965db994976d5803e38e973a12b11c20.json",
+    "immutableRun":  ".runtime/terrain3d/campaign-audits/run-1796245338-733500-132374892",
+    "automaticBoundary":  {
+                              "completed":  true,
+                              "editedRequests":  {
+                                                     "attempts":  3,
+                                                     "boundaryAttempts":  3,
+                                                     "eligibleForPublication":  false,
+                                                     "enabled":  true,
+                                                     "pending":  false,
+                                                     "phase":  "ready",
+                                                     "reason":  "",
+                                                     "records":  [
+                                                                     {
+                                                                         "boundary":  {
+                                                                                          "busy":  false,
+                                                                                          "eligibleForPublication":  false,
+                                                                                          "error":  "Superseding actual source replacement 20 mm",
+                                                                                          "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                          "nativeEpoch":  1,
+                                                                                          "phase":  "cancelled",
+                                                                                          "sourceEpoch":  2
+                                                                                      },
+                                                                         "latestRequest":  2,
+                                                                         "output":  "",
+                                                                         "request":  1,
+                                                                         "succeeded":  false,
+                                                                         "worker":  {
+                                                                                        "error":  "Superseding actual source replacement 20 mm",
+                                                                                        "phase":  "not_started"
+                                                                                    }
+                                                                     },
+                                                                     {
+                                                                         "boundary":  {
+                                                                                          "busy":  false,
+                                                                                          "eligibleForPublication":  false,
+                                                                                          "error":  "",
+                                                                                          "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                          "nativeEpoch":  1,
+                                                                                          "phase":  "ready",
+                                                                                          "sourceEpoch":  2
+                                                                                      },
+                                                                         "latestRequest":  3,
+                                                                         "output":  "C:/Users/brand/historicalgame/.runtime/terrain3d/campaign-audits/run-1796245338-733500-132374892/focus-window-48/automatic-boundary/request-2-227963502",
+                                                                         "request":  2,
+                                                                         "succeeded":  false,
+                                                                         "worker":  {
+                                                                                        "actorPreparation":  {
+                                                                                                                 "budgetOverruns":  339,
+                                                                                                                 "buildProfile":  {
+
+                                                                                                                                  },
+                                                                                                                 "buildStage":  "clone",
+                                                                                                                 "captureProfile":  {
+
+                                                                                                                                    },
+                                                                                                                 "cpuSourceBuffers":  332,
+                                                                                                                 "error":  "",
+                                                                                                                 "materialProfile":  {
+
+                                                                                                                                     },
+                                                                                                                 "maxPhaseUsec":  {
+                                                                                                                                      "build":  75015,
+                                                                                                                                      "validate":  2808
+                                                                                                                                  },
+                                                                                                                 "maxReadbackCallbackUsec":  40031,
+                                                                                                                 "maxStepUsec":  75015,
+                                                                                                                 "phase":  "ready",
+                                                                                                                 "readbackBatches":  56,
+                                                                                                                 "readbackTotalUsec":  1312736,
+                                                                                                                 "shaderPreparation":  {
+                                                                                                                                           "cancelled":  false,
+                                                                                                                                           "compiled":  10,
+                                                                                                                                           "done":  true,
+                                                                                                                                           "elapsedUsec":  465633,
+                                                                                                                                           "error":  "",
+                                                                                                                                           "failed":  false,
+                                                                                                                                           "shaderCount":  10,
+                                                                                                                                           "taskReclaimed":  true
+                                                                                                                                       },
+                                                                                                                 "sourceRevision":  2,
+                                                                                                                 "steps":  495,
+                                                                                                                 "validationDone":  1287,
+                                                                                                                 "validationProfile":  {
+
+                                                                                                                                       },
+                                                                                                                 "validationTotal":  1287
+                                                                                                             },
+                                                                                        "busy":  false,
+                                                                                        "eligibleForPublication":  false,
+                                                                                        "error":  "Actual native edit supersedes contact capture",
+                                                                                        "floorCount":  0,
+                                                                                        "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                        "nativeEpoch":  1,
+                                                                                        "phase":  "cancelled",
+                                                                                        "published":  false,
+                                                                                        "raster":  {
+                                                                                                       "certificate":  {
+
+                                                                                                                       },
+                                                                                                       "completed":  false,
+                                                                                                       "eligibleForPublication":  false,
+                                                                                                       "missingSamples":  0,
+                                                                                                       "reason":  "",
+                                                                                                       "restored":  false,
+                                                                                                       "samples":  36864,
+                                                                                                       "scope":  "Actual frozen campaign native shader and original LOD camera; all-cell interior verification before private authored contacts."
+                                                                                                   },
+                                                                                        "sourceEpoch":  2
+                                                                                    }
+                                                                     },
+                                                                     {
+                                                                         "boundary":  {
+                                                                                          "busy":  false,
+                                                                                          "eligibleForPublication":  false,
+                                                                                          "error":  "",
+                                                                                          "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                          "nativeEpoch":  3,
+                                                                                          "phase":  "ready",
+                                                                                          "sourceEpoch":  2
+                                                                                      },
+                                                                         "latestRequest":  3,
+                                                                         "output":  "C:/Users/brand/historicalgame/.runtime/terrain3d/campaign-audits/run-1796245338-733500-132374892/focus-window-48/automatic-boundary/request-3-269118358",
+                                                                         "request":  3,
+                                                                         "succeeded":  true,
+                                                                         "worker":  {
+                                                                                        "actorPreparation":  {
+                                                                                                                 "budgetOverruns":  305,
+                                                                                                                 "buildProfile":  {
+
+                                                                                                                                  },
+                                                                                                                 "buildStage":  "clone",
+                                                                                                                 "captureProfile":  {
+
+                                                                                                                                    },
+                                                                                                                 "cpuSourceBuffers":  332,
+                                                                                                                 "error":  "",
+                                                                                                                 "materialProfile":  {
+
+                                                                                                                                     },
+                                                                                                                 "maxPhaseUsec":  {
+                                                                                                                                      "build":  73696,
+                                                                                                                                      "validate":  2757
+                                                                                                                                  },
+                                                                                                                 "maxReadbackCallbackUsec":  28242,
+                                                                                                                 "maxStepUsec":  73696,
+                                                                                                                 "phase":  "ready",
+                                                                                                                 "readbackBatches":  56,
+                                                                                                                 "readbackTotalUsec":  1039736,
+                                                                                                                 "shaderPreparation":  {
+                                                                                                                                           "cancelled":  false,
+                                                                                                                                           "compiled":  10,
+                                                                                                                                           "done":  true,
+                                                                                                                                           "elapsedUsec":  423341,
+                                                                                                                                           "error":  "",
+                                                                                                                                           "failed":  false,
+                                                                                                                                           "shaderCount":  10,
+                                                                                                                                           "taskReclaimed":  true
+                                                                                                                                       },
+                                                                                                                 "sourceRevision":  2,
+                                                                                                                 "steps":  465,
+                                                                                                                 "validationDone":  1287,
+                                                                                                                 "validationProfile":  {
+
+                                                                                                                                       },
+                                                                                                                 "validationTotal":  1287
+                                                                                                             },
+                                                                                        "busy":  false,
+                                                                                        "eligibleForPublication":  false,
+                                                                                        "error":  "",
+                                                                                        "floorCount":  121,
+                                                                                        "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                        "nativeEpoch":  3,
+                                                                                        "phase":  "published",
+                                                                                        "published":  true,
+                                                                                        "raster":  {
+                                                                                                       "certificate":  {
+                                                                                                                           "cells":  9216,
+                                                                                                                           "coverageRectMetres":  [
+                                                                                                                                                      -384.0,
+                                                                                                                                                      -384.0,
+                                                                                                                                                      768.0,
+                                                                                                                                                      768.0
+                                                                                                                                                  ],
+                                                                                                                           "focusPositionMetres":  [
+                                                                                                                                                       0.0,
+                                                                                                                                                       0.0,
+                                                                                                                                                       0.0
+                                                                                                                                                   ],
+                                                                                                                           "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                                                           "geometricNormalMaximumDegrees":  0.0316725743571276,
+                                                                                                                           "geometryPolicy":  "focus-window-48",
+                                                                                                                           "heightMaximumMetres":  0.0000681877136230469,
+                                                                                                                           "lodCameraPositionMetres":  [
+                                                                                                                                                           0.0354734547436237,
+                                                                                                                                                           1039.41979980469,
+                                                                                                                                                           1114.77001953125
+                                                                                                                                                       ],
+                                                                                                                           "meshSize":  48,
+                                                                                                                           "nativeEpoch":  3,
+                                                                                                                           "nativeShaderSha256":  "73b30c8aeba2060d86aa3fff343d016ba3ca240391dd7efb64d5462749aa0c0e",
+                                                                                                                           "normalSamples":  18432,
+                                                                                                                           "privateOnly":  true,
+                                                                                                                           "samples":  36864,
+                                                                                                                           "sourceEpoch":  2,
+                                                                                                                           "spacingMetres":  8.0,
+                                                                                                                           "triangles":  18432,
+                                                                                                                           "vertices":  9409
+                                                                                                                       },
+                                                                                                       "completed":  true,
+                                                                                                       "eligibleForPublication":  false,
+                                                                                                       "missingSamples":  0,
+                                                                                                       "reason":  "",
+                                                                                                       "restored":  true,
+                                                                                                       "samples":  36864,
+                                                                                                       "scope":  "Actual frozen campaign native shader and original LOD camera; all-cell interior verification before private authored contacts."
+                                                                                                   },
+                                                                                        "sourceEpoch":  2
+                                                                                    }
+                                                                     }
+                                                                 ],
+                                                     "running":  false,
+                                                     "serial":  3
+                                                 },
+                              "eligibleForPublication":  false,
+                              "finalGeneration":  3,
+                              "finalRequests":  {
+                                                    "attempts":  4,
+                                                    "boundaryAttempts":  4,
+                                                    "eligibleForPublication":  false,
+                                                    "enabled":  true,
+                                                    "pending":  false,
+                                                    "phase":  "ready",
+                                                    "reason":  "",
+                                                    "records":  [
+                                                                    {
+                                                                        "boundary":  {
+                                                                                         "busy":  false,
+                                                                                         "eligibleForPublication":  false,
+                                                                                         "error":  "Superseding actual source replacement 20 mm",
+                                                                                         "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                         "nativeEpoch":  1,
+                                                                                         "phase":  "cancelled",
+                                                                                         "sourceEpoch":  2
+                                                                                     },
+                                                                        "latestRequest":  2,
+                                                                        "output":  "",
+                                                                        "request":  1,
+                                                                        "succeeded":  false,
+                                                                        "worker":  {
+                                                                                       "error":  "Superseding actual source replacement 20 mm",
+                                                                                       "phase":  "not_started"
+                                                                                   }
+                                                                    },
+                                                                    {
+                                                                        "boundary":  {
+                                                                                         "busy":  false,
+                                                                                         "eligibleForPublication":  false,
+                                                                                         "error":  "",
+                                                                                         "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                         "nativeEpoch":  1,
+                                                                                         "phase":  "ready",
+                                                                                         "sourceEpoch":  2
+                                                                                     },
+                                                                        "latestRequest":  3,
+                                                                        "output":  "C:/Users/brand/historicalgame/.runtime/terrain3d/campaign-audits/run-1796245338-733500-132374892/focus-window-48/automatic-boundary/request-2-227963502",
+                                                                        "request":  2,
+                                                                        "succeeded":  false,
+                                                                        "worker":  {
+                                                                                       "actorPreparation":  {
+                                                                                                                "budgetOverruns":  339,
+                                                                                                                "buildProfile":  {
+
+                                                                                                                                 },
+                                                                                                                "buildStage":  "clone",
+                                                                                                                "captureProfile":  {
+
+                                                                                                                                   },
+                                                                                                                "cpuSourceBuffers":  332,
+                                                                                                                "error":  "",
+                                                                                                                "materialProfile":  {
+
+                                                                                                                                    },
+                                                                                                                "maxPhaseUsec":  {
+                                                                                                                                     "build":  75015,
+                                                                                                                                     "validate":  2808
+                                                                                                                                 },
+                                                                                                                "maxReadbackCallbackUsec":  40031,
+                                                                                                                "maxStepUsec":  75015,
+                                                                                                                "phase":  "ready",
+                                                                                                                "readbackBatches":  56,
+                                                                                                                "readbackTotalUsec":  1312736,
+                                                                                                                "shaderPreparation":  {
+                                                                                                                                          "cancelled":  false,
+                                                                                                                                          "compiled":  10,
+                                                                                                                                          "done":  true,
+                                                                                                                                          "elapsedUsec":  465633,
+                                                                                                                                          "error":  "",
+                                                                                                                                          "failed":  false,
+                                                                                                                                          "shaderCount":  10,
+                                                                                                                                          "taskReclaimed":  true
+                                                                                                                                      },
+                                                                                                                "sourceRevision":  2,
+                                                                                                                "steps":  495,
+                                                                                                                "validationDone":  1287,
+                                                                                                                "validationProfile":  {
+
+                                                                                                                                      },
+                                                                                                                "validationTotal":  1287
+                                                                                                            },
+                                                                                       "busy":  false,
+                                                                                       "eligibleForPublication":  false,
+                                                                                       "error":  "Actual native edit supersedes contact capture",
+                                                                                       "floorCount":  0,
+                                                                                       "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                       "nativeEpoch":  1,
+                                                                                       "phase":  "cancelled",
+                                                                                       "published":  false,
+                                                                                       "raster":  {
+                                                                                                      "certificate":  {
+
+                                                                                                                      },
+                                                                                                      "completed":  false,
+                                                                                                      "eligibleForPublication":  false,
+                                                                                                      "missingSamples":  0,
+                                                                                                      "reason":  "",
+                                                                                                      "restored":  false,
+                                                                                                      "samples":  36864,
+                                                                                                      "scope":  "Actual frozen campaign native shader and original LOD camera; all-cell interior verification before private authored contacts."
+                                                                                                  },
+                                                                                       "sourceEpoch":  2
+                                                                                   }
+                                                                    },
+                                                                    {
+                                                                        "boundary":  {
+                                                                                         "busy":  false,
+                                                                                         "eligibleForPublication":  false,
+                                                                                         "error":  "",
+                                                                                         "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                         "nativeEpoch":  3,
+                                                                                         "phase":  "ready",
+                                                                                         "sourceEpoch":  2
+                                                                                     },
+                                                                        "latestRequest":  3,
+                                                                        "output":  "C:/Users/brand/historicalgame/.runtime/terrain3d/campaign-audits/run-1796245338-733500-132374892/focus-window-48/automatic-boundary/request-3-269118358",
+                                                                        "request":  3,
+                                                                        "succeeded":  true,
+                                                                        "worker":  {
+                                                                                       "actorPreparation":  {
+                                                                                                                "budgetOverruns":  305,
+                                                                                                                "buildProfile":  {
+
+                                                                                                                                 },
+                                                                                                                "buildStage":  "clone",
+                                                                                                                "captureProfile":  {
+
+                                                                                                                                   },
+                                                                                                                "cpuSourceBuffers":  332,
+                                                                                                                "error":  "",
+                                                                                                                "materialProfile":  {
+
+                                                                                                                                    },
+                                                                                                                "maxPhaseUsec":  {
+                                                                                                                                     "build":  73696,
+                                                                                                                                     "validate":  2757
+                                                                                                                                 },
+                                                                                                                "maxReadbackCallbackUsec":  28242,
+                                                                                                                "maxStepUsec":  73696,
+                                                                                                                "phase":  "ready",
+                                                                                                                "readbackBatches":  56,
+                                                                                                                "readbackTotalUsec":  1039736,
+                                                                                                                "shaderPreparation":  {
+                                                                                                                                          "cancelled":  false,
+                                                                                                                                          "compiled":  10,
+                                                                                                                                          "done":  true,
+                                                                                                                                          "elapsedUsec":  423341,
+                                                                                                                                          "error":  "",
+                                                                                                                                          "failed":  false,
+                                                                                                                                          "shaderCount":  10,
+                                                                                                                                          "taskReclaimed":  true
+                                                                                                                                      },
+                                                                                                                "sourceRevision":  2,
+                                                                                                                "steps":  465,
+                                                                                                                "validationDone":  1287,
+                                                                                                                "validationProfile":  {
+
+                                                                                                                                      },
+                                                                                                                "validationTotal":  1287
+                                                                                                            },
+                                                                                       "busy":  false,
+                                                                                       "eligibleForPublication":  false,
+                                                                                       "error":  "",
+                                                                                       "floorCount":  121,
+                                                                                       "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                       "nativeEpoch":  3,
+                                                                                       "phase":  "published",
+                                                                                       "published":  true,
+                                                                                       "raster":  {
+                                                                                                      "certificate":  {
+                                                                                                                          "cells":  9216,
+                                                                                                                          "coverageRectMetres":  [
+                                                                                                                                                     -384.0,
+                                                                                                                                                     -384.0,
+                                                                                                                                                     768.0,
+                                                                                                                                                     768.0
+                                                                                                                                                 ],
+                                                                                                                          "focusPositionMetres":  [
+                                                                                                                                                      0.0,
+                                                                                                                                                      0.0,
+                                                                                                                                                      0.0
+                                                                                                                                                  ],
+                                                                                                                          "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                                                          "geometricNormalMaximumDegrees":  0.0316725743571276,
+                                                                                                                          "geometryPolicy":  "focus-window-48",
+                                                                                                                          "heightMaximumMetres":  0.0000681877136230469,
+                                                                                                                          "lodCameraPositionMetres":  [
+                                                                                                                                                          0.0354734547436237,
+                                                                                                                                                          1039.41979980469,
+                                                                                                                                                          1114.77001953125
+                                                                                                                                                      ],
+                                                                                                                          "meshSize":  48,
+                                                                                                                          "nativeEpoch":  3,
+                                                                                                                          "nativeShaderSha256":  "73b30c8aeba2060d86aa3fff343d016ba3ca240391dd7efb64d5462749aa0c0e",
+                                                                                                                          "normalSamples":  18432,
+                                                                                                                          "privateOnly":  true,
+                                                                                                                          "samples":  36864,
+                                                                                                                          "sourceEpoch":  2,
+                                                                                                                          "spacingMetres":  8.0,
+                                                                                                                          "triangles":  18432,
+                                                                                                                          "vertices":  9409
+                                                                                                                      },
+                                                                                                      "completed":  true,
+                                                                                                      "eligibleForPublication":  false,
+                                                                                                      "missingSamples":  0,
+                                                                                                      "reason":  "",
+                                                                                                      "restored":  true,
+                                                                                                      "samples":  36864,
+                                                                                                      "scope":  "Actual frozen campaign native shader and original LOD camera; all-cell interior verification before private authored contacts."
+                                                                                                  },
+                                                                                       "sourceEpoch":  2
+                                                                                   }
+                                                                    },
+                                                                    {
+                                                                        "boundary":  {
+                                                                                         "busy":  false,
+                                                                                         "eligibleForPublication":  false,
+                                                                                         "error":  "",
+                                                                                         "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                         "nativeEpoch":  5,
+                                                                                         "phase":  "ready",
+                                                                                         "sourceEpoch":  2
+                                                                                     },
+                                                                        "latestRequest":  4,
+                                                                        "output":  "C:/Users/brand/historicalgame/.runtime/terrain3d/campaign-audits/run-1796245338-733500-132374892/focus-window-48/automatic-boundary/request-4-313003118",
+                                                                        "request":  4,
+                                                                        "succeeded":  true,
+                                                                        "worker":  {
+                                                                                       "actorPreparation":  {
+                                                                                                                "budgetOverruns":  249,
+                                                                                                                "buildProfile":  {
+
+                                                                                                                                 },
+                                                                                                                "buildStage":  "clone",
+                                                                                                                "captureProfile":  {
+
+                                                                                                                                   },
+                                                                                                                "cpuSourceBuffers":  332,
+                                                                                                                "error":  "",
+                                                                                                                "materialProfile":  {
+
+                                                                                                                                    },
+                                                                                                                "maxPhaseUsec":  {
+                                                                                                                                     "build":  109366,
+                                                                                                                                     "validate":  2677
+                                                                                                                                 },
+                                                                                                                "maxReadbackCallbackUsec":  27848,
+                                                                                                                "maxStepUsec":  109366,
+                                                                                                                "phase":  "ready",
+                                                                                                                "readbackBatches":  56,
+                                                                                                                "readbackTotalUsec":  1021413,
+                                                                                                                "shaderPreparation":  {
+                                                                                                                                          "cancelled":  false,
+                                                                                                                                          "compiled":  10,
+                                                                                                                                          "done":  true,
+                                                                                                                                          "elapsedUsec":  422735,
+                                                                                                                                          "error":  "",
+                                                                                                                                          "failed":  false,
+                                                                                                                                          "shaderCount":  10,
+                                                                                                                                          "taskReclaimed":  true
+                                                                                                                                      },
+                                                                                                                "sourceRevision":  2,
+                                                                                                                "steps":  409,
+                                                                                                                "validationDone":  1287,
+                                                                                                                "validationProfile":  {
+
+                                                                                                                                      },
+                                                                                                                "validationTotal":  1287
+                                                                                                            },
+                                                                                       "busy":  false,
+                                                                                       "eligibleForPublication":  false,
+                                                                                       "error":  "",
+                                                                                       "floorCount":  121,
+                                                                                       "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                       "nativeEpoch":  5,
+                                                                                       "phase":  "published",
+                                                                                       "published":  true,
+                                                                                       "raster":  {
+                                                                                                      "certificate":  {
+                                                                                                                          "cells":  9216,
+                                                                                                                          "coverageRectMetres":  [
+                                                                                                                                                     -384.0,
+                                                                                                                                                     -384.0,
+                                                                                                                                                     768.0,
+                                                                                                                                                     768.0
+                                                                                                                                                 ],
+                                                                                                                          "focusPositionMetres":  [
+                                                                                                                                                      0.0,
+                                                                                                                                                      0.0,
+                                                                                                                                                      0.0
+                                                                                                                                                  ],
+                                                                                                                          "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                                                                          "geometricNormalMaximumDegrees":  0.0316725743571276,
+                                                                                                                          "geometryPolicy":  "focus-window-48",
+                                                                                                                          "heightMaximumMetres":  0.0000681877136230469,
+                                                                                                                          "lodCameraPositionMetres":  [
+                                                                                                                                                          0.0354734547436237,
+                                                                                                                                                          1039.41979980469,
+                                                                                                                                                          1114.77001953125
+                                                                                                                                                      ],
+                                                                                                                          "meshSize":  48,
+                                                                                                                          "nativeEpoch":  5,
+                                                                                                                          "nativeShaderSha256":  "73b30c8aeba2060d86aa3fff343d016ba3ca240391dd7efb64d5462749aa0c0e",
+                                                                                                                          "normalSamples":  18432,
+                                                                                                                          "privateOnly":  true,
+                                                                                                                          "samples":  36864,
+                                                                                                                          "sourceEpoch":  2,
+                                                                                                                          "spacingMetres":  8.0,
+                                                                                                                          "triangles":  18432,
+                                                                                                                          "vertices":  9409
+                                                                                                                      },
+                                                                                                      "completed":  true,
+                                                                                                      "eligibleForPublication":  false,
+                                                                                                      "missingSamples":  0,
+                                                                                                      "reason":  "",
+                                                                                                      "restored":  true,
+                                                                                                      "samples":  36864,
+                                                                                                      "scope":  "Actual frozen campaign native shader and original LOD camera; all-cell interior verification before private authored contacts."
+                                                                                                  },
+                                                                                       "sourceEpoch":  2
+                                                                                   }
+                                                                    }
+                                                                ],
+                                                    "running":  false,
+                                                    "serial":  4
+                                                },
+                              "nativeHeightRestored":  true,
+                              "sourceHeightShiftMetres":  0.0199986935004404,
+                              "sourceMeshRestored":  true
+                          },
+    "initialSupportGeometry":  {
+                                   "liveAcceptance":  false,
+                                   "restored":  true,
+                                   "stages":  [
+                                                  {
+                                                      "boxes":  121,
+                                                      "kind":  "foundation-skirts",
+                                                      "maximumHeightErrorMetres":  0.00000637248156465375,
+                                                      "vertices":  4356
+                                                  },
+                                                  {
+                                                      "kind":  "landscape-wall",
+                                                      "maximumHeightErrorMetres":  0.00000578981992305216,
+                                                      "vertices":  1086
+                                                  }
+                                              ]
+                               },
+    "initialBuildings":  {
+                             "applied":  true,
+                             "floorHeightMaximumMetres":  0.00000923936605090603,
+                             "instances":  121,
+                             "liveAcceptance":  false,
+                             "restored":  true
+                         },
+    "cropCount":  1066,
+    "cropDomains":  {
+                        "boundary":  405,
+                        "legacy":  661,
+                        "native":  0
+                    },
+    "focusStateRestored":  true,
+    "sites":  35,
+    "siteHeightMaximumErrorMetres":  0.0,
+    "coastlineChunks":  1253,
+    "coastlineInstances":  2757887,
+    "bundleSha256":  "6e663037d235c438a04371678f1cf0970b27104ed4ac5fba94ca1326e7129a92",
+    "immutableRegionChecks":  [
+                                  {
+                                      "file":  "terrain3d-01-01.res",
+                                      "matched":  true
+                                  },
+                                  {
+                                      "file":  "terrain3d-01_00.res",
+                                      "matched":  true
+                                  },
+                                  {
+                                      "file":  "terrain3d-01_01.res",
+                                      "matched":  true
+                                  },
+                                  {
+                                      "file":  "terrain3d_00-01.res",
+                                      "matched":  true
+                                  },
+                                  {
+                                      "file":  "terrain3d_00_00.res",
+                                      "matched":  true
+                                  },
+                                  {
+                                      "file":  "terrain3d_00_01.res",
+                                      "matched":  true
+                                  },
+                                  {
+                                      "file":  "terrain3d_01-01.res",
+                                      "matched":  true
+                                  },
+                                  {
+                                      "file":  "terrain3d_01_00.res",
+                                      "matched":  true
+                                  },
+                                  {
+                                      "file":  "terrain3d_01_01.res",
+                                      "matched":  true
+                                  }
+                              ],
+    "eligibleForPublication":  false,
+    "scope":  "Actual same-frame source replacements at +10/+20 mm, supersession during automatic parent preparation, actual +25 cm native edit during contact capture, automatic latest-only certified generation then original-input regeneration using one retained request loop. Source producers otherwise frozen. No whole-viewport rebase, continuous animation/live scheduling, performance, moving-focus/streaming or region acceptance."
+}

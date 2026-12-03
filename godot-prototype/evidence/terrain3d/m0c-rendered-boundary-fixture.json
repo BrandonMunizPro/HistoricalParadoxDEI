@@ -1,0 +1,196 @@
+{
+  "checks": 19,
+  "failures": [],
+  "measurement": {
+    "baseNormalDegrees": {
+      "maximum": 0.00985359758577135,
+      "mean": 0.00985304280665619,
+      "p95": 0.00985323573248769,
+      "samples": 4096
+    },
+    "binding": {
+      "cameraBasis": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.739940106868744,
+          -0.672672748565674
+        ],
+        [
+          0.0,
+          0.672672748565674,
+          0.739940106868744
+        ]
+      ],
+      "cameraPositionMetres": [
+        0.0,
+        1100.0,
+        1100.0
+      ],
+      "frame": {
+        "id": "campaign-local@13.500000000000,41.500000000000#0",
+        "originLonLat": [
+          13.5,
+          41.5
+        ],
+        "originRevision": 0,
+        "projectionOriginLonLat": [
+          13.5,
+          41.5
+        ],
+        "units": "metres"
+      },
+      "meshSize": 48,
+      "nativeShaderSha256": "8ef41634cd30b0ae81298905de35fd18e9b0d473aa142630734c497728d6e534",
+      "sourceShaderSha256": "f6c2f075f2939107f08225a54aeb1b036dd9ea75cfd23328b0c6b3808742ddac",
+      "sourceTrianglesInProbeArea": 2,
+      "vertexSpacingMetres": 8.0
+    },
+    "comparisonSurface": "original legacy source triangles",
+    "completed": true,
+    "edges": {
+      "east": {
+        "baseNormalDegrees": {
+          "maximum": 0.00985359758577135,
+          "mean": 0.0098530497926809,
+          "p95": 0.00985323573248769,
+          "samples": 1024
+        },
+        "geometricNormalDegrees": {
+          "maximum": 0.00944470254146632,
+          "mean": 0.00944470254146632,
+          "p95": 0.00944470254146632,
+          "samples": 1024
+        },
+        "heightDifferenceMetres": {
+          "maximum": 0.0001220703125,
+          "mean": 0.0000102519989013672,
+          "p95": 0.0001220703125,
+          "samples": 1024
+        },
+        "missingSamples": 0
+      },
+      "north": {
+        "baseNormalDegrees": {
+          "maximum": 0.00985323573248769,
+          "mean": 0.00985301752099202,
+          "p95": 0.00985323573248769,
+          "samples": 1024
+        },
+        "geometricNormalDegrees": {
+          "maximum": 0.00944470254146632,
+          "mean": 0.00944470254146632,
+          "p95": 0.00944470254146632,
+          "samples": 1024
+        },
+        "heightDifferenceMetres": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "samples": 1024
+        },
+        "missingSamples": 0
+      },
+      "south": {
+        "baseNormalDegrees": {
+          "maximum": 0.00985359758577135,
+          "mean": 0.0098530497926809,
+          "p95": 0.00985323573248769,
+          "samples": 1024
+        },
+        "geometricNormalDegrees": {
+          "maximum": 0.00944470254146632,
+          "mean": 0.00944470254146632,
+          "p95": 0.00944470254146632,
+          "samples": 1024
+        },
+        "heightDifferenceMetres": {
+          "maximum": 0.0,
+          "mean": 0.0,
+          "p95": 0.0,
+          "samples": 1024
+        },
+        "missingSamples": 0
+      },
+      "west": {
+        "baseNormalDegrees": {
+          "maximum": 0.00985359758577135,
+          "mean": 0.00985305412027084,
+          "p95": 0.00985323573248769,
+          "samples": 1024
+        },
+        "geometricNormalDegrees": {
+          "maximum": 0.00944470254146632,
+          "mean": 0.00944470254146632,
+          "p95": 0.00944470254146632,
+          "samples": 1024
+        },
+        "heightDifferenceMetres": {
+          "maximum": 0.0001220703125,
+          "mean": 0.0000134706497192383,
+          "p95": 0.0001220703125,
+          "samples": 1024
+        },
+        "missingSamples": 0
+      }
+    },
+    "eligibleForPublication": false,
+    "errors": [],
+    "geometricNormalDegrees": {
+      "maximum": 0.00944470254146632,
+      "mean": 0.0094447025414658,
+      "p95": 0.00944470254146632,
+      "samples": 4096
+    },
+    "heightDifferenceMetres": {
+      "maximum": 0.0001220703125,
+      "mean": 0.00000593066215515137,
+      "p95": 0.0,
+      "samples": 4096
+    },
+    "heightWithinDiagnosticOneCentimetre": true,
+    "legacyMeasurement": "reviewed vertex deformation and source mesh triangle reconstruction; not source GPU raster parity",
+    "legacyTriangleVsSharedAuthorityMetres": {
+      "maximum": 0.000000000000028421709430404,
+      "mean": 0.00000000000000182232701151364,
+      "p95": 0.000000000000014210854715202,
+      "samples": 4096
+    },
+    "localRectMetres": [
+      -512.0,
+      -512.0,
+      1024.0,
+      1024.0
+    ],
+    "lodCameraAndProcessingFrozen": true,
+    "nativeRenderedVsSurfaceApiMetres": {
+      "maximum": 0.0001220703125,
+      "mean": 0.00000593066215515137,
+      "p95": 0.0,
+      "samples": 4096
+    },
+    "normalWithinDiagnosticOneDegree": true,
+    "restored": true,
+    "samples": 4096,
+    "scope": "Native GPU raster versus frozen source triangles at 4096 boundary centers, one metre spacing, original native LOD camera retained. RGB24 heights and 12-bit-per-axis octahedral normals; no material-normal-map, full zoom/LOD, contact or publication acceptance.",
+    "worstHeightDifference": {
+      "baseNormalDegrees": 0.00985303813057933,
+      "edge": "west",
+      "geometricNormalDegrees": 0.00944470254146632,
+      "legacyTriangleHeightMetres": 9.28125,
+      "nativeRenderedHeightMetres": 9.2811279296875,
+      "nativeSurfaceApiHeightMetres": 9.28125,
+      "pointMetres": [
+        -512.0,
+        -427.5
+      ]
+    }
+  },
+  "output": "C:/Users/brand/historicalgame/.runtime/terrain3d/rendered-boundary-fixtures/run-228324-2870990",
+  "passed": true,
+  "scope": "Native GPU height/geometric/base normal calibration against an independent analytic plane and source triangle reconstruction, including parent reveal and nonplanar diagonal. No source GPU raster parity or campaign seam acceptance."
+}

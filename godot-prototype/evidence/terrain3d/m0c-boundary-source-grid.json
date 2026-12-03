@@ -1,0 +1,38 @@
+{
+  "bundle": {
+    "candidateBundlePath": "C:/Users/brand/historicalgame/.runtime/terrain3d/region-candidates/roma-guard-v2/bundle-v1/bundle.json",
+    "candidateBundleSha256": "6e663037d235c438a04371678f1cf0970b27104ed4ac5fba94ca1326e7129a92"
+  },
+  "checks": 6,
+  "counts": {
+    "fractional": 4096,
+    "vertices": 516
+  },
+  "eligibleForPublication": false,
+  "failures": [],
+  "fractionalNativeVsOriginalSourceMetres": {
+    "maximum": 0.256774012783715,
+    "mean": 0.0103770899329249,
+    "p95": 0.0610571521384244,
+    "samples": 4096
+  },
+  "nativeVertexVsOriginalSourceMetres": {
+    "maximum": 0.00000377586931676888,
+    "mean": 0.00000125184099292659,
+    "p95": 0.0000031849118329319,
+    "samples": 516
+  },
+  "passed": true,
+  "scope": "Cold immutable native guard and the same original Roma source mesh/height sampler; exact vertices versus between-vertex interpolation. Reproduces source shader/census binding, not full campaign feature or source GPU raster parity.",
+  "sourceHashes": {
+    "res://data/roma-terrain.json": "af0cf88638ebc814eef9da6b1d53a2284665ba8c9bd14965f31a2bb7058c9932",
+    "res://data/roma-terrain/roma.bin": "44bd3adb276d1a07dc3cee4a67562fe8550ed8c4eb7e693c4f6ee79ea74d756b",
+    "res://data/roma-terrain/roma.height": "4675384249ba4bcd1ce6e877a8fe713547b86e10a7b9334cec487527215b3601"
+  },
+  "sourceTriangleVsOriginalSourceMetres": {
+    "maximum": 0.000763535939626081,
+    "mean": 0.000130464372580266,
+    "p95": 0.000414905940722576,
+    "samples": 4612
+  }
+}

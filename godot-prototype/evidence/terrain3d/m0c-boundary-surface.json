@@ -1,0 +1,153 @@
+{
+  "checks": 55,
+  "eligibleForPublication": false,
+  "failures": [],
+  "measurement": {
+    "bundle": {
+      "candidateBundlePath": "C:/Users/brand/historicalgame/.runtime/terrain3d/region-candidates/roma-guard-v2/bundle-v1/bundle.json",
+      "candidateBundleSha256": "6e663037d235c438a04371678f1cf0970b27104ed4ac5fba94ca1326e7129a92"
+    },
+    "centroidHeightMaximumMetres": 0.0000152410581790718,
+    "centroidNormalMaximumDegrees": 0.0,
+    "innerBaseNormalMaximumDegrees": 0.000579038156045216,
+    "innerHeightMaximumMetres": 0.00000732089436183969,
+    "meshRoundtripMaximumMetres": 0.0,
+    "meshRoundtripNormalMaximumDegrees": 0.00471773138814148,
+    "outerBaseNormalMaximumDegrees": 0.000869588104255627,
+    "outerHeightMaximumMetres": 0.00000389392019428669,
+    "ownership": {
+      "coverage": {
+        "boundary": 8966,
+        "legacy": 3104,
+        "native": 9987
+      },
+      "domainComparisons": 66171,
+      "exactEdgeRoundoffDisagreements": 920,
+      "examples": [
+        {
+          "domain": "legacy",
+          "drawn": false,
+          "expected": true,
+          "point": [
+            -512,
+            512
+          ]
+        },
+        {
+          "domain": "legacy",
+          "drawn": false,
+          "expected": true,
+          "point": [
+            -504,
+            512
+          ]
+        },
+        {
+          "domain": "legacy",
+          "drawn": false,
+          "expected": true,
+          "point": [
+            -496,
+            512
+          ]
+        },
+        {
+          "domain": "legacy",
+          "drawn": false,
+          "expected": true,
+          "point": [
+            -488,
+            512
+          ]
+        },
+        {
+          "domain": "legacy",
+          "drawn": false,
+          "expected": true,
+          "point": [
+            -480,
+            512
+          ]
+        },
+        {
+          "domain": "legacy",
+          "drawn": false,
+          "expected": true,
+          "point": [
+            -472,
+            512
+          ]
+        },
+        {
+          "domain": "legacy",
+          "drawn": false,
+          "expected": true,
+          "point": [
+            -464,
+            512
+          ]
+        },
+        {
+          "domain": "legacy",
+          "drawn": false,
+          "expected": true,
+          "point": [
+            -456,
+            512
+          ]
+        }
+      ],
+      "gaps": 0,
+      "offEdgeMismatches": 0,
+      "overlaps": 0,
+      "positions": 22057,
+      "scope": "Flat synthetic geometry isolates clipping. Exact-edge interpolation roundoff reported separately; not rendered campaign seam acceptance"
+    },
+    "pairedEdgeSamples": 8196,
+    "raster": {
+      "baseNormalDegrees": {
+        "maximum": 0.0352450601127885,
+        "mean": 0.0130993758385731,
+        "p95": 0.0215307806412367,
+        "samples": 28161
+      },
+      "clearInteriorSamples": 36864,
+      "geometricNormalDegrees": {
+        "maximum": 0.0330320087855849,
+        "mean": 0.0130178739967087,
+        "p95": 0.0213723689442707,
+        "samples": 11356
+      },
+      "heightMetres": {
+        "maximum": 0.000714352091065962,
+        "mean": 0.0000902150230250786,
+        "p95": 0.000256286107713777,
+        "samples": 28161
+      },
+      "missing": 0,
+      "output": "C:/Users/brand/historicalgame/.runtime/terrain3d/boundary-surface-rasters/run-168932-6498403"
+    },
+    "snapshot": {
+      "eligibleForPublication": false,
+      "innerRectMetres": [
+        -384.0,
+        -384.0,
+        768.0,
+        768.0
+      ],
+      "outerRectMetres": [
+        -512.0,
+        -512.0,
+        1024.0,
+        1024.0
+      ],
+      "ready": true,
+      "scope": "Private boundary triangle mesh/query prototype; native interior delegates existing provider and is not newly accepted",
+      "triangles": 26772,
+      "vertices": 14064
+    },
+    "triangleCentroids": 26772
+  },
+  "passed": true,
+  "scope": "Cold real-Roma private boundary geometry, neutral GPU raster, synthetic three-domain clipping, reviewed source-fragment preservation and staged renderer rollback. No full campaign seam/visual, accepted footprints, smooth geometric-normal seam, production performance or live campaign adoption."
+}

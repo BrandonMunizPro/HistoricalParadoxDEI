@@ -1,0 +1,1136 @@
+{
+    "schemaVersion":  1,
+    "passed":  true,
+    "checks":  281,
+    "sourceAuditSha256":  "45d1762ed42ecdf98fb7d29e68fc28093052766a873d6cbbf1b9357798186dc1",
+    "sourceAuditArchive":  ".runtime/terrain3d/campaign-audit-reports/45d1762ed42ecdf98fb7d29e68fc28093052766a873d6cbbf1b9357798186dc1.json",
+    "immutableRun":  ".runtime/terrain3d/campaign-audits/run-1796315459-347604-146285710",
+    "profile":  [
+                    {
+                        "boundary":  {
+                                         "busy":  false,
+                                         "eligibleForPublication":  false,
+                                         "error":  "Superseding actual source replacement 20 mm",
+                                         "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                         "nativeEpoch":  1,
+                                         "phase":  "cancelled",
+                                         "sourceEpoch":  2,
+                                         "timingsMicroseconds":  {
+                                                                     "shaderAndStagePreparation":  647740,
+                                                                     "sourceQueryExtension":  132648,
+                                                                     "surfaceConfigure":  634262
+                                                                 }
+                                     },
+                        "latestRequest":  2,
+                        "output":  "",
+                        "request":  1,
+                        "succeeded":  false,
+                        "worker":  {
+                                       "error":  "Superseding actual source replacement 20 mm",
+                                       "phase":  "not_started"
+                                   }
+                    },
+                    {
+                        "boundary":  {
+                                         "busy":  false,
+                                         "eligibleForPublication":  false,
+                                         "error":  "",
+                                         "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                         "nativeEpoch":  1,
+                                         "phase":  "ready",
+                                         "sourceEpoch":  2,
+                                         "timingsMicroseconds":  {
+                                                                     "commitAndRetirement":  42602,
+                                                                     "shaderAndStagePreparation":  649915,
+                                                                     "sourceQueryExtension":  144201,
+                                                                     "surfaceConfigure":  741085
+                                                                 }
+                                     },
+                        "latestRequest":  3,
+                        "output":  "C:/Users/brand/historicalgame/.runtime/terrain3d/campaign-audits/run-1796315459-347604-146285710/focus-window-48/automatic-boundary/request-2-261790072",
+                        "request":  2,
+                        "succeeded":  false,
+                        "worker":  {
+                                       "actorPreparation":  {
+                                                                "budgetOverruns":  436,
+                                                                "buildProfile":  {
+                                                                                     "attach_transform":  {
+                                                                                                              "calls":  419,
+                                                                                                              "maxUsec":  137,
+                                                                                                              "totalUsec":  14191,
+                                                                                                              "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2592/@MultiMeshInstance3D@2596"
+                                                                                                          },
+                                                                                     "clone":  {
+                                                                                                   "calls":  453,
+                                                                                                   "maxUsec":  15734,
+                                                                                                   "totalUsec":  355037,
+                                                                                                   "worstSource":  "/root/CampaignWorld/context"
+                                                                                               },
+                                                                                     "clone_resources":  {
+                                                                                                             "calls":  453,
+                                                                                                             "maxUsec":  4742,
+                                                                                                             "totalUsec":  132704,
+                                                                                                             "worstSource":  "/root/CampaignWorld/context"
+                                                                                                         },
+                                                                                     "geometry_overlay_bind":  {
+                                                                                                                   "calls":  419,
+                                                                                                                   "maxUsec":  11,
+                                                                                                                   "totalUsec":  289,
+                                                                                                                   "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2575/@MultiMeshInstance3D@2578"
+                                                                                                               },
+                                                                                     "geometry_override_bind":  {
+                                                                                                                    "calls":  419,
+                                                                                                                    "maxUsec":  81,
+                                                                                                                    "totalUsec":  1562,
+                                                                                                                    "worstSource":  "/root/CampaignWorld/ContinuousOceanWavePatch"
+                                                                                                                },
+                                                                                     "geometry_properties":  {
+                                                                                                                 "calls":  419,
+                                                                                                                 "maxUsec":  10943,
+                                                                                                                 "totalUsec":  180215,
+                                                                                                                 "worstSource":  "/root/CampaignWorld/N41E13"
+                                                                                                             },
+                                                                                     "geometry_reveal_read":  {
+                                                                                                                  "calls":  419,
+                                                                                                                  "maxUsec":  293,
+                                                                                                                  "totalUsec":  10412,
+                                                                                                                  "worstSource":  "/root/CampaignWorld/@MeshInstance3D@5"
+                                                                                                              },
+                                                                                     "geometry_reveal_write":  {
+                                                                                                                   "calls":  419,
+                                                                                                                   "maxUsec":  36,
+                                                                                                                   "totalUsec":  1180,
+                                                                                                                   "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2490/@MultiMeshInstance3D@2492"
+                                                                                                               },
+                                                                                     "geometry_scalar_properties":  {
+                                                                                                                        "calls":  419,
+                                                                                                                        "maxUsec":  58,
+                                                                                                                        "totalUsec":  5007,
+                                                                                                                        "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2592/@MultiMeshInstance3D@2595"
+                                                                                                                    },
+                                                                                     "mesh_duplicate":  {
+                                                                                                            "calls":  66,
+                                                                                                            "maxUsec":  4639,
+                                                                                                            "totalUsec":  35421,
+                                                                                                            "worstSource":  "ArrayMesh:res://data/native/context.res"
+                                                                                                        },
+                                                                                     "mesh_instance_bind":  {
+                                                                                                                "calls":  25,
+                                                                                                                "maxUsec":  67,
+                                                                                                                "totalUsec":  576,
+                                                                                                                "worstSource":  "/root/CampaignWorld/@MeshInstance3D@5"
+                                                                                                            },
+                                                                                     "mesh_instance_create":  {
+                                                                                                                  "calls":  25,
+                                                                                                                  "maxUsec":  29,
+                                                                                                                  "totalUsec":  280,
+                                                                                                                  "worstSource":  "/root/CampaignWorld/N42E12"
+                                                                                                              },
+                                                                                     "mesh_surface_material_bind":  {
+                                                                                                                        "calls":  86,
+                                                                                                                        "maxUsec":  45,
+                                                                                                                        "totalUsec":  839,
+                                                                                                                        "worstSource":  "ArrayMesh:"
+                                                                                                                    },
+                                                                                     "mesh_surface_override_bind":  {
+                                                                                                                        "calls":  23,
+                                                                                                                        "maxUsec":  3,
+                                                                                                                        "totalUsec":  48,
+                                                                                                                        "worstSource":  "/root/CampaignWorld/ContinuousOceanWavePatch"
+                                                                                                                    },
+                                                                                     "multimesh_allocate":  {
+                                                                                                                "calls":  353,
+                                                                                                                "maxUsec":  338,
+                                                                                                                "totalUsec":  39881,
+                                                                                                                "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2592/@MultiMeshInstance3D@2595"
+                                                                                                            },
+                                                                                     "multimesh_bounds":  {
+                                                                                                              "calls":  353,
+                                                                                                              "maxUsec":  26,
+                                                                                                              "totalUsec":  1306,
+                                                                                                              "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2609/@MultiMeshInstance3D@2618"
+                                                                                                          },
+                                                                                     "multimesh_instance_bind":  {
+                                                                                                                     "calls":  353,
+                                                                                                                     "maxUsec":  35,
+                                                                                                                     "totalUsec":  3215,
+                                                                                                                     "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2788/@MultiMeshInstance3D@2792"
+                                                                                                                 },
+                                                                                     "multimesh_instance_create":  {
+                                                                                                                       "calls":  353,
+                                                                                                                       "maxUsec":  120,
+                                                                                                                       "totalUsec":  2890,
+                                                                                                                       "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2707/@MultiMeshInstance3D@2716"
+                                                                                                                   },
+                                                                                     "multimesh_upload":  {
+                                                                                                              "calls":  353,
+                                                                                                              "maxUsec":  47,
+                                                                                                              "totalUsec":  4525,
+                                                                                                              "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2490/@MultiMeshInstance3D@2502"
+                                                                                                          },
+                                                                                     "primitive_material_bind":  {
+                                                                                                                     "calls":  2,
+                                                                                                                     "maxUsec":  1,
+                                                                                                                     "totalUsec":  1,
+                                                                                                                     "worstSource":  "QuadMesh:"
+                                                                                                                 },
+                                                                                     "record_stamp":  {
+                                                                                                          "calls":  419,
+                                                                                                          "maxUsec":  796,
+                                                                                                          "totalUsec":  24511,
+                                                                                                          "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2707/@MultiMeshInstance3D@2710"
+                                                                                                      },
+                                                                                     "watch":  {
+                                                                                                   "calls":  453,
+                                                                                                   "maxUsec":  447,
+                                                                                                   "totalUsec":  20199,
+                                                                                                   "worstSource":  "/root/CampaignWorld/N41E12"
+                                                                                               }
+                                                                                 },
+                                                                "buildStage":  "clone",
+                                                                "captureProfile":  {
+                                                                                       "merge":  {
+                                                                                                     "calls":  56,
+                                                                                                     "maxUsec":  21,
+                                                                                                     "totalUsec":  264
+                                                                                                 },
+                                                                                       "poll":  {
+                                                                                                    "calls":  56,
+                                                                                                    "maxUsec":  83,
+                                                                                                    "totalUsec":  1382
+                                                                                                },
+                                                                                       "request":  {
+                                                                                                       "calls":  56,
+                                                                                                       "maxUsec":  43,
+                                                                                                       "totalUsec":  1352
+                                                                                                   }
+                                                                                   },
+                                                                "cpuSourceBuffers":  332,
+                                                                "error":  "",
+                                                                "materialProfile":  {
+                                                                                        "adapt_total":  {
+                                                                                                            "calls":  90,
+                                                                                                            "maxUsec":  10453,
+                                                                                                            "totalUsec":  186154,
+                                                                                                            "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                        },
+                                                                                        "material_next_pass":  {
+                                                                                                                   "calls":  62,
+                                                                                                                   "maxUsec":  2,
+                                                                                                                   "totalUsec":  55,
+                                                                                                                   "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                               },
+                                                                                        "shader_layout":  {
+                                                                                                              "calls":  53,
+                                                                                                              "maxUsec":  59,
+                                                                                                              "totalUsec":  928,
+                                                                                                              "worstSource":  "ShaderMaterial: shader="
+                                                                                                          },
+                                                                                        "shader_material_bind":  {
+                                                                                                                     "calls":  53,
+                                                                                                                     "maxUsec":  22,
+                                                                                                                     "totalUsec":  210,
+                                                                                                                     "worstSource":  "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+                                                                                                                 },
+                                                                                        "shader_material_create":  {
+                                                                                                                       "calls":  53,
+                                                                                                                       "maxUsec":  48,
+                                                                                                                       "totalUsec":  412,
+                                                                                                                       "worstSource":  "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+                                                                                                                   },
+                                                                                        "shader_material_metadata":  {
+                                                                                                                         "calls":  53,
+                                                                                                                         "maxUsec":  7,
+                                                                                                                         "totalUsec":  281,
+                                                                                                                         "worstSource":  "ShaderMaterial: shader=res://coastal_surf.gdshader"
+                                                                                                                     },
+                                                                                        "shader_native_origin":  {
+                                                                                                                     "calls":  53,
+                                                                                                                     "maxUsec":  259,
+                                                                                                                     "totalUsec":  4283,
+                                                                                                                     "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                                 },
+                                                                                        "shader_parameters":  {
+                                                                                                                  "calls":  53,
+                                                                                                                  "maxUsec":  711,
+                                                                                                                  "totalUsec":  7422,
+                                                                                                                  "worstSource":  "ShaderMaterial: shader="
+                                                                                                              },
+                                                                                        "shader_review":  {
+                                                                                                              "calls":  53,
+                                                                                                              "maxUsec":  9583,
+                                                                                                              "totalUsec":  165691,
+                                                                                                              "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                          },
+                                                                                        "standard_duplicate":  {
+                                                                                                                   "calls":  9,
+                                                                                                                   "maxUsec":  280,
+                                                                                                                   "totalUsec":  1561,
+                                                                                                                   "worstSource":  "StandardMaterial3D:"
+                                                                                                               },
+                                                                                        "state_capture":  {
+                                                                                                              "calls":  62,
+                                                                                                              "maxUsec":  162,
+                                                                                                              "totalUsec":  3134,
+                                                                                                              "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                          }
+                                                                                    },
+                                                                "maxPhaseUsec":  {
+                                                                                     "build":  192862,
+                                                                                     "validate":  2882
+                                                                                 },
+                                                                "maxReadbackCallbackUsec":  57715,
+                                                                "maxStepUsec":  192862,
+                                                                "phase":  "ready",
+                                                                "readbackBatches":  56,
+                                                                "readbackTotalUsec":  2405058,
+                                                                "shaderPreparation":  {
+                                                                                          "cancelled":  false,
+                                                                                          "compiled":  10,
+                                                                                          "done":  true,
+                                                                                          "elapsedUsec":  413186,
+                                                                                          "error":  "",
+                                                                                          "failed":  false,
+                                                                                          "shaderCount":  10,
+                                                                                          "taskReclaimed":  true
+                                                                                      },
+                                                                "sourceRevision":  2,
+                                                                "steps":  572,
+                                                                "validationDone":  1287,
+                                                                "validationProfile":  {
+                                                                                          "actor":  {
+                                                                                                        "calls":  419,
+                                                                                                        "maxUsec":  734,
+                                                                                                        "totalUsec":  16349
+                                                                                                    },
+                                                                                          "buffer":  {
+                                                                                                         "calls":  353,
+                                                                                                         "maxUsec":  31,
+                                                                                                         "totalUsec":  1904
+                                                                                                     },
+                                                                                          "material":  {
+                                                                                                           "calls":  62,
+                                                                                                           "maxUsec":  217,
+                                                                                                           "totalUsec":  1300
+                                                                                                       },
+                                                                                          "node":  {
+                                                                                                       "calls":  453,
+                                                                                                       "maxUsec":  68,
+                                                                                                       "totalUsec":  2360
+                                                                                                   }
+                                                                                      },
+                                                                "validationTotal":  1287
+                                                            },
+                                       "busy":  false,
+                                       "eligibleForPublication":  false,
+                                       "error":  "Actual native edit supersedes contact capture",
+                                       "floorCount":  0,
+                                       "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                       "nativeEpoch":  1,
+                                       "phase":  "cancelled",
+                                       "published":  false,
+                                       "raster":  {
+                                                      "certificate":  {
+
+                                                                      },
+                                                      "completed":  false,
+                                                      "eligibleForPublication":  false,
+                                                      "missingSamples":  0,
+                                                      "reason":  "",
+                                                      "restored":  false,
+                                                      "samples":  36864,
+                                                      "scope":  "Actual frozen campaign native shader and original LOD camera; all-cell interior verification before private authored contacts."
+                                                  },
+                                       "sourceEpoch":  2
+                                   }
+                    },
+                    {
+                        "boundary":  {
+                                         "busy":  false,
+                                         "eligibleForPublication":  false,
+                                         "error":  "",
+                                         "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                         "nativeEpoch":  3,
+                                         "phase":  "ready",
+                                         "sourceEpoch":  2,
+                                         "timingsMicroseconds":  {
+                                                                     "commitAndRetirement":  53867,
+                                                                     "shaderAndStagePreparation":  692039,
+                                                                     "sourceQueryExtension":  146861,
+                                                                     "surfaceConfigure":  779417
+                                                                 }
+                                     },
+                        "latestRequest":  3,
+                        "output":  "C:/Users/brand/historicalgame/.runtime/terrain3d/campaign-audits/run-1796315459-347604-146285710/focus-window-48/automatic-boundary/request-3-342498119",
+                        "request":  3,
+                        "succeeded":  true,
+                        "worker":  {
+                                       "actorPreparation":  {
+                                                                "budgetOverruns":  452,
+                                                                "buildProfile":  {
+                                                                                     "attach_transform":  {
+                                                                                                              "calls":  419,
+                                                                                                              "maxUsec":  113,
+                                                                                                              "totalUsec":  14959,
+                                                                                                              "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2788/@MultiMeshInstance3D@2791"
+                                                                                                          },
+                                                                                     "clone":  {
+                                                                                                   "calls":  453,
+                                                                                                   "maxUsec":  16200,
+                                                                                                   "totalUsec":  369162,
+                                                                                                   "worstSource":  "/root/CampaignWorld/context"
+                                                                                               },
+                                                                                     "clone_resources":  {
+                                                                                                             "calls":  453,
+                                                                                                             "maxUsec":  5975,
+                                                                                                             "totalUsec":  145206,
+                                                                                                             "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2575/@MultiMeshInstance3D@2577"
+                                                                                                         },
+                                                                                     "geometry_overlay_bind":  {
+                                                                                                                   "calls":  419,
+                                                                                                                   "maxUsec":  18,
+                                                                                                                   "totalUsec":  333,
+                                                                                                                   "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2788/@MultiMeshInstance3D@2791"
+                                                                                                               },
+                                                                                     "geometry_override_bind":  {
+                                                                                                                    "calls":  419,
+                                                                                                                    "maxUsec":  94,
+                                                                                                                    "totalUsec":  1647,
+                                                                                                                    "worstSource":  "/root/CampaignWorld/N43E13"
+                                                                                                                },
+                                                                                     "geometry_properties":  {
+                                                                                                                 "calls":  419,
+                                                                                                                 "maxUsec":  11037,
+                                                                                                                 "totalUsec":  181910,
+                                                                                                                 "worstSource":  "/root/CampaignWorld/N43E13"
+                                                                                                             },
+                                                                                     "geometry_reveal_read":  {
+                                                                                                                  "calls":  419,
+                                                                                                                  "maxUsec":  291,
+                                                                                                                  "totalUsec":  10757,
+                                                                                                                  "worstSource":  "/root/CampaignWorld/@MeshInstance3D@5"
+                                                                                                              },
+                                                                                     "geometry_reveal_write":  {
+                                                                                                                   "calls":  419,
+                                                                                                                   "maxUsec":  24,
+                                                                                                                   "totalUsec":  1255,
+                                                                                                                   "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2664/@MultiMeshInstance3D@2667"
+                                                                                                               },
+                                                                                     "geometry_scalar_properties":  {
+                                                                                                                        "calls":  419,
+                                                                                                                        "maxUsec":  54,
+                                                                                                                        "totalUsec":  5482,
+                                                                                                                        "worstSource":  "/root/CampaignWorld/N42E11"
+                                                                                                                    },
+                                                                                     "mesh_duplicate":  {
+                                                                                                            "calls":  66,
+                                                                                                            "maxUsec":  5013,
+                                                                                                            "totalUsec":  35842,
+                                                                                                            "worstSource":  "ArrayMesh:res://data/native/context.res"
+                                                                                                        },
+                                                                                     "mesh_instance_bind":  {
+                                                                                                                "calls":  25,
+                                                                                                                "maxUsec":  68,
+                                                                                                                "totalUsec":  602,
+                                                                                                                "worstSource":  "/root/CampaignWorld/@MeshInstance3D@5"
+                                                                                                            },
+                                                                                     "mesh_instance_create":  {
+                                                                                                                  "calls":  25,
+                                                                                                                  "maxUsec":  17,
+                                                                                                                  "totalUsec":  253,
+                                                                                                                  "worstSource":  "/root/CampaignWorld/ItaliaSicilyContinuousTerrain"
+                                                                                                              },
+                                                                                     "mesh_surface_material_bind":  {
+                                                                                                                        "calls":  86,
+                                                                                                                        "maxUsec":  25,
+                                                                                                                        "totalUsec":  815,
+                                                                                                                        "worstSource":  "ImmediateMesh:"
+                                                                                                                    },
+                                                                                     "mesh_surface_override_bind":  {
+                                                                                                                        "calls":  23,
+                                                                                                                        "maxUsec":  11,
+                                                                                                                        "totalUsec":  59,
+                                                                                                                        "worstSource":  "/root/CampaignWorld/N42E13"
+                                                                                                                    },
+                                                                                     "multimesh_allocate":  {
+                                                                                                                "calls":  353,
+                                                                                                                "maxUsec":  5853,
+                                                                                                                "totalUsec":  49841,
+                                                                                                                "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2575/@MultiMeshInstance3D@2577"
+                                                                                                            },
+                                                                                     "multimesh_bounds":  {
+                                                                                                              "calls":  353,
+                                                                                                              "maxUsec":  27,
+                                                                                                              "totalUsec":  1617,
+                                                                                                              "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2764/@MultiMeshInstance3D@2778"
+                                                                                                          },
+                                                                                     "multimesh_instance_bind":  {
+                                                                                                                     "calls":  353,
+                                                                                                                     "maxUsec":  37,
+                                                                                                                     "totalUsec":  3498,
+                                                                                                                     "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2592/@MultiMeshInstance3D@2594"
+                                                                                                                 },
+                                                                                     "multimesh_instance_create":  {
+                                                                                                                       "calls":  353,
+                                                                                                                       "maxUsec":  47,
+                                                                                                                       "totalUsec":  3049,
+                                                                                                                       "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2592/@MultiMeshInstance3D@2596"
+                                                                                                                   },
+                                                                                     "multimesh_upload":  {
+                                                                                                              "calls":  353,
+                                                                                                              "maxUsec":  43,
+                                                                                                              "totalUsec":  4887,
+                                                                                                              "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2558/@MultiMeshInstance3D@2568"
+                                                                                                          },
+                                                                                     "primitive_material_bind":  {
+                                                                                                                     "calls":  2,
+                                                                                                                     "maxUsec":  1,
+                                                                                                                     "totalUsec":  2,
+                                                                                                                     "worstSource":  "PlaneMesh:"
+                                                                                                                 },
+                                                                                     "record_stamp":  {
+                                                                                                          "calls":  419,
+                                                                                                          "maxUsec":  323,
+                                                                                                          "totalUsec":  23249,
+                                                                                                          "worstSource":  "/root/CampaignWorld/ContinuousOceanWavePatch"
+                                                                                                      },
+                                                                                     "watch":  {
+                                                                                                   "calls":  453,
+                                                                                                   "maxUsec":  435,
+                                                                                                   "totalUsec":  21461,
+                                                                                                   "worstSource":  "/root/CampaignWorld/ItaliaSicilyContinuousTerrain"
+                                                                                               }
+                                                                                 },
+                                                                "buildStage":  "clone",
+                                                                "captureProfile":  {
+                                                                                       "merge":  {
+                                                                                                     "calls":  56,
+                                                                                                     "maxUsec":  13,
+                                                                                                     "totalUsec":  244
+                                                                                                 },
+                                                                                       "poll":  {
+                                                                                                    "calls":  56,
+                                                                                                    "maxUsec":  69,
+                                                                                                    "totalUsec":  1469
+                                                                                                },
+                                                                                       "request":  {
+                                                                                                       "calls":  56,
+                                                                                                       "maxUsec":  37,
+                                                                                                       "totalUsec":  1293
+                                                                                                   }
+                                                                                   },
+                                                                "cpuSourceBuffers":  332,
+                                                                "error":  "",
+                                                                "materialProfile":  {
+                                                                                        "adapt_total":  {
+                                                                                                            "calls":  90,
+                                                                                                            "maxUsec":  10511,
+                                                                                                            "totalUsec":  187389,
+                                                                                                            "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                        },
+                                                                                        "material_next_pass":  {
+                                                                                                                   "calls":  62,
+                                                                                                                   "maxUsec":  3,
+                                                                                                                   "totalUsec":  59,
+                                                                                                                   "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                               },
+                                                                                        "shader_layout":  {
+                                                                                                              "calls":  53,
+                                                                                                              "maxUsec":  50,
+                                                                                                              "totalUsec":  964,
+                                                                                                              "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                          },
+                                                                                        "shader_material_bind":  {
+                                                                                                                     "calls":  53,
+                                                                                                                     "maxUsec":  21,
+                                                                                                                     "totalUsec":  212,
+                                                                                                                     "worstSource":  "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+                                                                                                                 },
+                                                                                        "shader_material_create":  {
+                                                                                                                       "calls":  53,
+                                                                                                                       "maxUsec":  52,
+                                                                                                                       "totalUsec":  491,
+                                                                                                                       "worstSource":  "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+                                                                                                                   },
+                                                                                        "shader_material_metadata":  {
+                                                                                                                         "calls":  53,
+                                                                                                                         "maxUsec":  22,
+                                                                                                                         "totalUsec":  326,
+                                                                                                                         "worstSource":  "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+                                                                                                                     },
+                                                                                        "shader_native_origin":  {
+                                                                                                                     "calls":  53,
+                                                                                                                     "maxUsec":  279,
+                                                                                                                     "totalUsec":  4246,
+                                                                                                                     "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                                 },
+                                                                                        "shader_parameters":  {
+                                                                                                                  "calls":  53,
+                                                                                                                  "maxUsec":  588,
+                                                                                                                  "totalUsec":  7344,
+                                                                                                                  "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                              },
+                                                                                        "shader_review":  {
+                                                                                                              "calls":  53,
+                                                                                                              "maxUsec":  9609,
+                                                                                                              "totalUsec":  166989,
+                                                                                                              "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                          },
+                                                                                        "standard_duplicate":  {
+                                                                                                                   "calls":  9,
+                                                                                                                   "maxUsec":  236,
+                                                                                                                   "totalUsec":  1341,
+                                                                                                                   "worstSource":  "StandardMaterial3D:"
+                                                                                                               },
+                                                                                        "state_capture":  {
+                                                                                                              "calls":  62,
+                                                                                                              "maxUsec":  215,
+                                                                                                              "totalUsec":  3139,
+                                                                                                              "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                          }
+                                                                                    },
+                                                                "maxPhaseUsec":  {
+                                                                                     "build":  171390,
+                                                                                     "validate":  3316
+                                                                                 },
+                                                                "maxReadbackCallbackUsec":  60437,
+                                                                "maxStepUsec":  171390,
+                                                                "phase":  "ready",
+                                                                "readbackBatches":  56,
+                                                                "readbackTotalUsec":  2421015,
+                                                                "shaderPreparation":  {
+                                                                                          "cancelled":  false,
+                                                                                          "compiled":  10,
+                                                                                          "done":  true,
+                                                                                          "elapsedUsec":  420289,
+                                                                                          "error":  "",
+                                                                                          "failed":  false,
+                                                                                          "shaderCount":  10,
+                                                                                          "taskReclaimed":  true
+                                                                                      },
+                                                                "sourceRevision":  2,
+                                                                "steps":  588,
+                                                                "validationDone":  1287,
+                                                                "validationProfile":  {
+                                                                                          "actor":  {
+                                                                                                        "calls":  419,
+                                                                                                        "maxUsec":  389,
+                                                                                                        "totalUsec":  14887
+                                                                                                    },
+                                                                                          "buffer":  {
+                                                                                                         "calls":  353,
+                                                                                                         "maxUsec":  22,
+                                                                                                         "totalUsec":  1945
+                                                                                                     },
+                                                                                          "material":  {
+                                                                                                           "calls":  62,
+                                                                                                           "maxUsec":  145,
+                                                                                                           "totalUsec":  1256
+                                                                                                       },
+                                                                                          "node":  {
+                                                                                                       "calls":  453,
+                                                                                                       "maxUsec":  48,
+                                                                                                       "totalUsec":  2236
+                                                                                                   }
+                                                                                      },
+                                                                "validationTotal":  1287
+                                                            },
+                                       "busy":  false,
+                                       "eligibleForPublication":  false,
+                                       "error":  "",
+                                       "floorCount":  121,
+                                       "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                       "nativeEpoch":  3,
+                                       "phase":  "published",
+                                       "published":  true,
+                                       "raster":  {
+                                                      "certificate":  {
+                                                                          "cells":  9216,
+                                                                          "coverageRectMetres":  [
+                                                                                                     -384.0,
+                                                                                                     -384.0,
+                                                                                                     768.0,
+                                                                                                     768.0
+                                                                                                 ],
+                                                                          "focusPositionMetres":  [
+                                                                                                      0.0,
+                                                                                                      0.0,
+                                                                                                      0.0
+                                                                                                  ],
+                                                                          "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                          "geometricNormalMaximumDegrees":  0.0316725743571276,
+                                                                          "geometryPolicy":  "focus-window-48",
+                                                                          "heightMaximumMetres":  0.0000681877136230469,
+                                                                          "lodCameraPositionMetres":  [
+                                                                                                          0.0354734547436237,
+                                                                                                          1039.41979980469,
+                                                                                                          1114.77001953125
+                                                                                                      ],
+                                                                          "meshSize":  48,
+                                                                          "nativeEpoch":  3,
+                                                                          "nativeShaderSha256":  "73b30c8aeba2060d86aa3fff343d016ba3ca240391dd7efb64d5462749aa0c0e",
+                                                                          "normalSamples":  18432,
+                                                                          "privateOnly":  true,
+                                                                          "samples":  36864,
+                                                                          "sourceEpoch":  2,
+                                                                          "spacingMetres":  8.0,
+                                                                          "triangles":  18432,
+                                                                          "vertices":  9409
+                                                                      },
+                                                      "completed":  true,
+                                                      "eligibleForPublication":  false,
+                                                      "missingSamples":  0,
+                                                      "reason":  "",
+                                                      "restored":  true,
+                                                      "samples":  36864,
+                                                      "scope":  "Actual frozen campaign native shader and original LOD camera; all-cell interior verification before private authored contacts."
+                                                  },
+                                       "sourceEpoch":  2
+                                   }
+                    },
+                    {
+                        "boundary":  {
+                                         "busy":  false,
+                                         "eligibleForPublication":  false,
+                                         "error":  "",
+                                         "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                         "nativeEpoch":  5,
+                                         "phase":  "ready",
+                                         "sourceEpoch":  2,
+                                         "timingsMicroseconds":  {
+                                                                     "commitAndRetirement":  44521,
+                                                                     "shaderAndStagePreparation":  671284,
+                                                                     "sourceQueryExtension":  140215,
+                                                                     "surfaceConfigure":  676056
+                                                                 }
+                                     },
+                        "latestRequest":  4,
+                        "output":  "C:/Users/brand/historicalgame/.runtime/terrain3d/campaign-audits/run-1796315459-347604-146285710/focus-window-48/automatic-boundary/request-4-437470090",
+                        "request":  4,
+                        "succeeded":  true,
+                        "worker":  {
+                                       "actorPreparation":  {
+                                                                "budgetOverruns":  413,
+                                                                "buildProfile":  {
+                                                                                     "attach_transform":  {
+                                                                                                              "calls":  419,
+                                                                                                              "maxUsec":  141,
+                                                                                                              "totalUsec":  13937,
+                                                                                                              "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2473/@MultiMeshInstance3D@2481"
+                                                                                                          },
+                                                                                     "clone":  {
+                                                                                                   "calls":  453,
+                                                                                                   "maxUsec":  181705,
+                                                                                                   "totalUsec":  525905,
+                                                                                                   "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2609/@MultiMeshInstance3D@2621"
+                                                                                               },
+                                                                                     "clone_resources":  {
+                                                                                                             "calls":  453,
+                                                                                                             "maxUsec":  181530,
+                                                                                                             "totalUsec":  307850,
+                                                                                                             "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2609/@MultiMeshInstance3D@2621"
+                                                                                                         },
+                                                                                     "geometry_overlay_bind":  {
+                                                                                                                   "calls":  419,
+                                                                                                                   "maxUsec":  20,
+                                                                                                                   "totalUsec":  319,
+                                                                                                                   "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2490/@MultiMeshInstance3D@2500"
+                                                                                                               },
+                                                                                     "geometry_override_bind":  {
+                                                                                                                    "calls":  419,
+                                                                                                                    "maxUsec":  87,
+                                                                                                                    "totalUsec":  1600,
+                                                                                                                    "worstSource":  "/root/CampaignWorld/N41E11"
+                                                                                                                },
+                                                                                     "geometry_properties":  {
+                                                                                                                 "calls":  419,
+                                                                                                                 "maxUsec":  11139,
+                                                                                                                 "totalUsec":  178037,
+                                                                                                                 "worstSource":  "/root/CampaignWorld/N42E12"
+                                                                                                             },
+                                                                                     "geometry_reveal_read":  {
+                                                                                                                  "calls":  419,
+                                                                                                                  "maxUsec":  334,
+                                                                                                                  "totalUsec":  10388,
+                                                                                                                  "worstSource":  "/root/CampaignWorld/ItaliaSicilyContinuousTerrain"
+                                                                                                              },
+                                                                                     "geometry_reveal_write":  {
+                                                                                                                   "calls":  419,
+                                                                                                                   "maxUsec":  28,
+                                                                                                                   "totalUsec":  1182,
+                                                                                                                   "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2473/@MultiMeshInstance3D@2481"
+                                                                                                               },
+                                                                                     "geometry_scalar_properties":  {
+                                                                                                                        "calls":  419,
+                                                                                                                        "maxUsec":  82,
+                                                                                                                        "totalUsec":  5068,
+                                                                                                                        "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2541/@MultiMeshInstance3D@2551"
+                                                                                                                    },
+                                                                                     "mesh_duplicate":  {
+                                                                                                            "calls":  66,
+                                                                                                            "maxUsec":  4345,
+                                                                                                            "totalUsec":  32004,
+                                                                                                            "worstSource":  "ArrayMesh:res://data/native/context.res"
+                                                                                                        },
+                                                                                     "mesh_instance_bind":  {
+                                                                                                                "calls":  25,
+                                                                                                                "maxUsec":  69,
+                                                                                                                "totalUsec":  601,
+                                                                                                                "worstSource":  "/root/CampaignWorld/@MeshInstance3D@5"
+                                                                                                            },
+                                                                                     "mesh_instance_create":  {
+                                                                                                                  "calls":  25,
+                                                                                                                  "maxUsec":  27,
+                                                                                                                  "totalUsec":  267,
+                                                                                                                  "worstSource":  "/root/CampaignWorld/N40E13"
+                                                                                                              },
+                                                                                     "mesh_surface_material_bind":  {
+                                                                                                                        "calls":  86,
+                                                                                                                        "maxUsec":  33,
+                                                                                                                        "totalUsec":  810,
+                                                                                                                        "worstSource":  "ImmediateMesh:"
+                                                                                                                    },
+                                                                                     "mesh_surface_override_bind":  {
+                                                                                                                        "calls":  23,
+                                                                                                                        "maxUsec":  18,
+                                                                                                                        "totalUsec":  64,
+                                                                                                                        "worstSource":  "/root/CampaignWorld/NeutralSettlementPresentation/@MultiMeshInstance3D@2468/RomaRepublicanPrototype/@MeshInstance3D@2452"
+                                                                                                                    },
+                                                                                     "multimesh_allocate":  {
+                                                                                                                "calls":  353,
+                                                                                                                "maxUsec":  181421,
+                                                                                                                "totalUsec":  218713,
+                                                                                                                "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2609/@MultiMeshInstance3D@2621"
+                                                                                                            },
+                                                                                     "multimesh_bounds":  {
+                                                                                                              "calls":  353,
+                                                                                                              "maxUsec":  37,
+                                                                                                              "totalUsec":  1484,
+                                                                                                              "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2745/@MultiMeshInstance3D@2756"
+                                                                                                          },
+                                                                                     "multimesh_instance_bind":  {
+                                                                                                                     "calls":  353,
+                                                                                                                     "maxUsec":  36,
+                                                                                                                     "totalUsec":  3041,
+                                                                                                                     "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2745/@MultiMeshInstance3D@2756"
+                                                                                                                 },
+                                                                                     "multimesh_instance_create":  {
+                                                                                                                       "calls":  353,
+                                                                                                                       "maxUsec":  41,
+                                                                                                                       "totalUsec":  2671,
+                                                                                                                       "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2473/@MultiMeshInstance3D@2481"
+                                                                                                                   },
+                                                                                     "multimesh_upload":  {
+                                                                                                              "calls":  353,
+                                                                                                              "maxUsec":  49,
+                                                                                                              "totalUsec":  4372,
+                                                                                                              "worstSource":  "/root/CampaignWorld/InterpretiveVegetation/@Node3D@2745/@MultiMeshInstance3D@2761"
+                                                                                                          },
+                                                                                     "primitive_material_bind":  {
+                                                                                                                     "calls":  2,
+                                                                                                                     "maxUsec":  1,
+                                                                                                                     "totalUsec":  1,
+                                                                                                                     "worstSource":  "QuadMesh:"
+                                                                                                                 },
+                                                                                     "record_stamp":  {
+                                                                                                          "calls":  419,
+                                                                                                          "maxUsec":  347,
+                                                                                                          "totalUsec":  22510,
+                                                                                                          "worstSource":  "/root/CampaignWorld/ContinuousOceanWavePatch"
+                                                                                                      },
+                                                                                     "watch":  {
+                                                                                                   "calls":  453,
+                                                                                                   "maxUsec":  363,
+                                                                                                   "totalUsec":  19947,
+                                                                                                   "worstSource":  "/root/CampaignWorld/@MeshInstance3D@5"
+                                                                                               }
+                                                                                 },
+                                                                "buildStage":  "clone",
+                                                                "captureProfile":  {
+                                                                                       "merge":  {
+                                                                                                     "calls":  56,
+                                                                                                     "maxUsec":  23,
+                                                                                                     "totalUsec":  261
+                                                                                                 },
+                                                                                       "poll":  {
+                                                                                                    "calls":  56,
+                                                                                                    "maxUsec":  69,
+                                                                                                    "totalUsec":  1324
+                                                                                                },
+                                                                                       "request":  {
+                                                                                                       "calls":  56,
+                                                                                                       "maxUsec":  56,
+                                                                                                       "totalUsec":  1361
+                                                                                                   }
+                                                                                   },
+                                                                "cpuSourceBuffers":  332,
+                                                                "error":  "",
+                                                                "materialProfile":  {
+                                                                                        "adapt_total":  {
+                                                                                                            "calls":  90,
+                                                                                                            "maxUsec":  10626,
+                                                                                                            "totalUsec":  184686,
+                                                                                                            "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                        },
+                                                                                        "material_next_pass":  {
+                                                                                                                   "calls":  62,
+                                                                                                                   "maxUsec":  19,
+                                                                                                                   "totalUsec":  85,
+                                                                                                                   "worstSource":  "StandardMaterial3D:"
+                                                                                                               },
+                                                                                        "shader_layout":  {
+                                                                                                              "calls":  53,
+                                                                                                              "maxUsec":  39,
+                                                                                                              "totalUsec":  926,
+                                                                                                              "worstSource":  "ShaderMaterial: shader="
+                                                                                                          },
+                                                                                        "shader_material_bind":  {
+                                                                                                                     "calls":  53,
+                                                                                                                     "maxUsec":  14,
+                                                                                                                     "totalUsec":  207,
+                                                                                                                     "worstSource":  "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+                                                                                                                 },
+                                                                                        "shader_material_create":  {
+                                                                                                                       "calls":  53,
+                                                                                                                       "maxUsec":  17,
+                                                                                                                       "totalUsec":  358,
+                                                                                                                       "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                                   },
+                                                                                        "shader_material_metadata":  {
+                                                                                                                         "calls":  53,
+                                                                                                                         "maxUsec":  26,
+                                                                                                                         "totalUsec":  309,
+                                                                                                                         "worstSource":  "ShaderMaterial: shader=res://vegetation_impostor.gdshader"
+                                                                                                                     },
+                                                                                        "shader_native_origin":  {
+                                                                                                                     "calls":  53,
+                                                                                                                     "maxUsec":  364,
+                                                                                                                     "totalUsec":  4388,
+                                                                                                                     "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                                 },
+                                                                                        "shader_parameters":  {
+                                                                                                                  "calls":  53,
+                                                                                                                  "maxUsec":  490,
+                                                                                                                  "totalUsec":  7556,
+                                                                                                                  "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                              },
+                                                                                        "shader_review":  {
+                                                                                                              "calls":  53,
+                                                                                                              "maxUsec":  9695,
+                                                                                                              "totalUsec":  163917,
+                                                                                                              "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                          },
+                                                                                        "standard_duplicate":  {
+                                                                                                                   "calls":  9,
+                                                                                                                   "maxUsec":  242,
+                                                                                                                   "totalUsec":  1426,
+                                                                                                                   "worstSource":  "StandardMaterial3D:"
+                                                                                                               },
+                                                                                        "state_capture":  {
+                                                                                                              "calls":  62,
+                                                                                                              "maxUsec":  184,
+                                                                                                              "totalUsec":  3230,
+                                                                                                              "worstSource":  "ShaderMaterial: shader=res://terrain.gdshader"
+                                                                                                          }
+                                                                                    },
+                                                                "maxPhaseUsec":  {
+                                                                                     "build":  183699,
+                                                                                     "validate":  2745
+                                                                                 },
+                                                                "maxReadbackCallbackUsec":  59867,
+                                                                "maxStepUsec":  183699,
+                                                                "phase":  "ready",
+                                                                "readbackBatches":  56,
+                                                                "readbackTotalUsec":  2390988,
+                                                                "shaderPreparation":  {
+                                                                                          "cancelled":  false,
+                                                                                          "compiled":  10,
+                                                                                          "done":  true,
+                                                                                          "elapsedUsec":  435724,
+                                                                                          "error":  "",
+                                                                                          "failed":  false,
+                                                                                          "shaderCount":  10,
+                                                                                          "taskReclaimed":  true
+                                                                                      },
+                                                                "sourceRevision":  2,
+                                                                "steps":  552,
+                                                                "validationDone":  1287,
+                                                                "validationProfile":  {
+                                                                                          "actor":  {
+                                                                                                        "calls":  419,
+                                                                                                        "maxUsec":  370,
+                                                                                                        "totalUsec":  14612
+                                                                                                    },
+                                                                                          "buffer":  {
+                                                                                                         "calls":  353,
+                                                                                                         "maxUsec":  32,
+                                                                                                         "totalUsec":  1964
+                                                                                                     },
+                                                                                          "material":  {
+                                                                                                           "calls":  62,
+                                                                                                           "maxUsec":  117,
+                                                                                                           "totalUsec":  1028
+                                                                                                       },
+                                                                                          "node":  {
+                                                                                                       "calls":  453,
+                                                                                                       "maxUsec":  37,
+                                                                                                       "totalUsec":  2268
+                                                                                                   }
+                                                                                      },
+                                                                "validationTotal":  1287
+                                                            },
+                                       "busy":  false,
+                                       "eligibleForPublication":  false,
+                                       "error":  "",
+                                       "floorCount":  121,
+                                       "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                       "nativeEpoch":  5,
+                                       "phase":  "published",
+                                       "published":  true,
+                                       "raster":  {
+                                                      "certificate":  {
+                                                                          "cells":  9216,
+                                                                          "coverageRectMetres":  [
+                                                                                                     -384.0,
+                                                                                                     -384.0,
+                                                                                                     768.0,
+                                                                                                     768.0
+                                                                                                 ],
+                                                                          "focusPositionMetres":  [
+                                                                                                      0.0,
+                                                                                                      0.0,
+                                                                                                      0.0
+                                                                                                  ],
+                                                                          "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                          "geometricNormalMaximumDegrees":  0.0316725743571276,
+                                                                          "geometryPolicy":  "focus-window-48",
+                                                                          "heightMaximumMetres":  0.0000681877136230469,
+                                                                          "lodCameraPositionMetres":  [
+                                                                                                          0.0354734547436237,
+                                                                                                          1039.41979980469,
+                                                                                                          1114.77001953125
+                                                                                                      ],
+                                                                          "meshSize":  48,
+                                                                          "nativeEpoch":  5,
+                                                                          "nativeShaderSha256":  "73b30c8aeba2060d86aa3fff343d016ba3ca240391dd7efb64d5462749aa0c0e",
+                                                                          "normalSamples":  18432,
+                                                                          "privateOnly":  true,
+                                                                          "samples":  36864,
+                                                                          "sourceEpoch":  2,
+                                                                          "spacingMetres":  8.0,
+                                                                          "triangles":  18432,
+                                                                          "vertices":  9409
+                                                                      },
+                                                      "completed":  true,
+                                                      "eligibleForPublication":  false,
+                                                      "missingSamples":  0,
+                                                      "reason":  "",
+                                                      "restored":  true,
+                                                      "samples":  36864,
+                                                      "scope":  "Actual frozen campaign native shader and original LOD camera; all-cell interior verification before private authored contacts."
+                                                  },
+                                       "sourceEpoch":  2
+                                   }
+                    }
+                ],
+    "comparison":  [
+                       {
+                           "request":  2,
+                           "beforeShaderReviewMaxUsec":  66717,
+                           "afterShaderReviewMaxUsec":  9583,
+                           "beforeShaderReviewTotalUsec":  477715,
+                           "afterShaderReviewTotalUsec":  165691,
+                           "beforeMaxActorStepUsec":  77283,
+                           "afterMaxActorStepUsec":  192862,
+                           "afterBoundaryTimingsMicroseconds":  {
+                                                                    "commitAndRetirement":  42602,
+                                                                    "shaderAndStagePreparation":  649915,
+                                                                    "sourceQueryExtension":  144201,
+                                                                    "surfaceConfigure":  741085
+                                                                }
+                       },
+                       {
+                           "request":  3,
+                           "beforeShaderReviewMaxUsec":  67093,
+                           "afterShaderReviewMaxUsec":  9609,
+                           "beforeShaderReviewTotalUsec":  470183,
+                           "afterShaderReviewTotalUsec":  166989,
+                           "beforeMaxActorStepUsec":  86698,
+                           "afterMaxActorStepUsec":  171390,
+                           "afterBoundaryTimingsMicroseconds":  {
+                                                                    "commitAndRetirement":  53867,
+                                                                    "shaderAndStagePreparation":  692039,
+                                                                    "sourceQueryExtension":  146861,
+                                                                    "surfaceConfigure":  779417
+                                                                }
+                       },
+                       {
+                           "request":  4,
+                           "beforeShaderReviewMaxUsec":  64211,
+                           "afterShaderReviewMaxUsec":  9695,
+                           "beforeShaderReviewTotalUsec":  458455,
+                           "afterShaderReviewTotalUsec":  163917,
+                           "beforeMaxActorStepUsec":  72832,
+                           "afterMaxActorStepUsec":  183699,
+                           "afterBoundaryTimingsMicroseconds":  {
+                                                                    "commitAndRetirement":  44521,
+                                                                    "shaderAndStagePreparation":  671284,
+                                                                    "sourceQueryExtension":  140215,
+                                                                    "surfaceConfigure":  676056
+                                                                }
+                       }
+                   ],
+    "focusedGuardChecks":  9,
+    "fullGpuExitCode":  0,
+    "scriptShaderRendererErrors":  0,
+    "bundleSha256":  "6e663037d235c438a04371678f1cf0970b27104ed4ac5fba94ca1326e7129a92",
+    "regionHashes":  [
+                         {
+                             "region":  "terrain3d-01-01.res",
+                             "sha256":  "91c7001ce5b7acf7e73949f28480071f57e55f4318675729cb690f5a7d73a654",
+                             "matches":  true
+                         },
+                         {
+                             "region":  "terrain3d-01_00.res",
+                             "sha256":  "fb9770bac7eda9f63590486494f75d57cc26540764c7fd832d531918cdd540a9",
+                             "matches":  true
+                         },
+                         {
+                             "region":  "terrain3d-01_01.res",
+                             "sha256":  "cdc1d6de3eb634e30e3fa9e950f8a6d0b6c3c3c8631fe4e38f447da704e36d9b",
+                             "matches":  true
+                         },
+                         {
+                             "region":  "terrain3d_00-01.res",
+                             "sha256":  "4b1fae1b9e900cbc8773792bb2e8ed1cadb60589d36d9f995ff61338c2d94dbc",
+                             "matches":  true
+                         },
+                         {
+                             "region":  "terrain3d_00_00.res",
+                             "sha256":  "a1b45d7524e159c07d82444af0bbe1d0f0d561e54b8552593e0872353447ccd5",
+                             "matches":  true
+                         },
+                         {
+                             "region":  "terrain3d_00_01.res",
+                             "sha256":  "dd7842a1f040ce4fc3753407992d9941a08aaf22b72bd7bbfcb1dc3a99da6676",
+                             "matches":  true
+                         },
+                         {
+                             "region":  "terrain3d_01-01.res",
+                             "sha256":  "ad977295b5705e5b875d1a69642a0a8eb7c58b088e2fa14b9e67d96f842bc212",
+                             "matches":  true
+                         },
+                         {
+                             "region":  "terrain3d_01_00.res",
+                             "sha256":  "ab6560fcb5c9a3b60e6b00988b50a9b67065c89540eeab7911d9b187e1a50dc9",
+                             "matches":  true
+                         },
+                         {
+                             "region":  "terrain3d_01_01.res",
+                             "sha256":  "0f114170ee1ee053e16144aa9a303ac4c6077e9266bf294b4a34e3f73c2e63a4",
+                             "matches":  true
+                         }
+                     ],
+    "performanceAccepted":  false,
+    "scope":  "Matched full GPU runs isolate repeated shader identity review. Exact source/path/code/review/dependency and converted-code/cancellation guards retained. Review time improved; overall step maxima regressed and synchronous boundary stages remain unbounded. No live region or production frame-budget acceptance."
+}

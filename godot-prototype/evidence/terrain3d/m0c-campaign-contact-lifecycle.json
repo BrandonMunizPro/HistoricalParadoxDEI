@@ -1,0 +1,367 @@
+{
+    "schemaVersion":  1,
+    "passed":  true,
+    "fullCampaignChecks":  271,
+    "fixtureChecks":  81,
+    "fixtureCases":  [
+                         {
+                             "event":  "visibility",
+                             "generations":  2,
+                             "trace":  [
+                                           "published:1",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored",
+                                           "published:2",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored"
+                                       ]
+                         },
+                         {
+                             "event":  "material",
+                             "generations":  2,
+                             "trace":  [
+                                           "published:1",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored",
+                                           "published:2",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored"
+                                       ]
+                         },
+                         {
+                             "event":  "source-buffer",
+                             "generations":  2,
+                             "trace":  [
+                                           "published:1",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored",
+                                           "published:2",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored"
+                                       ]
+                         },
+                         {
+                             "event":  "source-replacement",
+                             "generations":  2,
+                             "trace":  [
+                                           "published:1",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored",
+                                           "published:2",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored"
+                                       ]
+                         },
+                         {
+                             "event":  "terrain-edit",
+                             "generations":  2,
+                             "trace":  [
+                                           "published:1",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored",
+                                           "published:2",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored"
+                                       ]
+                         },
+                         {
+                             "event":  "origin-rebase",
+                             "generations":  2,
+                             "trace":  [
+                                           "published:1",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored",
+                                           "published:2",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored"
+                                       ]
+                         },
+                         {
+                             "event":  "explicit-notification",
+                             "generations":  2,
+                             "trace":  [
+                                           "published:1",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored",
+                                           "published:2",
+                                           "queries-retired",
+                                           "support-restored:0",
+                                           "floors-restored"
+                                       ]
+                         }
+                     ],
+    "sourceAuditSha256":  "b9885671f4d9c9cfc400bc83f502ef5b918b1c72b23f039ccd313606dc9f2103",
+    "sourceAuditArchive":  ".runtime/terrain3d/campaign-audit-reports/b9885671f4d9c9cfc400bc83f502ef5b918b1c72b23f039ccd313606dc9f2103.json",
+    "immutableRun":  ".runtime/terrain3d/campaign-audits/run-1796231975-394268-166835619",
+    "frozenMesh256Lifecycle":  {
+                                   "current":  false,
+                                   "eligibleForPublication":  false,
+                                   "generation":  1,
+                                   "phase":  "rebuild_required",
+                                   "reason":  "Private full-campaign lifecycle retirement proof",
+                                   "trace":  [
+                                                 "published:1",
+                                                 "queries-retired",
+                                                 "support-restored:1",
+                                                 "support-restored:0",
+                                                 "floors-restored"
+                                             ]
+                               },
+    "focusMesh48Lifecycle":  {
+                                 "current":  false,
+                                 "eligibleForPublication":  false,
+                                 "generation":  1,
+                                 "phase":  "rebuild_required",
+                                 "reason":  "Private full-campaign lifecycle retirement proof",
+                                 "trace":  [
+                                               "published:1",
+                                               "queries-retired",
+                                               "support-restored:1",
+                                               "support-restored:0",
+                                               "floors-restored"
+                                           ]
+                             },
+    "supportGeometry":  {
+                            "liveAcceptance":  false,
+                            "restored":  true,
+                            "stages":  [
+                                           {
+                                               "boxes":  121,
+                                               "kind":  "foundation-skirts",
+                                               "maximumHeightErrorMetres":  0.00000637248156465375,
+                                               "vertices":  4356
+                                           },
+                                           {
+                                               "kind":  "landscape-wall",
+                                               "maximumHeightErrorMetres":  0.00000578981992305216,
+                                               "vertices":  1086
+                                           }
+                                       ]
+                        },
+    "buildings":  {
+                      "applied":  true,
+                      "floorHeightMaximumMetres":  0.00000923936605090603,
+                      "instances":  121,
+                      "liveAcceptance":  false,
+                      "restored":  true
+                  },
+    "cropCount":  1066,
+    "cropDomains":  {
+                        "boundary":  405,
+                        "legacy":  661,
+                        "native":  0
+                    },
+    "cameraProofs":  [
+                         {
+                             "buildingFloorMaximumMetres":  0.00000923936605090603,
+                             "cameraPositionMetres":  [
+                                                          1100.0,
+                                                          800.0,
+                                                          600.0
+                                                      ],
+                             "cropCount":  1066,
+                             "cropHeightMaximumMetres":  0.00000372414429850032,
+                             "geometryCost":  {
+                                                  "forcedDrawMicroseconds":  {
+                                                                                 "maximum":  83615,
+                                                                                 "mean":  80313.0,
+                                                                                 "p95":  83615,
+                                                                                 "samples":  5
+                                                                             },
+                                                  "scope":  "Private full composition submitted geometry counters; forced-draw wall time includes other viewports/driver stalls, not isolated GPU time or accepted production performance",
+                                                  "visibleDrawCalls":  167,
+                                                  "visibleObjects":  211,
+                                                  "visiblePrimitives":  1553030
+                                              },
+                             "raster":  {
+                                            "certificate":  {
+                                                                "cells":  9216,
+                                                                "coverageRectMetres":  [
+                                                                                           -384.0,
+                                                                                           -384.0,
+                                                                                           768.0,
+                                                                                           768.0
+                                                                                       ],
+                                                                "focusPositionMetres":  [
+                                                                                            0.0,
+                                                                                            0.0,
+                                                                                            0.0
+                                                                                        ],
+                                                                "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                "geometricNormalMaximumDegrees":  0.0316725743571276,
+                                                                "geometryPolicy":  "focus-window-48",
+                                                                "heightMaximumMetres":  0.0000681877136230469,
+                                                                "lodCameraPositionMetres":  [
+                                                                                                1100.0,
+                                                                                                800.0,
+                                                                                                600.0
+                                                                                            ],
+                                                                "meshSize":  48,
+                                                                "nativeEpoch":  1,
+                                                                "nativeShaderSha256":  "73b30c8aeba2060d86aa3fff343d016ba3ca240391dd7efb64d5462749aa0c0e",
+                                                                "normalSamples":  18432,
+                                                                "privateOnly":  true,
+                                                                "samples":  36864,
+                                                                "sourceEpoch":  2,
+                                                                "spacingMetres":  8.0,
+                                                                "triangles":  18432,
+                                                                "vertices":  9409
+                                                            },
+                                            "completed":  true,
+                                            "eligibleForPublication":  false,
+                                            "missingSamples":  0,
+                                            "reason":  "",
+                                            "restored":  true,
+                                            "samples":  36864,
+                                            "scope":  "Actual frozen campaign native shader and original LOD camera; all-cell interior verification before private authored contacts."
+                                        }
+                         },
+                         {
+                             "buildingFloorMaximumMetres":  0.00000923936605090603,
+                             "cameraPositionMetres":  [
+                                                          0.0,
+                                                          350.0,
+                                                          400.0
+                                                      ],
+                             "cropCount":  1066,
+                             "cropHeightMaximumMetres":  0.00000372414429850032,
+                             "geometryCost":  {
+                                                  "forcedDrawMicroseconds":  {
+                                                                                 "maximum":  66848,
+                                                                                 "mean":  62629.4,
+                                                                                 "p95":  66848,
+                                                                                 "samples":  5
+                                                                             },
+                                                  "scope":  "Private full composition submitted geometry counters; forced-draw wall time includes other viewports/driver stalls, not isolated GPU time or accepted production performance",
+                                                  "visibleDrawCalls":  95,
+                                                  "visibleObjects":  104,
+                                                  "visiblePrimitives":  1338232
+                                              },
+                             "raster":  {
+                                            "certificate":  {
+                                                                "cells":  9216,
+                                                                "coverageRectMetres":  [
+                                                                                           -384.0,
+                                                                                           -384.0,
+                                                                                           768.0,
+                                                                                           768.0
+                                                                                       ],
+                                                                "focusPositionMetres":  [
+                                                                                            0.0,
+                                                                                            0.0,
+                                                                                            0.0
+                                                                                        ],
+                                                                "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                "geometricNormalMaximumDegrees":  0.0316725743571276,
+                                                                "geometryPolicy":  "focus-window-48",
+                                                                "heightMaximumMetres":  0.0000681877136230469,
+                                                                "lodCameraPositionMetres":  [
+                                                                                                0.0,
+                                                                                                350.0,
+                                                                                                400.0
+                                                                                            ],
+                                                                "meshSize":  48,
+                                                                "nativeEpoch":  1,
+                                                                "nativeShaderSha256":  "73b30c8aeba2060d86aa3fff343d016ba3ca240391dd7efb64d5462749aa0c0e",
+                                                                "normalSamples":  18432,
+                                                                "privateOnly":  true,
+                                                                "samples":  36864,
+                                                                "sourceEpoch":  2,
+                                                                "spacingMetres":  8.0,
+                                                                "triangles":  18432,
+                                                                "vertices":  9409
+                                                            },
+                                            "completed":  true,
+                                            "eligibleForPublication":  false,
+                                            "missingSamples":  0,
+                                            "reason":  "",
+                                            "restored":  true,
+                                            "samples":  36864,
+                                            "scope":  "Actual frozen campaign native shader and original LOD camera; all-cell interior verification before private authored contacts."
+                                        }
+                         },
+                         {
+                             "buildingFloorMaximumMetres":  0.00000923936605090603,
+                             "cameraPositionMetres":  [
+                                                          -500.0,
+                                                          2400.0,
+                                                          2800.0
+                                                      ],
+                             "cropCount":  1066,
+                             "cropHeightMaximumMetres":  0.00000372414429850032,
+                             "geometryCost":  {
+                                                  "forcedDrawMicroseconds":  {
+                                                                                 "maximum":  63009,
+                                                                                 "mean":  59179.6,
+                                                                                 "p95":  63009,
+                                                                                 "samples":  5
+                                                                             },
+                                                  "scope":  "Private full composition submitted geometry counters; forced-draw wall time includes other viewports/driver stalls, not isolated GPU time or accepted production performance",
+                                                  "visibleDrawCalls":  211,
+                                                  "visibleObjects":  273,
+                                                  "visiblePrimitives":  1593498
+                                              },
+                             "raster":  {
+                                            "certificate":  {
+                                                                "cells":  9216,
+                                                                "coverageRectMetres":  [
+                                                                                           -384.0,
+                                                                                           -384.0,
+                                                                                           768.0,
+                                                                                           768.0
+                                                                                       ],
+                                                                "focusPositionMetres":  [
+                                                                                            0.0,
+                                                                                            0.0,
+                                                                                            0.0
+                                                                                        ],
+                                                                "frame":  "campaign-local@12.491258174555,41.889976986485#1",
+                                                                "geometricNormalMaximumDegrees":  0.0316725743571276,
+                                                                "geometryPolicy":  "focus-window-48",
+                                                                "heightMaximumMetres":  0.0000681877136230469,
+                                                                "lodCameraPositionMetres":  [
+                                                                                                -500.0,
+                                                                                                2400.0,
+                                                                                                2800.0
+                                                                                            ],
+                                                                "meshSize":  48,
+                                                                "nativeEpoch":  1,
+                                                                "nativeShaderSha256":  "73b30c8aeba2060d86aa3fff343d016ba3ca240391dd7efb64d5462749aa0c0e",
+                                                                "normalSamples":  18432,
+                                                                "privateOnly":  true,
+                                                                "samples":  36864,
+                                                                "sourceEpoch":  2,
+                                                                "spacingMetres":  8.0,
+                                                                "triangles":  18432,
+                                                                "vertices":  9409
+                                                            },
+                                            "completed":  true,
+                                            "eligibleForPublication":  false,
+                                            "missingSamples":  0,
+                                            "reason":  "",
+                                            "restored":  true,
+                                            "samples":  36864,
+                                            "scope":  "Actual frozen campaign native shader and original LOD camera; all-cell interior verification before private authored contacts."
+                                        }
+                         }
+                     ],
+    "sites":  35,
+    "siteHeightMaximumErrorMetres":  0.0,
+    "coastlineChunks":  1253,
+    "coastlineInstances":  2757887,
+    "eligibleForPublication":  false,
+    "scope":  "Actual private compositor adopts and retires campaign Roma contacts in mesh-256 and focus mesh-48 proofs. Seven mutation/rebuild cases use real compositor/actors with synthetic source/terrain inputs. Fresh stages supplied explicitly; no automatic certification worker, live scheduler, moving focus, streaming, save or publication acceptance."
+}

@@ -1,0 +1,116 @@
+{
+  "bundle": {
+    "candidateBundlePath": "C:/Users/brand/historicalgame/.runtime/terrain3d/region-candidates/roma-guard-v2/bundle-v1/bundle.json",
+    "candidateBundleSha256": "6e663037d235c438a04371678f1cf0970b27104ed4ac5fba94ca1326e7129a92"
+  },
+  "certificate": {
+    "cells": 9216,
+    "coverageRectMetres": [
+      -384.0,
+      -384.0,
+      768.0,
+      768.0
+    ],
+    "focusPositionMetres": null,
+    "frame": "campaign-local@12.491258174555,41.889976986485#1",
+    "geometricNormalMaximumDegrees": 0.0316725743571276,
+    "geometryPolicy": "frozen-camera-256",
+    "heightMaximumMetres": 0.0000681877136230469,
+    "lodCameraPositionMetres": [
+      0.0354734547436237,
+      1039.41979980469,
+      1114.77001953125
+    ],
+    "meshSize": 256,
+    "nativeEpoch": 1,
+    "nativeShaderSha256": "65bd67e3e6906702399d3b85883970cc3ef37dd56efc8c4843c92e8092adb156",
+    "normalSamples": 18432,
+    "privateOnly": true,
+    "samples": 36864,
+    "sourceEpoch": 1,
+    "spacingMetres": 8.0,
+    "triangles": 18432,
+    "vertices": 9409
+  },
+  "checks": 35,
+  "classification": {
+    "cells": 0,
+    "eligibleForPublication": false,
+    "policyScope": "tiber-base-raster-plus-fixed-coast-clearance",
+    "privateOnly": true,
+    "raster": {
+      "cropSha256": "277fa51b189f3eb99e51b84b7e2267cfef00a588535ecf026dcbe7a221f842e4",
+      "cropSize": [
+        39,
+        29
+      ],
+      "path": "res://data/regional/land.png",
+      "pixelsPerDegree": 512.0,
+      "policyScope": "source-raster-only",
+      "policySha256": "57506f28fd11a8bf83ebb303c32d883a94f45d53beda812c14a2411f5bf07b44",
+      "revision": 1,
+      "sampling": "nearest-roundi",
+      "sha256": "72a9e89c05470c47f5e6f5924644b2289875a98c1b22272bbe8898990491be87",
+      "sourceBounds": {
+        "east": 20.0,
+        "north": 49.0,
+        "south": 35.0,
+        "west": 6.0
+      },
+      "sourcePixelOffset": [
+        3311,
+        3631
+      ],
+      "threshold": 0.5,
+      "workBounds": {
+        "east": 12.5412885117937,
+        "north": 41.9088137029893,
+        "south": 41.8529265340055,
+        "west": 12.4662215690078
+      }
+    },
+    "schemaVersion": 1,
+    "segments": 0,
+    "sourceHashes": {
+      "res://coast_catalog.gd": "b90ca6c16820cdcdf975f81ffcef755aceed2a0e7ce5977fdbf32b8ef2b8f994",
+      "res://data/coastal-focus/pellaro.json": "8f2619931a9ce513017542522d6a6444b17d503c64228acfcd64c9fb632edfcb",
+      "res://data/regional/land.png": "72a9e89c05470c47f5e6f5924644b2289875a98c1b22272bbe8898990491be87",
+      "res://data/world-coasts/cells.bin": "1f948828da11504c2de6e9d27d75f40fb5b74cce5ba225c7ab3ab93c2a5f8475",
+      "res://data/world-coasts/indices.bin": "cc0d44ad10408813112a4c6710ac09fc709942730eb3e2f58e9d05f6913977a5",
+      "res://data/world-coasts/manifest.json": "5a0be3957ddd470917cc5ee444c3dcac0e97cb22a3ce7a2aa10604504dc0ad25",
+      "res://northern_italy_world.gd": "31ed73e8125930fdf12a1f914f1d13a1a9bbd81f5e62d99b489eb407babf24d1",
+      "res://terrain_candidate_land_mask.gd": "404966a3e613cbbc93081d7dfb5b38249cec93ce940bb17d1486d3b3c0465a36",
+      "res://terrain_coordinate_frame.gd": "cefe3e73345d5128b803ff8940d8b4f12a5d79011992f48f0fe329c8261d3163",
+      "res://terrain_tiber_land_classifier.gd": "8ad22c1171079c6945d9f4c6249618b185b11839c81de6939fa2a77a25baab32",
+      "res://world.gd": "57506f28fd11a8bf83ebb303c32d883a94f45d53beda812c14a2411f5bf07b44",
+      "res://world_coast.gd": "b6a847ac4a49285462cb71f9bd3ee89b5b3348f005faf894275c61fe84b8144a"
+    }
+  },
+  "eligibleForPublication": false,
+  "failures": [],
+  "geometryPolicy": "frozen-camera-256",
+  "oldApiVsActualRasterMetres": {
+    "maximum": 0.150558471679688,
+    "mean": 0.00318576788736714,
+    "p95": 0.0163421630859375,
+    "samples": 36864
+  },
+  "output": "C:/Users/brand/historicalgame/.runtime/terrain3d/native-triangle-fixtures/run-584240-4236495",
+  "passed": true,
+  "privateBuildingContact": {
+    "candidateBinding": {
+      "current": true,
+      "frame": "campaign-local@12.491258174555,41.889976986485#1",
+      "livePublicationRevision": 0,
+      "privateOnly": true,
+      "sourceRevision": 1,
+      "terrainRevision": 1
+    },
+    "height": 0.0359841610541021,
+    "low": 0.0357232742310102,
+    "sampleCount": 49,
+    "valid": true
+  },
+  "scope": "Cold original Roma/immutable guard, original campaign LOD camera at experimental mesh256. Full 768 m interior GPU verification and private existing building/farm consumers with source raster/coast classification. No live contact adoption, moving-camera/streaming policy, pilot release or saves.",
+  "viewCameraProofs": []
+}
