@@ -15,6 +15,70 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**3 December checkpoint: original grain chain and three Italy settlement views.**
+Code/session integration is pushed as `d930dc22`; Ostia and Aricia native/source
+data are separately pushed as `8412f464` and `82c55b7e`. Accepted evidence and
+documentation follow in their own checkpoint commit.
+Roma now hosts the original `SettlementBuildingSystem` and model in a private
+native-view working session. Its existing grain stages, prices, turn counts,
+placement rules, crop/field/fence environment and plot anchors are reused. UI:
+Inspect Roma, Build/upgrade grain farm, Advance turn, Inspect farm. Session changes
+are explicitly unsaved. Opening from the campaign copies its current model and
+plot anchors; the source model/save receives no writes. Native height and original
+source land masks now share the private view authority. The original two-argument
+building-system behavior remains unchanged; an optional private-session argument
+disables loading/writing campaign saves for this view.
+
+Final native farm GPU test passes **45 checks**, exit 0, zero script/shader/renderer
+errors (`native-farm-session-final.log`). All four stages render with
+1,066 / 1,501 / 1,782 / 1,813 original crop clumps; building/crop API targets agree
+within 0.000003703 m. State/treasury/queues and plot anchors survive area revisit;
+canonical definitions and original save hash are unchanged. Grain-IV capture
+visually inspected. Current evidence:
+`evidence/terrain3d/native-farm-session/final/` (initial Roma-only run retained in
+its parent). The working copy also supports the original selected city's model;
+major/minor slot capacities remain 8/4. Original campaign model/plot anchors seed
+the view when opened through the campaign UI; source state is never modified.
+Plot anchors and logical state survive switching cities as well as areas.
+This does not adopt persistence or harbor placement into the campaign.
+
+The existing city derivative builder now captures authorized Ostia/Aricia source
+views with `--city=ostia` / `--city=aricia`, retaining Roma v3 unchanged. Both are
+built and visibly integrated: **45 original neutral settlement instances each**,
+each with **four 25 m native tiles**. Roma retains its 600 instances/two tiles.
+The ten native tiles use three nonoverlapping material-ownership footprints and
+one private geographic height authority. Source instance buffers and all horizontal
+poses/bases remain unchanged; vertical placement uses the displayed surface.
+These are the existing default 1.5 km-view layouts, not new architecture, harbor
+reconstructions or the separate identity showcase. Native source-vs-parent relief
+can differ substantially (Aricia reaches ~670.5 m over its patch); this is why
+fine source geometry is retained instead of merely changing coarse terrain color.
+
+**83 corridor GPU checks pass**, exit 0, zero script/shader/renderer errors
+(`italy-corridor-validation.log`), covering Roma/Ostia/Aricia identities, source/native
+hashes, instance layouts, surface routing, slot capacities, three ownership patches
+and area exit. Captures in `evidence/terrain3d/italy-corridor/` visually inspected
+for Ostia and Aricia. **14 actual campaign-window method checks pass**, exit 0,
+zero errors (`italy-farm-window-accepted.log`), using a minimal processing owner.
+The initial window run exposed a deferred controls-resize callback after detachment;
+it now checks viewport/tree availability. That errored run is not accepted.
+Controls scroll in smaller windows. Use Inspect Roma / Inspect Ostia / Inspect
+Aricia; then Build/upgrade grain farm, Advance turn and Inspect farm.
+
+Aricia currently reports no compatible full grain-chain plot under the unchanged
+terrain/footprint limits. Its farm is not forced into invalid ground. Harbor sockets
+are deliberately unavailable until existing shoreline/approach data is migrated.
+Full building catalog UI, source-save adoption, river/coast/harbor geometry,
+surrounding regional scenery, dynamic source scheduling, raster-contact/normal
+certification and regional live cutover remain open. Source data/art and user saves
+are unchanged; only an optional save-isolated constructor path was added to the
+existing building-system code. Original two-argument behavior is retained.
+
+**Next concrete action: transfer the established Ostia coast/river/harbor and
+nearby scenery layers, Aricia's established local environment, and resolve its
+native grain-plot parity using the existing placement policy.** Continue Italy
+detail before expanding the same layer contracts to other work areas. No region live.
+
 **3 December checkpoint: original Roma city and nearby scenery visibly transferred.**
 Renderer integration is separately backed up as `7cbf6e13`; the frozen city and
 native tiles are backed up as `95afad4e`. Accepted evidence/documentation follow

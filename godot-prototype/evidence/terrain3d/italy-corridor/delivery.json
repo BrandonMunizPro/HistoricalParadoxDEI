@@ -1,0 +1,135 @@
+{
+    "schemaVersion":  1,
+    "status":  "native_grain_session_and_three_city_visuals",
+    "previousPublishedCheckpoint":  "bce3761fb330982abdaed79fb79fa727343aaffb",
+    "corridorChecks":  83,
+    "grainSessionChecks":  45,
+    "windowMethodChecks":  14,
+    "acceptedExitCodes":  [
+                              0,
+                              0,
+                              0,
+                              0,
+                              0
+                          ],
+    "scriptShaderRendererErrors":  0,
+    "nativeTiles":  10,
+    "nativeSpacingMetres":  25,
+    "cityInstances":  {
+                          "ostia":  45,
+                          "roma":  600,
+                          "aricia":  45
+                      },
+    "regionCutovers":  [
+
+                       ],
+    "bindings":  [
+                     {
+                         "path":  "godot-prototype/settlement_building_system.gd",
+                         "sha256":  "5a6d396aa05ec105b2358df7975340df9e3abb90a2979d29adecb61451d9720e"
+                     },
+                     {
+                         "path":  "godot-prototype/settlement_building_model.gd",
+                         "sha256":  "8ca59cf57c2b35518cde4181a8416dec552d1cd4e336a7cc4900c0569d3b7ca4"
+                     },
+                     {
+                         "path":  "godot-prototype/settlement_composition.gd",
+                         "sha256":  "2c3ffec094ee227bd21bd5033644f110af2049f4e41ea677c6d2633834dc4b38"
+                     },
+                     {
+                         "path":  "godot-prototype/terrain_world_building_context.gd",
+                         "sha256":  "820df92b6ed05a8b40a8fd7f0b22ee31a8c78ef4b2de41d017b59cf46bb9a2b7"
+                     },
+                     {
+                         "path":  "godot-prototype/terrain_world_map.gd",
+                         "sha256":  "fefa540a3d6d508a47d3b1fa07644aff8c04ff462057bd935674e1ae3be144a8"
+                     },
+                     {
+                         "path":  "godot-prototype/terrain_world_native_surface.gd",
+                         "sha256":  "82f9005dfccd95e5ba5b52615adf272008e56f3bfb668f83e970bf71bf85db32"
+                     },
+                     {
+                         "path":  "godot-prototype/terrain_world_roma_detail.gd",
+                         "sha256":  "061c8ea1998509d23ef91019e1af36e127086cee730e2289ede56e79c8bb80a2"
+                     },
+                     {
+                         "path":  "godot-prototype/terrain_world_surface_material.gd",
+                         "sha256":  "969a210665865e796f6f00b3b524addc7e152a02ebb41a50b53c38f08b07fc72"
+                     },
+                     {
+                         "path":  "godot-prototype/ui/campaign_ui.gd",
+                         "sha256":  "f4173626d041b742a9eddb030ccd2cf139acd6ca48b3544569c31a9cca79234d"
+                     },
+                     {
+                         "path":  "godot-prototype/tools/terrain3d-build-roma-detail.gd",
+                         "sha256":  "bf5a82163981e0e41b128389a1e1c83945b4c1c2398b67dc6d3e046ecb2ede43"
+                     },
+                     {
+                         "path":  "godot-prototype/tools/terrain-world-farm-validate.gd",
+                         "sha256":  "dbed4af0ebca0108ea90c822ef4305ea5523889941c5d226782b66050a3c3ff5"
+                     },
+                     {
+                         "path":  "godot-prototype/tools/terrain-world-corridor-validate.gd",
+                         "sha256":  "32899a19f549ff6c0732bb82bcf4b989c6b793746f5299b36151517ed3212bb7"
+                     },
+                     {
+                         "path":  "godot-prototype/data/settlement-building-chains.json",
+                         "sha256":  "6205220d984ed050b68bd7f0453015731a7e54bfc6b9dd71009875de36e1b7cb"
+                     },
+                     {
+                         "path":  "godot-prototype/data/terrain3d/italy-details/roma-v3/manifest.json",
+                         "sha256":  "0824946788daf1d5d90879086fcc4911a8d86748cdf470ab534bc05d2b3381d4"
+                     },
+                     {
+                         "path":  "godot-prototype/data/terrain3d/italy-details/ostia-v1/manifest.json",
+                         "sha256":  "7d6264563e220aba755fd2eb773235745fabc9295be3ae040998980ca600a577"
+                     },
+                     {
+                         "path":  "godot-prototype/data/terrain3d/italy-details/aricia-v1/manifest.json",
+                         "sha256":  "74678f8b6c4625e51406ba163207ab30451873e061fe6c466bdf34b419a0d288"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/italy-corridor/validation.json",
+                         "sha256":  "3db3a89b3bcce02b008d2f01df713e7f62d73d895d9da7620205e22436342650"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/italy-corridor/window-validation.json",
+                         "sha256":  "4424086e19ecf6adf322659f81056bb9b1a1b7a8db0b8674f350dc94484f26a9"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/native-farm-session/final/validation.json",
+                         "sha256":  "36c1aba01ba76338e87697570f69919b260f41085b0e8ece01a08cdb4e6db002"
+                     }
+                 ],
+    "captures":  [
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/italy-corridor/roma.png",
+                         "sha256":  "b96c6279b452ab75732a9049384b38ceb7d3afa8c6f64942d418cfe84f2e35b3"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/italy-corridor/ostia.png",
+                         "sha256":  "01768284848e6fb65999c91934054af3bc890b2b6049d5954b021015c19cc0c4"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/italy-corridor/aricia.png",
+                         "sha256":  "ff64752818321f7478dae864f201800e2953b4892ec8f0ffc3a9924161c252ef"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/native-farm-session/final/agriculture_1.png",
+                         "sha256":  "9049dac7a49cb53ca8f754242e7f9e537ab06860cc19373dca37c2e29f563e26"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/native-farm-session/final/grain_2.png",
+                         "sha256":  "7482f629e6ca92ce875f590c07bb965612c0b9e360919218a659c01653b7146b"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/native-farm-session/final/grain_3.png",
+                         "sha256":  "9e157316326872f9bd520f15d03039826d4df1c22ddb6999478553a0874e4b1a"
+                     },
+                     {
+                         "path":  "godot-prototype/evidence/terrain3d/native-farm-session/final/grain_4.png",
+                         "sha256":  "5ddbd6a841618e7b9f80349cbce3ae2a4d85bb52e9c88ce17e0ee59248dcbc0d"
+                     }
+                 ],
+    "limits":  "Source city layouts and grain-chain behavior in private native view. Working state is copied/unsaved, original save unchanged. Aricia full grain plot fails existing terrain rules; shoreline/harbor, full nearby scenery, source persistence adoption and raster-contact/normal certification remain pending."
+}

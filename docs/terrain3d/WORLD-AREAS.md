@@ -28,6 +28,25 @@ normally to inspect the city. Selecting another area releases the detail layer;
 Inspect Roma loads it again. This is the existing 1.5 km-view presentation, not a
 new Roman redesign or the separate building-chain/showcase scene.
 
+**Inspect Ostia** and **Inspect Aricia** open their original settlement layouts,
+each with 45 source instances over four 25 m native tiles. All three city patches
+share the same private geographic surface service and complementary parent/detail
+ownership. These transfers retain the existing default presentation; detailed
+harbor/river geometry and other surrounding source scenery are still pending.
+
+The Italy view now reuses the original building-chain system for the selected
+city. **Build / upgrade grain farm**, **Advance turn**, and **Inspect farm** use
+its existing four grain stages, costs, construction times, assets, fields, crops,
+fences and plot checks. Inspect farm frames the allocated plot. The state remains
+in the current map session when changing cities/areas. When opened from the
+campaign, its current building model and allocated plot anchors are copied into
+the view. Changes here do not update that source model or its save, as labelled
+in the controls. Direct launch starts from the original catalog defaults.
+
+Roma's complete grain chain passes. Aricia's current native plot fails the existing
+full-family terrain rules, so construction stays disabled there. Those rules have
+not been relaxed, and harbor placement has not been enabled without shoreline data.
+
 The regional terrain base covers the whole current map, Italy, and all 25 existing
 physical-source sections. Groups separate Europe, Africa and the eastern map.
 Spain/Portugal, Gaul, Britain, the Alps, central/northern Europe, the Balkans and
