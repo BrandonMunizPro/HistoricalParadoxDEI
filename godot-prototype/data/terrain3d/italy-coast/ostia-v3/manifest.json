@@ -1,0 +1,75 @@
+{
+  "actorScene": "res://data/terrain3d/italy-coast/ostia-v3/actors.scn",
+  "actorSha256": "a00574a4a848372fe339e6363dd776e851900ae3d092fd1149e631a480f0c496",
+  "changedBedVertices": 9265,
+  "field": "res://data/terrain3d/italy-coast/ostia-v3/field.res",
+  "fieldBounds": [
+    -113.5999984741211,
+    -36.80000305175781,
+    16.0,
+    16.0
+  ],
+  "fieldSha256": "322a027d657c09704ad6988048f649f90500c9de35fe58c4f39c7556ba32151c",
+  "focusLonLat": [
+    12.235,
+    41.75
+  ],
+  "frameOriginLonLat": [
+    13.0,
+    42.0
+  ],
+  "geometry": [
+    {
+      "indexSha256": "14d198f7f577d862d2f1280102bc17203f9708e44697925ea881ef8302ce6e44",
+      "indices": 484176,
+      "name": "Beach",
+      "sourceIndexSha256": "08b72737cd02009c6a31285f5bda3f2937be4fc145a738f82f991032ea16e8bd",
+      "sourcePath": "/root/CampaignWorld/PellaroBeach",
+      "vertexSha256": "6350bafd1659cf243560e1eacbcf5a8a57f74f21c8b4cf0a674285db235db611",
+      "vertices": 117720
+    },
+    {
+      "indexSha256": "14d198f7f577d862d2f1280102bc17203f9708e44697925ea881ef8302ce6e44",
+      "indices": 484176,
+      "name": "Surf",
+      "sourceIndexSha256": "08b72737cd02009c6a31285f5bda3f2937be4fc145a738f82f991032ea16e8bd",
+      "sourcePath": "/root/CampaignWorld/PellaroBreakingSurf",
+      "vertexSha256": "f712bdb14f041a999b085ad2c4474017b70d64a323206099d6c0187c54e88a8f",
+      "vertices": 117720
+    }
+  ],
+  "imageSize": [
+    768.0,
+    512.0
+  ],
+  "key": "ostia",
+  "maximumBedLoweringMetres": 11.719742715358734,
+  "metresPerRenderUnit": 100.0,
+  "nativeDirectory": "res://data/terrain3d/italy-coast/ostia-v3/regions",
+  "nativeHashes": {
+    "terrain3d-09_03.res": "64851161297a5c25e2d69e5e4bf63d186564d3bc2a4c4597b0497c842c83d2de",
+    "terrain3d-09_04.res": "6ab1d518077d8d15f47e188bcd8d19ff3f9341cd17265e22e1b42eedb2ceaba7",
+    "terrain3d-10_03.res": "2a9ba3b5c359ce0e41372f29c4db3b59ada3687405f45413b83e4e855324c491",
+    "terrain3d-10_04.res": "6be82fed6fca4a234d09d8e5cc203e258d13510d0b6be9f00892431ae9b139ac",
+    "terrain3d-11_03.res": "be9072eadebbb9658bbb1abe03ae5c70d2168b4ee3c84fca32bc04a84b1af978",
+    "terrain3d-11_04.res": "7195aeb91a19587f77081ff0ac3a09806711c647b880cf1f8e22324429d590ca"
+  },
+  "regionCutover": false,
+  "schemaVersion": 1,
+  "scope": "Original beach/surf mesh and captured field subset within Ostia native patch extended one region west to cover the sea edge. Source geometry unchanged; new native presentation bed beneath shore, same native sea response beneath surf. Shared queries resolve highest visible native/beach/sea surface. No new bathymetric measurements, full ocean, harbor or regional-live acceptance.",
+  "settlementId": "2b6511b3-a6b3-50d2-b158-ceeee25cdbde",
+  "sourceDistanceKm": 3.0,
+  "sources": {
+    "res://coastal_beach.gdshader": "9f2373bebf6d3c6c639a88750c7c27c536280c1f7b63ba76d5f1a1692738debb",
+    "res://coastal_focus.gdshaderinc": "e66a3a80f1d9a143f9e3c2405bcb1cff812641f828eed044f24213efebf3db0e",
+    "res://coastal_surf.gdshader": "29bb43b2c07ef4b1cae37f1a761eaebf759adb7ebaa30656947cf322e461234b",
+    "res://data/terrain3d/italy-details/ostia-v1/manifest.json": "7d6264563e220aba755fd2eb773235745fabc9295be3ae040998980ca600a577",
+    "res://data/world-coasts/manifest.json": "5a0be3957ddd470917cc5ee444c3dcac0e97cb22a3ce7a2aa10604504dc0ad25",
+    "res://terrain_campaign_materials.gd": "486717e0f9eb8284df521373973f5c762b693e209168de85301926d4fd628924",
+    "res://world_coast.gd": "b6a847ac4a49285462cb71f9bd3ee89b5b3348f005faf894275c61fe84b8144a"
+  },
+  "startRenderUnits": [
+    -704.0,
+    192.0
+  ]
+}
