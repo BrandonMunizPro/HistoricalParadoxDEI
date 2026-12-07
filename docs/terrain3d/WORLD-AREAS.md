@@ -1,7 +1,8 @@
 # Visible Terrain3D world areas
 
-7 December: regional v2 is built and GPU-verified: 30 views / 2,901 native tiles. The map-first priority is Italy,
-Sicily, Anatolia, Africa and the eastern map. Direct buttons open those views. The derivative keeps the v1
+7 December: regional v2 is built and GPU-verified: 30 views / 2,901 native tiles.
+The map-first priority is Italy, Sicily, Anatolia, Africa and the eastern map.
+Direct buttons open those views. The derivative keeps the v1
 whole-map overview and increases physical-source section native density to 800 m;
 Sicily gets a separate 400 m view. Combined Africa and eastern views use 2,400 m
 spacing and the union of their existing physical-source bounds. No boundary or

@@ -4,8 +4,9 @@
 
 Migrate the existing campaign, all settlements and current features to the
 accepted Terrain3D visual direction, region by region. Current priority: the
-whole 3D map through Italy, Sicily, Anatolia, Africa and the eastern work areas. The user explicitly requires a
-shared terrain elevation authority, regional manifests, preservation of all menus
+whole 3D map through Italy, Sicily, Anatolia, Africa and the eastern work areas.
+The user explicitly requires a shared terrain elevation authority, regional
+manifests, preservation of all menus
 and implemented features, and a checkpoint after every milestone.
 
 17 November steering: finish this migration first. A later Roman-chain art pass
@@ -64,9 +65,10 @@ city-edge blends and transition evidence; do not swap it underneath frozen patch
 
 Implementation commits **4710341c / 4296bae5 / b4fc4725** are already pushed.
 Separate accepted data commits: Europe/Sicily **76a34440**, Africa **ef36e51e**,
-eastern map/final index **0b82eb69**. This checkpoint adds accepted evidence and
-delivery bindings; finish its push and confirm remote synchronization before
-continuing. Original v1, city/coast data and previously accepted evidence have no
+eastern map/final index **0b82eb69**. Accepted evidence/delivery checkpoint
+**28a4ec49** is pushed. A subsequent remote fetch confirmed **0 / 0 divergence**
+and a clean working tree. This documentation follow-up records that verified
+upload. Original v1, city/coast data and previously accepted evidence have no
 working-tree changes. No accepted runtime data or planning templates were replaced.
 
 Builder resumes with `--regional-v2`, verifying completed native/source hashes,
