@@ -16,6 +16,34 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**7 December follow-up: original-map coast reuse assessment; route decision pending.**
+The user requested Italy/Sicily coasts matching the original, then proposed
+upgrading the original campaign in place instead of continuing the separate map.
+An asynchronous question asks which route to prioritize; no answer yet. Do not
+treat the proposed pivot as an approved campaign cutover or erase previous work.
+
+Inspected saved original `evidence/italy-rollout/final/sicily-oblique.png` and
+`sicily-strategic.png`, original `evidence/world-coasts/final/pellaro/` and
+`tarquinii/`, and current `evidence/terrain3d/reference-surface/final-review/sicily.png`
+and `regressions/coast/ostia-coast.png`. These are existing captures, not a new GPU
+validation run. The original already has detailed beach/surf geometry, a persistent
+source-segment coast catalog and an FFT ocean. The native view reuses original
+global/regional mask bindings but only transfers detailed coast around Ostia;
+elsewhere basic sea shading does not reproduce the original coastal presentation.
+The current Sicily overview also visibly exposes a hole at the Etna patch: prior
+numeric edge/query passes do not establish a complete rendered surface.
+
+Recommendation: keep the original campaign as the main game and upgrade its
+rendering incrementally, retaining original coastline/hydrology, settlements,
+scenery, game systems and ocean. Terrain3D replaces the ground renderer; it is
+not a filter that can be attached to the old mesh. Reuse source geography and
+existing bridge/native work rather than recreate features. First visible scope
+should be one matching Italy/Sicily coastal view with preserved source coast,
+working sea/shore and improved ground, before expanding the conversion. Next:
+resolve the user's route preference, then implement that bounded comparison.
+No runtime files or coast geometry changed during this assessment; no new tests
+run or regions marked live.
+
 **7 December: native reference-material / fine Etna review candidate implemented.**
 Delivery confirmed: implementation `d4530279`, source/native terrain `a851bc06`,
 resource identity `1e19a096` and evidence/checkpoint `2f625f64` are pushed to
