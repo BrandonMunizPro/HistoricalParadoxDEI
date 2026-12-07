@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "accessedUTC": "2026-12-07T20:38:29.047Z",
+  "source": "Original-resolution Copernicus GLO-30 crop, same dataset as existing campaign",
+  "bounds": {
+    "west": 15.15,
+    "east": 15.45,
+    "south": 37.7,
+    "north": 38
+  },
+  "layers": [
+    {
+      "id": "N37E15",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E015_00_DEM/Copernicus_DSM_COG_10_N37_00_E015_00_DEM.tif",
+      "path": "res://data/terrain3d/sicily-native/taormina-v1/source/N37E15.bin",
+      "sha256": "e16f854d310ad20a2b407641a261f89ea2fed8d707d2843df5a7bcd2bc4c510b",
+      "width": 1081,
+      "height": 1081,
+      "firstSampleLonLat": [
+        15.15,
+        38
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "rasterTypeGeoKey": 2,
+      "window": [
+        540,
+        0,
+        1621,
+        1081
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "heightUnits": "metres",
+  "horizontalCRS": "EPSG:4326",
+  "notice": "Modern DSM, not ancient bare earth or measured bathymetry. Original point-sample lattice retained. Render derivative records coastline constraint and submerged presentation separately."
+}

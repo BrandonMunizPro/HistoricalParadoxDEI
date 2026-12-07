@@ -1,0 +1,24 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {fromUrl} from 'geotiff';
+const root=path.resolve('godot-prototype/data/terrain3d/sicily-native/taormina-v1/source');
+const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+await fs.mkdir(root,{recursive:true});
+try {await fs.access(path.join(root,'manifest.json'));throw Error('Completed source exists; use a new revision');} catch(e){if(e.code!=='ENOENT')throw e;}
+const name='Copernicus_DSM_COG_10_N37_00_E015_00_DEM';
+const url=`https://copernicus-dem-30m.s3.amazonaws.com/${name}/${name}.tif`;
+const tif=await fromUrl(url),image=await tif.getImage(0);
+const keys=image.getGeoKeys(),origin=image.getOrigin(),step=image.getResolution();
+if(keys.GeographicTypeGeoKey!==4326 || keys.GTRasterTypeGeoKey!==2)throw Error('Expected original WGS84 point lattice');
+const bounds={west:15.15,east:15.45,south:37.70,north:38.0};
+const window=[Math.max(0,Math.floor((bounds.west-origin[0])/step[0])),Math.max(0,Math.floor((bounds.north-origin[1])/step[1])),Math.min(image.getWidth(),Math.ceil((bounds.east-origin[0])/step[0])+1),Math.min(image.getHeight(),Math.ceil((bounds.south-origin[1])/step[1])+1)];
+const values=Float32Array.from(await image.readRasters({window,interleave:true}));
+for(const v of values)if(!Number.isFinite(v)||v< -1000||v>10000)throw Error('Invalid/nodata source sample');
+const bytes=Buffer.from(values.buffer);await fs.writeFile(path.join(root,'N37E15.bin'),bytes);
+const layer={id:'N37E15',url,path:'res://data/terrain3d/sicily-native/taormina-v1/source/N37E15.bin',sha256:hash(bytes),width:window[2]-window[0],height:window[3]-window[1],firstSampleLonLat:[origin[0]+window[0]*step[0],origin[1]+window[1]*step[1]],pixelStepLonLat:step.slice(0,2),rasterTypeGeoKey:keys.GTRasterTypeGeoKey,window,sourceDimensions:[image.getWidth(),image.getHeight()],geoKeys:keys};
+const manifest={schemaVersion:1,accessedUTC:new Date().toISOString(),source:'Original-resolution Copernicus GLO-30 crop, same dataset as existing campaign',bounds,layers:[layer],heightUnits:'metres',horizontalCRS:'EPSG:4326',notice:'Modern DSM, not ancient bare earth or measured bathymetry. Original point-sample lattice retained. Render derivative records coastline constraint and submerged presentation separately.'};
+await fs.writeFile(path.join(root,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+const attribution=(await fs.readFile('godot-prototype/data/terrain3d/landmarks/etna-v1/source/ATTRIBUTION.txt','utf8')).replace('derivative resamples them to a 25 m projected grid, applies the existing 1.5\nheight presentation and blends to the existing parent at its coverage edges.','Sicily derivative interpolates approximately 30 m source samples on an 8 m projected grid, retains the existing 1.5 height presentation and blends to its native parent. Nearshore coastline constraints and authored submerged presentation are recorded in the native manifest; this is not measured bathymetry.');
+await fs.writeFile(path.join(root,'ATTRIBUTION.txt'),attribution);
+console.log(JSON.stringify({bytes:bytes.length,layer}));
