@@ -65,8 +65,9 @@ inside the original campaign, sharing its elevation/query authority and retainin
 its source coast and game features. Do not return to bulk separate-map expansion
 or describe this material pass as the requested finished visual upgrade. No
 native region live; no Roman art redesign. Prior native datasets and completed
-validation records were not overwritten. Commit/push evidence and checkpoint,
-then confirm remote synchronization.
+validation records were not overwritten. Delivery confirmed: **2863b2ef** and
+evidence/checkpoint **0faf4297** are pushed to `origin/main`; post-push working
+tree was clean and remote/local divergence was **0 / 0**.
 
 **Earlier 7 December coast reuse assessment (route now resolved above).**
 The user requested Italy/Sicily coasts matching the original, then proposed
