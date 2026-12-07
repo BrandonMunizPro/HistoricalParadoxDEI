@@ -1,5 +1,5 @@
 extends RefCounted
-## Reuses the original campaign's common terrain material and its actual assets.
+## Native reference PBR rendering with original geographic masks and declarations.
 ## Only fragment coordinates cross the strategic render-unit boundary; native
 ## clipmap vertices, height maps and normals remain owned by Terrain3D.
 const Sources=preload("res://terrain_world_area_sources.gd")
