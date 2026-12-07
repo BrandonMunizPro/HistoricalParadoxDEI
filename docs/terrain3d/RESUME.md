@@ -17,6 +17,11 @@ Do not start that art redesign during the active migration.
 ## Current checkpoint
 
 **7 December: native reference-material / fine Etna review candidate implemented.**
+Delivery confirmed: implementation `d4530279`, source/native terrain `a851bc06`,
+resource identity `1e19a096` and evidence/checkpoint `2f625f64` are pushed to
+`origin/main`. Post-push working tree was clean and remote/local divergence was
+`0 / 0`. This confirms delivery, not visual acceptance.
+
 The user rejected the grainy regional-v2 appearance. Its technical checks establish
 geographic/data correctness, not the requested visual upgrade. Do not describe
 those screenshots, or the full map, as visually accepted. The quality target is
