@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "accepted": false,
+  "decision": "retain_accepted_v1_italy_parent",
+  "reason": "The finer parent changes frozen city-patch edge heights, including a 60.916 m Aricia gap.",
+  "samplesPerCity": 260,
+  "measurements": [
+    {
+      "city": "roma",
+      "newGapMetres": 16.2511885166168,
+      "oldGapMetres": 0.0111639499664307,
+      "parentDeltaMetres": 16.2511944770813
+    },
+    {
+      "city": "ostia",
+      "newGapMetres": 15.5130743980408,
+      "oldGapMetres": 15.5707001686096,
+      "parentDeltaMetres": 5.80313354730606
+    },
+    {
+      "city": "aricia",
+      "newGapMetres": 60.9157562255859,
+      "oldGapMetres": 0.0897407531738281,
+      "parentDeltaMetres": 60.9157562255859
+    }
+  ],
+  "diagnosticLogSha256": "d64d7acd955f6047d8969ac2a457978ae20d978936a352ec1655cc273569c4ec",
+  "rejectedManifestSha256": "aeeb6f780a73bb70327cdb5c4b2ac80d070923b150b4a76bf868a33d102d9597",
+  "scope": "Saved native edge-height diagnostic, not GPU raster seam certification. Rejected unversioned dataset is preserved outside runtime; final index binds Italy to its accepted v1 parent."
+}

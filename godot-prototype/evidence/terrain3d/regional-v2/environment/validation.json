@@ -1,0 +1,88 @@
+{
+  "checks": 557,
+  "cities": [
+    {
+      "changedSamplePixels": 57727,
+      "instances": 7777,
+      "key": "ostia",
+      "maximumGroundErrorMetres": 1.70106067426401e-06,
+      "minimumRiverBankClearanceMetres": 2.999999374151229,
+      "riverChangedSamplePixels": 8231,
+      "riverVertices": 396
+    },
+    {
+      "changedSamplePixels": 58394,
+      "instances": 10904,
+      "key": "aricia",
+      "maximumGroundErrorMetres": 5.95748426146514e-05,
+      "minimumRiverBankClearanceMetres": null,
+      "nativeGrain": {
+        "allocation": {
+          "anchorM": [
+            140.00000059604645,
+            150.00000596046448
+          ],
+          "grainCompatible": false,
+          "plotSizeM": [
+            100,
+            100
+          ]
+        },
+        "plans": {
+          "agriculture_1": {
+            "reason": "Landscape exceeds allocated slot plot",
+            "valid": false
+          },
+          "grain_2": {
+            "reason": "Landscape exceeds allocated slot plot",
+            "valid": false
+          },
+          "grain_3": {
+            "reason": "Landscape exceeds allocated slot plot",
+            "valid": false
+          },
+          "grain_4": {
+            "reason": "Landscape exceeds allocated slot plot",
+            "valid": false
+          }
+        }
+      },
+      "riverVertices": 0,
+      "sourceGrain": {
+        "allocation": {
+          "anchorM": [
+            140.00000059604645,
+            150.00000596046448
+          ],
+          "grainCompatible": false,
+          "plotSizeM": [
+            100.0,
+            100.0
+          ]
+        },
+        "plans": {
+          "agriculture_1": {
+            "reason": "Landscape exceeds allocated slot plot",
+            "valid": false
+          },
+          "grain_2": {
+            "reason": "Landscape exceeds allocated slot plot",
+            "valid": false
+          },
+          "grain_3": {
+            "reason": "Landscape exceeds allocated slot plot",
+            "valid": false
+          },
+          "grain_4": {
+            "reason": "Landscape exceeds allocated slot plot",
+            "valid": false
+          }
+        }
+      }
+    }
+  ],
+  "failures": [],
+  "passed": true,
+  "regionCutovers": [],
+  "scope": "Original visible Ostia/Aricia scenery and river subset, exact source XZ/bases/attributes, shared-native API grounding, rendered pixel contribution, area release/revisit. No coastline/harbor, FFT ocean, streaming, raster-contact or regional-live acceptance."
+}

@@ -3,8 +3,8 @@
 ## Active objective
 
 Migrate the existing campaign, all settlements and current features to the
-accepted Terrain3D visual direction, region by region. Begin with the shared
-foundation, then the Roma–Ostia–Aricia corridor. The user explicitly requires a
+accepted Terrain3D visual direction, region by region. Current priority: the
+whole 3D map through Italy, Sicily, Anatolia, Africa and the eastern work areas. The user explicitly requires a
 shared terrain elevation authority, regional manifests, preservation of all menus
 and implemented features, and a checkpoint after every milestone.
 
@@ -15,56 +15,74 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**7 December steering and in-progress checkpoint: build the regional 3D map first.**
-The user reaffirmed map-first work: Italy, Sicily, Anatolia, Africa and the eastern
-map, using the installed Terrain3D plugin and existing geographic references.
-This supersedes the harbor-first next action below. Preserve original identities,
-shared geographic queries and completed data. Roman art redesign remains deferred.
+**7 December checkpoint: regional map-first Terrain3D build verified.**
+The user reaffirmed Italy, Sicily, Anatolia, Africa and the eastern map as the
+priority. This supersedes the harbor-first next action in older checkpoints.
+The installed Terrain3D plugin now has **30 selectable views / 2,901 native tiles**:
+the existing whole-map and Italy bases plus **28 new datasets / 2,865 new tiles**.
+All 25 original physical-source sections use 800 m native spacing; standalone
+Sicily uses 400 m. Combined Africa and eastern views use 2,400 m spacing and bounds
+derived from their source-section union. Whole-map spacing remains 9,600 m; Italy
+retains its accepted 1,600 m parent and unchanged 25 m city/coast details. Increased
+grid density is not increased measured source resolution. Original source relief,
+projection, 1.5 height presentation, common material bindings and identities remain.
 
-At recovery, the working tree was clean and local `main` matched the locally
-recorded `origin/main` at `e179c2fe`; the accepted Ostia coast was already committed.
-Remote fetch and push then confirmed `0 / 0` divergence and `Everything up-to-date`.
-New work is a separate v2
-regional derivative: 800 m native regional spacing, 400 m for a new standalone
-Sicily work area, retaining the lightweight v1 whole-map overview. Combined Africa
-and eastern views use 2,400 m spacing with bounds derived from their original
-source-section union. Italy retains
-the original regional backdrop; Sicily uses the existing Mediterranean-islands
-source. Increased native grid density does not increase measured source detail.
-Builder is running; Italy, Sicily and the initial European datasets have completed,
-but the full build and GPU verification are not yet complete. Builder and regional
-validator `--check-only` both exit 0; editor import exits 0 with zero errors in
-`regional-v2-import-accepted.log`. An earlier restricted editor run could not save
-its external editor settings and is not accepted evidence.
+Open **Open-Terrain3D-World.cmd**, then use **Italy / Sicily / Anatolia / Africa /
+East**. The full area selector and settlement lookup remain available. Whole-map
+census remains 581 identities; Sicily has 18, combined Africa 254 and East 273.
+These overlap; references retain their existing status. The private shared surface
+service queries the displayed native geometry. Campaign source/save adoption has
+not occurred, and no region is live. Existing city/farm/coast sessions are retained.
 
-Implementation is backed up on GitHub at `4710341c`. Subsequent in-progress work
-adds direct Italy/Sicily/Anatolia/Africa/East navigation, verified-retention checks
-and independent comma-separated builds with `--defer-index`. The European data
-and both combined Africa/eastern datasets are built; individual African/eastern
-areas remain in progress. Main build log: `.runtime/terrain3d/regional-v2-build.log`;
-combined-view log: `regional-v2-macro-build.log` (exit 0, index deliberately deferred).
-All individual African datasets and Anatolia have now completed. The initial
-sequential builder was intentionally stopped during unfinished Arabia sampling,
-then resumed as disjoint batches: `regional-v2-east-a.log` builds Arabia/Iran/Levant;
-`regional-v2-east-b.log` builds steppe/Indus/Mesopotamia/Caucasus. Both defer index
-publication. Their output directories do not overlap. Existing completed native
-files were retained; no source or accepted evidence was removed.
-The 800 m Italy parent failed an explicit saved-height edge comparison: Roma gap
-increased from 0.011164 m to 16.251189 m; Aricia from 0.089741 m to 60.915756 m.
-It is rejected and preserved in `.runtime/terrain3d/rejected-regional-v2/italy-800m/`.
-The final v2 index explicitly retains the accepted **v1 Italy 1,600 m parent** and
-unchanged 25 m city/coast patches. The builder now skips rebuilding that parent.
-The 25 physical-source sections use 800 m; Sicily 400 m and combined views
-2,400 m. See `regional-v2-seams.log` for the diagnostic, not a seam certification.
-Map and validator script parse checks exit 0. To recover after a reboot, run the
-builder with `--regional-v2`; it verifies and retains completed manifests, finishes
-missing areas, and writes the combined 30-area index. Do not delete completed data.
+Accepted GPU regional validation: **28,455 checks**, exit 0, zero script/shader/
+renderer errors. All 30 cold loads, every native/source fingerprint, complete
+identity census, actual shortcut navigation and area revisit pass. At **8,703**
+sampled native vertices, stored-map/API error is **0 m**; maximum original-source
+height difference is **0.000363137 m** (float storage). Thirteen overview and five
+reference-point close captures were produced. Sicily close, Anatolia overview,
+combined Africa and East were visually inspected. Accepted evidence is in
+`godot-prototype/evidence/terrain3d/regional-v2/` with SHA-256 `delivery.json`.
 
-Next: finish all regional datasets, validate actual GPU cold loads, source/native
-heights, original identities and rendered captures; inspect Sicily/Anatolia/Africa/
-eastern terrain, run the existing city/coast/window regressions, then commit and
-push implementation, generated data and evidence separately. Keep v1 datasets and
-all accepted records intact. No region is live; campaign saves remain unchanged.
+Additional GPU regressions: **8,687 coast**, **557 scenery/river**, **45 original
+four-stage farm**, **14 actual campaign-window method** checks; all exit 0 with
+zero script/shader/renderer errors. Coast pixel/animation contributions remain
+8,744 / 1,996; source save unchanged. Final editor import and full retention/index
+builder also exit 0 with zero errors. Existing raw-image/export warnings remain.
+Logs: `regional-v2-validation.log`, `regional-v2-coast.log`,
+`regional-v2-environment.log`, `regional-v2-farm.log`, `regional-v2-window.log`,
+`regional-v2-final-import.log`, `regional-v2-index-accepted.log`, under
+`.runtime/terrain3d/`. New evidence does not overwrite earlier accepted records.
+
+The attempted finer Italy parent was **rejected before delivery**: saved-height
+edge gaps grew from 0.011164 m to 16.251189 m at Roma and from 0.089741 m to
+60.915756 m at Aricia. Its unversioned data are preserved under
+`.runtime/terrain3d/rejected-regional-v2/italy-800m/`; diagnostic measurements and
+hashes are retained in `italy-parent-rejection.json`. The final index explicitly
+uses the accepted v1 Italy parent, not this rejected candidate. This comparison
+is not GPU raster seam certification. A finer Italy parent requires new immutable
+city-edge blends and transition evidence; do not swap it underneath frozen patches.
+
+Implementation commits **4710341c / 4296bae5 / b4fc4725** are already pushed.
+Separate accepted data commits: Europe/Sicily **76a34440**, Africa **ef36e51e**,
+eastern map/final index **0b82eb69**. This checkpoint adds accepted evidence and
+delivery bindings; finish its push and confirm remote synchronization before
+continuing. Original v1, city/coast data and previously accepted evidence have no
+working-tree changes. No accepted runtime data or planning templates were replaced.
+
+Builder resumes with `--regional-v2`, verifying completed native/source hashes,
+profile/bounds and the identity source before retention. Comma-separated
+`--area=` selects independent datasets; `--defer-index` leaves the index alone.
+All builders are finished. The initial sequential build was deliberately stopped
+after Anatolia and resumed in disjoint eastern batches; that interrupted log is
+not the accepted final retention/index verification. See [work areas](WORLD-AREAS.md).
+
+**Next concrete action:** continue original regional surface decorators, scenery,
+coast/water and remaining map-detail transfer by section, prioritizing Sicily,
+Anatolia, Africa and the East. Keep finer Italy behind its edge-reblending proof.
+Dynamic source scheduling, original ocean FFT, the broader building catalog,
+campaign feature/save adoption and raster-contact/normal/live gates remain open.
+Preserve the map-first direction; do not resume isolated harbor work ahead of it.
+Roman art redesign remains deferred.
 
 **3 December checkpoint: original Ostia beach/surf visibly transferred.**
 Implementation: `2c90c968`; frozen coast/native bed: `ff8e503f`; evidence and
