@@ -21,7 +21,10 @@ func run():
 		if not selected.is_empty() and area.id not in selected:continue
 		# Retain the lightweight whole-map overview. Regional density is loaded
 		# only after selecting an area; it is never allocated continent-wide.
-		if regional and area.id=="world":continue
+		# Frozen Italy city edges target v1. Regridding opened a 60.916 m Aricia
+		# gap; retain that parent until replacement city-edge blends are verified.
+		if regional and area.id in ["world","italy"]:
+			print("AREA_BASELINE_RETAINED ",area.id);continue
 		var output=output_root+area.id+"/"
 		# Existing valid generated areas are retained on resume. Rebuild under a new
 		# derivative revision when the source or algorithm changes.
@@ -36,6 +39,7 @@ func run():
 	var index={"schemaVersion":1,"status":"strategic_visual_base","metresPerRenderUnit":Sources.METRES_PER_UNIT,"areas":[]}
 	for area in catalog:
 		var path=output_root+area.id+"/manifest.json"
+		if regional and area.id in ["world","italy"]:path=Sources.ROOT+area.id+"/manifest.json"
 		if regional and not FileAccess.file_exists(path):path=Sources.ROOT+area.id+"/manifest.json"
 		if not FileAccess.file_exists(path):push_error("Missing area manifest: "+area.id);quit(1);return
 		index.areas.append(Sources.read(path))

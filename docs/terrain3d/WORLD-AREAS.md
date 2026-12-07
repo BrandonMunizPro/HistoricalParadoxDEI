@@ -2,7 +2,7 @@
 
 7 December: regional v2 building is in progress. The map-first priority is Italy,
 Sicily, Anatolia, Africa and the eastern map. The new derivative keeps the v1
-whole-map overview and increases individual regional native density to 800 m;
+whole-map overview and increases physical-source section native density to 800 m;
 Sicily gets a separate 400 m view. Combined Africa and eastern views use 2,400 m
 spacing and the union of their existing physical-source bounds. No boundary or
 settlement approval is invented. These are overlapping geographic work areas.
@@ -15,6 +15,12 @@ identity source and profile/bounds checks pass. Changed data require a new revis
 The runtime uses `world-areas/v2/index.json` when present and v1 otherwise. The
 whole-map overview remains v1. The 25 m Roma/Ostia/Aricia details, original scenery,
 coast and private building session remain attached to Italy.
+
+Italy retains its accepted 1,600 m v1 parent as well. An attempted 800 m parent
+opened a 60.916 m gap at Aricia's frozen city-patch edge and was rejected before
+delivery. It is retained only in `.runtime/terrain3d/rejected-regional-v2/`.
+Finer Italy terrain requires new immutable city-edge blends and transition proof;
+it is not enabled by replacing the parent under existing frozen detail patches.
 
 Finer native spacing preserves more of the available source relief; it does not
 turn coarse source data into measured finer terrain. Italy retains its existing

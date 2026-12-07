@@ -43,6 +43,19 @@ and independent comma-separated builds with `--defer-index`. The European data
 and both combined Africa/eastern datasets are built; individual African/eastern
 areas remain in progress. Main build log: `.runtime/terrain3d/regional-v2-build.log`;
 combined-view log: `regional-v2-macro-build.log` (exit 0, index deliberately deferred).
+All individual African datasets and Anatolia have now completed. The initial
+sequential builder was intentionally stopped during unfinished Arabia sampling,
+then resumed as disjoint batches: `regional-v2-east-a.log` builds Arabia/Iran/Levant;
+`regional-v2-east-b.log` builds steppe/Indus/Mesopotamia/Caucasus. Both defer index
+publication. Their output directories do not overlap. Existing completed native
+files were retained; no source or accepted evidence was removed.
+The 800 m Italy parent failed an explicit saved-height edge comparison: Roma gap
+increased from 0.011164 m to 16.251189 m; Aricia from 0.089741 m to 60.915756 m.
+It is rejected and preserved in `.runtime/terrain3d/rejected-regional-v2/italy-800m/`.
+The final v2 index explicitly retains the accepted **v1 Italy 1,600 m parent** and
+unchanged 25 m city/coast patches. The builder now skips rebuilding that parent.
+The 25 physical-source sections use 800 m; Sicily 400 m and combined views
+2,400 m. See `regional-v2-seams.log` for the diagnostic, not a seam certification.
 Map and validator script parse checks exit 0. To recover after a reboot, run the
 builder with `--regional-v2`; it verifies and retains completed manifests, finishes
 missing areas, and writes the combined 30-area index. Do not delete completed data.
