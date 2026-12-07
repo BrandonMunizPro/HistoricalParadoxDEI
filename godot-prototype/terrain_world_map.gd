@@ -12,6 +12,7 @@ var current_area={}
 var areas=[]
 var selector:OptionButton
 var settlement_selector:OptionButton
+var region_shortcuts={}
 var detail:Label
 var marker_root:Node3D
 var focus=Vector3.ZERO
@@ -74,6 +75,12 @@ func make_ui():
 	selector=OptionButton.new();selector.custom_minimum_size.x=285;box.add_child(selector)
 	for area in areas:selector.add_item(area.group+" · "+area.name)
 	selector.item_selected.connect(func(index):select_area(areas[index].id))
+	for entries in [[["Italy","italy"],["Sicily","sicily"],["Anatolia","anatolia"]],[["Africa","africa"],["East","east"]]]:
+		var row=HBoxContainer.new();box.add_child(row)
+		for entry in entries:
+			var button=Button.new();button.text=entry[0];button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+			button.disabled=not areas.any(func(area):return area.id==entry[1])
+			button.pressed.connect(select_area.bind(entry[1]));row.add_child(button);region_shortcuts[entry[1]]=button
 	detail=Label.new();detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;detail.custom_minimum_size.x=285;box.add_child(detail)
 	settlement_selector=OptionButton.new();settlement_selector.clip_text=true;settlement_selector.custom_minimum_size.x=285;box.add_child(settlement_selector)
 	settlement_selector.item_selected.connect(focus_settlement)

@@ -37,6 +37,16 @@ validator `--check-only` both exit 0; editor import exits 0 with zero errors in
 `regional-v2-import-accepted.log`. An earlier restricted editor run could not save
 its external editor settings and is not accepted evidence.
 
+Implementation is backed up on GitHub at `4710341c`. Subsequent in-progress work
+adds direct Italy/Sicily/Anatolia/Africa/East navigation, verified-retention checks
+and independent comma-separated builds with `--defer-index`. The European data
+and both combined Africa/eastern datasets are built; individual African/eastern
+areas remain in progress. Main build log: `.runtime/terrain3d/regional-v2-build.log`;
+combined-view log: `regional-v2-macro-build.log` (exit 0, index deliberately deferred).
+Map and validator script parse checks exit 0. To recover after a reboot, run the
+builder with `--regional-v2`; it verifies and retains completed manifests, finishes
+missing areas, and writes the combined 30-area index. Do not delete completed data.
+
 Next: finish all regional datasets, validate actual GPU cold loads, source/native
 heights, original identities and rendered captures; inspect Sicily/Anatolia/Africa/
 eastern terrain, run the existing city/coast/window regressions, then commit and

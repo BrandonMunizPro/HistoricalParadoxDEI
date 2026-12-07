@@ -1,5 +1,31 @@
 # Visible Terrain3D world areas
 
+7 December: regional v2 building is in progress. The map-first priority is Italy,
+Sicily, Anatolia, Africa and the eastern map. The new derivative keeps the v1
+whole-map overview and increases individual regional native density to 800 m;
+Sicily gets a separate 400 m view. Combined Africa and eastern views use 2,400 m
+spacing and the union of their existing physical-source bounds. No boundary or
+settlement approval is invented. These are overlapping geographic work areas.
+
+Build or resume this separate derivative with the same Godot command below,
+adding `--regional-v2`. `--area=sicily` selects one area; comma-separated IDs
+select several. `--defer-index` builds independent datasets without replacing the
+map's area index. Completed manifests are retained only after native/source hashes,
+identity source and profile/bounds checks pass. Changed data require a new revision.
+The runtime uses `world-areas/v2/index.json` when present and v1 otherwise. The
+whole-map overview remains v1. The 25 m Roma/Ostia/Aricia details, original scenery,
+coast and private building session remain attached to Italy.
+
+Finer native spacing preserves more of the available source relief; it does not
+turn coarse source data into measured finer terrain. Italy retains its existing
+regional backdrop rather than silently replacing the city-patch reference surface.
+Sicily reuses the existing Mediterranean-islands source grid. Dynamic terrain
+streaming, all regional decorators, remaining settlement geometry and full campaign
+feature parity remain unfinished. No regional live cutover is claimed.
+
+The following records describe the established v1 baseline and earlier transfers;
+see RESUME.md for current build and verification results.
+
 The user rejected the current coarse base as insufficient visual detail on
 3 December. The established original campaign is the detail baseline. After the
 requested split-commit/push checkpoint, prioritize the whole-map Terrain3D render,

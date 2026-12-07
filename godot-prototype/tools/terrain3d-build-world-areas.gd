@@ -5,16 +5,20 @@ const Frame=preload("res://terrain_coordinate_frame.gd")
 var reports=[]
 var regional=false
 var output_root=Sources.ROOT
+var defer_index=false
 func _initialize():call_deferred("run")
 func run():
 	var only=""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--area="):only=arg.trim_prefix("--area=")
 		if arg=="--regional-v2":regional=true;output_root=Sources.REGIONAL_ROOT
+		if arg=="--defer-index":defer_index=true
 	var catalog=Sources.regional_catalog() if regional else Sources.catalog()
-	if only!="" and not catalog.any(func(area):return area.id==only):push_error("Unknown area: "+only);quit(1);return
+	var selected=only.split(",",false)
+	for id in selected:
+		if not catalog.any(func(area):return area.id==id):push_error("Unknown area: "+id);quit(1);return
 	for area in catalog:
-		if only!="" and only!=area.id:continue
+		if not selected.is_empty() and area.id not in selected:continue
 		# Retain the lightweight whole-map overview. Regional density is loaded
 		# only after selecting an area; it is never allocated continent-wide.
 		if regional and area.id=="world":continue
@@ -22,10 +26,13 @@ func run():
 		# Existing valid generated areas are retained on resume. Rebuild under a new
 		# derivative revision when the source or algorithm changes.
 		if FileAccess.file_exists(output+"manifest.json"):
-			reports.append(Sources.read(output+"manifest.json"));print("AREA_RETAINED ",area.id);continue
+			var saved=Sources.read(output+"manifest.json")
+			if not valid_retained_area(area,saved):push_error("Retained area changed; preserve it and use a new derivative revision: "+area.id);quit(1);return
+			reports.append(saved);print("AREA_RETAINED ",area.id);continue
 		await build(area,output)
 		if not FileAccess.file_exists(output+"manifest.json"):
 			push_error("Area build did not finish: "+area.id);quit(1);return
+	if defer_index:print("WORLD_AREAS_INDEX_DEFERRED ",reports.size());quit();return
 	var index={"schemaVersion":1,"status":"strategic_visual_base","metresPerRenderUnit":Sources.METRES_PER_UNIT,"areas":[]}
 	for area in catalog:
 		var path=output_root+area.id+"/manifest.json"
@@ -35,6 +42,17 @@ func run():
 	index["profile"]="regional-v2" if regional else "strategic-v1"
 	FileAccess.open(output_root+"index.json",FileAccess.WRITE).store_string(JSON.stringify(index,"  ",true,true))
 	print("WORLD_AREAS_BUILT ",index.areas.size());quit()
+func valid_retained_area(area,saved):
+	if not saved is Dictionary or saved.get("id","")!=area.id or saved.get("bounds",{})!=area.bounds:return false
+	if regional and (saved.get("profile","")!="regional-v2" or saved.get("vertexSpacingRenderUnits",0.)!=regional_spacing(area.id)):return false
+	if FileAccess.get_sha256("res://data/settlement-presentation.json")!=saved.get("settlementSourceSha256",""):return false
+	if saved.get("nativeRegionHashes",{}).is_empty() or saved.get("sources",[]).is_empty():return false
+	for name in saved.nativeRegionHashes:
+		if FileAccess.get_sha256(saved.dataDirectory+"/"+name)!=saved.nativeRegionHashes[name]:return false
+	for source in saved.sources:
+		if FileAccess.get_sha256(source.path)!=source.sha256:return false
+	return true
+func regional_spacing(id):return 24. if id in ["africa","east"] else (4. if id=="sicily" else 8.)
 func build(area,output):
 	print("AREA_BUILD_BEGIN ",area.id)
 	var sampler=Sources.new();sampler.configure(area)
@@ -46,7 +64,7 @@ func build(area,output):
 			var p=frame.geo_to_local(geo.x,geo.y)/Sources.METRES_PER_UNIT
 			low=low.min(Vector2(p.x,p.z));high=high.max(Vector2(p.x,p.z))
 	var spacing=ceilf(maxf(high.x-low.x,high.y-low.y)/1000.)
-	if regional:spacing=24. if area.id in ["africa","east"] else (4. if area.id=="sicily" else 8.)
+	if regional:spacing=regional_spacing(area.id)
 	assert(spacing<=100. and spacing>=.25,"Area exceeds native spacing contract")
 	var start=Vector2(floorf(low.x/(256.*spacing)),floorf(low.y/(256.*spacing)))*256.*spacing
 	var width=int(ceilf((high.x-start.x)/spacing/256.))*256

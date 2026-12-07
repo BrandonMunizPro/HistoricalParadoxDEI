@@ -86,6 +86,14 @@ func run():
 				check(root.get_texture().get_image().save_png(close_capture)==OK,"GPU close view at original reference point: "+area.id)
 		records.append({"id":area.id,"nativeRegions":area.nativeRegionHashes.size(),"effectiveVertexSpacingMetres":area.effectiveVertexSpacingMetres,"landPixels":area.landPixels,"settlements":area.settlements.size(),"heightChecks":matched,"maxVertexErrorMetres":max_error,"maxSourceHeightErrorMetres":max_source_error,"capture":capture,"referenceCloseCapture":close_capture})
 	# Return through an already visited area, then exercise settlement focus/reset.
+	if regional:
+		for id in ["italy","sicily","anatolia","africa","east"]:
+			var button=view.region_shortcuts.get(id)
+			check(is_instance_valid(button) and not button.disabled,"Regional navigation button is available: "+id)
+			if is_instance_valid(button) and not button.disabled:
+				button.pressed.emit()
+				while view.busy:await process_frame
+				check(view.current_area.id==id and view.error.is_empty(),"Regional navigation button loads the correct dataset: "+id)
 	check(await view.select_area("italy"),"Area revisit releases and reloads native resources")
 	view.focus_settlement(1);check(view.distance<view.overview_distance,"Settlement lookup changes camera focus")
 	view.reset_view();check(view.distance==view.overview_distance,"Area overview resets camera")
