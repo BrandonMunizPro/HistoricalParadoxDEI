@@ -1,0 +1,23 @@
+Source: Copernicus DEM GLO-30 Public, original-resolution crops from the AWS
+Cloud Optimized GeoTIFF distribution. Source URLs and exact raw crop hashes are
+recorded in manifest.json. Accessed 7 December 2026.
+
+Source data:
+Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH
+2014-2018 provided under COPERNICUS by the European Union and ESA;
+all rights reserved.
+
+Derived native terrain:
+produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence
+and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA;
+all rights reserved.
+
+The raw source files are cropped original float samples. The native renderer
+derivative resamples them to a 25 m projected grid, applies the existing 1.5
+height presentation and blends to the existing parent at its coverage edges.
+This modern DSM includes vegetation and structures and is not a reconstruction
+of the ancient land surface.
+
+Dataset and licensing:
+https://copernicus-dem-30m.s3.amazonaws.com/readme.html
+https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM

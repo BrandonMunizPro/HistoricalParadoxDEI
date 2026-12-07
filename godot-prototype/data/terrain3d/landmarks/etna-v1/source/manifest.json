@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "source": "Copernicus GLO-30 Public, original-resolution cropped samples; same dataset used by existing regional imports",
+  "accessedUTC": "2026-12-07T15:49:16.081Z",
+  "layers": [
+    {
+      "id": "N37E14",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E014_00_DEM/Copernicus_DSM_COG_10_N37_00_E014_00_DEM.tif",
+      "path": "res://data/terrain3d/landmarks/etna-v1/source/N37E14.bin",
+      "sha256": "4bd6c714e811399c42eb583e056652d6c1b7dd6349a86c946a6a151585366deb",
+      "width": 577,
+      "height": 1227,
+      "firstSampleLonLat": [
+        14.839722222222223,
+        37.92027777777778
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "rasterTypeGeoKey": 2,
+      "window": [
+        3023,
+        287,
+        3600,
+        1514
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    },
+    {
+      "id": "N37E15",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E015_00_DEM/Copernicus_DSM_COG_10_N37_00_E015_00_DEM.tif",
+      "path": "res://data/terrain3d/landmarks/etna-v1/source/N37E15.bin",
+      "sha256": "106915007549f1df62289b5ce1c783de668818efa50ed05b6098582d51b4e92f",
+      "width": 578,
+      "height": 1227,
+      "firstSampleLonLat": [
+        15,
+        37.92027777777778
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "rasterTypeGeoKey": 2,
+      "window": [
+        0,
+        287,
+        578,
+        1514
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "heightUnits": "metres",
+  "horizontalCRS": "EPSG:4326",
+  "notice": "Modern DSM includes vegetation and structures; not an ancient bare-earth reconstruction. Raw samples retained; geographic render derivative applies the existing 1.5 height presentation and explicit parent-edge blend.",
+  "attribution": "Copernicus DEM GLO-30. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018. Data accessed via the AWS Open Data registry.",
+  "licenseURL": "https://copernicus-dem-30m.s3.amazonaws.com/readme.html"
+}
