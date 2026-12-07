@@ -27,9 +27,11 @@ var surface_material=preload("res://terrain_world_surface_material.gd").new()
 var roma_detail=preload("res://terrain_world_roma_detail.gd").new()
 var ostia_detail=preload("res://terrain_world_roma_detail.gd").new("res://data/terrain3d/italy-details/ostia-v1/manifest.json")
 var aricia_detail=preload("res://terrain_world_roma_detail.gd").new("res://data/terrain3d/italy-details/aricia-v1/manifest.json")
+var etna_detail=preload("res://terrain_world_landmark_detail.gd").new()
 func city_details():return [roma_detail,ostia_detail,aricia_detail]
+func surface_details():return city_details()+[etna_detail]
 func detail_for_point(point):
-	for layer in city_details():
+	for layer in surface_details():
 		if layer.contains(point):return layer
 	return null
 var surface_authority
@@ -53,8 +55,16 @@ func _ready():
 	settings.background_mode=Environment.BG_COLOR;settings.background_color=Color("102734")
 	settings.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR;settings.ambient_light_color=Color("b5c6d1");settings.ambient_light_energy=.72
 	settings.tonemap_mode=Environment.TONE_MAPPER_FILMIC;env.environment=settings;add_child(env)
+	if not "--terrain-legacy-surface" in OS.get_cmdline_user_args():
+		settings.background_mode=Environment.BG_SKY
+		var sky=Sky.new();var sky_material=ProceduralSkyMaterial.new()
+		sky_material.sky_top_color=Color(.19,.28,.51);sky_material.sky_horizon_color=Color(.51,.62,.71)
+		sky_material.ground_bottom_color=Color(.21,.31,.55);sky_material.ground_horizon_color=Color(.51,.62,.71)
+		sky.sky_material=sky_material;settings.sky=sky
+		settings.ambient_light_source=Environment.AMBIENT_SOURCE_SKY;settings.ambient_light_energy=.40
 	settings.ssao_enabled=true;settings.ssao_radius=.04;settings.ssao_intensity=1.1
 	sun=DirectionalLight3D.new();sun.rotation_degrees=Vector3(-38,-35,0);sun.light_energy=1.65;sun.light_color=Color("fff1dc");add_child(sun)
+	if not "--terrain-legacy-surface" in OS.get_cmdline_user_args():sun.rotation_degrees=Vector3(-42,-30,0);sun.light_energy=1.15;sun.light_color=Color("fff0dc")
 	sun.shadow_enabled=false;sun.directional_shadow_max_distance=200.
 	make_ui()
 	detail.text="Loading original campaign terrain materials…"
@@ -89,6 +99,7 @@ func make_ui():
 	for key in ["ostia","aricia"]:
 		var city_button=Button.new();city_button.text="Inspect "+key.capitalize();city_button.pressed.connect(inspect_city.bind(key));cities.add_child(city_button)
 	var coast_button=Button.new();coast_button.text="Inspect Ostia coast";coast_button.pressed.connect(inspect_ostia_coast);box.add_child(coast_button)
+	var etna_button=Button.new();etna_button.text="Inspect Etna landscape";etna_button.pressed.connect(inspect_etna);box.add_child(etna_button)
 	building_box=VBoxContainer.new();box.add_child(building_box);building_box.visible=false
 	building_status=Label.new();building_status.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;building_status.custom_minimum_size.x=285;building_box.add_child(building_status)
 	farm_build=Button.new();farm_build.text="Build / upgrade grain farm";farm_build.pressed.connect(build_farm);building_box.add_child(farm_build)
@@ -114,14 +125,14 @@ func select_area(id):
 	await get_tree().process_frame
 	if is_instance_valid(building_context):building_context.preserve_session();building_context.free();building_context=null
 	building_box.visible=false
-	for layer in city_details():layer.close()
+	for layer in surface_details():layer.close()
 	if is_instance_valid(marker_root):marker_root.free()
 	if is_instance_valid(terrain):terrain.free()
 	current_area=found[0];frame=Frame.new(current_area.originLonLat[0],current_area.originLonLat[1])
 	terrain=Terrain3D.new();terrain.name="Terrain3D";terrain.region_size=int(current_area.nativeRegionSize)
 	terrain.vertex_spacing=current_area.vertexSpacingRenderUnits;terrain.mesh_lods=10;terrain.mesh_size=64
 	terrain.collision_mode=0;terrain.free_editor_textures=false;terrain.data_directory=current_area.dataDirectory
-	terrain.material=Terrain3DMaterial.new();terrain.material.world_background=0
+	surface_material.configure_native(terrain)
 	add_child(terrain);terrain.set_camera(camera)
 	var shader=Shader.new();shader.code=surface_material.patch(area_shader())
 	if shader.code.is_empty():error=surface_material.last_error;detail.text=error;busy=false;selector.disabled=false;return false
@@ -132,10 +143,10 @@ func select_area(id):
 	terrain.material.show_checkered=false
 	surface_authority=preload("res://terrain_surface_authority.gd").new(frame)
 	surface_authority.register_provider("private-strategic-native",preload("res://terrain_world_native_surface.gd").new(self,frame),true)
-	for layer in city_details():
+	for layer in surface_details():
 		if not layer.open(self) and not layer.last_error.is_empty():error=layer.last_error;detail.text=error;busy=false;selector.disabled=false;return false
 	var detail_rects=[]
-	for layer in city_details():
+	for layer in surface_details():
 		if is_instance_valid(layer.terrain):detail_rects.append(Vector4(layer.rect.position.x,layer.rect.position.y,layer.rect.size.x,layer.rect.size.y))
 	terrain.material.set_shader_param("area_detail_count",detail_rects.size());terrain.material.set_shader_param("area_detail_hole",not detail_rects.is_empty())
 	while detail_rects.size()<3:detail_rects.append(Vector4.ZERO)
@@ -239,6 +250,10 @@ func activate_buildings(city):
 	busy=false;selector.disabled=false;return ready
 func inspect_roma():
 	await inspect_city("roma")
+func inspect_etna():
+	if busy:return
+	if current_area.id!="sicily":await select_area("sicily")
+	focus=to_render(15.,37.75,1500.);distance=100.;pitch=42.;yaw=25.;update_camera()
 func inspect_ostia_coast():
 	if busy:return
 	await inspect_city("ostia")
@@ -283,14 +298,17 @@ func update_camera():
 	camera.position=focus+direction*distance;camera.look_at(focus)
 	# Keep projection depth well conditioned across continent and city scales.
 	camera.near=maxf(.02,distance*.0005);camera.far=maxf(1000.,distance*4.)
-	if is_instance_valid(sun):sun.shadow_enabled=distance<600.
+	if is_instance_valid(sun):
+		sun.shadow_enabled=distance<(8000. if surface_material.reference_enabled else 600.)
+		sun.directional_shadow_max_distance=clampf(distance*2.5,20.,8000.) if surface_material.reference_enabled else 200.
 	var viewport_size=get_viewport().get_visible_rect().size
 	camera.h_offset=-distance*tan(deg_to_rad(camera.fov)*.5)*350./maxf(1.,viewport_size.y)
 	if is_instance_valid(terrain):surface_material.update_camera(terrain.material,distance)
-	for layer in city_details():layer.update(distance,surface_material)
+	for layer in surface_details():layer.update(distance,surface_material)
 	declutter_labels()
 func _process(delta):
 	if busy or current_area.is_empty():return
+	surface_material.tick(delta)
 	ostia_detail.coast.tick(delta)
 	var input=Vector2(float(Input.is_physical_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-float(Input.is_physical_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),float(Input.is_physical_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))-float(Input.is_physical_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)))
 	if input!=Vector2.ZERO:

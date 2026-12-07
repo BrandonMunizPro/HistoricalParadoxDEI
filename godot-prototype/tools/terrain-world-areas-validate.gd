@@ -37,7 +37,9 @@ func run():
 		check(area.metresPerRenderUnit==100. and area.heightPresentationScale==1.5,"Original uniform coordinate conversion and height presentation are explicit: "+area.id)
 		check(view.terrain.data.get_regions_active().size()==area.nativeRegionHashes.size(),"Cold native region count: "+area.id)
 		check(not view.terrain.material.show_checkered,"Native diagnostic checker cannot overwrite geographic colors: "+area.id)
-		check(view.terrain.material.get_shader_param("quality_ground")==view.surface_material.source_material.get_shader_parameter("quality_ground"),"Original campaign ground texture is bound: "+area.id)
+		if view.surface_material.reference_enabled:
+			check(view.terrain.assets.get_texture_count()==3 and view.terrain.assets.get_texture_asset(0).normal_texture!=null and view.terrain.assets.get_texture_asset(2).normal_texture!=null,"Native reference packed ground/cliff materials are bound: "+area.id)
+		else:check(view.terrain.material.get_shader_param("quality_ground")==view.surface_material.source_material.get_shader_parameter("quality_ground"),"Original campaign ground texture is bound: "+area.id)
 		check(view.terrain.material.get_shader_param("strategic_relief")==view.surface_material.source_material.get_shader_parameter("strategic_relief"),"Original strategic relief texture is bound: "+area.id)
 		check(is_equal_approx(view.terrain.material.get_shader_param("area_km_per_render_unit"),.1),"Original shader coordinate scale remains geographic kilometres: "+area.id)
 		for file in area.nativeRegionHashes:check(FileAccess.get_sha256(area.dataDirectory+"/"+file)==area.nativeRegionHashes[file],"Native region hash: "+area.id+"/"+file)

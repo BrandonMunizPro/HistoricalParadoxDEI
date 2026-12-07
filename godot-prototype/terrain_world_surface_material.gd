@@ -10,6 +10,9 @@ var bound_uniforms=[]
 var fingerprints={}
 var land_image:Image
 var regional_land_image:Image
+var reference_enabled=true
+var reference=preload("res://terrain_world_reference_surface.gd").new()
+var water_time=0.
 func prepare(sun):
 	if source_material!=null:return true
 	var owner=preload("res://world.gd").new()
@@ -23,8 +26,17 @@ func prepare(sun):
 	owner.presentation=null;owner.free()
 	fingerprints["res://terrain.gdshader"]=FileAccess.get_sha256("res://terrain.gdshader")
 	for path in ["res://world.gd","res://data/visual-settings.json","res://data/foundation-settings.json","res://data/environment-presentation.json"]:fingerprints[path]=FileAccess.get_sha256(path)
+	reference_enabled=not "--terrain-legacy-surface" in OS.get_cmdline_user_args()
+	if reference_enabled and not reference.prepare():last_error=reference.last_error;return false
 	return true
+func configure_native(terrain):
+	if reference_enabled:reference.configure(terrain)
+	else:terrain.material=Terrain3DMaterial.new();terrain.material.world_background=0
 func patch(native_code):
+	if reference_enabled:
+		var code=reference.patch(source_code)
+		if code.is_empty():last_error=reference.last_error
+		return code
 	var vertex=source_code.find("void vertex(){");var fragment=source_code.find("void fragment(){")
 	var marker="void fragment() {"
 	if vertex<0 or fragment<vertex or native_code.count(marker)!=1 or source_code.count("if(land<.5)discard;")!=1:
@@ -58,8 +70,12 @@ func bind(target,shader,frame):
 	target.set_shader_param("area_surface_origin_km",Vector2(frame.origin_projected_km[0],frame.origin_projected_km[1]))
 	target.set_shader_param("area_km_per_render_unit",Sources.METRES_PER_UNIT*.001)
 	target.set_shader_param("clip_region",false);target.set_shader_param("child_count",0)
+	if reference_enabled:reference.bind(target)
 	return true
-func update_camera(target,distance):target.set_shader_param("camera_distance",distance*Sources.METRES_PER_UNIT*.001)
+func tick(delta):water_time+=maxf(0.,delta)
+func update_camera(target,distance):
+	target.set_shader_param("camera_distance",distance*Sources.METRES_PER_UNIT*.001)
+	if reference_enabled:target.set_shader_param("area_water_time",water_time)
 func land_at(lon,lat):
 	if lon< -12. or lon>75. or lat<12. or lat>62.:return false
 	var image=land_image;var b=Vector4(-12,12,75,62)
@@ -67,4 +83,11 @@ func land_at(lon,lat):
 	var x=clampi(roundi((lon-b.x)/(b.z-b.x)*(image.get_width()-1)),0,image.get_width()-1)
 	var y=clampi(roundi((b.w-lat)/(b.w-b.y)*(image.get_height()-1)),0,image.get_height()-1)
 	return image.get_pixel(x,y).r>.5
-func snapshot():return {"source":"res://terrain.gdshader","sourceSha256":fingerprints.get("res://terrain.gdshader",""),"fingerprints":fingerprints.duplicate(),"boundUniforms":bound_uniforms.duplicate(),"kilometresPerRenderUnit":Sources.METRES_PER_UNIT*.001,"scope":"Original common terrain surface, asset bindings and source-resolution shoreline; regional decorators, actors, native resolution/streaming and animated ocean remain separate migration layers"}
+func snapshot():
+	var report={"source":"res://terrain.gdshader","sourceSha256":fingerprints.get("res://terrain.gdshader",""),"fingerprints":fingerprints.duplicate(),"boundUniforms":bound_uniforms.duplicate(),"kilometresPerRenderUnit":Sources.METRES_PER_UNIT*.001}
+	report["pipeline"]="reference-native-pbr" if reference_enabled else "legacy-common"
+	report["scope"]="Reference native PBR vertex/material pipeline, actual packed demo ground/cliff assets, geographic masks/climate/geology and filtered normal-only sea waves. Source terrain declarations supply geography; legacy grain/mosaic fragment body is excluded. Fine regional geometry, full original ocean/FFT, scenery and campaign publication are separate work." if reference_enabled else "Original common terrain surface and geographic material bindings"
+	if reference_enabled:
+		report["referenceMaterial"]=reference.MATERIAL;report["referenceAssets"]=reference.ASSETS
+		report["referenceMaterialSha256"]=FileAccess.get_sha256(reference.MATERIAL);report["referenceAssetsSha256"]=FileAccess.get_sha256(reference.ASSETS)
+	return report

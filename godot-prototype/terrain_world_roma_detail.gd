@@ -67,7 +67,7 @@ func open(view):
 	if manifest.key=="ostia":s=coast.manifest.startRenderUnits;size=coast.manifest.imageSize
 	rect=Rect2(s[0]+spacing,s[1]+spacing,(size[0]-3)*spacing,(size[1]-3)*spacing)
 	terrain=Terrain3D.new();terrain.name=manifest.key.capitalize()+"NativeDetail";terrain.region_size=256;terrain.vertex_spacing=spacing;terrain.mesh_lods=10;terrain.mesh_size=64;terrain.collision_mode=0;terrain.free_editor_textures=false;terrain.data_directory=coast.manifest.nativeDirectory if manifest.key=="ostia" else manifest.nativeDirectory
-	terrain.material=Terrain3DMaterial.new();terrain.material.world_background=0;view.add_child(terrain);terrain.set_camera(view.camera)
+	view.surface_material.configure_native(terrain);view.add_child(terrain);terrain.set_camera(view.camera)
 	var shader=Shader.new();shader.code=view.surface_material.patch(view.area_shader());terrain.material.shader_override=shader;terrain.material.shader_override_enabled=true;terrain.material.show_checkered=false
 	view.surface_material.bind(terrain.material,shader,view.frame)
 	var bounds=Vector4(rect.position.x,rect.position.y,rect.size.x,rect.size.y)
