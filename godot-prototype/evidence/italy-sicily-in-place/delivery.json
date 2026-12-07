@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "status": "visual_review_required",
+  "pipeline": "original-campaign-mesh-reference-packed-textures",
+  "nativeTerrain3DCutover": false,
+  "regionCutovers": [],
+  "current": "delivery-review/",
+  "normalCampaignEntry": "Open-Italy-Sicily.cmd",
+  "scope": {
+    "areas": "Existing first Italy/Sicily cartographic rollout work envelopes",
+    "fullContributionBelowKm": 8,
+    "originalRegionalResponseByKm": 35,
+    "sourceCoastGeometryChanged": false,
+    "sourceHeightsChanged": false,
+    "ocean": "Existing original FFT ocean and surf retained"
+  },
+  "verification": {
+    "checks": 73,
+    "captures": 6,
+    "pairedImages": 12,
+    "scriptShaderRendererErrors": 0,
+    "nativeGodotExitCode": 0,
+    "editorImportExitCode": 0,
+    "coastInstances": 2757887,
+    "sharedQuerySamples": 30,
+    "regionalViewsWithZeroChangedPixels": 3
+  },
+  "views": [
+    {
+      "name": "tarquinii",
+      "preset": [
+        11.685180528317233,
+        42.24207622287223,
+        1.2,
+        22,
+        -3.712528039645873
+      ],
+      "changedSamplePixels": 55204
+    },
+    {
+      "name": "pellaro",
+      "preset": [
+        15.644,
+        38.024,
+        1.2,
+        22,
+        -125
+      ],
+      "changedSamplePixels": 53910
+    },
+    {
+      "name": "syracuse-coast",
+      "preset": [
+        15.29201602935791,
+        37.06025314331055,
+        1.2,
+        25,
+        -90
+      ],
+      "changedSamplePixels": 26648
+    },
+    {
+      "name": "sicily-regional",
+      "preset": [
+        14.7,
+        37.5,
+        180,
+        42,
+        0
+      ],
+      "changedSamplePixels": 0
+    },
+    {
+      "name": "etna-oblique",
+      "preset": [
+        15.11,
+        37.7,
+        65,
+        28,
+        65
+      ],
+      "changedSamplePixels": 0
+    },
+    {
+      "name": "central-italy",
+      "preset": [
+        12.5,
+        42.3,
+        430,
+        48,
+        0
+      ],
+      "changedSamplePixels": 0
+    }
+  ],
+  "knownLimits": [
+    "First close-ground and coast-join material pass; not a finished terrain or art upgrade.",
+    "Original campaign ground still uses its existing mesh renderer; Terrain3D demo textures are reused here.",
+    "Finer relief geometry, cliff normal projection, vegetation and further coastal/water polish remain work.",
+    "No source save/gameplay mutations were exercised in the visual review; feature state logic was not changed."
+  ],
+  "bindings": {
+    ".gitattributes": "296dc42c49e767ef5abbb5feb8fd22d9868702bc911692c6d015279ff3490d03",
+    "Open-Italy-Sicily.cmd": "56cf0d595db6833b81a203e996d11229d81d649a8a243a7425476044acaf1419",
+    "godot-prototype/terrain.gdshader": "4cf5d28f7bba7a49f13957cc011323ae0077a75358b181853137458969369273",
+    "godot-prototype/northern_italy_world.gd": "15044a43568c53a8775f41efeb5b9213dfe757e57b533ebf740abb5738d1e776",
+    "godot-prototype/italy_sicily_surface.gd": "a3a592c65197077b43715f5c3cecf818170146143d521d74c2ab70696d6a00b1",
+    "godot-prototype/italy_sicily_surface.gdshaderinc": "dbf15d2f522f4d4c05d754526b58978f3f426dd0998a56a5d07be108e2a103c9",
+    "godot-prototype/tools/italy-sicily-surface-review.gd": "abb84f7cfdaebeb4c290436a6452a92784083fc4ad201b382b692e8da2582c87",
+    "godot-prototype/coastal_beach.gdshader": "9f2373bebf6d3c6c639a88750c7c27c536280c1f7b63ba76d5f1a1692738debb",
+    "godot-prototype/coastal_surf.gdshader": "29bb43b2c07ef4b1cae37f1a761eaebf759adb7ebaa30656947cf322e461234b",
+    "godot-prototype/world_coast.gd": "b6a847ac4a49285462cb71f9bd3ee89b5b3348f005faf894275c61fe84b8144a",
+    "godot-prototype/coast_baseline.gd": "3a4402a133bc1918a15468633fe41efed6e165849aaed897583b0c423fa7b54d",
+    "godot-prototype/data/cartographic-rollout.json": "c0722716a10508d34910c61b6ea9312ae4bf0a1866abd1fa71a008f64852ff17",
+    "godot-prototype/data/ocean-settings.json": "2f572b29b9e4f9148f22987369e959bf9f4e4644b042b465b9c822f7dc8454b3",
+    "godot-prototype/assets/terrain3d/terrain-assets.tres": "23249570f57f662271fa993a69c57090287fc8540ccba57b5351b0c97b30f17f",
+    "godot-prototype/assets/landscape-quality/meso.res": "ee846e9f7a67ef5027779c60836c99e0bea6214ed5fac76779828fad2c411a28",
+    "godot-prototype/assets/terrain3d/reference-0-albedo-height.res": "f24aace89c1bb1612ad265db9025297e84ae82a1c3a0d3d49d1ac72f8a14b5bd",
+    "godot-prototype/assets/terrain3d/reference-0-normal-roughness.res": "0ef8c5d99b99f45d52d4f0f7e3e24927232dc9eb298140fe55d8502287a72580",
+    "godot-prototype/assets/terrain3d/reference-1-albedo-height.res": "85a67d1bfb348162148f6ffb1db533f777f0e0b9d42d15ba1d56bf9dd373e0b4",
+    "godot-prototype/assets/terrain3d/reference-1-normal-roughness.res": "fb02c4c59a8b2ee0977aa8eaac31c3e2577b36952dc388e2ce6c4fb63ea2c2a7",
+    "godot-prototype/assets/terrain3d/soil-albedo-height.res": "a54f355c4ac0f2a0bd3036993eb6a5169669887be3d0c5e51d36555d3b11ef64",
+    "godot-prototype/assets/terrain3d/soil-normal-roughness.res": "79977a71a4f64a1ca5475f832da61865e07a8cce8e71244e9f43e829cc60163d",
+    "godot-prototype/data/world-coasts/cells.bin": "1f948828da11504c2de6e9d27d75f40fb5b74cce5ba225c7ab3ab93c2a5f8475",
+    "godot-prototype/data/world-coasts/indices.bin": "cc0d44ad10408813112a4c6710ac09fc709942730eb3e2f58e9d05f6913977a5",
+    "godot-prototype/data/world-coasts/segments-0.bin": "9c7ad5faafbe8232872a4b7a1c14779a3eee657511ac31685fd11ba88ed7f741",
+    "godot-prototype/data/world-coasts/segments-1.bin": "454e356e9e328308bb57774f41682886144d620913c3d66b086f7677b12e4e0e",
+    "godot-prototype/data/world-coasts/segments-10.bin": "db7589a20c27d345a002952bc344c28763076eb452ab1d3ef3373e38e6cdfcdc",
+    "godot-prototype/data/world-coasts/segments-11.bin": "7b2affb744a3b091debc842eaed2f80b3bf4979a6a60ff023604902d138615e5",
+    "godot-prototype/data/world-coasts/segments-12.bin": "ae1d6ed455916007dc37828b4f8549ca0168e777a166b60e75b076895eb72531",
+    "godot-prototype/data/world-coasts/segments-13.bin": "22552e4c4ecaf26e89637a7ca2c52593b4c88abe11a023cf678db07c644b9c10",
+    "godot-prototype/data/world-coasts/segments-2.bin": "10c2374f99b136e22fbc4a037a33a4a708b156a73a7f49aa7f3b0b949c00d7eb",
+    "godot-prototype/data/world-coasts/segments-3.bin": "2ccf2eb9f2e3a11623b192e2dda17c511cd7b8132cbcb7344045b61df34f80d8",
+    "godot-prototype/data/world-coasts/segments-4.bin": "04d12c5173d212d5037bf197012e1bf0dd99086c978aa50b64adc245ec2382f3",
+    "godot-prototype/data/world-coasts/segments-5.bin": "a5f25950d0917e9166d99c9f7cecfd5d0204d581f416590e20e807a913ea8ec0",
+    "godot-prototype/data/world-coasts/segments-6.bin": "c1014cdb7d97b6ac8f564566b0a6469c8262f750e8a7e0c81acd3a0c5ad8c9cf",
+    "godot-prototype/data/world-coasts/segments-7.bin": "5b6219f9032dc5641372259c7f98962a9554523cd5090ee89f81e5fd67fdf0bd",
+    "godot-prototype/data/world-coasts/segments-8.bin": "0ade0699180352e22b8dd71df9b58a29d98be8a9152b72fa690ed220eb935753",
+    "godot-prototype/data/world-coasts/segments-9.bin": "f10efb162f3471015db3a496516e1815369c77413b9aabee6c235b1c9e3bfee3",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/central-italy-original.png": "bb598dd5678bb7de90910880dc7d679a62902f9771c9f276ed9905282c881579",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/central-italy.png": "bb598dd5678bb7de90910880dc7d679a62902f9771c9f276ed9905282c881579",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/etna-oblique-original.png": "db090d7262c9b98872dcfcb16f5567633578d2d1a182e9f3984cb24809e71926",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/etna-oblique.png": "db090d7262c9b98872dcfcb16f5567633578d2d1a182e9f3984cb24809e71926",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/pellaro-original.png": "f6686e26027656fda31555bb9ecbf22f32bbc09d14d56b782bc4f8076f5f8eba",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/pellaro.png": "36a52f5a998c787923ee13a1599c4db3b5688f0ae9aea6debf14bb84d43511b2",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/sicily-regional-original.png": "56abe155b566058fd96731625636a254ae3af62173e5eee543c22cebed6cfa61",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/sicily-regional.png": "56abe155b566058fd96731625636a254ae3af62173e5eee543c22cebed6cfa61",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/syracuse-coast-original.png": "78c6bfd40b29834d591f1b0767196445b96e58e74d5c17a4d54332447b233c5c",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/syracuse-coast.png": "92bcfe77e59ff7c17066eceed9786b484f8204f41c39e72c5ad7ba447ad1a00b",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/tarquinii-original.png": "87e8f365d763ed1f7da991222393bd18b2143c2748ec210b802b2546bf9dc3c4",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/tarquinii.png": "19b89ecb539d4d91a6d443226f5ae9c9129807b4be5c5916601dfed5a2ad2b84",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/validation.json": "868bdb6ae405981fb3764ad88fd6109af11f40515fb65e22211b7138e006289c",
+    "godot-prototype/evidence/italy-sicily-in-place/delivery-review/views.json": "328492f5f314d77369a4604ff4afdec093a27264a8af292a8b0bb02f1d90f0a3"
+  },
+  "implementationCommit": "2863b2ef",
+  "history": [
+    {
+      "run": "before",
+      "status": "failed",
+      "checks": 31,
+      "reason": "Direct capture bypassed original persistent coast preparation."
+    },
+    {
+      "run": "candidate-1",
+      "status": "technical_pass_visual_rejection",
+      "checks": 31,
+      "reason": "Flat ground and backshore colour seam."
+    },
+    {
+      "run": "candidate-2",
+      "status": "technical_pass_visual_rejection",
+      "checks": 73,
+      "reason": "Close join improved; regional appearance too flat."
+    },
+    {
+      "run": "review",
+      "status": "technical_pass",
+      "checks": 73,
+      "nativeProcessExitCode": "not recorded separately from PowerShell wrapper"
+    },
+    {
+      "run": "verified-review",
+      "status": "failed",
+      "checks": 19,
+      "nativeProcessExitCode": 1,
+      "reason": "Pellaro scenery readiness exceeded the three-minute limit; incomplete shutdown reported a worker warning."
+    },
+    {
+      "run": "delivery-review",
+      "status": "technical_pass",
+      "checks": 73,
+      "nativeProcessExitCode": 0
+    }
+  ],
+  "diagnosticImages": ".runtime/terrain3d/italy-sicily-diagnostics/"
+}

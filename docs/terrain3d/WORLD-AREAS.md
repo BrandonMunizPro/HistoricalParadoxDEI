@@ -1,5 +1,12 @@
 # Visible Terrain3D world areas
 
+7 December priority change: the user accepted upgrading the original campaign
+in place, focusing on Italy and Sicily. `Open-Italy-Sicily.cmd` opens that game;
+`Open-Italy-Sicily.cmd sicily` uses its existing Sicily preset. The separate native
+map below remains available but is no longer the expansion priority. The current
+original-map coast/ground pass and exact validation status are at the top of
+RESUME.md. Reference texture use on the original mesh is not a native cutover.
+
 7 December visual correction: the user rejected the grainy regional-v2 appearance.
 The tile counts and earlier GPU checks certify data coverage, not visual quality.
 The map now uses the installed demo's native PBR material pipeline. **Inspect Etna

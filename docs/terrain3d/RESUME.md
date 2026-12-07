@@ -2,6 +2,11 @@
 
 ## Active objective
 
+7 December steering supersedes the expansion priority below: the user accepted
+upgrading the original campaign in place and said **focus on Italy and Sicily**.
+Keep the original game, source coasts, ocean, geography and features; reuse useful
+Terrain3D work. Do not continue bulk expansion of the separate map as the priority.
+
 Migrate the existing campaign, all settlements and current features to the
 accepted Terrain3D visual direction, region by region. Current priority: the
 whole 3D map through Italy, Sicily, Anatolia, Africa and the eastern work areas.
@@ -16,7 +21,54 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**7 December follow-up: original-map coast reuse assessment; route decision pending.**
+**7 December: first original-campaign Italy/Sicily close-ground/coast-join pass implemented.**
+The user accepted the original-campaign route, then explicitly said continue.
+Implementation commit: **2863b2ef**. `Open-Italy-Sicily.cmd` opens the original
+campaign; optional argument `sicily` selects its existing Sicily preset.
+
+The original ground renderer now uses the demo's existing CC0 packed cliff/soil/
+grass textures, real normal/roughness channels and the existing CC0 aerial meso
+photograph at close range. The inland edge of the original beach uses the same
+geographic ground colour, removing the mismatched backshore strip. Original
+coast geometry, surf, FFT ocean, hydrology, source heights and settlement identities
+are retained. Roma paint and the earlier scoped landscape experiment retain
+precedence. Scope reuses the first two rectangles and first four corridors of the
+existing cartographic rollout; these are visual envelopes, not political borders.
+The contribution is full below 8 km and fades to the original regional treatment
+by 35 km, with the same distance on the beach. This is **reference texture reuse
+on the existing mesh**, not native Terrain3D ground cutover or completed art.
+
+Actual GPU campaign review: **73 checks / six views / 12 paired images**, native
+Godot exit **0**, zero script/shader/renderer errors. Tarquinii, Pellaro and
+source-located Syracuse show the close-ground change. Sicily regional, Etna
+oblique and central Italy have **zero changed sampled pixels** against the original
+surface in the same scene/camera. All **30** sampled height/land queries agree
+across the material toggle. Original persistent coast has **2,757,887** instances
+and the original FFT ocean is ready in every view. Editor import exits **0** with
+zero errors. Existing raw-image/export warnings remain.
+
+Current evidence: `evidence/italy-sicily-in-place/delivery-review/`, with
+`delivery.json` binding 51 code/source/asset/evidence files to SHA-256 and status
+`visual_review_required`. Logs: `.runtime/terrain3d/italy-sicily-delivery-review.log`
+and `italy-sicily-editor-import.log`. Earlier numeric records are retained under
+`history/`; intermediate images remain in `.runtime/terrain3d/italy-sicily-diagnostics/`.
+`before` failed six unprepared-coast checks; candidate 1 passed 31 but was visually
+rejected for flat ground/seam; candidate 2 passed 73 but was rejected for flat
+regional appearance. The first final `review` passed 73. A subsequent
+`verified-review` attempt failed at Pellaro's 180-second scenery readiness limit
+(native exit 1, incomplete worker shutdown warning). The final delivery run uses
+the existing coast capture tool's 480-second allowance and passes the same strict
+readiness checks. This does not establish runtime loading/performance acceptance.
+
+Next: improve finer Italy/Sicily relief geometry and cliff/shore presentation
+inside the original campaign, sharing its elevation/query authority and retaining
+its source coast and game features. Do not return to bulk separate-map expansion
+or describe this material pass as the requested finished visual upgrade. No
+native region live; no Roman art redesign. Prior native datasets and completed
+validation records were not overwritten. Commit/push evidence and checkpoint,
+then confirm remote synchronization.
+
+**Earlier 7 December coast reuse assessment (route now resolved above).**
 The user requested Italy/Sicily coasts matching the original, then proposed
 upgrading the original campaign in place instead of continuing the separate map.
 An asynchronous question asks which route to prioritize; no answer yet. Do not
