@@ -10,6 +10,7 @@ var eastern_surfaces=[]
 var reference_labels
 var regional_cpu_ms={}
 var coastal_focus
+var italy_sicily_surface
 func native_campaign_refined_coast_sources():
 	if coastal_focus==null:return null
 	if not is_instance_valid(coastal_focus.beach) or not is_instance_valid(coastal_focus.surf):return null
@@ -46,6 +47,7 @@ func read_json(path):
 
 func _ready():
 	super._ready()
+	italy_sicily_surface=preload("res://italy_sicily_surface.gd").new(self)
 	var shader=base_material.shader
 	shader.code=preload("res://terrain_campaign_ground_shader.gd").decorate(shader.code,cartographic_rollout)
 	var bed=ImageTexture.create_from_image(Image.load_from_file("res://data/northern-italy-reference/lake-bed.png"))
@@ -90,10 +92,12 @@ func _ready():
 	if FileAccess.file_exists("res://data/coastal-focus/pellaro.json") and not OS.get_cmdline_user_args().has("--coast-baseline"):
 		var coast_script="res://world_coast.gd" if FileAccess.file_exists("res://data/world-coasts/manifest.json") and not OS.get_cmdline_user_args().has("--world-coast-baseline") else "res://coastal_focus.gd"
 		coastal_focus=load(coast_script).new();add_child(coastal_focus);coastal_focus.setup(self)
+		italy_sicily_surface.bind_coast(coastal_focus.beach.material_override,base_material.get_shader_parameter("global_ecology"))
 
 func _process(delta):
 	var profile_start=Time.get_ticks_usec()
 	super._process(delta)
+	if italy_sicily_surface!=null:italy_sicily_surface.update_coast(coastal_focus,distance)
 	var base_end=Time.get_ticks_usec()
 	if alpine_surface!=null:alpine_surface.tick()
 	if balkans_surface!=null:balkans_surface.tick()

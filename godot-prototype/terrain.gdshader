@@ -6,6 +6,7 @@ render_mode cull_disabled;
 #include "res://environment.gdshaderinc"
 #include "res://north_africa.gdshaderinc"
 #include "res://landscape_surface.gdshaderinc"
+#include "res://italy_sicily_surface.gdshaderinc"
 uniform vec3 na_alluvium_tint=vec3(.55,1.15,.40);
 uniform vec3 na_sand_color=vec3(.43,.32,.20);
 uniform float na_rock_strength=.65;
@@ -244,6 +245,13 @@ void fragment(){
  float relief=dot(relief_normal,light_direction)-light_direction.y;
  ALBEDO*=clamp(exp(relief*relief_contrast*strategic),.65,1.3);
  // Local art mask changes only surface response; geometry uses existing DEM inputs.
+ float italy_weight=italy_surface_weight(coast_geo,camera_distance);
+ vec3 italy_normal=lighting_normal;float italy_roughness=.94;
+ if(italy_weight>0.){
+  vec3 italy_color;
+  italy_reference_surface(world_pos,normalize(lighting_normal),global_eco,forest,volcanic,snow,shore_edge,italy_color,italy_normal,italy_roughness);
+  ALBEDO=mix(ALBEDO,italy_color,italy_weight);
+ }
  if(roma_landscape_rect.z>0.0){
   vec2 city_uv=(world_pos.xz-roma_landscape_rect.xy)/roma_landscape_rect.zw;
   if(all(greaterThanEqual(city_uv,vec2(0.0)))&&all(lessThanEqual(city_uv,vec2(1.0)))){
@@ -274,6 +282,7 @@ void fragment(){
   NORMAL_MAP_DEPTH=max(NORMAL_MAP_DEPTH,foundation_detail*foundation_normal_strength);
  }
  if(landscape_weight>0.){vec3 c,n;float r;landscape_surface(world_pos,normalize(ground_normal),c,n,r);ALBEDO=mix(ALBEDO,c,landscape_weight);NORMAL=normalize(mix(NORMAL,mat3(VIEW_MATRIX)*n,landscape_weight));ROUGHNESS=mix(ROUGHNESS,r,landscape_weight);NORMAL_MAP_DEPTH*=1.-landscape_weight;}
+ if(italy_weight>0.){float iw=italy_weight*(1.-landscape_weight);NORMAL=normalize(mix(NORMAL,mat3(VIEW_MATRIX)*italy_normal,iw));ROUGHNESS=mix(ROUGHNESS,italy_roughness,iw);SPECULAR=mix(SPECULAR,.28,iw);NORMAL_MAP_DEPTH*=1.-iw;}
  if(debug_view==1){ALBEDO=vec3(0.0);EMISSION=vec3(eco.r,region_weight,steep);}
  if(debug_view==2){ALBEDO=vec3(0.0);EMISSION=vec3(global_eco.a,global_eco.b,global_eco.g);}
  }
