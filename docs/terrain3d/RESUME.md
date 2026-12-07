@@ -21,6 +21,57 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**7 December: demo-coast comparison completed; material-only direction visually rejected.**
+The user says the original-campaign coast still does not meet the Terrain3D demo
+look. The earlier 73-check material pass is not visual acceptance. Inspected
+`evidence/terrain3d/reference.png` beside the latest Syracuse capture: the demo
+has irregular raised rock terrain, depth-visible submerged surfaces and restrained
+shore response; the campaign has a broad uniform beach ribbon and heavy foam
+bands over opaque cyan water. Grass/ground colour changes cannot fix this gap.
+
+Current candidate adapts the actual MIT Terrain3D ocean example's wave functions,
+depth reconstruction, refraction guards, depth-colour fade and Fresnel response
+over the original FFT sea, retaining its vertex displacement and geographic masks.
+It switches the original sea materials only in close physical Italy/Sicily views;
+other views retain the original shader. Sky reflections are restored on exit.
+Offshore legacy surf strips are suppressed while this response is active, retaining
+the narrow original swash. This does not add native terrain geometry or measured
+bathymetry; existing submerged source-coast strips are the only nearshore bed.
+The optical/material experiment runs, but **does not meet the visual target**.
+It is isolated behind `--italy-reference-coast` (or the capture-only
+`--coast-review`). The normal campaign constructor returns before modifying sea,
+beach/surf shaders or environment. Do not enable it by default or call it a fix.
+
+Candidate code: `italy_sicily_coast.gd` and `.gdshaderinc`; actual original-campaign
+paired captures use the existing review tool with `--coast-review`. First run had
+a reflection-enum parse error and was stopped; the engine's enum was inspected
+and corrected to `Environment.REFLECTION_SOURCE_SKY`. Candidate 2 passes **29**
+checks / two paired views, native exit **0**. It reveals an angular underwater
+strip edge and the original flat cliff-wall mesh. Candidate 3 adds source-coverage
+fade and actual packed cliff normal/roughness response: **40** checks / three
+paired Italy/Sicily views, native exit **0**, zero script/shader/renderer errors.
+The shelf edge is concealed, but the cliffs now look like repetitive textured
+walls. **Both are visually rejected**. Editor import exits **0**, zero errors.
+Latest code's only subsequent runtime change is the default-off isolation guard.
+Actual data/height/land source hashes and sampled queries are unchanged.
+
+Evidence and explicit rejection: `evidence/italy-sicily-coast-reference/`,
+`review-status.json`; logs `.runtime/terrain3d/italy-sicily-coast-reference-2.log`
+and `-3.log`; import `italy-coast-experiment-import.log`. No geometry migration
+or measured bathymetry was implemented in these material experiments.
+
+**Next concrete action: replace the simplified coastal mesh**, starting with the
+actual Taormina source-coast view. Use native Terrain3D ground geometry and finer
+source relief while retaining original horizontal coast positions, game systems
+and shared height/query authority through the existing campaign bridge. A
+continuous submerged presentation needs an explicit source/interpretation record;
+distance-to-shore shading is not measured bathymetry. Preserve real beaches where
+supported; do not paint fictional cliffs across flat coasts. The upstream demo's
+irregular native height field and continuous underwater terrain are the missing
+foundation. Do not resume grass/tint/foam iterations as the main solution, create
+another separate whole-map demo, or infer quality acceptance from passed checks.
+Prior completed manifests/evidence remain intact.
+
 **7 December: first original-campaign Italy/Sicily close-ground/coast-join pass implemented.**
 The user accepted the original-campaign route, then explicitly said continue.
 Implementation commit: **2863b2ef**. `Open-Italy-Sicily.cmd` opens the original

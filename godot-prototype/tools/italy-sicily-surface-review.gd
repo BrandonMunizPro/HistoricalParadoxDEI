@@ -3,12 +3,15 @@ extends SceneTree
 var world
 var failures=[]
 var checks=0
+var coast_review=false
 func _initialize():call_deferred("run")
 func check(ok,message):
 	checks+=1
 	if not ok:failures.append(message);push_error(message)
 func draw():RenderingServer.force_draw(true)
 func set_surface(enabled):
+	if coast_review:
+		world.italy_sicily_coast.enabled=enabled;world.italy_sicily_coast.update(world);return
 	var materials=[world.base_material]
 	for node in world.find_children("*","MeshInstance3D",true,false):
 		if node.material_override is ShaderMaterial:materials.append(node.material_override)
@@ -21,6 +24,7 @@ func set_surface(enabled):
 		for u in mat.shader.get_shader_uniform_list():
 			if u.name=="italy_surface_enabled":mat.set_shader_parameter("italy_surface_enabled",enabled);break
 func run():
+	coast_review="--coast-review" in OS.get_cmdline_user_args()
 	var baseline="--italy-surface-baseline" in OS.get_cmdline_user_args()
 	var out="res://evidence/italy-sicily-in-place/"+("before" if baseline else "candidate-1")
 	var only="";var paired="--paired" in OS.get_cmdline_user_args()
@@ -34,6 +38,7 @@ func run():
 	RenderingServer.render_loop_enabled=false;process_frame.connect(draw)
 	world=load("res://world.tscn").instantiate();world.startup_preparation_requested=false;root.add_child(world)
 	world.capture_done=true;world.automation_input_locked=true
+	if coast_review:world.italy_sicily_coast.enabled=true
 	# Direct scene capture bypasses campaign_boot's loading cover. Prepare the
 	# same original persistent shore layer explicitly before comparing views.
 	await world.coastal_focus.prepare_baseline(self)
@@ -44,10 +49,11 @@ func run():
 	RenderingServer.global_shader_parameter_set("political_blend",0.)
 	var views={"tarquinii":[11.685180528317233,42.24207622287223,1.2,22.,-3.712528039645873],"pellaro":[15.644,38.024,1.2,22.,-125.],"syracuse-coast":[15.29,37.06,1.2,25.,-90.],"sicily-regional":[14.7,37.5,180.,42.,0.],"etna-oblique":[15.11,37.7,65.,28.,65.],"central-italy":[12.5,42.3,430.,48.,0.]}
 	var records=[]
+	if coast_review:views["taormina-coast"]=[15.305,37.854,2.,32.,90.]
 	for name in views:
 		if only!="" and not name in only.split(","):continue
 		var v=views[name].duplicate()
-		if name=="syracuse-coast":
+		if name in ["syracuse-coast","taormina-coast"]:
 			# Locate the existing source coast, rather than invent a shoreline point.
 			var p=world.project(v[0],v[1]);var center=Vector2(p.x,p.z);var best=INF;var chosen=center
 			for y in range(floori(center.y)-10,floori(center.y)+11):
@@ -98,7 +104,7 @@ func run():
 			for p in probes:
 				check(world.elevation(p.lon,p.lat)==p.heightKm and world.is_land(p.lon,p.lat)==p.land,"Material toggle preserves source height/land query: "+name)
 			set_surface(true)
-		records.append({"name":name,"preset":v,"cameraPosition":[c.position.x,c.position.y,c.position.z],"cameraBasis":[c.basis.x.x,c.basis.x.y,c.basis.x.z,c.basis.y.x,c.basis.y.y,c.basis.y.z,c.basis.z.x,c.basis.z.y,c.basis.z.z],"sourceProbes":probes,"comparison":comparison,"coast":world.coastal_focus.metrics.duplicate(true),"oceanReady":world.ocean_renderer.gpu_ready,"readyMs":Time.get_ticks_msec()-start})
+		records.append({"name":name,"preset":v,"cameraPosition":[c.position.x,c.position.y,c.position.z],"cameraBasis":[c.basis.x.x,c.basis.x.y,c.basis.x.z,c.basis.y.x,c.basis.y.y,c.basis.y.z,c.basis.z.x,c.basis.z.y,c.basis.z.z],"sourceProbes":probes,"comparison":comparison,"coast":world.coastal_focus.metrics.duplicate(true),"oceanReady":world.ocean_renderer.gpu_ready,"referenceOceanActive":world.italy_sicily_coast.active,"readyMs":Time.get_ticks_msec()-start})
 		FileAccess.open(out+"/views.json",FileAccess.WRITE).store_string(JSON.stringify(records,"  ",true,true))
 		print("ITALY_SICILY_CAPTURE ",name)
 		world.water_animation_enabled=true;world.ocean_renderer.resume_animation()

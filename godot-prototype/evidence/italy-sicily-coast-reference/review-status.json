@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "status": "visually_rejected_geometry_target_unmet",
+  "defaultCampaignEnabled": false,
+  "experimentalFlag": "--italy-reference-coast",
+  "regionCutovers": [],
+  "reference": "res://evidence/terrain3d/reference.png",
+  "referenceScene": "res://terrain3d_reference.tscn",
+  "upstreamShader": "res://addons/terrain_3d/extras/shaders/ocean_shader.gdshader",
+  "candidate2": {
+    "technicalChecksPassed": 29,
+    "nativeExitCode": 0,
+    "pairedViews": 2,
+    "visualFinding": "Depth/refraction makes the bounded original seabed strip visible as a hard polygon shelf; original rock coast is still an extruded wall."
+  },
+  "candidate3": {
+    "technicalChecksPassed": 40,
+    "nativeExitCode": 0,
+    "scriptShaderRendererErrors": 0,
+    "pairedViews": 3,
+    "views": ["tarquinii", "syracuse-coast", "taormina-coast"],
+    "visualFinding": "Seabed coverage fade conceals the shelf edge, but reference cliff normals and roughness expose repetitive flat wall geometry. Not the demo's native terrain shape."
+  },
+  "editorImport": {"exitCode": 0, "errors": 0},
+  "implementedExperiment": [
+    "Actual MIT Terrain3D example wave functions, depth reconstruction, refraction guards and depth-colour/Fresnel response on the original FFT sea",
+    "Original vertex displacement and geographic masks retained",
+    "Original sky/reflection source and sea shader restored when the mode exits",
+    "Legacy offshore surf suppression while active",
+    "Reference triplanar cliff albedo, normal and roughness on original source-classified rock faces"
+  ],
+  "notImplemented": [
+    "New native coastal terrain geometry in the original campaign",
+    "Continuous native underwater terrain",
+    "Measured local bathymetry",
+    "Visual acceptance or complete demo-quality upgrade"
+  ],
+  "nextAction": "Build one actual Taormina coastal terrain section with native Terrain3D geometry, original coastline positions, finer source relief and a documented continuous underwater presentation. Integrate through the existing original-campaign bridge/shared surface authority; verify geometry and actors before extending across Italy/Sicily. More material changes alone are insufficient."
+}
