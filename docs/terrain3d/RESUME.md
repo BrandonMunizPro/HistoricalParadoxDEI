@@ -74,9 +74,12 @@ bookmark. Source/evidence receipts and commit/push state are recorded below.
 
 Implementation receipts: release-v7/implementation-receipt.json binds 115 inputs
 and 43 unchanged original water files against the bookmark. Native data/generators:
-49472f59. Native renderer/campaign entry/tests: 0db1def7. Evidence and this checkpoint
-are in the containing evidence commit. These commits are prepared for origin/main;
-verify the remote before treating push state as confirmed after interruption.
+49472f59. Native renderer/campaign entry/tests: 0db1def7. Evidence/checkpoint:
+e17710b5. Source, renderer and evidence commits were successfully pushed to
+origin/main. This final checkpoint also retains the four final verification logs
+explicitly despite the repository-wide log ignore rule. The annotated water tag
+was already pushed. No runtime verification is outstanding for this trial; the
+remaining migration work and visual acceptance limits above still apply.
 
 **7 December: demo-coast comparison completed; material-only direction visually rejected.**
 The user says the original-campaign coast still does not meet the Terrain3D demo
