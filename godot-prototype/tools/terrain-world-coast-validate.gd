@@ -11,7 +11,10 @@ func render():
 	for i in 12:await process_frame
 	RenderingServer.force_draw();return root.get_texture().get_image()
 func run():
-	var out="res://evidence/terrain3d/ostia-coast/";DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
+	var out="res://evidence/terrain3d/ostia-coast/"
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--coast-evidence="):out=arg.trim_prefix("--coast-evidence=").trim_suffix("/")+"/"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
 	var view=load("res://terrain3d_world.tscn").instantiate();root.add_child(view)
 	while view.busy or view.current_area.is_empty():await process_frame
 	check(view.current_area.id=="world","Whole-map entry preserved")

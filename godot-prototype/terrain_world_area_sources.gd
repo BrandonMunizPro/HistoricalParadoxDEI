@@ -2,6 +2,7 @@ extends RefCounted
 ## Read-only source census and strategic regridding. Never replaces campaign authority.
 const Frame=preload("res://terrain_coordinate_frame.gd")
 const ROOT="res://data/terrain3d/world-areas/v1/"
+const REGIONAL_ROOT="res://data/terrain3d/world-areas/v2/"
 const METRES_PER_UNIT=100.
 var layers=[]
 var sources=[]
@@ -10,6 +11,24 @@ var ecology:Image
 var world_bounds={"west":-12.,"east":75.,"south":12.,"north":62.}
 static func read(path):return JSON.parse_string(FileAccess.get_file_as_string(path))
 static func contains(b,lon,lat):return lon>=b.west and lon<=b.east and lat>=b.south and lat<=b.north
+static func regional_catalog():
+	var result=catalog()
+	result.insert(2,{"id":"sicily","name":"Sicily","group":"Italy","sourceSection":"mediterranean_islands","bounds":{"west":11.8,"east":15.8,"south":35.4,"north":38.6}})
+	for group in ["Africa","Eastern map"]:
+		var sections=[];var first=-1
+		var bounds={"west":INF,"east":-INF,"south":INF,"north":-INF}
+		for i in result.size():
+			if result[i].group==group:
+				sections.append(result[i].id)
+				var b=result[i].bounds
+				bounds.west=minf(bounds.west,b.west);bounds.east=maxf(bounds.east,b.east)
+				bounds.south=minf(bounds.south,b.south);bounds.north=maxf(bounds.north,b.north)
+				if first<0:first=i
+		var africa=group=="Africa"
+		result.insert(first,{"id":"africa" if africa else "east","name":"All African work areas" if africa else "Whole eastern map","group":group,"sourceSections":sections,"bounds":bounds})
+	return result
+static func active_index_path():
+	return REGIONAL_ROOT+"index.json" if FileAccess.file_exists(REGIONAL_ROOT+"index.json") else ROOT+"index.json"
 static func catalog():
 	var result=[{"id":"world","name":"Whole existing map","group":"Overview","bounds":{"west":-12.,"east":75.,"south":12.,"north":62.}}, {"id":"italy","name":"Italy and Sicily","group":"Italy","bounds":{"west":6.,"east":20.,"south":35.,"north":49.}}]
 	var names={"hispania":"Spain and Portugal","gaul":"Gaul and France","britannia":"Britain and Ireland","alpine":"Alpine arc","balkans":"Balkans and Greece","europe_central":"Central Europe","europe_northwest":"Northwest Europe","europe_northeast":"Northeast Europe","mediterranean_islands":"Mediterranean islands","egypt":"Egypt and Nile delta","africa_maghreb_west":"Western Maghreb","africa_maghreb_east":"Eastern Maghreb and Carthage","africa_tripolitania":"Tripolitania","africa_cyrenaica":"Cyrenaica","africa_sahara_west":"Western Sahara","africa_sahara_central":"Central Sahara","africa_nubia":"Nubia and northeast Africa"}
@@ -40,7 +59,9 @@ func configure(area):
 		for entry in catalog():
 			if entry.id in ["world","italy"]:continue
 			load_section(entry.id)
-	elif area.id!="italy":load_section(area.id)
+	elif area.has("sourceSections"):
+		for id in area.sourceSections:load_section(id)
+	elif area.id!="italy":load_section(area.get("sourceSection",area.id))
 	land=Image.load_from_file("res://data/global/land.png")
 	ecology=Image.load_from_file("res://data/global/ecology.png")
 	fingerprint("res://data/global/land.png");fingerprint("res://data/global/ecology.png")

@@ -43,7 +43,7 @@ var farm_turn:Button
 var controls_scroll:ScrollContainer
 var controls_box:VBoxContainer
 func _ready():
-	var path=Sources.ROOT+"index.json"
+	var path=Sources.active_index_path()
 	if not FileAccess.file_exists(path):
 		error="Regional terrain has not been built. Run tools/terrain3d-build-world-areas.gd.";push_error(error);return
 	areas=Sources.read(path).areas

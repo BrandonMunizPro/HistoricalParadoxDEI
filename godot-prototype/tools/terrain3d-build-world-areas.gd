@@ -3,14 +3,22 @@ extends SceneTree
 const Sources=preload("res://terrain_world_area_sources.gd")
 const Frame=preload("res://terrain_coordinate_frame.gd")
 var reports=[]
+var regional=false
+var output_root=Sources.ROOT
 func _initialize():call_deferred("run")
 func run():
 	var only=""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--area="):only=arg.trim_prefix("--area=")
-	for area in Sources.catalog():
+		if arg=="--regional-v2":regional=true;output_root=Sources.REGIONAL_ROOT
+	var catalog=Sources.regional_catalog() if regional else Sources.catalog()
+	if only!="" and not catalog.any(func(area):return area.id==only):push_error("Unknown area: "+only);quit(1);return
+	for area in catalog:
 		if only!="" and only!=area.id:continue
-		var output=Sources.ROOT+area.id+"/"
+		# Retain the lightweight whole-map overview. Regional density is loaded
+		# only after selecting an area; it is never allocated continent-wide.
+		if regional and area.id=="world":continue
+		var output=output_root+area.id+"/"
 		# Existing valid generated areas are retained on resume. Rebuild under a new
 		# derivative revision when the source or algorithm changes.
 		if FileAccess.file_exists(output+"manifest.json"):
@@ -19,10 +27,13 @@ func run():
 		if not FileAccess.file_exists(output+"manifest.json"):
 			push_error("Area build did not finish: "+area.id);quit(1);return
 	var index={"schemaVersion":1,"status":"strategic_visual_base","metresPerRenderUnit":Sources.METRES_PER_UNIT,"areas":[]}
-	for area in Sources.catalog():
-		var path=Sources.ROOT+area.id+"/manifest.json"
-		if FileAccess.file_exists(path):index.areas.append(Sources.read(path))
-	FileAccess.open(Sources.ROOT+"index.json",FileAccess.WRITE).store_string(JSON.stringify(index,"  ",true,true))
+	for area in catalog:
+		var path=output_root+area.id+"/manifest.json"
+		if regional and not FileAccess.file_exists(path):path=Sources.ROOT+area.id+"/manifest.json"
+		if not FileAccess.file_exists(path):push_error("Missing area manifest: "+area.id);quit(1);return
+		index.areas.append(Sources.read(path))
+	index["profile"]="regional-v2" if regional else "strategic-v1"
+	FileAccess.open(output_root+"index.json",FileAccess.WRITE).store_string(JSON.stringify(index,"  ",true,true))
 	print("WORLD_AREAS_BUILT ",index.areas.size());quit()
 func build(area,output):
 	print("AREA_BUILD_BEGIN ",area.id)
@@ -35,6 +46,7 @@ func build(area,output):
 			var p=frame.geo_to_local(geo.x,geo.y)/Sources.METRES_PER_UNIT
 			low=low.min(Vector2(p.x,p.z));high=high.max(Vector2(p.x,p.z))
 	var spacing=ceilf(maxf(high.x-low.x,high.y-low.y)/1000.)
+	if regional:spacing=24. if area.id in ["africa","east"] else (4. if area.id=="sicily" else 8.)
 	assert(spacing<=100. and spacing>=.25,"Area exceeds native spacing contract")
 	var start=Vector2(floorf(low.x/(256.*spacing)),floorf(low.y/(256.*spacing)))*256.*spacing
 	var width=int(ceilf((high.x-start.x)/spacing/256.))*256
@@ -68,6 +80,9 @@ func build(area,output):
 		if Sources.contains(b,record.lon,record.lat):settlements.append({"id":record.id,"name":record.name,"key":record.get("key",""),"lon":record.lon,"lat":record.lat,"approved":record.approved})
 	var report=area.duplicate(true)
 	report.merge({"schemaVersion":1,"status":"strategic_visual_base","regionCutover":false,"originLonLat":[frame.origin_lon,frame.origin_lat],"metresPerRenderUnit":Sources.METRES_PER_UNIT,"heightPresentationScale":1.5,"vertexSpacingRenderUnits":spacing,"effectiveVertexSpacingMetres":spacing*Sources.METRES_PER_UNIT,"nativeRegionSize":256,"nativeRegionHashes":hashes,"dataDirectory":output+"regions","imageSize":[width,height],"startRenderUnits":[start.x,start.y],"landPixels":land_pixels,"heightRangeMetres":[minimum,maximum],"sources":sampler.sources,"settlements":settlements,"settlementSourceSha256":FileAccess.get_sha256("res://data/settlement-presentation.json"),"scope":"Native strategic terrain, existing geographic projection and source relief, coastline/sea and identity-preserving labels. Regridded visual derivative, not certified local contacts or campaign publication. Uniform 100 m/render-unit mapping applies to all XYZ; geographic heights remain metres."})
+	if regional:
+		report["profile"]="regional-v2"
+		report["sourceResolutionLimit"]="Native grid density is not measured source resolution. Existing source grids and blending are retained; Italy retains its regional backdrop to preserve existing 25 m city-patch edges. Sicily uses the existing Mediterranean-islands height source."
 	FileAccess.open(output+"manifest.json",FileAccess.WRITE).store_string(JSON.stringify(report,"  ",true,true))
 	print("AREA_BUILT ",area.id," regions=",hashes.size()," land=",land_pixels," settlements=",settlements.size())
 	reports.append(report);terrain.free();await process_frame

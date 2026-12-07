@@ -15,6 +15,34 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**7 December steering and in-progress checkpoint: build the regional 3D map first.**
+The user reaffirmed map-first work: Italy, Sicily, Anatolia, Africa and the eastern
+map, using the installed Terrain3D plugin and existing geographic references.
+This supersedes the harbor-first next action below. Preserve original identities,
+shared geographic queries and completed data. Roman art redesign remains deferred.
+
+At recovery, the working tree was clean and local `main` matched the locally
+recorded `origin/main` at `e179c2fe`; the accepted Ostia coast was already committed.
+Remote fetch and push then confirmed `0 / 0` divergence and `Everything up-to-date`.
+New work is a separate v2
+regional derivative: 800 m native regional spacing, 400 m for a new standalone
+Sicily work area, retaining the lightweight v1 whole-map overview. Combined Africa
+and eastern views use 2,400 m spacing with bounds derived from their original
+source-section union. Italy retains
+the original regional backdrop; Sicily uses the existing Mediterranean-islands
+source. Increased native grid density does not increase measured source detail.
+Builder is running; Italy, Sicily and the initial European datasets have completed,
+but the full build and GPU verification are not yet complete. Builder and regional
+validator `--check-only` both exit 0; editor import exits 0 with zero errors in
+`regional-v2-import-accepted.log`. An earlier restricted editor run could not save
+its external editor settings and is not accepted evidence.
+
+Next: finish all regional datasets, validate actual GPU cold loads, source/native
+heights, original identities and rendered captures; inspect Sicily/Anatolia/Africa/
+eastern terrain, run the existing city/coast/window regressions, then commit and
+push implementation, generated data and evidence separately. Keep v1 datasets and
+all accepted records intact. No region is live; campaign saves remain unchanged.
+
 **3 December checkpoint: original Ostia beach/surf visibly transferred.**
 Implementation: `2c90c968`; frozen coast/native bed: `ff8e503f`; evidence and
 checkpoint are in their following separate commit. Push all three after review.
