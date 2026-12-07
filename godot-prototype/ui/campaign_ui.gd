@@ -318,6 +318,7 @@ func show_dialog(heading,body):
 func show_menu():
 	create_modal("Campaign menu")
 	button(modal_box,"Continue",close_modal).grab_focus()
+	button(modal_box,"Sicily · Terrain3D coast and ocean",show_terrain3d_map.bind("res://sicily_native.tscn"))
 	button(modal_box,"Terrain3D world map · choose an area",show_terrain3d_map.bind("res://terrain3d_world.tscn"))
 	for name in ["New Campaign","Load","Save"]:
 		var b=button(modal_box,name+" — not yet available",func():pass);b.disabled=true;b.tooltip_text="Campaign persistence and creation are not connected to this geographic renderer."
@@ -332,6 +333,7 @@ func show_art_credits():
 	button(modal_box,"Return to campaign",close_modal).grab_focus()
 func show_settings():
 	create_modal("Campaign settings")
+	button(modal_box,"Sicily · Terrain3D coast and ocean",show_terrain3d_map.bind("res://sicily_native.tscn"))
 	button(modal_box,"Open Terrain3D world map · all regions",show_terrain3d_map.bind("res://terrain3d_world.tscn"))
 	button(modal_box,"Open Terrain3D map preview · Roma",show_terrain3d_map)
 	button(modal_box,"Open Terrain3D reference demo",show_terrain3d_map.bind("res://terrain3d_reference.tscn"))
@@ -348,6 +350,7 @@ func show_terrain3d_map(scene_path="res://terrain3d_roma.tscn"):
 	terrain_map_window.msaa_3d=Viewport.MSAA_4X
 	root.add_child(terrain_map_window)
 	var preview=load(scene_path).instantiate()
+	if scene_path=="res://sicily_native.tscn":terrain_map_window.title="Sicily · native Terrain3D ground and ocean"
 	if scene_path=="res://terrain3d_world.tscn":terrain_map_window.title="Terrain3D · Campaign world areas"
 	if scene_path=="res://terrain3d_world.tscn" and world.has_meta("settlement_building_system"):
 		preview.building_session=world.get_meta("settlement_building_system").model.encode()
