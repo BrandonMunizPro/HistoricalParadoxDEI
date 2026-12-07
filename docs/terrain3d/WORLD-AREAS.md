@@ -1,5 +1,7 @@
 # Visible Terrain3D world areas
 
+7 December Sicily-only native coast/water trial: see [SICILY-NATIVE-COAST.md](SICILY-NATIVE-COAST.md). Open Open-Sicily-Terrain3D.cmd or the dedicated Sicily campaign entry. Actual plugin ground and ocean, original closed coast rings, raised rock and gentler sandy wave response are implemented. Detailed coverage is Taormina/Naxos; remaining Sicily uses the coarser native parent. No region is live and actor/feature cutover remains incomplete. Original water is preserved in the pushed water-sicily-original-2026-12-07 tag.
+
 7 December priority change: the user accepted upgrading the original campaign
 in place, focusing on Italy and Sicily. `Open-Italy-Sicily.cmd` opens that game;
 `Open-Italy-Sicily.cmd sicily` uses its existing Sicily preset. The separate native

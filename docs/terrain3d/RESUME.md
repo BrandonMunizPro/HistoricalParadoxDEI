@@ -2,6 +2,12 @@
 
 ## Active objective
 
+Latest steering: **Sicily only, actual Terrain3D ground and demo ocean**. Bookmark
+the current FFT water, target the demo's graphic quality on high rocky coasts,
+and retain inshore wave/wash behavior on sandy shores. The user explicitly rejected
+texture-only changes and repeated standalone whole-world expansion. Start with
+real Sicily coastal geometry and compare actual GPU views with the demo.
+
 7 December steering supersedes the expansion priority below: the user accepted
 upgrading the original campaign in place and said **focus on Italy and Sicily**.
 Keep the original game, source coasts, ocean, geography and features; reuse useful
@@ -20,6 +26,57 @@ visuals. Blender reference and deferred scope: [DEFERRED-ROMAN-ART.md](DEFERRED-
 Do not start that art redesign during the active migration.
 
 ## Current checkpoint
+
+**7 December: native Sicily coast/water trial implemented and verified.**
+Read [SICILY-NATIVE-COAST.md](SICILY-NATIVE-COAST.md) and its release-v7 evidence.
+Open Open-Sicily-Terrain3D.cmd or the original campaign's dedicated Sicily menu
+entry. This is actual Terrain3D geometry and native ocean_enabled clipmap using
+the demo ground/ocean pipelines, not the rejected material-only adaptation.
+
+Original FFT/ocean/surf water is unchanged and bookmarked in the pushed annotated
+tag water-sicily-original-2026-12-07 at
+3cc6bb983c9949001a744ed1fb61aa598ffeacd3. The final implementation receipt checks
+original water bytes against the bookmark. Default original gameplay remains
+available; the native trial opens through existing campaign window/return methods.
+No region is marked live. Native actor/feature cutover remains incomplete.
+
+Current runtime data: sicily-v2 parent, taormina-v7 fine. Parent: 12 regions,
+100 m spacing, 13,300 cold samples, max error 0.000120192 m. Fine: 4 regions,
+16.384 km square, 8 m grid interpolation of roughly 30 m GLO-30 source, 4,489
+cold samples, max error 0.0000609943 m. Original coast topology uses exact source
+archive/simplification/rounding/float32 rings in source-coast-v1, including Isola
+Bella. V7 replaces erroneous extended-normal land signs with closed-ring coverage.
+Raised rock toes, continuous seabed, sandy land grading and sand/grass control
+blending are authored presentation, not measured high-resolution bathymetry.
+
+Final release-v7 GPU review: 467 checks, zero failures, shared height error 0 m;
+independent nonzero-winding source-ring census: 12,100 points, zero mismatches.
+Actual plugin ocean contribution and animated beach waves are verified by rendered
+image differences. Window review: 12 checks over two actual UI method cycles with
+a minimal owner, not gameplay parity. Final editor/cold/GPU/window native exits 0,
+zero final script/shader/renderer errors. Source raw-image/export warnings retained.
+
+Actual rocky/beach/whole-island frames and actual installed demo comparison are in
+[release-v7](../../godot-prototype/evidence/terrain3d/sicily-native/release-v7/validation.json).
+Earlier candidates, completed data manifests and failed validation records are
+retained. Review-v7's two apparent containment mismatches were Geometry2D ray
+ambiguities far inland; the independent nonzero-winding census resolves them
+without terrain exceptions or tolerance changes. Review-v7-island's first strong
+normal setting was visually rejected as grainy; release-v7 uses a restrained,
+broader domain. Technical passes do not establish the user's visual acceptance.
+
+Remaining: comparable fine coasts around the rest of Sicily, parent/fine seam and
+zoom-transition certification, and native actor/feature/contact parity before any
+regional cutover. Next concrete action: extend the proven original closed-ring
+and shore-grading workflow to another Sicily coast patch; keep scope Sicily-only.
+Do not restart whole-world expansion or replace original water without keeping its
+bookmark. Source/evidence receipts and commit/push state are recorded below.
+
+Implementation receipts: release-v7/implementation-receipt.json binds 115 inputs
+and 43 unchanged original water files against the bookmark. Native data/generators:
+49472f59. Native renderer/campaign entry/tests: 0db1def7. Evidence and this checkpoint
+are in the containing evidence commit. These commits are prepared for origin/main;
+verify the remote before treating push state as confirmed after interruption.
 
 **7 December: demo-coast comparison completed; material-only direction visually rejected.**
 The user says the original-campaign coast still does not meet the Terrain3D demo
