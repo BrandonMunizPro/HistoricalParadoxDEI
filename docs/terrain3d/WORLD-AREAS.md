@@ -1,5 +1,15 @@
 # Visible Terrain3D world areas
 
+7 December visual correction: the user rejected the grainy regional-v2 appearance.
+The tile counts and earlier GPU checks certify data coverage, not visual quality.
+The map now uses the installed demo's native PBR material pipeline. **Inspect Etna
+landscape** opens the first 25 m native original-resolution source patch inside
+Sicily. The matching old/new captures are in
+`evidence/terrain3d/reference-surface/baseline/` and `final-review/`.
+This is a visual-review candidate: most regions still need fine geometry and
+environment work, and wide-view raster transitions remain unfinished. Consult
+RESUME.md for the exact implementation, verification and limits.
+
 7 December: regional v2 is built and GPU-verified: 30 views / 2,901 native tiles.
 The map-first priority is Italy, Sicily, Anatolia, Africa and the eastern map.
 Direct buttons open those views. The derivative keeps the v1

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "status": "visual_review_required",
+  "fullMapVisualAcceptance": false,
+  "regionCutovers": [],
+  "implementationCommit": "d4530279",
+  "current": "final-review/",
+  "matchedLegacy": "baseline/",
+  "rejectedMaterialOnly": [
+    "after/",
+    "candidate-2/"
+  ],
+  "intermediate": [
+    "candidate-3/",
+    "candidate-4/",
+    "review/"
+  ],
+  "knownLimits": [
+    "Most regions still have coarse geometry and incomplete environment layers.",
+    "Small raster gaps remain in a wider diagnostic framing; edge/normal certification is open.",
+    "Reference ocean functions are normal-only surface response; original FFT/refraction/foam are unfinished.",
+    "Vegetation and full campaign/source-save migration remain unfinished."
+  ],
+  "landmark": {
+    "boundaryChecks": 260,
+    "maximumBoundaryHeightDifferenceMetres": 0.09765625,
+    "maximumSharedQueryDifferenceMetres": 0,
+    "nativeRegions": 4,
+    "skirtAddedSkyPixels": 0,
+    "skirtClosedSkyPixels": 0,
+    "sourceManifestSha256": "3414d892e8825e8cdc2f5e3917a9e4f732e02ea36bef8e5e6cd907d6f13d1dbd"
+  }
+}

@@ -16,6 +16,106 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**7 December: native reference-material / fine Etna review candidate implemented.**
+The user rejected the grainy regional-v2 appearance. Its technical checks establish
+geographic/data correctness, not the requested visual upgrade. Do not describe
+those screenshots, or the full map, as visually accepted. The quality target is
+the installed Terrain3D demo, not the old terrain shader on a denser grid.
+
+The geographic map now uses the demo's complete native PBR shader and actual
+normalized CC0 cliff/ground packed albedo-height/normal-roughness assets, including
+slope blending, projection, detiling, AO and filtered texture sampling. The old
+grain/mosaic fragment body is excluded; original declarations still provide
+geographic masks, climate, geology and political bindings. Texture frequencies
+convert the explicit 100 m/render-unit scale. Sky lighting is based on the demo.
+The upstream ocean wave functions provide pausable, pixel-filtered **normal-only**
+sea response; this is not full ocean geometry, refraction, foam or original FFT.
+
+Use **Open-Terrain3D-World.cmd > Inspect Etna landscape**. This is the first real
+fine-geometry quality proof inside Sicily, not a fictional demo island. New
+`data/terrain3d/landmarks/etna-v1/` contains two original-resolution Copernicus
+GLO-30 source crops and four 512-sample native tiles on a 25 m projected grid.
+The modern DSM source resolves roughly 25 m east-west / 31 m north-south here;
+original point-sample coordinates, URLs, raw SHA-256 bindings and attribution are
+retained. Existing 1.5 height presentation is preserved. One-kilometre blends meet
+the unchanged Sicily parent and source-coverage edges; unavailable crop margins
+explicitly retain parent heights. Fine mesh tessellation is 3, with **material
+displacement 0**. Shared geographic queries select this same native patch.
+
+Cold native import proof: **3,721 samples / 0 m import error**. Final GPU review:
+**344 checks**, exit 0, zero script/shader/renderer errors; **260** perimeter
+samples differ from parent queries by at most **0.09765625 m**, and sampled shared
+query/native differences are **0 m**. This is not GPU raster-contact or normal
+certification. A zero-footprint vertical edge skirt closes some raster cracks;
+small gaps remain in the wider diagnostic camera, so transition certification is
+still open. Final inspection framing was visually reviewed; it is a candidate
+for the user's review, not user-approved final art.
+
+Matched legacy comparison: **294 checks**, seven captures under
+`evidence/terrain3d/reference-surface/baseline/`; current seven captures are under
+`final-review/`. The Etna landscape camera matches exactly. Earlier material-only
+`after/` and `candidate-2/` were visually rejected. `candidate-3/`, `candidate-4/`
+and `review/` retain intermediate geometry/framing evidence, not acceptance.
+
+GPU regressions: **28,455 regional**, **8,687 coast**, **557 environment**, **45
+farm**, **14 campaign-window** checks pass, exit 0 with zero script/shader/renderer
+errors; source save unchanged. Logs are `.runtime/terrain3d/reference-native-*`;
+final review is `reference-surface-final-review.log`; matched baseline is
+`reference-surface-baseline.log`. Editor import also exits 0 with zero errors.
+Existing raw-image/export warnings remain. New reports do not overwrite earlier
+accepted evidence, manifests, city/coast data or whole-map regional datasets.
+
+Builder sequence: `terrain3d-import-etna-source.mjs`, then GPU
+`terrain3d-build-etna-detail.gd` to stage, then a **new process** with
+`--verify-staged` to validate and write its manifest. Completed manifests refuse
+overwrite. Set native region size only after initialization for a new empty
+directory; use aligned image origins. Both parent and fine materials must have
+world background **NONE**: the default FLAT background modifies edge height
+queries toward zero and caused the rejected verification runs. Those earlier
+diagnostics are not the accepted import proof. Do not hot-reload active data.
+
+Next: obtain visual feedback on this concrete example, then carry fine regional
+terrain and the reference material/environment treatment across the geographic
+work areas. Finish visible transition, vegetation and water quality before more
+bulk coarse-tile expansion. Most regions still have coarse geometry and incomplete
+environment layers; the whole-map visual upgrade remains unfinished. Preserve
+settlement identities, city/farm/coast behavior and source saves. No region live;
+no Roman art redesign started. Commit/push code, new data and evidence separately.
+
+**Earlier 7 December visual correction trace (superseded by checkpoint above).**
+The user explicitly rejected the grainy regional rendering: the migration must
+deliver the richer appearance of the installed Terrain3D reference demo. The prior
+regional checks establish data/geometry correctness, not visual acceptance.
+Increasing grid density while reusing the old common shader did not satisfy that
+objective. Do not call the regional-v2 screenshots the accepted visual upgrade.
+Reference: `terrain3d_reference.tscn`, `demo/data/M_terrain.tres`, its CC0 packed
+ground/cliff textures, and `evidence/terrain3d/reference.png`.
+Current work: replace the noisy legacy surface treatment with reference PBR ground/
+cliff response, distance filtering, sky lighting and better sea response; compare
+actual matched GPU views before claiming improvement. Preserve native heights,
+shared authority, city/coast identity and previous evidence. No region live.
+
+In progress: `terrain_world_reference_surface.gd` now adapts the **complete native
+demo shader**, packed ground/cliff normal/roughness assets and the actual upstream
+ocean wave functions for normal-only sea response. The first two material-only
+candidates are technically rendered but **visually rejected** (too flat/muddy);
+their captures remain under `evidence/terrain3d/reference-surface/after/` and
+`candidate-2/`, with the old treatment under `before/`. Do not call them accepted.
+The legacy grain/mosaic fragment body is not used by this experimental PBR path.
+
+The close-up geometry was also too coarse. A bounded Etna original-resolution
+Copernicus GLO-30 crop has been fetched using the project's existing dataset,
+under `data/terrain3d/landmarks/etna-v1/source/` with source URLs, grid origin,
+sampling, raw hashes and attribution. A 25 m native patch and shared-query routing
+are in progress, with 1 km parent/source-coverage edge blends. Source/save and all
+completed original datasets are unchanged. The native build must initialize data
+before setting 512-sample regions and align image origins to the native region
+grid. Rejected unaligned files are outside runtime in `.runtime/terrain3d/`.
+Current import verification: `etna-detail-build-staged.log`; final manifest is
+refused unless sampled import positions pass. Next: finish those checks, inspect
+the actual Etna landscape, validate perimeter/query parity and existing city/coast
+regressions, then commit/push a clearly labelled visual-review candidate.
+
 **7 December checkpoint: regional map-first Terrain3D build verified.**
 The user reaffirmed Italy, Sicily, Anatolia, Africa and the eastern map as the
 priority. This supersedes the harbor-first next action in older checkpoints.
