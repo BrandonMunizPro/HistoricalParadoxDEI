@@ -31,7 +31,7 @@ func closed_coast(view):
 			if sample.status!="ready" or (sample.land_or_water=="land")!=expected:mismatches+=1
 			count+=1
 	check(count>6000 and mismatches==0,"Original closed Patraic Gulf rings match actual native coast queries")
-	return {"samples":count,"mismatches":mismatches,"predicate":"Independent scalar float64 even-odd original rings; avoid float32 polygon vertex collapse"}
+	return {"samples":count,"mismatches":mismatches,"predicate":"Independent scalar float64 even-odd original JSON rings"}
 func contacts(view):
 	var count=0;var maximum=0.
 	for group in [view.detail_world.scenery.roots,view.detail_world.scenery.local_roots]:
@@ -89,8 +89,8 @@ func run():
 	FileAccess.open(out+"validation.json",FileAccess.WRITE).store_string(JSON.stringify(result,"  ",true,true));print("NATIVE_GREECE_REVIEW ",JSON.stringify(result));quit(0 if failures.is_empty() else 1)
 
 func closed_contains(x,z,points):
-	# Retain original JSON scalar precision. PackedVector2Array collapses near
-	# coincident original ring vertices and misclassifies one inland sample.
+	# Retain original JSON scalar precision. The packed Geometry2D polygon
+	# predicate misclassifies one inland sample; no adjacent vertex collapse.
 	var inside=false;var j=points.size()-1
 	for i in points.size():
 		var a=points[j];var b=points[i]

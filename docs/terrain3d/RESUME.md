@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**8 December western Greece completed; preparing commit/push.** Read
+**8 December western Greece completed and pushed.** Read
 [WESTERN-GREECE-NATIVE-COAST.md](WESTERN-GREECE-NATIVE-COAST.md) and
 `godot-prototype/evidence/terrain3d/native-greece/implementation-receipt-v2.json`.
 Runtime greece-west-presentation-v2, parent greece-west-parent-v2 and fine
@@ -63,11 +63,18 @@ unchanged. Failed review-1/source snapshots and candidate v1 remain intact;
 review-2 corrects an inland bookmark and uses scalar float64 containment.
 The retained precision follow-up corrects the initial vertex-collapse diagnosis;
 executed review-2 source snapshots and original receipt remain intact.
+Implementation/data/evidence commit
+`415410c5d3772c1ceb5343e4bd3f3180141b535a` was successfully pushed to origin/main.
+All 326 final receipt inputs/evidence/receipt artifacts are tracked, including
+proof logs. Final review-tool diagnostic wording and receipt-generator revision
+are included with this checkpoint; they change no runtime or test algorithm.
+The final index audit matched all 293 source-input hashes and 37 evidence hashes
+against receipt v2, including the retained executed-source snapshots.
 
 Launch `Open-Western-Greece-Terrain3D.cmd`, its fullscreen variant or the campaign
 menu/settings entry. Aegean greece_east-v1 parent is cold-verified preparation
 only: 16 regions, 4,356/max 0.000093463 m; no Aegean fine coast/detail viewer.
-Next: commit/push this milestone, then audit original Greek-island/Anatolian
+Next: audit original Greek-island/Anatolian
 source precedence within the Aegean window, source a bounded original Piraeus/
 Attic fine coast and integrate its original-detail view with GPU/authority proof.
 Then Anatolia. Remaining fine shores, bank/harbor contacts, building-session/
