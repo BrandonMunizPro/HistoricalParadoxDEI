@@ -38,6 +38,35 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**8 December Adriatic integration completed; preparing commit/push.** Read
+[ADRIATIC-NATIVE-COAST.md](ADRIATIC-NATIVE-COAST.md) and its evidence/receipt.
+The new native Adriatic viewer
+loads 24 parent regions and four 8 m Conero fine regions, with the original 30
+settlement records, 1,142 supported houses and 30 source rivers. Parent
+italy-adriatic-parent-v2 cold verification passed 6,468 samples, max
+0.00000000000011 m. It retains original rollout-scoped Dalmatian relief and
+four original inland-water IDs/levels, with authored beds/bank grading and a
+204.8 km western source guard. Runtime italy-adriatic-presentation-v1 binds 143
+sources. Private lake/land authority is shared by all detail clients; derived
+plugin sea materials exclude the original lake polygons. Original water assets
+are untouched. GPU review-1 passed 202 checks: 4,735 independent original coast
+samples/zero mismatches, four lakes/11 contacts/zero level error or exposed bed,
+149 scenery contacts/zero height error, 1,369 fine-parent comparisons/zero
+difference. Original Conero comparison uses the same final geographic pose and
+camera settings. Source proof: 3,074 original scoped triangle relief samples,
+max 0.001074626 m; exact original four water geometries/68 triangles/levels.
+Adriatic and northern-regression OS window tests passed 26 checks each. Final
+GPU/window/source/cold exits 0, no script/shader/renderer errors. Receipt binds
+277 inputs and verifies all 43 original bookmarked water files unchanged.
+No region is live or cut over to gameplay. Launchers/menu/settings are wired.
+
+Western Greece parent greece_west-v1 is now cold-verified preparation only:
+16 native 100 m regions, 4,356 samples, max 0.000120796 m. No Greek viewer or
+fine coast yet. Next: commit/push this milestone, then source a bounded original
+Patrae fine coast, build the original-detail western-Greek view and verify actual
+GPU/authority comparisons. Continue Greece then Anatolia; remaining other fine
+shores, bank contacts, building-session/gameplay and zoom edges remain gates.
+
 **8 December completed and pushed: northern view and Ligurian coast.**
 Read [NORTHERN-NATIVE-COAST.md](NORTHERN-NATIVE-COAST.md). Runtime bindings:
 italy-north-presentation-v2, italy-north-parent-v4 and liguria-v1. Northern

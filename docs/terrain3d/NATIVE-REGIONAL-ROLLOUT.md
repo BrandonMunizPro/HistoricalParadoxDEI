@@ -9,6 +9,13 @@ and the existing regional publication gates are met.
 
 ## Work order
 
+Latest completed native views: central Italy, southern Strait, northern Liguria,
+and now Adriatic Ancona/Conero. Read [ADRIATIC-NATIVE-COAST.md](ADRIATIC-NATIVE-COAST.md)
+and [RESUME.md](RESUME.md) for current runtime bindings and exact proof. Western
+Greece parent data is cold-verified preparation; the next detailed coast/view is
+around original Patrae. Historical results below remain retained evidence of
+earlier milestones, not the latest runtime revision. No area is a live cutover.
+
 | Order | Work area | Required carryover |
 |---|---|---|
 | 1 | Central Italy: Roma, Ostia, Aricia, Neapolis and surroundings | Original city snapshots/IDs, native coast, original scenery and rivers |
