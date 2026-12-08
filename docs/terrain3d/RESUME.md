@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**8 December western Anatolia completed; preparing commit/push.** Read
+**8 December western Anatolia completed and pushed.** Read
 [WESTERN-ANATOLIA-NATIVE-COAST.md](WESTERN-ANATOLIA-NATIVE-COAST.md) and
 `godot-prototype/evidence/terrain3d/native-anatolia-west/implementation-receipt.json`.
 Runtime anatolia-west-presentation-v1, parent anatolia-west-parent-v3 and fine
@@ -67,11 +67,17 @@ passed 26 each. All final GPU/source/cold/window exits 0, no script/shader/rende
 errors. Existing raw-image/export warnings remain. Receipt binds 341 inputs and
 verifies all 43 original bookmarked water files unchanged. Completed older
 runtime manifests/data/evidence remain intact.
+Implementation/data/evidence commit
+`66467dfa81d5576d5dc772408075e3ee6e21d9f0` was successfully pushed to origin/main.
+HEAD and origin/main matched and the worktree was clean after the push. All
+368 receipt inputs/evidence/receipt artifacts are tracked, including proof logs.
+The final index audit matched all 341 source-input and 26 evidence hashes against
+the receipt before committing. This checkpoint records that confirmed push.
 
 Launch `Open-Western-Anatolia-Terrain3D.cmd`, its fullscreen variant or the
 campaign entry. Central Anatolia parent anatolia_central-v1 is cold-verified
 preparation only: 16 native 100 m regions, 4,356/max 0.000237311 m. Next:
-commit/push this milestone, then census central Anatolia's original records/waters
+census central Anatolia's original records/waters
 and all overlapping source precedence, build its native original-detail view
 and local terrain, verify actual GPU/authority/window proof, then eastern
 Anatolia. Other fine shores, bank/harbor contacts, regional climate/material
