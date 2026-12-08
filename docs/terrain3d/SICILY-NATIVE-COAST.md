@@ -1,5 +1,79 @@
 # Sicily native coast and ocean
 
+## 8 December: original Sicily detail and fullscreen
+
+The native version now reuses the original Sicily vegetation assets, habitat and
+scattering rules, settlement identities and neutral house layouts, original Catana
+city generator, seven source river features, ground mosaic and Etna geology.
+All placement uses the native view's shared height/land authority. Original site
+anchors and approval flags are unchanged. Unsupported house footprints are omitted
+and accepted houses get terrain-supported foundations. The source campaign still
+owns gameplay; this is visual presentation transfer, not a regional cutover.
+
+Use [Open-Sicily-Terrain3D-Fullscreen.cmd](../../Open-Sicily-Terrain3D-Fullscreen.cmd)
+to launch directly in fullscreen. The normal launcher and campaign Sicily entry
+open maximized. The campaign entry uses a real resizable OS window with normal
+minimize/maximize controls. **F11** or the on-screen button toggles fullscreen;
+**Escape** restores the prior window mode first. A further Escape returns to the
+campaign. Main-window close and campaign return wait for in-flight scenery work
+to cancel and worker threads to join.
+
+The settlement selector visits all 15 original Sicily identities. Dedicated
+buttons visit Catana and Etna. Fine coast coverage remains Taormina/Naxos; Etna
+now also has four native regions at 25 m spacing, interpolating the existing
+original GLO-30 crops with the existing 1.5 height presentation. Adjacent original
+tiles are joined before sampling, and a parent perimeter overlap covers clipmap
+edge triangles. Other Sicily terrain remains the coarser 100 m native parent.
+
+Current detail manifest: `data/terrain3d/sicily-native/detail-v2/manifest.json`,
+105 checked source/asset bindings and the full original settlement records.
+Native Etna data: `etna-v2`. Completed earlier manifests and failed evidence are
+retained. Future changes to bound source files need a new manifest revision;
+do not overwrite existing runtime manifests or validation records.
+
+Final evidence is under `evidence/terrain3d/sicily-native/details-v1/`:
+
+- [Detail review](../../godot-prototype/evidence/terrain3d/sicily-native/details-v1/review-3/validation.json):
+  **1,074 checks passed**. Near-coast view has 587 supported neutral houses;
+  original Catana has 747 mesh instances. All 15 settlement identities remain.
+  484 sampled scenery roots have maximum height error **0.0000610352 m**;
+  neutral house XZ layout error is at most **0.0300266 m**, within the source
+  float precision. Forty-three unsupported source house footprints are rejected
+  in the fine-coast configuration without moving settlement anchors.
+- [Coast regression](../../godot-prototype/evidence/terrain3d/sicily-native/details-v1/coast-regression/validation.json):
+  **467 checks passed**, including the original 12,100-position closed-ring
+  census with zero mismatches and unchanged native ocean vertex path.
+- [Campaign window](../../godot-prototype/evidence/terrain3d/sicily-native/details-v1/window-release.json):
+  **26 checks passed**, including actual OS fullscreen, minimize/maximize,
+  F11/Escape/button restore, and two safe close/return cycles.
+- [Standalone fullscreen](../../godot-prototype/evidence/terrain3d/sicily-native/details-v1/standalone-fullscreen.json):
+  **7 checks passed**, including the actual `--fullscreen` root window and
+  main-window exit. Final editor import also exits 0.
+- Etna cold load: **1,156 checks**, maximum import error **0.000214021 m**,
+  zero source fallback vertices. Existing original source samples are reused.
+- The [implementation receipt](../../godot-prototype/evidence/terrain3d/sicily-native/details-v1/implementation-receipt.json)
+  binds 153 inputs and verifies all 43 bookmarked original water files unchanged.
+  Final runs exit 0 with no script/shader/renderer errors.
+
+Compare [new rocky coast with detail](../../godot-prototype/evidence/terrain3d/sicily-native/details-v1/review-3/rock.png),
+[Catana](../../godot-prototype/evidence/terrain3d/sicily-native/details-v1/review-3/catana.png),
+[Etna](../../godot-prototype/evidence/terrain3d/sicily-native/details-v1/review-3/etna.png)
+and the [actual regular Sicily reference](../../godot-prototype/evidence/terrain3d/sicily-native/details-v1/review-1/original-sicily-rock.png).
+The final review retains that already-captured, unchanged-source regular-map
+reference by hash. It does not claim to recapture it in every test run.
+
+Scenery height adjustments use one batch upload per MultiMesh, keeping original
+XZ/basis/color/custom values. The inactive coast mesh is hidden at larger zooms;
+Etna uses a subdivision level appropriate to its 25 m grid. These changes fix the
+slow Etna preparation caught in review-2, which is retained as a failed record.
+
+Remaining gates: fine terrain around other Sicily coasts, detailed river-bank and
+building-footprint contact certification, zoom/edge parity and gameplay features.
+The user accepted the initial native coast/water look; this new detail pass has
+been compared visually with the actual regular map, without declaring full parity.
+
+## 7 December baseline
+
 7 December 2026: an inspection-ready Sicily renderer now uses actual Terrain3D
 ground and its native ocean clipmap. Open `Open-Sicily-Terrain3D.cmd`, or the
 original campaign menu/settings entry **Sicily · Terrain3D coast and ocean**.

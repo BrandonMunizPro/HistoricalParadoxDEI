@@ -2,7 +2,11 @@
 
 ## Active objective
 
-Latest steering: **Sicily only, actual Terrain3D ground and demo ocean**. Bookmark
+Latest steering: the user accepted the native Sicily coast/water look and asked
+for the original Sicily map's level of detail plus fullscreen and normal window
+controls. Preserve the accepted native ground/ocean baseline. Sicily only.
+
+Previous steering: **Sicily only, actual Terrain3D ground and demo ocean**. Bookmark
 the current FFT water, target the demo's graphic quality on high rocky coasts,
 and retain inshore wave/wash behavior on sandy shores. The user explicitly rejected
 texture-only changes and repeated standalone whole-world expansion. Start with
@@ -26,6 +30,55 @@ visuals. Blender reference and deferred scope: [DEFERRED-ROMAN-ART.md](DEFERRED-
 Do not start that art redesign during the active migration.
 
 ## Current checkpoint
+
+**8 December: original Sicily detail and fullscreen implemented and verified.**
+Read the new 8 December section of [SICILY-NATIVE-COAST.md](SICILY-NATIVE-COAST.md).
+The accepted native ground/ocean baseline remains. The original vegetation assets,
+habitat/seed rules, neutral settlement layouts and IDs, Catana generator, hydrology,
+ground mosaic and Etna geology now run as private native-authority consumers.
+No second campaign boots and no region is published live.
+
+Normal launcher/campaign entry maximize. The campaign entry is now a real native,
+resizable, non-popup/non-transient OS window with minimize/maximize controls.
+Open-Sicily-Terrain3D-Fullscreen.cmd launches fullscreen. F11/button toggles it;
+Escape restores the prior mode before returning to campaign. Both main-window
+exit and map-window return cooperatively cancel producers and join worker threads.
+
+Runtime detail manifest: detail-v2/manifest.json, 105 checked source/asset inputs
+and 15 complete original settlement records. Code/text hashes normalize LF; binary
+assets remain raw. Source native data: sicily-v2 parent, taormina-v7 coast, new
+etna-v2 (four metre-native 25 m regions). Etna reuses original GLO-30 crops, joins
+the 15E point lattices before interpolation, retains 1.5 height presentation and
+1 km source/parent blending. No source coastline or original water changes.
+
+Final evidence: evidence/terrain3d/sicily-native/details-v1/.
+review-3: 1,074 checks passed; 587 supported neutral houses in the fine-coast
+configuration, 747 original Catana instances, all 15 identities. 484 sampled
+scenery contacts: max height error 0.0000610352 m. Source neutral XZ error max
+0.0300266 m; 43 unsupported footprints rejected without moving site anchors.
+Actual regular Sicily reference captured in review-1 and retained by hash in later
+reviews; original source helpers are unchanged. Coast regression: 467 passed,
+12,100 original-ring samples / zero mismatches. Window release: 26 passed;
+standalone --fullscreen: 7 passed. Etna cold: 1,156 / max 0.000214021 m / zero
+source fallbacks. Final editor/GPU/window/standalone/cold exits 0, no final script,
+shader or renderer errors. Original raw-image/export warnings remain in logs.
+
+Detail implementation receipt binds 153 inputs and verifies all 43 bookmarked
+water files unchanged. Rejected staged etna-v1, runtime detail-v1 and failed
+review-2 are retained: the first Etna attempt had a source tile seam/default-size
+issue, and review-2 caught slow preparation. Current code batches scenery Y
+updates, hides inactive coast geometry, and uses Etna subdivision appropriate to
+25 m source detail. Native parent overlap covers the observed Etna clipmap gap.
+
+Remaining: fine terrain around other Sicily coasts, detailed river-bank/building
+contacts, zoom/edge parity and gameplay migration before regional cutover. The
+user accepted the native coast look; do not restart material-only water experiments
+or whole-world expansion. Next milestone: another Sicily fine coast and its
+existing detail, preserving the shared authority and current window controls.
+All completed data/evidence records are retained. New bound-code changes require
+a new detail manifest revision. Implementation and native data committed as a15c498f. Final evidence/docs are in
+the containing checkpoint commit; remote push verification is pending until that
+commit is sent to origin/main.
 
 **7 December: native Sicily coast/water trial implemented and verified.**
 Read [SICILY-NATIVE-COAST.md](SICILY-NATIVE-COAST.md) and its release-v7 evidence.

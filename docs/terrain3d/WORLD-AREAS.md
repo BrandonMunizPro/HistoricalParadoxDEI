@@ -1,5 +1,7 @@
 # Visible Terrain3D world areas
 
+8 December: the Sicily native view now carries original vegetation, settlement layouts/IDs, Catana city, rivers and ground geology, plus original-source 25 m Etna relief. Normal OS window controls and F11/fullscreen launch are implemented. See the latest section of [SICILY-NATIVE-COAST.md](SICILY-NATIVE-COAST.md) for exact evidence and limits. This remains private presentation integration; no regional gameplay cutover is declared.
+
 7 December Sicily-only native coast/water trial: see [SICILY-NATIVE-COAST.md](SICILY-NATIVE-COAST.md). Open Open-Sicily-Terrain3D.cmd or the dedicated Sicily campaign entry. Actual plugin ground and ocean, original closed coast rings, raised rock and gentler sandy wave response are implemented. Detailed coverage is Taormina/Naxos; remaining Sicily uses the coarser native parent. No region is live and actor/feature cutover remains incomplete. Original water is preserved in the pushed water-sicily-original-2026-12-07 tag.
 
 7 December priority change: the user accepted upgrading the original campaign

@@ -1,0 +1,81 @@
+{
+  "captures": [
+    {
+      "actorChangedSamplePixels": 5797,
+      "catanaParts": 747,
+      "distanceMetres": 1400.0,
+      "name": "rock",
+      "sourceHouses": 587,
+      "vegetation": {
+        "paletteVariants": 28,
+        "plants": 11967,
+        "rocks": 2154
+      }
+    },
+    {
+      "actorChangedSamplePixels": 0,
+      "catanaParts": 747,
+      "distanceMetres": 550.0,
+      "name": "beach",
+      "sourceHouses": 587,
+      "vegetation": {
+        "paletteVariants": 28,
+        "plants": 13679,
+        "rocks": 2370
+      }
+    },
+    {
+      "actorChangedSamplePixels": 9265,
+      "catanaParts": 747,
+      "distanceMetres": 2200.0,
+      "name": "catana",
+      "sourceHouses": 587,
+      "vegetation": {
+        "paletteVariants": 28,
+        "plants": 25320,
+        "rocks": 6825
+      }
+    },
+    {
+      "actorChangedSamplePixels": 0,
+      "catanaParts": 747,
+      "distanceMetres": 36000.0,
+      "name": "etna",
+      "sourceHouses": 621,
+      "vegetation": {
+        "paletteVariants": 28,
+        "plants": 11290,
+        "rocks": 5449
+      }
+    },
+    {
+      "actorChangedSamplePixels": 0,
+      "catanaParts": 747,
+      "distanceMetres": 440000.0,
+      "name": "island",
+      "sourceHouses": 621,
+      "vegetation": {
+        "paletteVariants": 28,
+        "plants": 0,
+        "rocks": 0
+      }
+    }
+  ],
+  "checks": 1074,
+  "failures": [
+    "Original detail producers settle at Etna - volcanic landscape"
+  ],
+  "originalComparisonReference": "res://evidence/terrain3d/sicily-native/details-v1/review-1/original-sicily-rock.png",
+  "originalComparisonSha256": "fbf811cb8ab3fcd1b27639e585e4cd26f462de76747c99c053c070cac1e97d67",
+  "passed": false,
+  "sceneryContacts": {
+    "maximumHeightErrorMetres": 6.103515625e-05,
+    "samples": 484
+  },
+  "scope": "Original Sicily procedural vegetation/assets, source settlement identities/layouts, Catana generator, hydrology and ground geology on actual native Terrain3D. Actor presentation detail and lifecycle, not full gameplay, river-bank contacts or regional cutover certification.",
+  "settlementLayouts": {
+    "houses": 587,
+    "maximumSourceLayoutErrorMetres": 0.03002656376338564,
+    "rejectedUnsupportedSourceHouses": 43
+  }
+}
