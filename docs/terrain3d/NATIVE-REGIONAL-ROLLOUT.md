@@ -9,11 +9,13 @@ and the existing regional publication gates are met.
 
 ## Work order
 
-Latest completed native views: central Italy, southern Strait, northern Liguria,
-and now Adriatic Ancona/Conero. Read [ADRIATIC-NATIVE-COAST.md](ADRIATIC-NATIVE-COAST.md)
-and [RESUME.md](RESUME.md) for current runtime bindings and exact proof. Western
-Greece parent data is cold-verified preparation; the next detailed coast/view is
-around original Patrae. Historical results below remain retained evidence of
+Latest native views: central Italy, southern Strait, northern Liguria, Adriatic
+Ancona/Conero and western Greece's Patrae/Naupactus gulf. Read
+[WESTERN-GREECE-NATIVE-COAST.md](WESTERN-GREECE-NATIVE-COAST.md) and
+[RESUME.md](RESUME.md) for current runtime bindings and exact proof. The next
+Aegean parent is cold-verified data preparation; Piraeus/Attic fine coast and
+original-detail integration follow, with original island/Anatolian source
+precedence audited before the Aegean viewer. Historical results below remain retained evidence of
 earlier milestones, not the latest runtime revision. No area is a live cutover.
 
 | Order | Work area | Required carryover |

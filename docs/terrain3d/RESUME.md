@@ -38,6 +38,71 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**8 December western Greece completed; preparing commit/push.** Read
+[WESTERN-GREECE-NATIVE-COAST.md](WESTERN-GREECE-NATIVE-COAST.md) and
+`godot-prototype/evidence/terrain3d/native-greece/implementation-receipt-v2.json`.
+Runtime greece-west-presentation-v2, parent greece-west-parent-v2 and fine
+patraic-gulf-v1 are integrated in a native original-detail window. Original
+61 complete records/statuses/notices, 2,221 supported houses, one source river,
+habitat/scenery and bounded actual Terrain3D tree instances are retained. Real
+plugin ocean/ground use identity metre transforms and the accepted Sicily PBR
+pipeline, with actual rocky and visible native-sand bookmarks. All detail clients
+share one private native surface authority. No region/gameplay state is published.
+
+Fine cold: 6,468 samples/max 0.000119956 m/zero source fallbacks. Parent cold:
+4,356/max 0.00000000000011 m. Independent parent proof: 7,229 original relief
+samples/max 0.000121439 m; 13,743 source mask samples/zero mismatches; no original
+lake-render records intersect the window. Final GPU review-2 passed 425 checks,
+7,252 full-precision independent closed-coast samples/zero mismatches and 396
+scenery contacts/max 0.000030518 m. Actual original map comparison uses the final
+native geographic bookmark/range/yaw/pitch/FOV. All final GPU/source/cold/window
+runs exited 0; no final script/shader/renderer errors. Existing raw-image/export
+warnings remain. Greece and Adriatic-regression native window checks passed
+26 each. Final receipt v2 binds 293 inputs and verifies all 43 original water files
+unchanged. Failed review-1/source snapshots and candidate v1 remain intact;
+review-2 corrects an inland bookmark and uses scalar float64 containment.
+The retained precision follow-up corrects the initial vertex-collapse diagnosis;
+executed review-2 source snapshots and original receipt remain intact.
+
+Launch `Open-Western-Greece-Terrain3D.cmd`, its fullscreen variant or the campaign
+menu/settings entry. Aegean greece_east-v1 parent is cold-verified preparation
+only: 16 regions, 4,356/max 0.000093463 m; no Aegean fine coast/detail viewer.
+Next: commit/push this milestone, then audit original Greek-island/Anatolian
+source precedence within the Aegean window, source a bounded original Piraeus/
+Attic fine coast and integrate its original-detail view with GPU/authority proof.
+Then Anatolia. Remaining fine shores, bank/harbor contacts, building-session/
+gameplay parity and zoom-edge coverage remain campaign cutover gates.
+
+**Earlier western Greek build checkpoint.** New parent
+greece-west-parent-v2 is cold-verified: 16 native 100 m regions, 4,356 samples,
+max 0.00000000000011 m. Original scoped Balkan triangle relief/1.5 presentation
+and original source land coverage are baked into the grid; completed parent v1
+is retained. Bounded Patraic Gulf fine coast around Patrae/Naupactus is building:
+six 2048-vertex regions at 8 m, original closed rings and four original Copernicus
+point-lattice crops. The western Greek window contains 61 unchanged original
+settlement records. No original lake-render records intersect this window;
+do not invent new inland-water features. Next: cold-verify fine geometry, connect
+original-detail viewer/shared authority, inspect actual GPU rock/beach/city
+captures against the original, test the native window, then commit/push. No Greek
+view or region is yet a completed milestone or campaign cutover.
+
+Fine Patraic Gulf geometry is now cold-verified: 6,468 comparisons, maximum
+0.000119956 m, zero source fallbacks. Runtime greece-west-presentation-v2 binds
+138 sources/61 records, 2,221 supported houses and one original source river.
+Review-1 is retained, including candidate source snapshots: its rocky bookmark
+was inland, and the packed Geometry2D polygon predicate misclassified one inland test point. Independent float64 scalar containment has zero
+mismatches across the same 7,252 points; terrain/mask geometry is unchanged.
+The corrected rocky bookmark uses the identified actual original raised shore.
+GPU review-2 passed 425 checks: 7,252 full-precision independent original coast
+samples/zero mismatches, actual raised-rock/native-sand/tree-instance checks and
+396 original scenery contacts/max 0.000030518 m. Actual original comparison at
+the final native geographic pose/range/pitch/yaw/FOV is captured. Native window
+verification/release receipt and commit/push remain before this milestone is
+finished. Read
+[WESTERN-GREECE-NATIVE-COAST.md](WESTERN-GREECE-NATIVE-COAST.md).
+Aegean greece_east-v1 parent is cold-verified data preparation only: 4,356
+comparisons, maximum 0.000093463 m. No Aegean original-detail viewer/fine coast.
+
 **8 December Adriatic integration completed and pushed.** Read
 [ADRIATIC-NATIVE-COAST.md](ADRIATIC-NATIVE-COAST.md) and its evidence/receipt.
 The new native Adriatic viewer
