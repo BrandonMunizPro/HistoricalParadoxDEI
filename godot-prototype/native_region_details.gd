@@ -1,6 +1,6 @@
 extends "res://sicily_native_detail_world.gd"
 var city_layers=[]
-func detail_manifest_path():return "res://data/terrain3d/native-regions/italy-central-presentation-v3/manifest.json"
+func detail_manifest_path():return "res://data/terrain3d/native-regions/italy-central-presentation-v4/manifest.json"
 func contains_river_point(p):
 	var view=native_view()
 	if view==null:return false

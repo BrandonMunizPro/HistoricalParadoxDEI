@@ -7,10 +7,17 @@ var area_rect=Rect2(-204800,-204800,409600,409600)
 var patches=[]
 var patch_nodes=[]
 var building_patch=-1
+func area_manifest_path():return AREA
+func area_origin():return [13.5,41.5]
+func city_terrain_manifest_path():return DETAILS
+func fine_manifest_paths():return [OSTIA]
+func create_original_details():return preload("res://native_region_details.gd").new()
+func initial_view():visit_key("roma")
+func area_title():return "Italy"
 func load_manifest(path):
 	if not FileAccess.file_exists(path):last_error="Regional terrain is not built: "+path;return {}
 	var data=JSON.parse_string(FileAccess.get_file_as_string(path))
-	if data.metresPerRenderUnit!=1. or data.frameOriginLonLat!=[13.5,41.5]:last_error="Regional native frame mismatch";return {}
+	if data.metresPerRenderUnit!=1. or data.frameOriginLonLat!=area_origin():last_error="Regional native frame mismatch";return {}
 	for name in data.nativeHashes:
 		if FileAccess.get_sha256(data.nativeDirectory+"/"+name)!=data.nativeHashes[name]:last_error="Regional native terrain changed";return {}
 	for source in data.sources:
@@ -26,6 +33,7 @@ func configure_ground(t,_fine,_landmark=false):
 	var rectangles=PackedVector4Array()
 	for patch in patches:
 		var r=patch.ownershipRectMetres;rectangles.append(Vector4(r[0],r[1],r[2],r[3]))
+	while rectangles.size()<4:rectangles.append(Vector4.ZERO)
 	t.material.set_shader_param("native_patch_rects",rectangles);t.material.set_shader_param("native_patch_index",building_patch)
 	t.material.set_shader_param("sicily_detail_origin_km",Vector2(frame.origin_projected_km[0],frame.origin_projected_km[1]))
 	if campaign_ecology==null:campaign_ecology=ImageTexture.create_from_image(Image.load_from_file("res://data/global/ecology.png"))
@@ -35,18 +43,22 @@ func configure_ground(t,_fine,_landmark=false):
 	t.material.set_shader_param("sicily_detail_mosaic",campaign_mosaic);t.material.set_shader_param("auto_base_texture",0);t.material.set_shader_param("auto_overlay_texture",2)
 	t.material.displacement_scale=0.;return t
 func _ready():
-	frame=preload("res://terrain_coordinate_frame.gd").new(13.5,41.5);fine_active=false;etna_active=false
+	var origin=area_origin();frame=preload("res://terrain_coordinate_frame.gd").new(origin[0],origin[1]);fine_active=false;etna_active=false
 	if get_window()==get_tree().root:
 		standalone_window=true;previous_auto_quit=get_tree().auto_accept_quit;get_tree().auto_accept_quit=false;previous_window_title=get_window().title
-		get_window().title="Italy - Terrain3D regional landscape";get_window().close_requested.connect(close_application)
-	make_ui();parent_manifest=load_manifest(AREA)
+		get_window().title=area_title()+" - Terrain3D regional landscape";get_window().close_requested.connect(close_application)
+	make_ui();parent_manifest=load_manifest(area_manifest_path())
 	if parent_manifest.is_empty():info.text=last_error;return
-	var detail_manifest=JSON.parse_string(FileAccess.get_file_as_string(DETAILS))
-	for source in detail_manifest.sources:
-		if FileAccess.get_sha256(source)!=detail_manifest.sources[source]:last_error="Regional fine source changed: "+source;info.text=last_error;return
-	patches=detail_manifest.patches.duplicate(true);var ostia=load_manifest(OSTIA)
-	if ostia.is_empty():info.text=last_error;return
-	patches.push_front(ostia)
+	if not city_terrain_manifest_path().is_empty():
+		var detail_manifest=JSON.parse_string(FileAccess.get_file_as_string(city_terrain_manifest_path()))
+		for source in detail_manifest.sources:
+			if FileAccess.get_sha256(source)!=detail_manifest.sources[source]:last_error="Regional fine source changed: "+source;info.text=last_error;return
+		patches=detail_manifest.patches.duplicate(true)
+	for path in fine_manifest_paths():
+		var fine=load_manifest(path)
+		if fine.is_empty():info.text=last_error;return
+		patches.push_front(fine)
+	assert(patches.size()<=4,"Bounded regional patch budget")
 	for patch in patches:
 		for name in patch.nativeHashes:
 			if FileAccess.get_sha256(patch.nativeDirectory+"/"+name)!=patch.nativeHashes[name]:last_error="Regional fine terrain changed";info.text=last_error;return
@@ -58,13 +70,13 @@ func _ready():
 	parent_terrain=make_terrain(parent_manifest,false);terrain=parent_terrain
 	for i in patches.size():
 		building_patch=i;var patch=make_terrain(patches[i],false);patch.name=patches[i].id.capitalize()+"NativeMetreTerrain";patch.ocean_enabled=false;patch.mesh_size=64;patch.tessellation_level=0;patch_nodes.append(patch)
-		if i==0:configure_coast_ocean(patch,ostia)
+		if patches[i].has("shoreType"):configure_coast_ocean(patch,patches[i])
 	building_patch=-1
 	surface_authority=preload("res://terrain_surface_authority.gd").new(frame)
 	surface_authority.register_provider("original-region-native-private-v1",preload("res://sicily_native_surface.gd").new(self,frame),true)
 	marker_root=Node3D.new();marker_root.name="OriginalRegionalSettlementIdentities";add_child(marker_root);load_markers();native_ready=true
-	visit_key("roma")
-	detail_world=preload("res://native_region_details.gd").new();add_child(detail_world);detail_world.prepare(self)
+	initial_view()
+	detail_world=create_original_details();add_child(detail_world);detail_world.prepare(self)
 	if not detail_world.prepared:last_error=detail_world.details_error;detail_status.text=last_error;native_ready=false;return
 	print("NATIVE_REGION_READY parent=",parent_terrain.data.get_regions_active().size()," fine_patches=",patch_nodes.size()," identities=",marker_records.size())
 func configure_coast_ocean(patch,manifest):
@@ -76,7 +88,7 @@ func configure_coast_ocean(patch,manifest):
 	code=code.replace("max(20., sea_level + v_vertex.y - terrain_position.y)","max(0.1, sea_level + v_vertex.y - terrain_position.y)")
 	code=code.replace("shore_mask * foam_shore_intensity","shore_mask * mix(foam_shore_intensity, 2.6, regional_sand(UV))")
 	var shader=Shader.new();shader.code=code;material.shader=shader;material.set_shader_parameter("regional_shore_type",load(manifest.shoreType))
-	material.set_shader_parameter("regional_shore_rect",Vector4(manifest.startMetres[0],manifest.startMetres[1],16384.,16384.));material.set_shader_parameter("sea_level",0.);material.set_shader_parameter("visible_depth",18.);material.set_shader_parameter("depth_curve",.5);patch.ocean_material=material
+	material.set_shader_parameter("regional_shore_rect",Vector4(manifest.startMetres[0],manifest.startMetres[1],manifest.imageSize[0]*manifest.spacingMetres,manifest.imageSize[1]*manifest.spacingMetres));material.set_shader_parameter("sea_level",0.);material.set_shader_parameter("visible_depth",18.);material.set_shader_parameter("depth_curve",.5);patch.ocean_material=material
 func make_ui():
 	var canvas=CanvasLayer.new();add_child(canvas);var panel=PanelContainer.new();panel.position=Vector2(18,18);canvas.add_child(panel);var box=VBoxContainer.new();panel.add_child(box)
 	var title=Label.new();title.text="ITALY - TERRAIN3D";box.add_child(title)

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "accessedUTC": "2026-12-08T15:16:01.129Z",
+  "source": "Original Copernicus GLO-30 point samples, same dataset as the original campaign",
+  "bounds": {
+    "west": 15.35,
+    "east": 15.95,
+    "south": 37.85,
+    "north": 38.4
+  },
+  "layers": [
+    {
+      "id": "N37E15",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E015_00_DEM/Copernicus_DSM_COG_10_N37_00_E015_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/calabria-strait-v1/source/N37E15.bin",
+      "sha256": "ced3229b416738717375af246e3ed383f2634e6f61c94a2038f90f593e12aac8",
+      "width": 2162,
+      "height": 541,
+      "firstSampleLonLat": [
+        15.349722222222223,
+        38
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        1259,
+        0,
+        3421,
+        541
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    },
+    {
+      "id": "N38E15",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N38_00_E015_00_DEM/Copernicus_DSM_COG_10_N38_00_E015_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/calabria-strait-v1/source/N38E15.bin",
+      "sha256": "99345c4dd749c711900cd9e0b2d4b0f25fba2c92d380083eabca70b89d465a18",
+      "width": 2162,
+      "height": 1440,
+      "firstSampleLonLat": [
+        15.349722222222223,
+        38.4
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        1259,
+        2160,
+        3421,
+        3600
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "scope": "Modern DSM source crops. Native 8 m interpolation does not add measured source detail; authored shoreline/bathymetric presentation is recorded separately."
+}

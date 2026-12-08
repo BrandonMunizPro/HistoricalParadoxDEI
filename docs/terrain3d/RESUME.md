@@ -38,6 +38,59 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**8 December latest completed milestone: southern window and Strait fine coast.**
+Read [SOUTHERN-NATIVE-COAST.md](SOUTHERN-NATIVE-COAST.md). Southern Italy now opens
+through the campaign menu and dedicated maximized/fullscreen launchers. Actual
+native 8 m coast/ocean covers Scilla/Rhegion/Pellaro and facing Sicily, with the
+original dedicated Pellaro sandy beach profile preserved. All 18 original IDs
+and complete records remain; 762 supported neutral houses, original Catana's
+747 instances, 13 source rivers and bounded native trees use the shared surface.
+
+Final southern GPU review-2: 334 checks passed; independent original closed
+coast containment 7,179 / zero mismatches; dedicated Pellaro shoreline 334 /
+zero mismatches. Scenery contacts: 234, max 0.000003815 m; 256 native beach-view
+trees. Retained actual original Pellaro reference is bound by hash. Sicily/
+central GPU regression passed 1,034 checks; central source city XZ remains exact.
+Southern/central native OS windows passed 26 checks each; final metadata/runtime
+binding passed 5. Final cold/GPU/window exits 0; no final script/shader/renderer
+errors. Existing original raw-image/export warnings remain.
+
+Runtime: southern presentation-v4; calabria-strait-v4 metadata referencing v3
+native geometry. V4 separates the byte-identical v2 base-stage reuse from v3's
+19,487-vertex original Pellaro beach edit; geometry/shore hashes are unchanged.
+Pellaro V3 cold: 7,251 samples, max 0.000003792 m; base V2: 6,468, max
+0.000060977 m, zero source fallbacks. Central presentation-v4 is the geography/
+source-hook refactor; Sicily detail-v6 and approved terrain/ocean are unchanged.
+Evidence: godot-prototype/evidence/terrain3d/native-south/. Receipt binds 353
+inputs and verifies all 43 bookmarked original water files unchanged. Commit/
+push is next; no region is published live.
+
+Northern and Adriatic parents are now cold-verified data only: 4,356 checks each,
+max errors 0.000166960 m / 0.000121243 m. They have no completed native detail
+viewers yet. Next concrete action: northern original-detail viewer and first
+fine Ligurian/northern Adriatic coast, then remaining Italian presentation,
+Greece and Anatolia in authorized order. Southern remaining fine shores,
+river-bank/harbor and gameplay parity remain explicit cutover gates.
+
+**Earlier southern build checkpoint.** Southern native viewer
+and original-detail consumer are implemented; GPU review is next. Source frame
+is [16,39.2], with the existing verified southern parent and a new native fine
+Strait window covering Scilla/Rhegion/Pellaro and facing Sicily. Fine data:
+calabria-strait-v2, six 2048-vertex native regions at 8 m interpolation,
+32.768 x 49.152 km. Original GLO-30 crops joined across 38N, zero source
+fallbacks. Cold load: 6,468 checks, max 0.000060977 m, exit 0.
+
+The original mainland run-splitting/simplification was audited explicitly;
+both complete closed-ring mask derivations are byte-identical across all
+25,165,824 samples. V2 records the explicit original run handling and reuses
+the identical staged V1 native grid byte-for-byte, with an independent cold
+verification and complete original coast chunk bindings. No completed data
+or evidence was overwritten. Southern runtime binding: south-presentation-v1.
+Central renderer now has geographic/source/detail hooks for continued regional
+work, preserving metre identity transforms; its new binding is central-v4.
+Sicily detail-v6 remains unchanged. Launchers/menu are wired; window/GPU and
+original-map comparisons remain before accepting this milestone or pushing it.
+
 **8 December latest completed milestone: native trees and central Italy.**
 Read [NATIVE-REGIONAL-ROLLOUT.md](NATIVE-REGIONAL-ROLLOUT.md). Sicily now promotes
 nearby original anchors into actual native Terrain3D tree instances; original

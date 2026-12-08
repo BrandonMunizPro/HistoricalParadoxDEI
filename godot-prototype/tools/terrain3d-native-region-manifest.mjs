@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
-const base='godot-prototype/',out=base+'data/terrain3d/native-regions/italy-central-presentation-v3/manifest.json';
+const base='godot-prototype/',out=base+'data/terrain3d/native-regions/italy-central-presentation-v4/manifest.json';
 if(fs.existsSync(out))throw Error('Retain completed presentation manifests; use another revision');
 const sources={},bind=p=>{const bytes=fs.readFileSync(base+p),text=/\.(gd|gdshader|gdshaderinc|json|tres)$/.test(p);sources['res://'+p]={sha256:crypto.createHash('sha256').update(text?bytes.toString('utf8').replace(/\r\n/g,'\n'):bytes).digest('hex'),encoding:text?'utf8-lf':'raw'};};
 for(const p of Object.keys(JSON.parse(fs.readFileSync(base+'data/terrain3d/sicily-native/detail-v4/manifest.json')).sources))bind(p.replace('res://',''));

@@ -26,6 +26,14 @@ settlements or campaign state. Load only the active window and its bounded detai
 
 ## Implementation
 
+Southern Italy follow-on is implemented: read [SOUTHERN-NATIVE-COAST.md](SOUTHERN-NATIVE-COAST.md).
+Open the new Southern Italy campaign entry/launcher for the original 18 records
+and the fine Strait coast, including the dedicated Pellaro sandy beach and
+Scilla rocky shoreline. Final southern presentation is v4, fine metadata v4 /
+native geometry v3; central presentation v4 supports regional source/frame hooks.
+Sicily detail-v6 is unchanged. Northern and Adriatic 100 m parents are now cold-
+verified preparation, with detailed viewers/fine coasts next. No live cutovers.
+
 Sicily remains in `sicily_native.tscn` with its approved native heights and water.
 `native_region_trees.gd` promotes up to 256 nearby original tree anchors into the
 plugin's real `Terrain3DInstancer`. The installed plugin demo supplies instancing
@@ -84,7 +92,8 @@ OS window retains minimize/maximize and waits for producer shutdown.
   0; final logs contain no script, shader or renderer errors. Receipt binds
   261 inputs and all 43 original bookmarked water files remain unchanged.
 
-Remaining: finish southern and northern/Adriatic detailed presentation, then
+Remaining: finish northern/Adriatic detailed presentation and remaining Italian
+fine shores, then
 Greece and Anatolia in the authorized order. Central Italy still needs detailed
 river-bank/harbor contacts, remaining fine coasts, zoom/edge parity and gameplay
 integration before cutover. The original FFT water bookmark remains authoritative

@@ -319,6 +319,7 @@ func show_menu():
 	create_modal("Campaign menu")
 	button(modal_box,"Continue",close_modal).grab_focus()
 	button(modal_box,"Italy - native Terrain3D landscape",show_terrain3d_map.bind("res://native_region.tscn"))
+	button(modal_box,"Southern Italy - native Terrain3D landscape",show_terrain3d_map.bind("res://native_south.tscn"))
 	button(modal_box,"Sicily · Terrain3D coast and ocean",show_terrain3d_map.bind("res://sicily_native.tscn"))
 	button(modal_box,"Terrain3D world map · choose an area",show_terrain3d_map.bind("res://terrain3d_world.tscn"))
 	for name in ["New Campaign","Load","Save"]:
@@ -335,6 +336,7 @@ func show_art_credits():
 func show_settings():
 	create_modal("Campaign settings")
 	button(modal_box,"Italy - native Terrain3D landscape",show_terrain3d_map.bind("res://native_region.tscn"))
+	button(modal_box,"Southern Italy - native Terrain3D landscape",show_terrain3d_map.bind("res://native_south.tscn"))
 	button(modal_box,"Sicily · Terrain3D coast and ocean",show_terrain3d_map.bind("res://sicily_native.tscn"))
 	button(modal_box,"Open Terrain3D world map · all regions",show_terrain3d_map.bind("res://terrain3d_world.tscn"))
 	button(modal_box,"Open Terrain3D map preview · Roma",show_terrain3d_map)
@@ -350,13 +352,14 @@ func show_terrain3d_map(scene_path="res://terrain3d_roma.tscn"):
 	terrain_map_window=Window.new();terrain_map_window.title="Terrain3D · Roma map preview"
 	terrain_map_window.own_world_3d=true;terrain_map_window.size=Vector2i(1280,800);terrain_map_window.min_size=Vector2i(800,600)
 	terrain_map_window.msaa_3d=Viewport.MSAA_4X
-	if scene_path in ["res://sicily_native.tscn","res://native_region.tscn"]:
+	if scene_path in ["res://sicily_native.tscn","res://native_region.tscn","res://native_south.tscn"]:
 		terrain_map_window.hide()
 		terrain_map_window.force_native=true;terrain_map_window.transient=false
 		terrain_map_window.unresizable=false;terrain_map_window.popup_window=false
 	root.add_child(terrain_map_window)
 	var preview=load(scene_path).instantiate()
 	if scene_path=="res://native_region.tscn":terrain_map_window.title="Italy - native Terrain3D landscape"
+	if scene_path=="res://native_south.tscn":terrain_map_window.title="Southern Italy - native Terrain3D landscape"
 	if scene_path=="res://sicily_native.tscn":terrain_map_window.title="Sicily · native Terrain3D ground and ocean"
 	if scene_path=="res://terrain3d_world.tscn":terrain_map_window.title="Terrain3D · Campaign world areas"
 	if scene_path=="res://terrain3d_world.tscn" and world.has_meta("settlement_building_system"):
@@ -375,7 +378,7 @@ func show_terrain3d_map(scene_path="res://terrain3d_roma.tscn"):
 		terrain_map_window.queue_free();terrain_map_window=null
 	terrain_map_window.close_requested.connect(close_view);preview.return_requested.connect(close_view)
 	terrain_map_window.add_child(preview)
-	if scene_path in ["res://sicily_native.tscn","res://native_region.tscn"]:
+	if scene_path in ["res://sicily_native.tscn","res://native_region.tscn","res://native_south.tscn"]:
 		terrain_map_window.show();terrain_map_window.mode=Window.MODE_MAXIMIZED
 	else:terrain_map_window.popup_centered()
 func close_modal():

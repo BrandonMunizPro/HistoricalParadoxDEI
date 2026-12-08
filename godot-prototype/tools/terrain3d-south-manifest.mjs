@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const base='godot-prototype/',out=base+'data/terrain3d/native-regions/italy-south-presentation-v4/manifest.json';
+if(fs.existsSync(out))throw Error('Retain completed presentation bindings; use another revision');
+const sources={},bind=p=>{const bytes=fs.readFileSync(base+p),text=/\.(gd|gdshader|gdshaderinc|json|tres)$/.test(p);sources['res://'+p]={sha256:crypto.createHash('sha256').update(text?bytes.toString('utf8').replace(/\r\n/g,'\n'):bytes).digest('hex'),encoding:text?'utf8-lf':'raw'};};
+for(const p of Object.keys(JSON.parse(fs.readFileSync(base+'data/terrain3d/sicily-native/detail-v6/manifest.json')).sources))bind(p.replace('res://',''));
+for(const p of ['native_region_map.gd','native_south_map.gd','native_south_details.gd','data/terrain3d/native-regions/italy_south-v1/manifest.json','data/terrain3d/native-regions/calabria-strait-v4/manifest.json'])bind(p);
+const rad=Math.PI/180,phi0=41.5*rad,project=(lon,lat)=>{const phi=lat*rad,dl=(lon-13.5)*rad,c=Math.acos(Math.max(-1,Math.min(1,Math.sin(phi0)*Math.sin(phi)+Math.cos(phi0)*Math.cos(phi)*Math.cos(dl)))),k=c<1e-10?1:c/Math.sin(c);return [6371008.8*k*Math.cos(phi)*Math.sin(dl),-6371008.8*k*(Math.cos(phi0)*Math.sin(phi)-Math.sin(phi0)*Math.cos(phi)*Math.cos(dl))];},origin=project(16,39.2);
+const settlements=JSON.parse(fs.readFileSync(base+'data/settlement-presentation.json')).records.filter(r=>{const p=project(r.lon,r.lat);return p.every((v,i)=>v-origin[i]>=-204800&&v-origin[i]<204800);});
+fs.mkdirSync(out.slice(0,out.lastIndexOf('/')),{recursive:true});
+fs.writeFileSync(out,JSON.stringify({schemaVersion:1,status:'native_southern_regional_presentation',regionCutover:false,frameOriginLonLat:[16,39.2],metresPerRenderUnit:1,settlements,sources,scope:'Southern Italy private native view; all original geographic IDs/records, neutral layouts, Catana original generator, original scenery/hydrology/habitat. Strait fine coast covers Scilla/Rhegion/Pellaro and facing Sicily with native ocean and shared heights. Parent elsewhere; no invented settlement anchors or gameplay state fork. Detailed remaining southern shores and gameplay parity remain before publication.'},null,2)+'\n');
+console.log('SOUTH_NATIVE_PRESENTATION',settlements.length,'identities',Object.keys(sources).length,'bindings');

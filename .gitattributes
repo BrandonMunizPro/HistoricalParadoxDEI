@@ -1,9 +1,13 @@
 # Migration reviews hash raw source and artifact bytes.
 # Preserve those bytes on Windows checkouts; do not convert their line endings.
 godot-prototype/native_region* -text
+godot-prototype/native_south* -text
+godot-prototype/tools/terrain3d-south-*.mjs -text
+godot-prototype/tools/native-south-*.gd -text
 godot-prototype/tools/native-region-expansion-review.gd -text
 godot-prototype/tools/terrain3d-native-*.mjs -text
 Open-Italy-Terrain3D*.cmd -text
+Open-Southern-Italy-Terrain3D*.cmd -text
 godot-prototype/sicily_native*.gd -text
 godot-prototype/sicily_native*.gdshaderinc -text
 godot-prototype/tools/sicily-native-detail-review.gd -text
