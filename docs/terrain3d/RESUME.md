@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**8 December completed locally: northern original-detail view and Ligurian coast.**
+**8 December completed and pushed: northern view and Ligurian coast.**
 Read [NORTHERN-NATIVE-COAST.md](NORTHERN-NATIVE-COAST.md). Runtime bindings:
 italy-north-presentation-v2, italy-north-parent-v4 and liguria-v1. Northern
 launchers/campaign menu are wired. Original 17 records/IDs/notices, 720 supported
@@ -70,8 +70,13 @@ only, not a finished viewer or live area. Next: its original-detail viewer and
 fine-coast GPU/authority checks, then Greece and Anatolia. Remaining fine shores,
 lake/river bank and original building-session/gameplay parity stay cutover gates.
 Release receipt binds 303 inputs and verifies all 43 bookmarked original water
-files unchanged. Implementation/data/evidence are verified locally; commit/push
-is next. Completed earlier candidates and their evidence remain intact.
+files unchanged. Implementation/data/evidence commit
+`aa6d8c31c37af6c2b052f02c0a709cc7b6799448` was successfully pushed to origin/main.
+The worktree was clean after pushing. All 339 receipt inputs/evidence/receipt
+artifacts are tracked, including proof logs excluded by the general ignore rule.
+This checkpoint records the confirmed push. Earlier candidates/evidence remain
+intact. Continue the Adriatic viewer/fine-coast integration without repeating
+authorization or restarting accepted Sicily, central, southern or northern views.
 
 **Earlier northern build checkpoint.**
 
