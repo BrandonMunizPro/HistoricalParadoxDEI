@@ -9,7 +9,7 @@ func can_use_frame(candidate):return candidate.frame_id()==frame.frame_id()
 func sample_surface(lon,lat,include_normal=false):
 	if not is_ready():return {"status":"unavailable"}
 	var view=view_ref.get_ref();var p=frame.geo_to_local(lon,lat)
-	var t=view.terrain if view.fine_active and view.fine_rect.has_point(Vector2(p.x,p.z)) else view.parent_terrain
+	var t=view.native_terrain_at(p)
 	if not t.data.has_regionp(p):return {"status":"out_of_coverage"}
 	var h=t.data.get_surface_height(p)
 	if not is_finite(h):return {"status":"unavailable"}

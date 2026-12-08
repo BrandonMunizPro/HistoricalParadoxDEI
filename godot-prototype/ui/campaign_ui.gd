@@ -348,6 +348,10 @@ func show_terrain3d_map(scene_path="res://terrain3d_roma.tscn"):
 	terrain_map_window=Window.new();terrain_map_window.title="Terrain3D · Roma map preview"
 	terrain_map_window.own_world_3d=true;terrain_map_window.size=Vector2i(1280,800);terrain_map_window.min_size=Vector2i(800,600)
 	terrain_map_window.msaa_3d=Viewport.MSAA_4X
+	if scene_path=="res://sicily_native.tscn":
+		terrain_map_window.hide()
+		terrain_map_window.force_native=true;terrain_map_window.transient=false
+		terrain_map_window.unresizable=false;terrain_map_window.popup_window=false
 	root.add_child(terrain_map_window)
 	var preview=load(scene_path).instantiate()
 	if scene_path=="res://sicily_native.tscn":terrain_map_window.title="Sicily · native Terrain3D ground and ocean"
@@ -358,12 +362,19 @@ func show_terrain3d_map(scene_path="res://terrain3d_roma.tscn"):
 	if preview.reference_mode:terrain_map_window.title="Terrain3D · Upstream reference demo"
 	var restore_processing=world.is_processing();world.set_process(false)
 	var restore_3d=get_viewport().disable_3d;get_viewport().disable_3d=true
+	var closing=[false]
 	var close_view=func():
+		if closing[0]:return
+		closing[0]=true
+		if preview.has_method("prepare_close"):await preview.prepare_close()
 		world.set_process(restore_processing)
 		get_viewport().disable_3d=restore_3d
 		terrain_map_window.queue_free();terrain_map_window=null
 	terrain_map_window.close_requested.connect(close_view);preview.return_requested.connect(close_view)
-	terrain_map_window.add_child(preview);terrain_map_window.popup_centered()
+	terrain_map_window.add_child(preview)
+	if scene_path=="res://sicily_native.tscn":
+		terrain_map_window.show();terrain_map_window.mode=Window.MODE_MAXIMIZED
+	else:terrain_map_window.popup_centered()
 func close_modal():
 	if not is_instance_valid(modal):return
 	root.remove_child(modal);modal.queue_free();modal=null;modal_card=null

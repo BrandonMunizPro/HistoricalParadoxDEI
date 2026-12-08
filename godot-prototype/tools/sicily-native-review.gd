@@ -106,7 +106,7 @@ func run():
 	var report={"passed":failures.is_empty(),"checks":checks,"failures":failures,"captures":records,"nativeRegions":{"parent":view.parent_terrain.data.get_regions_active().size(),"fine":view.terrain.data.get_regions_active().size()},"maximumSharedHeightErrorMetres":maximum,"landSamples":land,"waterSamples":water,"sandFieldSamples":sandy,"rockFieldSamples":rocky,"settlementIdentityCount":view.marker_records.size(),"scope":"Actual native metre Terrain3D ground and plugin clipmap ocean on Sicily source geography; shoreline constraints, continuous authored seabed, same shared native height authority, rock/beach/whole-island GPU captures. Visual target requires inspection; not live campaign cutover or full actor/feature migration."}
 	report["originalRingSamples"]=source_samples;report["originalRingMismatches"]=mismatches
 	report["originalRingContainmentMethod"]="Independent nonzero-winding source-ring census; source grid uses even-odd scan conversion. Includes actual Isola Bella, excludes endpoint-normal wedges."
-	view.free()
+	await view.prepare_close();view.free()
 	var demo=load("res://terrain3d_reference.tscn").instantiate();root.add_child(demo);demo.set_process(false);demo.set_process_unhandled_input(false)
 	demo.terrain.ocean_material=demo.terrain.ocean_material.duplicate(true);demo.terrain.ocean_material.set_shader_parameter("time_scale",0.)
 	var im=await draw();check(im.save_png(out+"plugin-demo.png")==OK,"Actual plugin reference GPU comparison")

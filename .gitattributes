@@ -1,6 +1,12 @@
 # Migration reviews hash raw source and artifact bytes.
 # Preserve those bytes on Windows checkouts; do not convert their line endings.
 godot-prototype/sicily_native*.gd -text
+godot-prototype/sicily_native*.gdshaderinc -text
+godot-prototype/tools/sicily-native-detail-review.gd -text
+godot-prototype/tools/sicily-native-standalone-validate.gd -text
+godot-prototype/tools/terrain3d-sicily-detail-manifest.mjs -text
+godot-prototype/tools/terrain3d-sicily-detail-receipt.mjs -text
+Open-Sicily-Terrain3D-Fullscreen.cmd -text
 godot-prototype/tools/sicily-native-review.gd -text
 godot-prototype/tools/terrain3d-import-sicily-coast.mjs -text
 godot-prototype/tools/terrain3d-sicily-coast-mask.mjs -text

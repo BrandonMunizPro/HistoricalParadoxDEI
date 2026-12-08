@@ -12,6 +12,8 @@ func run():
 	var scene_path="res://sicily_native.tscn" if sicily else "res://terrain3d_world.tscn"
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--window-evidence="):output=arg.trim_prefix("--window-evidence=")
+	if FileAccess.file_exists(output):push_error("Retain completed window evidence; choose a new output");quit(1);return
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output.get_base_dir()))
 	# Exercise the real campaign UI window methods with only their processing
 	# owner supplied; this does not certify full gameplay inside the new map.
 	var world=Node3D.new();root.add_child(world);world.set_process(true)
@@ -26,6 +28,26 @@ func run():
 		var view=window.get_child(0)
 		if sicily:
 			check(view.native_ready and view.terrain.data.get_regions_active().size()==4 and view.terrain.ocean_enabled,"Actual Sicily native terrain and ocean load inside the campaign window")
+			for frame in 6:await process_frame
+			check(window.force_native and not window.is_embedded() and not window.transient and not window.popup_window and not window.unresizable,"Sicily has a native resizable OS window with normal minimize/maximize controls")
+			check(window.mode==Window.MODE_MAXIMIZED,"Sicily opens maximized")
+			window.mode=Window.MODE_MINIMIZED
+			for frame in 4:await process_frame
+			check(window.mode==Window.MODE_MINIMIZED,"Native Sicily window minimizes")
+			window.mode=Window.MODE_MAXIMIZED
+			for frame in 4:await process_frame
+			var key=InputEventKey.new();key.pressed=true;key.keycode=KEY_F11;window.push_input(key)
+			for frame in 6:await process_frame
+			check(view.is_fullscreen() and DisplayServer.window_get_mode(window.get_window_id())==DisplayServer.WINDOW_MODE_FULLSCREEN,"F11 enters actual OS fullscreen")
+			key=InputEventKey.new();key.pressed=true;key.keycode=KEY_ESCAPE;window.push_input(key)
+			for frame in 4:await process_frame
+			check(is_instance_valid(ui.terrain_map_window) and window.mode==Window.MODE_MAXIMIZED,"Escape restores maximized mode without closing Sicily")
+			view.fullscreen_button.pressed.emit()
+			for frame in 4:await process_frame
+			check(view.is_fullscreen(),"On-screen fullscreen button works")
+			view.fullscreen_button.pressed.emit()
+			for frame in 4:await process_frame
+			check(window.mode==Window.MODE_MAXIMIZED,"Fullscreen button restores prior window mode")
 		else:
 			while view.busy or view.current_area.is_empty():await process_frame
 			check(view.current_area.id=="world" and view.terrain.data.get_regions_active().size()==20,"Whole native map loads inside the campaign window")
@@ -33,7 +55,11 @@ func run():
 			await view.inspect_roma();check(is_instance_valid(view.roma_detail.actors) and view.roma_detail.grounded_instances==121,"Roma city loads inside the actual campaign map window")
 		ui.show_terrain3d_map(scene_path)
 		check(ui.terrain_map_window==window,"Repeated open keeps the existing window")
-		view.return_requested.emit();await process_frame
+		if sicily and i==1:window.close_requested.emit()
+		else:view.return_requested.emit()
+		for frame in 180:
+			await process_frame
+			if ui.terrain_map_window==null:break
 		check(ui.terrain_map_window==null,"Return releases the map window")
 		check(world.is_processing() and root.disable_3d==before_disabled,"Return restores exact prior campaign processing/rendering")
 	var report={"passed":failures.is_empty(),"checks":checks,"failures":failures,"scope":"Actual campaign UI map-window methods, two open/load/reopen/return cycles with a minimal processing owner; not a full campaign or gameplay parity test"}
