@@ -62,8 +62,11 @@ Pellaro V3 cold: 7,251 samples, max 0.000003792 m; base V2: 6,468, max
 0.000060977 m, zero source fallbacks. Central presentation-v4 is the geography/
 source-hook refactor; Sicily detail-v6 and approved terrain/ocean are unchanged.
 Evidence: godot-prototype/evidence/terrain3d/native-south/. Receipt binds 353
-inputs and verifies all 43 bookmarked original water files unchanged. Commit/
-push is next; no region is published live.
+inputs and verifies all 43 bookmarked original water files unchanged.
+Implementation/data/evidence commit `3fb1e04efa246511b20339187ecb6ce7649e088e`
+was successfully pushed to origin/main, with a clean worktree. All receipt
+inputs/evidence, including ignored proof logs, are tracked. This checkpoint
+records that confirmed push; no region is published live.
 
 Northern and Adriatic parents are now cold-verified data only: 4,356 checks each,
 max errors 0.000166960 m / 0.000121243 m. They have no completed native detail
