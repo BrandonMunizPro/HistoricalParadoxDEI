@@ -38,6 +38,70 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**8 December Aegean/Piraeus completed; preparing commit/push.** Read
+[AEGEAN-NATIVE-COAST.md](AEGEAN-NATIVE-COAST.md) and
+`godot-prototype/evidence/terrain3d/native-aegean/implementation-receipt.json`.
+Runtime aegean-presentation-v1, parent aegean-parent-v2 and fine
+piraeus-attica-v1 are wired into the native original-detail window, launchers
+and campaign menu/settings. All 60 complete original settlement records,
+2,247 supported houses, original habitat/scenery and bounded actual Terrain3D
+tree instances remain. No original river or lake-render records intersect this
+window. One private native surface authority supplies all detail clients.
+Actual plugin PBR ground/ocean uses identity metre transforms, original closed
+coasts and separate raised-rock/native-sand bookmarks. No campaign publication.
+
+Fine cold: 6,468/max 0.000057570 m, zero source fallbacks. Parent cold:
+4,356/max 0.00000000000011 m. Original island/Anatolian/Balkan precedence is
+verified by executing original sampling function bodies: 14,763 mask contacts,
+zero mismatches; 228/2,028/2,173 land relief samples, respective maxima
+0.071670/0.131351/0.127024 m (original Vector2 versus scalar-double native
+construction). No scope-threshold samples were skipped. Bookmark preflight
+passed on actual native rock/sand controls. GPU review-1 passed 285 checks,
+7,229 independent original closed-ring coast samples/zero mismatches and 254
+scenery contacts/max 0.000015259 m. Actual original Piraeus comparison is
+captured at the final geographic bookmark/range/yaw/pitch/FOV.
+Aegean and western-Greek-regression OS window checks passed 26 each. Final
+GPU/source/cold/window runs exited 0 with no script/shader/renderer errors;
+existing raw-image/export warnings remain. Receipt binds 307 inputs and all
+43 original bookmarked water files are unchanged. Accepted earlier runtime
+manifests, completed data and evidence remain intact. No region is live.
+
+Launch `Open-Aegean-Terrain3D.cmd`, its fullscreen variant, or the Aegean menu
+entry. Western-Anatolian parent anatolia_west-v1 is cold-verified preparation
+only: 16 native 100 m regions, 4,356/max 0.000120179 m. Next: commit/push this
+milestone, then refine western Anatolia with original source precedence, original
+Ephesus/Kusadasi fine coast and its original-detail viewer/GPU proof, followed
+by central/eastern Anatolia. Remaining fine shores, bank/harbor contacts,
+regional climate/material distinctions, building-session/gameplay parity and
+zoom-edge coverage remain campaign cutover gates.
+
+**Earlier Aegean/Piraeus build checkpoint.** Aegean parent v2 is
+cold-verified: 16 native 100 m regions, 4,356 comparisons, maximum
+0.00000000000011 m. The original baked Mediterranean-island coverage takes
+precedence, then original Anatolian scope, then Balkan scope. Original source
+land masks, triangle relief and degree-edge near/far placement morph are baked
+into native geometry; completed greece_east-v1 is retained. Independent source
+verification is next, including island/Anatolian precedence. All 60 complete
+original settlement records must remain. Fine piraeus-attica-v1 is building:
+six 2048-vertex regions at 8 m over Piraeus/Athens/southern Attic shore, 31
+original closed rings and four original GLO-30 crops. No Aegean viewer is yet
+complete or published. Next: source/parent proof, fine cold verification,
+actual shore-bookmark preflight, original-detail integration and GPU/native
+window comparison, then commit/push. No sub-agent delegation.
+
+Attic fine data is now cold-verified: 6,468 comparisons, maximum 0.000057570 m,
+zero source fallbacks. Actual runtime-method bookmark preflight passed for
+Piraeus rocky shore (24.805567 m) and southern Attic sand (3.244896 m).
+Original-function parent check passed 14,763 mask contacts/zero mismatches;
+land relief: 228 island, 2,028 Anatolian and 2,173 Balkan samples, maximum
+differences 0.071670/0.131351/0.127024 m respectively, with original Vector2
+precision versus scalar-double construction. Runtime aegean-presentation-v1
+binds 148 sources and all 60 records. GPU review-1 is running; no completed
+Aegean visual milestone or campaign publication yet. Read
+[AEGEAN-NATIVE-COAST.md](AEGEAN-NATIVE-COAST.md).
+Western Anatolia parent anatolia_west-v1 is cold-verified preparation only:
+4,356 comparisons/max 0.000120179 m, no original-detail viewer or fine coast.
+
 **8 December western Greece completed and pushed.** Read
 [WESTERN-GREECE-NATIVE-COAST.md](WESTERN-GREECE-NATIVE-COAST.md) and
 `godot-prototype/evidence/terrain3d/native-greece/implementation-receipt-v2.json`.

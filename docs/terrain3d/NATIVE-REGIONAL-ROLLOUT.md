@@ -10,12 +10,12 @@ and the existing regional publication gates are met.
 ## Work order
 
 Latest native views: central Italy, southern Strait, northern Liguria, Adriatic
-Ancona/Conero and western Greece's Patrae/Naupactus gulf. Read
-[WESTERN-GREECE-NATIVE-COAST.md](WESTERN-GREECE-NATIVE-COAST.md) and
-[RESUME.md](RESUME.md) for current runtime bindings and exact proof. The next
-Aegean parent is cold-verified data preparation; Piraeus/Attic fine coast and
-original-detail integration follow, with original island/Anatolian source
-precedence audited before the Aegean viewer. Historical results below remain retained evidence of
+Ancona/Conero, western Greece's Patrae/Naupactus gulf and Aegean Piraeus/Attica.
+Read [AEGEAN-NATIVE-COAST.md](AEGEAN-NATIVE-COAST.md) and [RESUME.md](RESUME.md)
+for current runtime bindings and exact proof. Aegean island/Anatolian/mainland
+source precedence is verified. Western Anatolia's parent is cold-verified
+preparation only; its original Ephesus/Kusadasi fine coast and original-detail
+integration come next, then central/eastern Anatolia. Historical results below remain retained evidence of
 earlier milestones, not the latest runtime revision. No area is a live cutover.
 
 | Order | Work area | Required carryover |
