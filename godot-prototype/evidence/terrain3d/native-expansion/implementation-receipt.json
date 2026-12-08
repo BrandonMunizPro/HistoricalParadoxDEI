@@ -1,0 +1,1534 @@
+{
+  "status": "native_tree_upgrade_and_first_italian_workarea_verified",
+  "regionCutovers": [],
+  "verification": {
+    "gpuChecks": 1034,
+    "italyWindowChecks": 26,
+    "sicilyWindowChecks": 26,
+    "treeInstances": 216,
+    "maximumTreeRootErrorMetres": 0,
+    "cities": [
+      {
+        "groundedArchitecture": 121,
+        "instances": 600,
+        "key": "roma",
+        "maximumXZErrorMetres": 0,
+        "supportVertices": 5442
+      },
+      {
+        "groundedArchitecture": 45,
+        "instances": 45,
+        "key": "ostia",
+        "maximumXZErrorMetres": 0,
+        "supportVertices": 0
+      },
+      {
+        "groundedArchitecture": 45,
+        "instances": 45,
+        "key": "aricia",
+        "maximumXZErrorMetres": 0,
+        "supportVertices": 0
+      }
+    ],
+    "finalScriptShaderRendererErrors": 0
+  },
+  "waterBookmark": {
+    "tag": "water-sicily-original-2026-12-07",
+    "commit": "3cc6bb983c9949001a744ed1fb61aa598ffeacd3",
+    "unchangedFiles": {
+      "godot-prototype/coastal_beach.gdshader": "9f2373bebf6d3c6c639a88750c7c27c536280c1f7b63ba76d5f1a1692738debb",
+      "godot-prototype/coastal_focus.gd": "f42f1f92fb7e5ed4ec673686af957b5df40fc0d97be701c38a9f9f9d033326ab",
+      "godot-prototype/coastal_surf.gdshader": "29bb43b2c07ef4b1cae37f1a761eaebf759adb7ebaa30656947cf322e461234b",
+      "godot-prototype/ocean/LICENSE-GodotOceanWaves.txt": "b201c376a2da0cd55c29a18db507744eee447723fe1d495f50af2d180b24384a",
+      "godot-prototype/ocean/README.md": "98ad6c9a400b1bab52693c9f2f2a13093d296dae5491f973fd4a4a85926f775a",
+      "godot-prototype/ocean/cascade_parameters.gd": "3c2c258b9a9314c14ea7445aa678d7ab1dfe1f9378d3cd43bef4db65fe957de9",
+      "godot-prototype/ocean/cascade_parameters.gd.uid": "b88d19c3097b780271460bcda562bfde6ca9ba023c9bfeb6023f50196f30e184",
+      "godot-prototype/ocean/coast_field.glsl": "6b31d96fc6928ca15fefc98c4e3ab01e64965058bcc90cff7905190d060adce8",
+      "godot-prototype/ocean/coast_field.glsl.import": "778e9a0f1202637d6d12210f8b4668279c9595f09564a9b022da9798cfef613f",
+      "godot-prototype/ocean/coastal_contact.gdshaderinc": "37996e4d598b1ef05ba38264ee15990af462f44d471bff87263f3f7ec01b2161",
+      "godot-prototype/ocean/coastal_contact.gdshaderinc.uid": "4ff70fbfb97586a89e069ab16e1a68d4f7d611aeb42abeb880ff769b1de94ec3",
+      "godot-prototype/ocean/compute/fft_128.glsl": "000e968710937990778990c6c93f731926c0b06fd7831893fc95342b084769a4",
+      "godot-prototype/ocean/compute/fft_128.glsl.import": "66aca88db43102b5d16aa41714778ce814688e1aa3b22285f6d1b355566adcea",
+      "godot-prototype/ocean/compute/fft_256.glsl": "70cf2310f89dcf691f29e3d1dded139992764c12056b3510348b818bb7f73ab2",
+      "godot-prototype/ocean/compute/fft_256.glsl.import": "0db7ae9de026dfe404e87fe3950791125587e37fc3439d71f5806c529d6d0a93",
+      "godot-prototype/ocean/compute/fft_512.glsl": "9159403efe79ee2e51fbea0ed9f46ab84cef37a2e223916166e2920059adb79e",
+      "godot-prototype/ocean/compute/fft_512.glsl.import": "c3276b749a14d28b9e8fe08420f65e218924006ec13c52f10058866c01e05f74",
+      "godot-prototype/ocean/compute/fft_butterfly.glsl": "543b41e32c9a50aacd1ee763a02f5d86b8fbe20e550b7e84ecd7738c255628f3",
+      "godot-prototype/ocean/compute/fft_butterfly.glsl.import": "716a6bff8e2f8664cabc74919376f1a18d0d79b27a358aa44dfd5112bd0e3167",
+      "godot-prototype/ocean/compute/fft_unpack.glsl": "ad28dcb61b7ee96057a0070828922df6dc0eba1fd0afc1f8b0b19ecb9c98056a",
+      "godot-prototype/ocean/compute/fft_unpack.glsl.import": "3c8801ee6b9b1374251ee939f19f5b800f2e89f8d51c644e8aa9f17e0c4dd16b",
+      "godot-prototype/ocean/compute/normal_mip.glsl": "f5ac45d8b20d6762ce56dee4fd866acebd374ee9a37f89ee979913cb6159d086",
+      "godot-prototype/ocean/compute/normal_mip.glsl.import": "ee3bc9c3918a0c36ea41f3510de5ef6abb840b53a423d024683e95adbeca771d",
+      "godot-prototype/ocean/compute/spectrum_compute.glsl": "7d752c08b0e10190a4b84ea5ecba3adba9e190668d2ad9fdadc97eeae0114c89",
+      "godot-prototype/ocean/compute/spectrum_compute.glsl.import": "44e08e03905e553e5552cbf9ee5c15b12ab08fc45647ca352e87a5473d6128a6",
+      "godot-prototype/ocean/compute/spectrum_modulate.glsl": "e0572476eb0ff1de99d01d47962dc0619739fbff27e75b16dc801990b184b763",
+      "godot-prototype/ocean/compute/spectrum_modulate.glsl.import": "eaff6779e9579f213e919fc7d30d246fc120bea9aa5aa621f0fc745c85859fda",
+      "godot-prototype/ocean/compute/temporal_normal.glsl": "82a69a81af1b0bca334f52f83c03fc720c9c971d1c43ea7a12686a9f52b423cf",
+      "godot-prototype/ocean/compute/temporal_normal.glsl.import": "7a285e9007d27b36027458c0ccfe4526df22c875619efa1f5aec55212f7013cc",
+      "godot-prototype/ocean/compute/transpose.glsl": "f866d399a014ae916e5283d1bbd6edbaf6cb7e56e71bed078e6a45df2b3f853e",
+      "godot-prototype/ocean/compute/transpose.glsl.import": "853868ae0643027388f78325dbd237b8efd6c6ede8c43d7ca3df29bf504ac509",
+      "godot-prototype/ocean/fft.gd": "3c8ce1207878af6569c91fd3d1c347ed3110018b7edacb3a9906f3a93f9fc795",
+      "godot-prototype/ocean/fft.gd.uid": "1901518fe65c3b5fdde512b6224dc13603e8be4b0a10c4a8c415caf4a1bcedf8",
+      "godot-prototype/ocean/ocean_controller.gd": "8e1e177e26e86ba0eaa07cfddac35ce52df032abade6ddd8f8686bc29feb6904",
+      "godot-prototype/ocean/ocean_controller.gd.uid": "526564cef3387e238c79114a1a41675a73771ce931560f1a0a735548b9317be8",
+      "godot-prototype/ocean/ocean_surface.gdshader": "1d28170e4b8603288fb1652e9d4d8d059e358413d1c671d4e56b129d412d2128",
+      "godot-prototype/ocean/ocean_surface.gdshader.uid": "075f083fcce01d55c5caee606bb76ff0d696fbdfa3060c05967d3e1c40c1a565",
+      "godot-prototype/ocean/render_context.gd": "7b8637cf81611b0798fe6437e58796f5cbb65c1bcdae9f38f0777155f525fced",
+      "godot-prototype/ocean/render_context.gd.uid": "1243ff7cf73e5d1142437f07dd4b8794c522d8a6a44ea57fe9ba2648b3b7d40f",
+      "godot-prototype/ocean/strategic_water.gdshaderinc": "e29feb52717663ff1385dbdb21b6048997d295905f09b451ebb985872a489563",
+      "godot-prototype/ocean/strategic_water.gdshaderinc.uid": "f54a601849a8d847b017eb4c77c2f68ae12117d6cbb3a8dd828f7b333e83edf3",
+      "godot-prototype/ocean/upstream.json": "378350570ea14c43cf0c1036505888da5780fbda828bb9f078be235e8d2333a6",
+      "godot-prototype/world_coast.gd": "b6a847ac4a49285462cb71f9bd3ee89b5b3348f005faf894275c61fe84b8144a"
+    }
+  },
+  "inputs": {
+    "godot-prototype/data/terrain3d/sicily-native/detail-v6/manifest.json": {
+      "sha256": "7e7f872d42d83637c349ab12ef1a1790a605d97934ed6a5a4bfe555bf3202e78",
+      "encoding": "utf8-lf",
+      "bytes": 31212
+    },
+    "godot-prototype/sicily_native_map.gd": {
+      "sha256": "2f74d960922979eeaf325e2b3eda42899228adb674ae4999ba5a7d13d2fbc074",
+      "encoding": "utf8-lf",
+      "bytes": 22770
+    },
+    "godot-prototype/sicily_native_detail_world.gd": {
+      "sha256": "5ecc909947a305d6c43164b61b3cdc12e73995fd612aeba98c6335101f4a9b45",
+      "encoding": "utf8-lf",
+      "bytes": 11687
+    },
+    "godot-prototype/sicily_native_surface.gd": {
+      "sha256": "746f2facbf1e2db5a31273acdaddbd6f547a44ada3f2be3b29a79984bb0b824d",
+      "encoding": "utf8-lf",
+      "bytes": 1070
+    },
+    "godot-prototype/sicily_native_ground_detail.gdshaderinc": {
+      "sha256": "ee68c7f4bca47e50bc6ca62fda3447841f2fa147ba6f299cfcb4ca8e353c88fd",
+      "encoding": "utf8-lf",
+      "bytes": 1674
+    },
+    "godot-prototype/native_region_trees.gd": {
+      "sha256": "40f1da5cbe6354e099380c227e1c65682dcf467e46341c42042d876de8f715b7",
+      "encoding": "utf8-lf",
+      "bytes": 8831
+    },
+    "godot-prototype/world.gd": {
+      "sha256": "57506f28fd11a8bf83ebb303c32d883a94f45d53beda812c14a2411f5bf07b44",
+      "encoding": "utf8-lf",
+      "bytes": 73837
+    },
+    "godot-prototype/regional_scenery.gd": {
+      "sha256": "bd92d2608014b9c23011fe7193caf89646c8efa03ab0abb06013798756b99300",
+      "encoding": "utf8-lf",
+      "bytes": 27939
+    },
+    "godot-prototype/environment_rules.gd": {
+      "sha256": "8dd41df2b6e16ba05f60c1142003694f3ed5fa3bce721374051c60f2f220f19b",
+      "encoding": "utf8-lf",
+      "bytes": 5717
+    },
+    "godot-prototype/habitat.gd": {
+      "sha256": "76ff4bc65a6e2a98636bcd7488848cb7aafd374a9b7a40fc2f1d369f37201086",
+      "encoding": "utf8-lf",
+      "bytes": 725
+    },
+    "godot-prototype/habitat.gdshaderinc": {
+      "sha256": "812fa9559ceb58ba24e1bb624300e3de8563ca277668afd8802d925bcb9ee16e",
+      "encoding": "utf8-lf",
+      "bytes": 721
+    },
+    "godot-prototype/canopy_assets.gd": {
+      "sha256": "710e7b5b741a02db18f2e6895920d93757a632286656c74c0433a390c802f3a4",
+      "encoding": "utf8-lf",
+      "bytes": 7616
+    },
+    "godot-prototype/vegetation_quality.gd": {
+      "sha256": "bea7747c4590e710e26c95f67c473eabf2bfef8a07fb1beff1c9cb79c6a0c35f",
+      "encoding": "utf8-lf",
+      "bytes": 5838
+    },
+    "godot-prototype/vegetation_quality.gdshader": {
+      "sha256": "2b093d136c09a862368db594998b355933089ec2a68e415cc8dc4ea2a26151a8",
+      "encoding": "utf8-lf",
+      "bytes": 2017
+    },
+    "godot-prototype/vegetation_impostor.gdshader": {
+      "sha256": "9c047bd2d84d605ba5c1e869d32237a4698659814aa45bea413735fe0880226a",
+      "encoding": "utf8-lf",
+      "bytes": 2924
+    },
+    "godot-prototype/foliage.gdshader": {
+      "sha256": "672d7fdecaa88c4a45253dd137b16f699a79b15f0a9c7fd549b9fc9d306ca7a3",
+      "encoding": "utf8-lf",
+      "bytes": 1805
+    },
+    "godot-prototype/scenery_fade.gdshaderinc": {
+      "sha256": "ad7b67e6cd013920b11a97948dd6e688ee842b5cb98d0eae64a231bf32fe2ba7",
+      "encoding": "utf8-lf",
+      "bytes": 244
+    },
+    "godot-prototype/neutral_settlement.gd": {
+      "sha256": "1c0cbe488353646d12cb429f512a70ea458ff3436ba12de73429c9713f1b068d",
+      "encoding": "utf8-lf",
+      "bytes": 2182
+    },
+    "godot-prototype/terrain_coordinate_frame.gd": {
+      "sha256": "cefe3e73345d5128b803ff8940d8b4f12a5d79011992f48f0fe329c8261d3163",
+      "encoding": "utf8-lf",
+      "bytes": 2608
+    },
+    "godot-prototype/terrain_surface_authority.gd": {
+      "sha256": "f3a41274c24c3b6a307bdf56182ede933aa17e4409b5f39b9bbb84bda775c398",
+      "encoding": "utf8-lf",
+      "bytes": 17209
+    },
+    "godot-prototype/terrain_placement_bridge.gd": {
+      "sha256": "1caff31fab515714037be05f02f2470bf0839739aeda2716e04d5f98fdb02895",
+      "encoding": "utf8-lf",
+      "bytes": 956
+    },
+    "godot-prototype/terrain_campaign_materials.gd": {
+      "sha256": "486717e0f9eb8284df521373973f5c762b693e209168de85301926d4fd628924",
+      "encoding": "utf8-lf",
+      "bytes": 18219
+    },
+    "godot-prototype/terrain_shader_preparation.gd": {
+      "sha256": "5b6ae81d3cc31d1347b8086bfcad37c45158737f0b8ca790f2c19f49b120238e",
+      "encoding": "utf8-lf",
+      "bytes": 2385
+    },
+    "godot-prototype/terrain_campaign_owner_revision.gd": {
+      "sha256": "2b0ec22b2b7a7154b829c63cac61ffdcd528bcd31fe9e2ace25884c6b4cf4467",
+      "encoding": "utf8-lf",
+      "bytes": 1143
+    },
+    "godot-prototype/terrain_campaign_revision_set.gd": {
+      "sha256": "7ebe313e1464302ec09965971e6bf27e1da9ed566cde3be50155eac0119d671d",
+      "encoding": "utf8-lf",
+      "bytes": 1672
+    },
+    "godot-prototype/terrain_instance_source.gd": {
+      "sha256": "177acba8ec9918d5e7b94304f0b691b509fc2ed3fe9a36a1f9b374499482a686",
+      "encoding": "utf8-lf",
+      "bytes": 1968
+    },
+    "godot-prototype/scenery_buffers.gd": {
+      "sha256": "21037c0124582d69c59e3fee2b877d676038cebd5a1be518d8577512ccc97c02",
+      "encoding": "utf8-lf",
+      "bytes": 770
+    },
+    "godot-prototype/inland_water.gdshader": {
+      "sha256": "a10f5027278c7bf1c9e907b70953bac55a9e2bc4a22c520514060800a13b6c99",
+      "encoding": "utf8-lf",
+      "bytes": 4728
+    },
+    "godot-prototype/political_map.gdshaderinc": {
+      "sha256": "88f93bb3e6cc11b52cfd443a0fe206a654fd030b276df242300c182e3ea5da55",
+      "encoding": "utf8-lf",
+      "bytes": 3399
+    },
+    "godot-prototype/river_geometry.gd": {
+      "sha256": "9210fd4ba7a24ab2f26e38b3c1229a77c155fd4421ac760d6d946483e787086a",
+      "encoding": "utf8-lf",
+      "bytes": 749
+    },
+    "godot-prototype/data/terrain3d/actor-material-review.json": {
+      "sha256": "4fdadc6c8f21a556296b6bfc5d8839a9f40d458792b638e44aea8cec317837a5",
+      "encoding": "utf8-lf",
+      "bytes": 20785
+    },
+    "godot-prototype/data/environment-presentation.json": {
+      "sha256": "8421112e134e4532ae8eb16d4b91391ebfabea8b86ce8a6daebb60b0010d494f",
+      "encoding": "utf8-lf",
+      "bytes": 3213
+    },
+    "godot-prototype/data/foundation-settings.json": {
+      "sha256": "fc70958b71cdfaff505ad22c0ddf70eeee720b3e11b470179404e25dc7bf3b5a",
+      "encoding": "utf8-lf",
+      "bytes": 623
+    },
+    "godot-prototype/data/settlement-presentation.json": {
+      "sha256": "a1e47c480dc64aceba859d60dc34eeab7591df07f5679c1a203cf7efcd0bde24",
+      "encoding": "utf8-lf",
+      "bytes": 389376
+    },
+    "godot-prototype/data/sites.json": {
+      "sha256": "0917ea2a9974523d2cbf8a9c30974c969c103c2c7d48b2d4e872eb6065c561bb",
+      "encoding": "utf8-lf",
+      "bytes": 10186
+    },
+    "godot-prototype/data/world.json": {
+      "sha256": "b03af96de0fd385b854c2d65a6b0796aad37ff7e572c4bac28c6c48a1cde9a1f",
+      "encoding": "utf8-lf",
+      "bytes": 71525
+    },
+    "godot-prototype/data/regional/manifest.json": {
+      "sha256": "5aaf5a3eef2bfff901cf1ff2e7a9b09a33cdfbd3bd78296b93f53f86b81b845b",
+      "encoding": "utf8-lf",
+      "bytes": 559
+    },
+    "godot-prototype/data/global/ecology.png": {
+      "sha256": "b98ef95d7ae36552f7e0f959e3621ef06757664f79adbacb02cd656da8d35cad",
+      "encoding": "raw",
+      "bytes": 2345795
+    },
+    "godot-prototype/data/environment/river-corridors.png": {
+      "sha256": "881ed8e626bf29b44555c10f37e0d4c169e012365f5f0279f6bcb6098e9d3470",
+      "encoding": "raw",
+      "bytes": 263191
+    },
+    "godot-prototype/data/egypt/alluvium.png": {
+      "sha256": "a202668ed4c96795cd360fd17abb225e6bc65e12ad61185687ade7e8554b88d2",
+      "encoding": "raw",
+      "bytes": 34840
+    },
+    "godot-prototype/data/hydrology.json": {
+      "sha256": "65d6abed760cd21b7e92a72ca3c6ae75015ca99c01027a9548d4c846af9b1dce",
+      "encoding": "utf8-lf",
+      "bytes": 1109108
+    },
+    "godot-prototype/data/visual/water-ripples.png": {
+      "sha256": "6faec7c97d2484c89f985ef48ed41377dfa61b0882fc6d56492dd11878b70e07",
+      "encoding": "raw",
+      "bytes": 124919
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-original-land.png": {
+      "sha256": "6402f186c1fa0270128a93232457926bb6b7e6e9c0615e0b9738a7a3c01732bf",
+      "encoding": "raw",
+      "bytes": 15836
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/manifest.json": {
+      "sha256": "3ee32914cef5644761e87a1f907aae64ec16471016eb17a68742f79c6daadd4b",
+      "encoding": "raw",
+      "bytes": 3161
+    },
+    "godot-prototype/data/terrain3d/sicily-native/taormina-v7/manifest.json": {
+      "sha256": "f9acbf0feb930f86f8d679e870f5cf9275e358e2b0d3559cea6f68df209b7f28",
+      "encoding": "utf8-lf",
+      "bytes": 117826
+    },
+    "godot-prototype/data/terrain3d/sicily-native/etna-v2/manifest.json": {
+      "sha256": "5728d6317d4a44b56e16c1d14f61ef46bb975caae14ce498c3bd18d750854e8c",
+      "encoding": "utf8-lf",
+      "bytes": 1831
+    },
+    "godot-prototype/assets/slice/limestone-scree.png": {
+      "sha256": "0e426ad1750e4258042a41c5c3820243d8c7933affb967176fd15d9143854ef0",
+      "encoding": "raw",
+      "bytes": 4357741
+    },
+    "godot-prototype/assets/slice/mediterranean-mosaic.png": {
+      "sha256": "89df6bf16df952fea854d05e96e28332073b2e62ccba3b1d6e53e009c1bf9229",
+      "encoding": "raw",
+      "bytes": 4176835
+    },
+    "godot-prototype/assets/environment/arid-ground.png": {
+      "sha256": "795dc2223306775c96ddc1cc4dcc3a820573ada21d25a1155c82f50c8a40c222",
+      "encoding": "raw",
+      "bytes": 4373744
+    },
+    "godot-prototype/assets/terrain3d/terrain-assets.tres": {
+      "sha256": "23249570f57f662271fa993a69c57090287fc8540ccba57b5351b0c97b30f17f",
+      "encoding": "utf8-lf",
+      "bytes": 1699
+    },
+    "godot-prototype/demo/data/M_terrain.tres": {
+      "sha256": "7708b4b397d96de288fe97cfec3513b8d16986ab90d9f63712f6ed9dcfee15a6",
+      "encoding": "utf8-lf",
+      "bytes": 2504
+    },
+    "godot-prototype/addons/terrain_3d/extras/shaders/M_ocean.tres": {
+      "sha256": "b72fda3d5bd648d3ab2b17469428fc796c4a964aada2a42bace22a1e7bbec0de",
+      "encoding": "utf8-lf",
+      "bytes": 2070
+    },
+    "godot-prototype/addons/terrain_3d/extras/shaders/ocean_shader.gdshader": {
+      "sha256": "7adbbafb6efae9478e2e72c3ccaead4cd15f55b9082eda043ba228db39c02528",
+      "encoding": "utf8-lf",
+      "bytes": 11020
+    },
+    "godot-prototype/assets/terrain3d/grass-albedo-height.res": {
+      "sha256": "e27e16391e048b8ec9a3712c9724a3b5b59f97e619cacfd0e549e0a3dd3d9849",
+      "encoding": "raw",
+      "bytes": 4057312
+    },
+    "godot-prototype/assets/terrain3d/grass-normal-roughness.res": {
+      "sha256": "2359a163438795e828470497df788ead3868bea00a28f681dcb873597ee1e027",
+      "encoding": "raw",
+      "bytes": 4328359
+    },
+    "godot-prototype/assets/terrain3d/reference-0-albedo-height.res": {
+      "sha256": "f24aace89c1bb1612ad265db9025297e84ae82a1c3a0d3d49d1ac72f8a14b5bd",
+      "encoding": "raw",
+      "bytes": 4518202
+    },
+    "godot-prototype/assets/terrain3d/reference-0-normal-roughness.res": {
+      "sha256": "0ef8c5d99b99f45d52d4f0f7e3e24927232dc9eb298140fe55d8502287a72580",
+      "encoding": "raw",
+      "bytes": 4443097
+    },
+    "godot-prototype/assets/terrain3d/reference-1-albedo-height.res": {
+      "sha256": "85a67d1bfb348162148f6ffb1db533f777f0e0b9d42d15ba1d56bf9dd373e0b4",
+      "encoding": "raw",
+      "bytes": 4875454
+    },
+    "godot-prototype/assets/terrain3d/reference-1-normal-roughness.res": {
+      "sha256": "fb02c4c59a8b2ee0977aa8eaac31c3e2577b36952dc388e2ce6c4fb63ea2c2a7",
+      "encoding": "raw",
+      "bytes": 4736962
+    },
+    "godot-prototype/assets/terrain3d/rock-albedo-height.res": {
+      "sha256": "587ae20e9e41f29958174c752d759df5551a46d7575b9707aa7dd44a3d6fa884",
+      "encoding": "raw",
+      "bytes": 3859064
+    },
+    "godot-prototype/assets/terrain3d/rock-normal-roughness.res": {
+      "sha256": "ada87573877d60484c984a13937316c512620afe94e12b3902a8fa8c34516cdf",
+      "encoding": "raw",
+      "bytes": 3972849
+    },
+    "godot-prototype/assets/terrain3d/soil-albedo-height.res": {
+      "sha256": "a54f355c4ac0f2a0bd3036993eb6a5169669887be3d0c5e51d36555d3b11ef64",
+      "encoding": "raw",
+      "bytes": 2562778
+    },
+    "godot-prototype/assets/terrain3d/soil-normal-roughness.res": {
+      "sha256": "79977a71a4f64a1ca5475f832da61865e07a8cce8e71244e9f43e829cc60163d",
+      "encoding": "raw",
+      "bytes": 4001297
+    },
+    "godot-prototype/assets/vegetation-quality/impostors.json": {
+      "sha256": "05a493eef3f9dc57db450c1f735e8d97320441a7cf18f703c8f99b777780f9cb",
+      "encoding": "utf8-lf",
+      "bytes": 3736
+    },
+    "godot-prototype/assets/vegetation-quality/oak-0-atlas.res": {
+      "sha256": "3e07200b8feb33c2827d0e10bd82508625f8112f688f01ef0723b7a469059a74",
+      "encoding": "raw",
+      "bytes": 1883318
+    },
+    "godot-prototype/assets/vegetation-quality/oak-1-atlas.res": {
+      "sha256": "72b13c0be16abb1471f997796db16d7058e669ecc12e20110ceee782676fb59c",
+      "encoding": "raw",
+      "bytes": 1978558
+    },
+    "godot-prototype/assets/vegetation-quality/oak-2-atlas.res": {
+      "sha256": "767b088590566ecf73d28eec81694a8e84752c3b2a0f52a0c76ac8fc2f8091a3",
+      "encoding": "raw",
+      "bytes": 2129221
+    },
+    "godot-prototype/assets/vegetation-quality/oak-3-atlas.res": {
+      "sha256": "26ef616f133c5e76ac5d7373c192995d08db21f8570d1cbbecf267debf71697b",
+      "encoding": "raw",
+      "bytes": 1870143
+    },
+    "godot-prototype/assets/vegetation-quality/pine-0-atlas.res": {
+      "sha256": "54aa94b08a967f79f27636ae7efc8987680228cb7324f8b767a4e683e42db302",
+      "encoding": "raw",
+      "bytes": 1739800
+    },
+    "godot-prototype/assets/vegetation-quality/pine-1-atlas.res": {
+      "sha256": "96e9aaa247ef0d8fe3ff2c3166fecda75002f1589f2f5605f5b47584f0f12024",
+      "encoding": "raw",
+      "bytes": 1775199
+    },
+    "godot-prototype/assets/vegetation-quality/pine-2-atlas.res": {
+      "sha256": "aea2ee394c69cb4c6fbdf3191ddbd4e597b3e9d97c112c7386eced2a31f5a0f7",
+      "encoding": "raw",
+      "bytes": 1724521
+    },
+    "godot-prototype/assets/vegetation-quality/pine-3-atlas.res": {
+      "sha256": "b0ecb9cd835d9cdb5c14bfc0eb24ff4e950ec88a9781b6df5efd89db714c603d",
+      "encoding": "raw",
+      "bytes": 1789530
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-0-atlas.res": {
+      "sha256": "9b584a02768cda53069bb61d3e49651747885d16b9c15a4f5cc8a8a1783d5e42",
+      "encoding": "raw",
+      "bytes": 632525
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-1-atlas.res": {
+      "sha256": "227f63f2a1f30a7143fa39983bb9824190bdd06018a059d536beb0ab1f83da12",
+      "encoding": "raw",
+      "bytes": 629954
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-2-atlas.res": {
+      "sha256": "6f8ad67b9ed3e226db99d73a5d297fd662c751c16cc90ecb7d56e6d3f9d9a122",
+      "encoding": "raw",
+      "bytes": 599774
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-3-atlas.res": {
+      "sha256": "3aad9b4ffb84ac406573855303eaf68ff13ae8c8a7aaabbc0c1266af95a8c069",
+      "encoding": "raw",
+      "bytes": 628971
+    },
+    "godot-prototype/assets/vegetation-quality/ash-0-atlas.res": {
+      "sha256": "fc72b07cf1867fda3c6b29690aee7d88063ef3d8b2426ef4b7f70974b1d0d575",
+      "encoding": "raw",
+      "bytes": 2159072
+    },
+    "godot-prototype/assets/vegetation-quality/ash-1-atlas.res": {
+      "sha256": "b86bf35c3fc7b3e7d99c88058fdd34de1ac5a83c84311feeb49ebef216be85de",
+      "encoding": "raw",
+      "bytes": 2410748
+    },
+    "godot-prototype/assets/vegetation-quality/ash-2-atlas.res": {
+      "sha256": "6df7112df5f83e4daf5a4e6fa3e0ddf3a00b1283d578d0333011769af1435822",
+      "encoding": "raw",
+      "bytes": 1862708
+    },
+    "godot-prototype/assets/vegetation-quality/ash-3-atlas.res": {
+      "sha256": "ec3ab55837b7de13a1a4c45d46cedeffaf7f5cfce1cd379292967c20e7f2a243",
+      "encoding": "raw",
+      "bytes": 1716616
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-0-atlas.res": {
+      "sha256": "288dc849c5c37d2ee0a78089acdbe0c3842e4546362071bb4549c570aa1fca02",
+      "encoding": "raw",
+      "bytes": 1940114
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-1-atlas.res": {
+      "sha256": "9e58b1c94b543f93303e929fc843330aef78df78ce7362f3c8ee6abe0f29cbdb",
+      "encoding": "raw",
+      "bytes": 1946392
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-2-atlas.res": {
+      "sha256": "cd700ec207ec4c5f3ac8754fcd0fde8beb772d819f12e77c234c330e20df9928",
+      "encoding": "raw",
+      "bytes": 2125492
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-3-atlas.res": {
+      "sha256": "780dd9977498da14c07f8177838f761e74607a93ad1456e1b5757f9ace447e15",
+      "encoding": "raw",
+      "bytes": 2139358
+    },
+    "godot-prototype/assets/regional-vegetation/impostors.json": {
+      "sha256": "5cdce6a0640042aedb03ea644f0edabff44ec92abdc0a926c122b2f6701d7ee2",
+      "encoding": "utf8-lf",
+      "bytes": 3848
+    },
+    "godot-prototype/assets/regional-vegetation/olive-0-atlas.res": {
+      "sha256": "f398aacfb90721bd97348a7a88bd769d610eae39dc5932f18ca71578ccffd8cf",
+      "encoding": "raw",
+      "bytes": 5815338
+    },
+    "godot-prototype/assets/regional-vegetation/olive-1-atlas.res": {
+      "sha256": "dabc8a98ee89f907b4d79109df8452db48d8f9f1df8bb4c032021bd8b98960c8",
+      "encoding": "raw",
+      "bytes": 3434239
+    },
+    "godot-prototype/assets/regional-vegetation/olive-2-atlas.res": {
+      "sha256": "9a2ea7b2adc80db8ef086440174ca01aa479f3a1405855a200dca00258e65bf0",
+      "encoding": "raw",
+      "bytes": 4031245
+    },
+    "godot-prototype/assets/regional-vegetation/olive-3-atlas.res": {
+      "sha256": "fa7b49007c672ecd2322f1fdbbadc37d24d093f72f6a0fc10f8622f46803506f",
+      "encoding": "raw",
+      "bytes": 4010382
+    },
+    "godot-prototype/assets/regional-vegetation/scots-pine-0-atlas.res": {
+      "sha256": "26f087ee1594201e550c763e3eff8e19c57dada98d6bc50f68abd3ab6288608b",
+      "encoding": "raw",
+      "bytes": 2596543
+    },
+    "godot-prototype/assets/regional-vegetation/scots-pine-1-atlas.res": {
+      "sha256": "71a1fa41fc6c0943589a5a47276cb6f70ca459e0beefdc7df3b9fd546f02bd37",
+      "encoding": "raw",
+      "bytes": 2597375
+    },
+    "godot-prototype/assets/regional-vegetation/scots-pine-2-atlas.res": {
+      "sha256": "fd37d6831c879fdb7e5904c47cd45021038c7235507584f2e9a301538a02b8be",
+      "encoding": "raw",
+      "bytes": 2597008
+    },
+    "godot-prototype/assets/regional-vegetation/scots-pine-3-atlas.res": {
+      "sha256": "acc7c4cc7f6d0ef50230eb37393e96cb7539426208c371cd5e7789593c928753",
+      "encoding": "raw",
+      "bytes": 2594022
+    },
+    "godot-prototype/assets/regional-vegetation/stone-pine-0-atlas.res": {
+      "sha256": "2a9a23fbfa7b641511754e8aab620b8ff40a3eeb289093d752d9bf4eae1446d6",
+      "encoding": "raw",
+      "bytes": 5480295
+    },
+    "godot-prototype/assets/regional-vegetation/stone-pine-1-atlas.res": {
+      "sha256": "c537c7cc0d3ef41222be393d7fb3312b805c8a17f916f16969614903fa93fe67",
+      "encoding": "raw",
+      "bytes": 3260667
+    },
+    "godot-prototype/assets/regional-vegetation/stone-pine-2-atlas.res": {
+      "sha256": "3c27aea6ae2a841490ca5e99e81b1090b22f576b4a981734757afe3749cee975",
+      "encoding": "raw",
+      "bytes": 3635619
+    },
+    "godot-prototype/assets/regional-vegetation/stone-pine-3-atlas.res": {
+      "sha256": "a3eeac53a3a31ad3997bcf90803dc450ef7e3fccae0a4510d3d7bf39604bf01e",
+      "encoding": "raw",
+      "bytes": 3901353
+    },
+    "godot-prototype/assets/regional-vegetation/date-palm-0-atlas.res": {
+      "sha256": "c4e84cf3a72092a6d4db0cf2471f9a50ed29a3800cb4822579db10b3a5c861ea",
+      "encoding": "raw",
+      "bytes": 5353761
+    },
+    "godot-prototype/assets/regional-vegetation/date-palm-1-atlas.res": {
+      "sha256": "77545fa502211c86fb0a4541c8bba21cd0fcc80fe285638046e50dade8871160",
+      "encoding": "raw",
+      "bytes": 3321631
+    },
+    "godot-prototype/assets/regional-vegetation/date-palm-2-atlas.res": {
+      "sha256": "a52ea61a8faf0bef6d544878d7f973f75ab3bcfa1dd432745dc3bd171c6aea26",
+      "encoding": "raw",
+      "bytes": 3892045
+    },
+    "godot-prototype/assets/regional-vegetation/date-palm-3-atlas.res": {
+      "sha256": "a00a4b34ea5f08edf71142f2e88809134659b09067461c5956cd4fc3dab7b472",
+      "encoding": "raw",
+      "bytes": 3734424
+    },
+    "godot-prototype/assets/vegetation-quality/oak.res": {
+      "sha256": "30bc4349e6c5c700dd061d720ab1a3f608e3aaef0da0ca1ccfd98bdff5842ec7",
+      "encoding": "raw",
+      "bytes": 1063622
+    },
+    "godot-prototype/assets/vegetation-quality/ash.res": {
+      "sha256": "675fa087f57d3483666051be24afb0e5a1a09273cbe4959d4e7b3bba8fc5265a",
+      "encoding": "raw",
+      "bytes": 773159
+    },
+    "godot-prototype/assets/vegetation-quality/pine.res": {
+      "sha256": "5f07339a00f1621bbb0eb5a94296bb3bdfc0a19aec9020f1a9f9e4cad5f9caa7",
+      "encoding": "raw",
+      "bytes": 1281233
+    },
+    "godot-prototype/assets/vegetation-quality/bark-Color.res": {
+      "sha256": "4abc5a3a7d08b6cd0c0674581bed8ebf84828b6306776ec26e480b2755de6249",
+      "encoding": "raw",
+      "bytes": 1971846
+    },
+    "godot-prototype/assets/vegetation-quality/bark-NormalGL.res": {
+      "sha256": "3a0369a334933561df4e81e8936c0eb9a161258b36f353a5f1dd4e6890290dbe",
+      "encoding": "raw",
+      "bytes": 1967685
+    },
+    "godot-prototype/assets/vegetation-quality/bark-Roughness.res": {
+      "sha256": "82819bd03a5011a6365f81b3334f5ba220b67a065be64961b4990210e646ee55",
+      "encoding": "raw",
+      "bytes": 634768
+    },
+    "godot-prototype/assets/vegetation-quality/ash-0.bin": {
+      "sha256": "5552ef8f664efda007539406b3f574220e8e3815410bb273854f867913ba5f9d",
+      "encoding": "raw",
+      "bytes": 1661580
+    },
+    "godot-prototype/assets/vegetation-quality/ash-1.bin": {
+      "sha256": "53fa64d699a384d84e6b3ef36d0cfe7b2083522873535b5cbab120c4ce533922",
+      "encoding": "raw",
+      "bytes": 1661580
+    },
+    "godot-prototype/assets/vegetation-quality/ash-2.bin": {
+      "sha256": "f2631fb95eeda125cfc94af851975456ebc973edc5c3beebdbb0c1e10bb97418",
+      "encoding": "raw",
+      "bytes": 1661580
+    },
+    "godot-prototype/assets/vegetation-quality/ash-3.bin": {
+      "sha256": "8b3adedc81306e619847dbd842039abd5493103f0fde2cfda478307310ba5c5d",
+      "encoding": "raw",
+      "bytes": 1661580
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-0.bin": {
+      "sha256": "2c4bec51649b12899f65a7ffdce757a13708d910f5e63157f6a1de0969e3e94e",
+      "encoding": "raw",
+      "bytes": 1336380
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-1.bin": {
+      "sha256": "21af14a7a7c1cab62bfe47a189738ba760ebaf502e9694d29d79bfbf3ffb6ac0",
+      "encoding": "raw",
+      "bytes": 1336380
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-2.bin": {
+      "sha256": "ef35c95c3ab97024eacad5adbc9e86e9be01c419a92079da8dcc4a4a6ce71e43",
+      "encoding": "raw",
+      "bytes": 1336380
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-3.bin": {
+      "sha256": "ec02c3d0ee62c4ae30a1231176f98ba54d9972f1e9d13fe0bda44e9662090dfc",
+      "encoding": "raw",
+      "bytes": 1336380
+    },
+    "godot-prototype/assets/vegetation-quality/oak-0.bin": {
+      "sha256": "1aea05f208c57b36e14c9836401ceb3b680067f4aaab5dd79e630f8703f20e7a",
+      "encoding": "raw",
+      "bytes": 1353156
+    },
+    "godot-prototype/assets/vegetation-quality/oak-1.bin": {
+      "sha256": "03bb9000ce7796e0d1aaad020adebf42ef4e8636a4e9e569b8bbb444fc990c07",
+      "encoding": "raw",
+      "bytes": 1353156
+    },
+    "godot-prototype/assets/vegetation-quality/oak-2.bin": {
+      "sha256": "0c1272df77133bd492815da98ee64b90f81196cf3021d4a4317a854aef2b7289",
+      "encoding": "raw",
+      "bytes": 1353156
+    },
+    "godot-prototype/assets/vegetation-quality/oak-3.bin": {
+      "sha256": "b22767317e0855f296c7d23d66365385dda749ee1f1b7f8a57a4b2f22f9caf69",
+      "encoding": "raw",
+      "bytes": 1353156
+    },
+    "godot-prototype/assets/vegetation-quality/pine-0.bin": {
+      "sha256": "094510546d5705e44c5ad975b3497f798dd1fd16b72f46245fe180a07e1612b1",
+      "encoding": "raw",
+      "bytes": 1504108
+    },
+    "godot-prototype/assets/vegetation-quality/pine-1.bin": {
+      "sha256": "1bcaf8449572a3eacde06a17e8f5f34309b41d8abe22b0e5cf1edfca86b89f0c",
+      "encoding": "raw",
+      "bytes": 1504108
+    },
+    "godot-prototype/assets/vegetation-quality/pine-2.bin": {
+      "sha256": "7121a4824dae7c62fe14d1bf1446e41940d10cef7073d94db1c4c7748e9cf2de",
+      "encoding": "raw",
+      "bytes": 1504108
+    },
+    "godot-prototype/assets/vegetation-quality/pine-3.bin": {
+      "sha256": "f714901c5a793e430ab27ff9eca3cc93e21472e37b7389f7ab0452ececcf06b5",
+      "encoding": "raw",
+      "bytes": 1504108
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-0.bin": {
+      "sha256": "0015bbc9e2c78d78f957c52fb16c730a195bf67a44a072bdd02dc03ce64ece02",
+      "encoding": "raw",
+      "bytes": 339932
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-1.bin": {
+      "sha256": "ba67cca8d50ea0a2914ed4f90409573a567a829671aee314c6a53035a2817386",
+      "encoding": "raw",
+      "bytes": 339932
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-2.bin": {
+      "sha256": "f2945fcfc727869d12fd6529940da05ef8fd36b849850b3d156440053954e12d",
+      "encoding": "raw",
+      "bytes": 339932
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-3.bin": {
+      "sha256": "54d6bd6c6bb7edbdc106011c086311704a7d59c0214243c7812e8cd25cf515a0",
+      "encoding": "raw",
+      "bytes": 339932
+    },
+    "godot-prototype/assets/regional-vegetation/olive.glb": {
+      "sha256": "7c6c7a5759af76c58d8237277cc848054beeb83469263c2ed3b902f5f46d36f7",
+      "encoding": "raw",
+      "bytes": 4211296
+    },
+    "godot-prototype/assets/regional-vegetation/scots-pine.glb": {
+      "sha256": "b049751122260755d281e85ba9d9f9b370c61d4ca86e39378e6fa23570041bff",
+      "encoding": "raw",
+      "bytes": 2105648
+    },
+    "godot-prototype/assets/regional-vegetation/ATTRIBUTION.md": {
+      "sha256": "08fc04feb441ffc2bb544b4a0c8e511d99a41a3b1ef8352cb1b8a7779a66aa59",
+      "encoding": "raw",
+      "bytes": 2281
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-presentation-v3/manifest.json": {
+      "sha256": "2cb7243f1e9de3dee988a01b782b1082f5769d188ec53645eebe992cc447de7a",
+      "encoding": "utf8-lf",
+      "bytes": 42631
+    },
+    "godot-prototype/native_region_map.gd": {
+      "sha256": "7c5ae80540099e159eff1878a03aaeda146b87a259719c5a8c2e29e7101eca45",
+      "encoding": "utf8-lf",
+      "bytes": 11325
+    },
+    "godot-prototype/native_region_details.gd": {
+      "sha256": "0328c52730b960c3c6a3ae49a69cf372582d435dd6d36281ee78117d4f8630a0",
+      "encoding": "utf8-lf",
+      "bytes": 1623
+    },
+    "godot-prototype/native_region_city.gd": {
+      "sha256": "96cd4c44568eb1b307513bbc7527858947da847338d9eb46cff75d16efbc109c",
+      "encoding": "utf8-lf",
+      "bytes": 2529
+    },
+    "godot-prototype/terrain_world_roma_detail.gd": {
+      "sha256": "a5dd60072b9946475b7518d44e3cf231440fd788149f2c9dedda9fa33bb56c63",
+      "encoding": "utf8-lf",
+      "bytes": 6320
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/manifest.json": {
+      "sha256": "225a3f72bc58906b9392c3f1898c57e078edad3e57c346e7cbe882722b598a13",
+      "encoding": "raw",
+      "bytes": 3246
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/manifest.json": {
+      "sha256": "545c83dd6436de0c214c6c49c59ec6318c130fa3bd1926ec35ddf0bc57d9ab08",
+      "encoding": "utf8-lf",
+      "bytes": 6106
+    },
+    "godot-prototype/data/terrain3d/native-regions/ostia-native-coast-v2/manifest.json": {
+      "sha256": "2686d7d88e36406b8a9bed0f48fb6685bdc2ca249f69d2116ff51041489fe161",
+      "encoding": "utf8-lf",
+      "bytes": 31599
+    },
+    "godot-prototype/data/terrain3d/italy-details/roma-v3/manifest.json": {
+      "sha256": "0824946788daf1d5d90879086fcc4911a8d86748cdf470ab534bc05d2b3381d4",
+      "encoding": "raw",
+      "bytes": 45063
+    },
+    "godot-prototype/data/terrain3d/italy-details/roma-v3/actors.scn": {
+      "sha256": "1f8597f4c90de7c3c26dfc1ef2e4fefabb48cc5766394c70345fcb5567c60075",
+      "encoding": "raw",
+      "bytes": 21269271
+    },
+    "godot-prototype/data/terrain3d/italy-details/ostia-v1/manifest.json": {
+      "sha256": "7d6264563e220aba755fd2eb773235745fabc9295be3ae040998980ca600a577",
+      "encoding": "raw",
+      "bytes": 2450
+    },
+    "godot-prototype/data/terrain3d/italy-details/ostia-v1/actors.scn": {
+      "sha256": "3f5770f2cbc9c3a945320cc10c31120161466a6000e279c8a2b50856487ddb15",
+      "encoding": "raw",
+      "bytes": 4406
+    },
+    "godot-prototype/data/terrain3d/italy-details/aricia-v1/manifest.json": {
+      "sha256": "74678f8b6c4625e51406ba163207ab30451873e061fe6c466bdf34b419a0d288",
+      "encoding": "raw",
+      "bytes": 2447
+    },
+    "godot-prototype/data/terrain3d/italy-details/aricia-v1/actors.scn": {
+      "sha256": "a6ee8b3aea24bee9e4df66155fdd405d6bdf59a75dcdc360029afcf6fb95eef5",
+      "encoding": "raw",
+      "bytes": 4395
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d-01-01.res": {
+      "sha256": "5b95c1efb719aea98801817226ce606270472e327f7ab8d1f002f5917feb0e47",
+      "encoding": "raw",
+      "bytes": 1059510
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d-01_00.res": {
+      "sha256": "297368c2eb7984e19e7309a87bd7d08ebee79b80173998960171b75462fe7f9c",
+      "encoding": "raw",
+      "bytes": 3429408
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d-01_01.res": {
+      "sha256": "0b1ec7c90067da02cc1c984dc96310955df5c11f7296ecc53e7f02d49b6bdcb7",
+      "encoding": "raw",
+      "bytes": 614287
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d-02-01.res": {
+      "sha256": "661a484ce2c038ded8d2fbd64c490e84a14eeef4933b3b75acbd7bd21bde7ee5",
+      "encoding": "raw",
+      "bytes": 936757
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d-02_00.res": {
+      "sha256": "12fb2a21d9dfa7c2ef6a23657308ef1d2c712952b92d2e8f01f25237b1a32b71",
+      "encoding": "raw",
+      "bytes": 2472763
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d-02_01.res": {
+      "sha256": "5aa5158f21106d43c8030f109727b7f60cd3a146ef60e6df6b62e3b485d0057a",
+      "encoding": "raw",
+      "bytes": 84010
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d-03-01.res": {
+      "sha256": "837301cc3fbc135101e586791f7fde7788b7c2815426d22f29e03f3e199896cb",
+      "encoding": "raw",
+      "bytes": 458467
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d-03_00.res": {
+      "sha256": "a316f2bb6a448d01884575ad2e552b87dd0383b5b9ec4efdf8bc9d033d078636",
+      "encoding": "raw",
+      "bytes": 578425
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d-03_01.res": {
+      "sha256": "793bc20f05184f8bd57c4fa8fd8cbe56384b68ec9c8c10f1de425b596528ad45",
+      "encoding": "raw",
+      "bytes": 84009
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d_00-01.res": {
+      "sha256": "b52a2ade27179e03f69754812090e5caff1bc2fe71bccf6142985aceb5a35bfe",
+      "encoding": "raw",
+      "bytes": 319139
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d_00_00.res": {
+      "sha256": "60aaf2b2f71dc89c157008040621e2362436dd9b4a4f65b6406ef543c1507f10",
+      "encoding": "raw",
+      "bytes": 89760
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/regions/terrain3d_00_01.res": {
+      "sha256": "c62be295fcca01a9a1326f166870c87a849d5650ab12fd53107f09e7a1ba5834",
+      "encoding": "raw",
+      "bytes": 84007
+    },
+    "godot-prototype/data/global/land.png": {
+      "sha256": "a832160a766a8026e2d1dd2757614ed7961a04ab202dabde3e942cb4bdb27f5b",
+      "encoding": "raw",
+      "bytes": 273647
+    },
+    "godot-prototype/data/mediterranean_islands/manifest.json": {
+      "sha256": "a128e0477ab35bc7dd842582824aabae4306ef7ac264e1944629c8595cd3a336",
+      "encoding": "raw",
+      "bytes": 34962
+    },
+    "godot-prototype/data/mediterranean_islands/source-metres.bin": {
+      "sha256": "b07fceb1275e57c47aff52cf0111cf8f4d48d06a223fad1b9a4ce4d0ef1c535e",
+      "encoding": "raw",
+      "bytes": 26629636
+    },
+    "godot-prototype/data/regional/backdrop.height": {
+      "sha256": "843edf567d893dbdcd54b626c9a0ad09ae9de120388f95f831a851e436838f19",
+      "encoding": "raw",
+      "bytes": 806404
+    },
+    "godot-prototype/data/regional/land.png": {
+      "sha256": "72a9e89c05470c47f5e6f5924644b2289875a98c1b22272bbe8898990491be87",
+      "encoding": "raw",
+      "bytes": 141183
+    },
+    "godot-prototype/data/tiles/context.height": {
+      "sha256": "16f36b91ac3ff1c86171714f80c99dc0cae550c7f4a1b51a4984b86353896bba",
+      "encoding": "raw",
+      "bytes": 1052676
+    },
+    "godot-prototype/data/world-coasts/manifest.json": {
+      "sha256": "5a0be3957ddd470917cc5ee444c3dcac0e97cb22a3ce7a2aa10604504dc0ad25",
+      "encoding": "raw",
+      "bytes": 2139
+    },
+    "godot-prototype/data/terrain3d/sicily-native/taormina-v7/regions/terrain3d-01-01.res": {
+      "sha256": "581e89551f172a69ea232f7370c06e1f5e5b8eb913cfc4d6bbcafca2d20012c7",
+      "encoding": "raw",
+      "bytes": 3783123
+    },
+    "godot-prototype/data/terrain3d/sicily-native/taormina-v7/regions/terrain3d-01_00.res": {
+      "sha256": "b9b4c799cde9f0c4b45c90d136b9d8cf506ccd2a713fc93029d8965ad05d915b",
+      "encoding": "raw",
+      "bytes": 3434216
+    },
+    "godot-prototype/data/terrain3d/sicily-native/taormina-v7/regions/terrain3d_00-01.res": {
+      "sha256": "889b02d36af47cbf64b0328a60497955f5b527a232500f8acf35734e428a2819",
+      "encoding": "raw",
+      "bytes": 1510724
+    },
+    "godot-prototype/data/terrain3d/sicily-native/taormina-v7/regions/terrain3d_00_00.res": {
+      "sha256": "1b6fe6a4b16c6636c2882c4e4087f024167f0255c1c58156e47d5a9ccdc4ea40",
+      "encoding": "raw",
+      "bytes": 295424
+    },
+    "godot-prototype/data/terrain3d/sicily-native/source-coast-v1/land.r8": {
+      "sha256": "a7daa00ac9cefe4dc5e3b1ffdfaa613580d0040ab6599e8f19f6e24d1053bbb1",
+      "encoding": "raw",
+      "bytes": 4194304
+    },
+    "godot-prototype/data/terrain3d/sicily-native/source-coast-v1/manifest.json": {
+      "sha256": "1a70fb69becea16d5cec84e75ee0e17cfe7a245c9ccfcd72b591bc88083612ba",
+      "encoding": "raw",
+      "bytes": 733
+    },
+    "godot-prototype/data/terrain3d/sicily-native/source-coast-v1/rings.json": {
+      "sha256": "68484f37cc4e3f3599fb1620586fe535e5d4dbbf742730a7d98a2daf67294fe3",
+      "encoding": "raw",
+      "bytes": 520157
+    },
+    "godot-prototype/data/terrain3d/sicily-native/taormina-v1/source/N37E15.bin": {
+      "sha256": "e16f854d310ad20a2b407641a261f89ea2fed8d707d2843df5a7bcd2bc4c510b",
+      "encoding": "raw",
+      "bytes": 4674244
+    },
+    "godot-prototype/data/terrain3d/sicily-native/taormina-v1/source/manifest.json": {
+      "sha256": "64248b83299a7cf977bc1a0b7218f2953cd00cc599ea12e338db24c23bbc8aee",
+      "encoding": "raw",
+      "bytes": 1558
+    },
+    "godot-prototype/data/terrain3d/sicily-native/taormina-v7/shore-type.res": {
+      "sha256": "56744270a4888b3244a4cb4214cba41f187d7a942b5a8cb1149d9e87b037d6cc",
+      "encoding": "raw",
+      "bytes": 16777683
+    },
+    "godot-prototype/data/terrain3d/sicily-native/taormina-v7/water-shore-type.res": {
+      "sha256": "73c746f521d95cbfbc0f7e000f608db637abfa775d24b150fc05062c6dcf6347",
+      "encoding": "raw",
+      "bytes": 16777683
+    },
+    "godot-prototype/data/terrain3d/sicily-native/etna-v2/regions/terrain3d-02_00.res": {
+      "sha256": "db72e594219ecea0331885f19ea7476ecd4e19621a1270b63a6bf245989dd309",
+      "encoding": "raw",
+      "bytes": 941576
+    },
+    "godot-prototype/data/terrain3d/sicily-native/etna-v2/regions/terrain3d-02_01.res": {
+      "sha256": "25386cea94777893673dfe9d742980c4916a822cbf89de0e366c59f22551a51b",
+      "encoding": "raw",
+      "bytes": 950516
+    },
+    "godot-prototype/data/terrain3d/sicily-native/etna-v2/regions/terrain3d-03_00.res": {
+      "sha256": "bc61e6267bfe10122a1a9b9290dc9578d7ca2cb7f1ee844e2d29a216df785ee4",
+      "encoding": "raw",
+      "bytes": 929644
+    },
+    "godot-prototype/data/terrain3d/sicily-native/etna-v2/regions/terrain3d-03_01.res": {
+      "sha256": "a888acda9d25c1648d9fa494adb3eb57cee4c95aaa0f99b81f6dbf87bc722926",
+      "encoding": "raw",
+      "bytes": 928756
+    },
+    "godot-prototype/data/terrain3d/landmarks/etna-v1/source/N37E14.bin": {
+      "sha256": "4bd6c714e811399c42eb583e056652d6c1b7dd6349a86c946a6a151585366deb",
+      "encoding": "raw",
+      "bytes": 2831916
+    },
+    "godot-prototype/data/terrain3d/landmarks/etna-v1/source/N37E15.bin": {
+      "sha256": "106915007549f1df62289b5ce1c783de668818efa50ed05b6098582d51b4e92f",
+      "encoding": "raw",
+      "bytes": 2836824
+    },
+    "godot-prototype/data/terrain3d/landmarks/etna-v1/source/manifest.json": {
+      "sha256": "3414d892e8825e8cdc2f5e3917a9e4f732e02ea36bef8e5e6cd907d6f13d1dbd",
+      "encoding": "raw",
+      "bytes": 2814
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01-01.res": {
+      "sha256": "905ca7d691c041bcc29fb7ffc71c76d8dd2f20c082ab7602c7ee9b7d0a05a6fc",
+      "encoding": "raw",
+      "bytes": 3734102
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01-02.res": {
+      "sha256": "52a17f0d19db1d8e8ab2797ce79ae38f698aba23645b34899d1cc350af9832fb",
+      "encoding": "raw",
+      "bytes": 3811651
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01_00.res": {
+      "sha256": "d411df9154555cef2ed1a65330f18f052ed80001936df222d79f37f670b089e9",
+      "encoding": "raw",
+      "bytes": 619683
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01_01.res": {
+      "sha256": "90206aeb3da3ccdacb13ccb255a53bb45bae63df60832fbf6de07fb4edcf870f",
+      "encoding": "raw",
+      "bytes": 84019
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02-01.res": {
+      "sha256": "bfda5938b06afd3f834ff53ef0ad2402a531282468eedbe7f5181376a18f071f",
+      "encoding": "raw",
+      "bytes": 967018
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02-02.res": {
+      "sha256": "580fbdf4dafa2f7a2d57d0c32acc5e9ec6a666ead54a37cedbc2083317f54fd7",
+      "encoding": "raw",
+      "bytes": 3648309
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02_00.res": {
+      "sha256": "1363a35c5c013a7e8af779cf3aefb916c6ad46f9d97822e42cf9a91f55993846",
+      "encoding": "raw",
+      "bytes": 84018
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02_01.res": {
+      "sha256": "ba3a5f9a221188e71bbe47bfae3ffaf6719bafae158398d315e4a469b8daef3f",
+      "encoding": "raw",
+      "bytes": 84018
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00-01.res": {
+      "sha256": "145f3a4f71afaba6bbe3084f59a67dd1a602b82d985de108b988347d44316035",
+      "encoding": "raw",
+      "bytes": 3614790
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00-02.res": {
+      "sha256": "8dc34acc3a566b84a675f5868a21fcf67099bbe1a32f621bc539b702486c811c",
+      "encoding": "raw",
+      "bytes": 1465677
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00_00.res": {
+      "sha256": "c1b15b9766e2dd7298e89fc4c13690d88f8649432f1f26e79cb806720f82f442",
+      "encoding": "raw",
+      "bytes": 2549837
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00_01.res": {
+      "sha256": "2e0fc76a079428255793dcc49095b169337f4dcfff202599e70cc8a3761ac2b5",
+      "encoding": "raw",
+      "bytes": 89070
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01-01.res": {
+      "sha256": "51cc6009e5664515910546c1697cf46976faf9ddc359edb4eeff534dd221eb5e",
+      "encoding": "raw",
+      "bytes": 1939922
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01-02.res": {
+      "sha256": "c4863e0c545cb1411547da9d4ae07eb85a1ee40ec602491c35447fc328db40a8",
+      "encoding": "raw",
+      "bytes": 87197
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01_00.res": {
+      "sha256": "f7869bc221a4c0806dd20fc6cff17091e4cf24e6aff4036ac0775d1657bfc816",
+      "encoding": "raw",
+      "bytes": 3747945
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01_01.res": {
+      "sha256": "337beb5de3d846ed15e215940e5dbbc046744938bb2e156e0216831a8a29751a",
+      "encoding": "raw",
+      "bytes": 1882496
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/manifest.json": {
+      "sha256": "f3875015f00086ac7025ca1a66ec4c31d69247c833a1dfc714b5eada9e9e695b",
+      "encoding": "utf8-lf",
+      "bytes": 3237
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d-01-01.res": {
+      "sha256": "23e284f36568e376754c00a34d1a13fc527752b5baee0b7cbb24c462cb89eab0",
+      "encoding": "raw",
+      "bytes": 780611
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d-01-02.res": {
+      "sha256": "0a432f50fc96c06fd79f44bd8872928c3ab46b441155660a9a4ee76936c2d56f",
+      "encoding": "raw",
+      "bytes": 3584137
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d-01_00.res": {
+      "sha256": "5dc17c8be13e8db6396b63207bef980f5b45f0fb7c86bf9f4ea8b892b2938b41",
+      "encoding": "raw",
+      "bytes": 306140
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d-01_01.res": {
+      "sha256": "555032f7881ecbe1db9036113808ed3cc442c8bb93adef7f49d442ba384ba99c",
+      "encoding": "raw",
+      "bytes": 1940667
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d-02-01.res": {
+      "sha256": "76443526f0a7c6070a45956f9bdc97c8f4869564952c0bf86e8d4976edec3436",
+      "encoding": "raw",
+      "bytes": 84020
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d-02-02.res": {
+      "sha256": "6b48f73f508901bc264d6ad824c1134d1b8f174e2ce7a73b76410fdd604a959b",
+      "encoding": "raw",
+      "bytes": 1140008
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d-02_00.res": {
+      "sha256": "40732f4e8af6809ce0e2309a443fcbfbd8421aa2d42eaddf5b2e4645cb4ece5f",
+      "encoding": "raw",
+      "bytes": 91721
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d-02_01.res": {
+      "sha256": "c00a4e2aec235e859db053c4ddcc9613688c5b3fb7127738461e5135c0f7ff6d",
+      "encoding": "raw",
+      "bytes": 2687766
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d_00-01.res": {
+      "sha256": "ed31646ffb3465d1d55051d577113d4914e41a4de90dd717035bd28ea35b5f34",
+      "encoding": "raw",
+      "bytes": 2524042
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d_00-02.res": {
+      "sha256": "5a511a393e6786e79adea8269ce0894cd1af69b542adbe7a55005be1f6abe832",
+      "encoding": "raw",
+      "bytes": 3232858
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d_00_00.res": {
+      "sha256": "91ceb5ff4d47acdcdc524718ddffa95819a05110c7ccd13696f0045e55f7c1bb",
+      "encoding": "raw",
+      "bytes": 2248460
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d_00_01.res": {
+      "sha256": "646760e664f50a8eacc7da998a2be46828669982248a61a643c2fad736ff211a",
+      "encoding": "raw",
+      "bytes": 375946
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d_01-01.res": {
+      "sha256": "2fdd0ea6647552dabf8acc27999877c3d294251afa166cdde75cc22822577b87",
+      "encoding": "raw",
+      "bytes": 363122
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d_01-02.res": {
+      "sha256": "eac17d9551612140740fd816b9273c2ba5d19b7b2b9619b08c4cf6168257d507",
+      "encoding": "raw",
+      "bytes": 1928728
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d_01_00.res": {
+      "sha256": "2c65989a82653e43a148c70ae48a132fe136734237dd8ff643cb956c7596238e",
+      "encoding": "raw",
+      "bytes": 85824
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/regions/terrain3d_01_01.res": {
+      "sha256": "ce1dfe917be90f2c430c2aeb80630021a4c086a8fb8c27de4dadc7d19ce907d2",
+      "encoding": "raw",
+      "bytes": 84017
+    },
+    "godot-prototype/data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-04.res": {
+      "sha256": "57ece447c77161de1ac7de5c40bf65a38cdb07db468e3b5bcb85e26ac999d81b",
+      "encoding": "raw",
+      "bytes": 3404898
+    },
+    "godot-prototype/data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-05.res": {
+      "sha256": "720fd17ee168d8b349454f77a4c36ccbb6571e76cb0ced99cb2c7ed410988f7a",
+      "encoding": "raw",
+      "bytes": 3655470
+    },
+    "godot-prototype/data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-04.res": {
+      "sha256": "5cb12c65c77dff5310b0338b5ebe3d89d960663c803c0ee351674d4096c0d5dd",
+      "encoding": "raw",
+      "bytes": 191819
+    },
+    "godot-prototype/data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-05.res": {
+      "sha256": "e273732ac7f64be1c0bdbc65dc6dadec6e5221cee18a89806a49a0a9f6c54836",
+      "encoding": "raw",
+      "bytes": 747594
+    },
+    "godot-prototype/data/terrain3d/italy-coast/ostia-v3/field.res": {
+      "sha256": "322a027d657c09704ad6988048f649f90500c9de35fe58c4f39c7556ba32151c",
+      "encoding": "raw",
+      "bytes": 726862
+    },
+    "godot-prototype/data/terrain3d/italy-coast/ostia-v3/manifest.json": {
+      "sha256": "9d0437d534669b3a811dbabc41ff6532a0b6d3948bc53dc2aba5f1778ddda9b1",
+      "encoding": "raw",
+      "bytes": 3559
+    },
+    "godot-prototype/data/terrain3d/italy-details/ostia-v1/regions/terrain3d-09_03.res": {
+      "sha256": "c325ff876bfb3f09de9a78876dad2d6deaab30b9ae53adf96d31d943e8b9e9f2",
+      "encoding": "raw",
+      "bytes": 241230
+    },
+    "godot-prototype/data/terrain3d/italy-details/ostia-v1/regions/terrain3d-09_04.res": {
+      "sha256": "6226d86f45cabee53b6cd40bc75ead2e356ef37e6afa806deacac6435fcf51f6",
+      "encoding": "raw",
+      "bytes": 241796
+    },
+    "godot-prototype/data/terrain3d/italy-details/ostia-v1/regions/terrain3d-10_03.res": {
+      "sha256": "255c577a6be3678342b99c47d97283fe695d48a176b6921e426319085b4a540e",
+      "encoding": "raw",
+      "bytes": 221152
+    },
+    "godot-prototype/data/terrain3d/italy-details/ostia-v1/regions/terrain3d-10_04.res": {
+      "sha256": "461cb278043ae91341b51c8f901ac00c6d4df15d541152127b0ea8e61845e712",
+      "encoding": "raw",
+      "bytes": 192536
+    },
+    "godot-prototype/data/terrain3d/native-regions/ostia-native-coast-v2/shore-type.res": {
+      "sha256": "ecb2a30c4bafcd9136eed88cabe13e8b01c4771b0a6a681d0a58e511e28e9105",
+      "encoding": "raw",
+      "bytes": 443551
+    },
+    "godot-prototype/data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-09_03.res": {
+      "sha256": "64851161297a5c25e2d69e5e4bf63d186564d3bc2a4c4597b0497c842c83d2de",
+      "encoding": "raw",
+      "bytes": 240485
+    },
+    "godot-prototype/data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-09_04.res": {
+      "sha256": "6ab1d518077d8d15f47e188bcd8d19ff3f9341cd17265e22e1b42eedb2ceaba7",
+      "encoding": "raw",
+      "bytes": 241481
+    },
+    "godot-prototype/data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-10_03.res": {
+      "sha256": "2a9ba3b5c359ce0e41372f29c4db3b59ada3687405f45413b83e4e855324c491",
+      "encoding": "raw",
+      "bytes": 220269
+    },
+    "godot-prototype/data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-10_04.res": {
+      "sha256": "6be82fed6fca4a234d09d8e5cc203e258d13510d0b6be9f00892431ae9b139ac",
+      "encoding": "raw",
+      "bytes": 184607
+    },
+    "godot-prototype/data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-11_03.res": {
+      "sha256": "be9072eadebbb9658bbb1abe03ae5c70d2168b4ee3c84fca32bc04a84b1af978",
+      "encoding": "raw",
+      "bytes": 66671
+    },
+    "godot-prototype/data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-11_04.res": {
+      "sha256": "7195aeb91a19587f77081ff0ac3a09806711c647b880cf1f8e22324429d590ca",
+      "encoding": "raw",
+      "bytes": 25701
+    },
+    "godot-prototype/data/terrain3d/italy-details/aricia-v1/regions/terrain3d-04_04.res": {
+      "sha256": "8a296b571c9947cde96bf40884f52bcafcd093cefe401d1a85b452123b30abb1",
+      "encoding": "raw",
+      "bytes": 228610
+    },
+    "godot-prototype/data/terrain3d/italy-details/aricia-v1/regions/terrain3d-04_05.res": {
+      "sha256": "c75c1ca4edb11d061a9c2096bf21cccd5edf55f8ffb87d380dc342eaa8ff839d",
+      "encoding": "raw",
+      "bytes": 224219
+    },
+    "godot-prototype/data/terrain3d/italy-details/aricia-v1/regions/terrain3d-05_04.res": {
+      "sha256": "6fee2ffea9cd96155ed23236bd33b04ff1bf649808534269b38a91e02b7f4a88",
+      "encoding": "raw",
+      "bytes": 229008
+    },
+    "godot-prototype/data/terrain3d/italy-details/aricia-v1/regions/terrain3d-05_05.res": {
+      "sha256": "3b229df3fb62deab07c1bcdbe3961a5ea79842b32edbaa0d7af339fa23cb8746",
+      "encoding": "raw",
+      "bytes": 229776
+    },
+    "godot-prototype/data/terrain3d/italy-details/roma-v3/regions/terrain3d-07_01.res": {
+      "sha256": "c2659fb9324f1a4f07cd0d3d4f75fb4fc2276c5ae7001b96bb7ffa514f316781",
+      "encoding": "raw",
+      "bytes": 236621
+    },
+    "godot-prototype/data/terrain3d/italy-details/roma-v3/regions/terrain3d-07_02.res": {
+      "sha256": "8cbe24625aee153d6a2d0ea8c5f5ed8f9dbff341156ad68c205567278fb03569",
+      "encoding": "raw",
+      "bytes": 236724
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/roma/regions/terrain3d-07-04.res": {
+      "sha256": "3144fb4f1c6dbacadf7f7fc5644063cb9635cea191e3a09eab1db3d46141d79f",
+      "encoding": "raw",
+      "bytes": 924281
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/roma/regions/terrain3d-07-05.res": {
+      "sha256": "4238ba386bac7803d73f8e4bf2b910564785cce061e0f9b9eafeb1119c078136",
+      "encoding": "raw",
+      "bytes": 942612
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/roma/regions/terrain3d-08-04.res": {
+      "sha256": "d79ea4c77c7329d8e2dd9f70ac958ee8ff9ef3c5948f2cec3edf2305cb9d18ca",
+      "encoding": "raw",
+      "bytes": 912847
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/roma/regions/terrain3d-08-05.res": {
+      "sha256": "9406e68bc602b019ad2f61fa0d1c3bd03adbcdf136df3238ebb57423891c6a79",
+      "encoding": "raw",
+      "bytes": 917044
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/ostia/regions/terrain3d-08-03.res": {
+      "sha256": "d3eb74c2652be6754016fe3f8024c070bb19e7284ff03cfdaaaeaf27555ef795",
+      "encoding": "raw",
+      "bytes": 956118
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/ostia/regions/terrain3d-08-04.res": {
+      "sha256": "a8517b61367a4f51de5fd7220417091585e002187c2b600a09531f2c9c4463e6",
+      "encoding": "raw",
+      "bytes": 912835
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/ostia/regions/terrain3d-09-03.res": {
+      "sha256": "2277d14c128a1cbc21966acb4596371f2e43ee1685d6c76ddf128b6ff72613d2",
+      "encoding": "raw",
+      "bytes": 342133
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/ostia/regions/terrain3d-09-04.res": {
+      "sha256": "c0954e0a338aa4c4aae709e14b5f7bf7619898e49fb81455b8b443af8149786e",
+      "encoding": "raw",
+      "bytes": 688255
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/aricia/regions/terrain3d-06-02.res": {
+      "sha256": "70f1becb603ffc02e16b22aa7582d7b0732a0cd5f4b5b859e7246d2ef83e374d",
+      "encoding": "raw",
+      "bytes": 935559
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/aricia/regions/terrain3d-06-03.res": {
+      "sha256": "3b3d77b2900b6119f56eed195a467e380fe352be58a979739e997bfd421cd3cd",
+      "encoding": "raw",
+      "bytes": 946548
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/aricia/regions/terrain3d-07-02.res": {
+      "sha256": "5acb8a52cecb9ec9b7d25360309c7a57cf5d1f9f78ee04732c4b98c8a8759b8f",
+      "encoding": "raw",
+      "bytes": 900276
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/aricia/regions/terrain3d-07-03.res": {
+      "sha256": "b7f940562dac310d62ff5a1be2bef9cd4f921958f690157bf097539b6a48525c",
+      "encoding": "raw",
+      "bytes": 941564
+    },
+    "Open-Italy-Terrain3D.cmd": {
+      "sha256": "909bfed792f275543a6ad86d6008c1c187e451d787a292c1aba49f38f68a7596",
+      "encoding": "utf8-lf",
+      "bytes": 178
+    },
+    "Open-Italy-Terrain3D-Fullscreen.cmd": {
+      "sha256": "da1ff806d03ced5441bcee5f48f968d3c75e45c77b932032fe9b928f3c3b0393",
+      "encoding": "utf8-lf",
+      "bytes": 179
+    },
+    "godot-prototype/native_region.tscn": {
+      "sha256": "1ed690a9771ac7159736e97f3bb9471c29a26087fb29b914165966c5a4b22172",
+      "encoding": "raw",
+      "bytes": 181
+    },
+    "godot-prototype/ui/campaign_ui.gd": {
+      "sha256": "c26ad1f6301332d951d64f0a5d712531257bf160e6665384fb4333bb2b3ab2cd",
+      "encoding": "utf8-lf",
+      "bytes": 29871
+    },
+    "godot-prototype/tools/native-region-expansion-review.gd": {
+      "sha256": "514bda694332c5a1edae8e7bb45306b7edffb1bc782f79e3ac3c7bfa7be20bc2",
+      "encoding": "utf8-lf",
+      "bytes": 7123
+    },
+    "godot-prototype/tools/terrain-world-window-validate.gd": {
+      "sha256": "fadbd813b55033f19090813df42e2007331abbdfd89607a56380aedfc07878ce",
+      "encoding": "utf8-lf",
+      "bytes": 4791
+    },
+    "godot-prototype/tools/terrain3d-build-native-workarea.gd": {
+      "sha256": "57e13a62166a8529d87225ecfd0af6cda29232439141a7339d6986ad40f3fe14",
+      "encoding": "utf8-lf",
+      "bytes": 5610
+    },
+    "godot-prototype/tools/terrain3d-build-native-italy-details.gd": {
+      "sha256": "12932165758358de342ad89388465b7c502a44f5ad9ac81fabe33b0b6fd060e5",
+      "encoding": "utf8-lf",
+      "bytes": 5864
+    },
+    "godot-prototype/tools/terrain3d-build-native-ostia.gd": {
+      "sha256": "27d47ac81fd7a8320aff87be48720de893e41a9d025d1c7bd2217d4567e0ddfc",
+      "encoding": "utf8-lf",
+      "bytes": 6776
+    },
+    "godot-prototype/tools/terrain3d-native-region-manifest.mjs": {
+      "sha256": "f97e512601aff91703d0d3993d1ca815ce455a42a82e6cd173bb4706b4f5fff1",
+      "encoding": "utf8-lf",
+      "bytes": 2483
+    },
+    "godot-prototype/tools/terrain3d-native-expansion-receipt.mjs": {
+      "sha256": "f0762982c462050c66ee4a5ebad9de6f27cb339e9ad2d1416967e0a72dfd1ef2",
+      "encoding": "utf8-lf",
+      "bytes": 5063
+    },
+    "godot-prototype/tools/terrain3d-sicily-detail-manifest.mjs": {
+      "sha256": "3cbd3609c0f4cb5ecec2c377535a3b0034627f506a1e8ec65788f3837901971c",
+      "encoding": "utf8-lf",
+      "bytes": 4609
+    }
+  },
+  "evidence": {
+    "godot-prototype/evidence/terrain3d/native-expansion/italy-window.json": {
+      "sha256": "4e01346ed81973cc5b57a60545fe2145cf74fd02ea0190266fcab7e476c3728b",
+      "bytes": 219
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/logs/italy-native-city-cold-v2.log": {
+      "sha256": "93dbbc09d240c697a68bb0240647306ae7cabe7bff2ba7c8c227e075b0de45b6",
+      "bytes": 268
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/logs/italy-south-native-cold.log": {
+      "sha256": "de84e162a616270f58665ab5a508e7eedf9abd1a8d89b3f8f143ac4caa4cb99e",
+      "bytes": 139
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/logs/native-expansion-review-3.log": {
+      "sha256": "15e3db9dbcab6e51c75546b93a3a69c07f9d2b37eef2a3f316e27bebc93581f6",
+      "bytes": 6936
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/logs/native-italy-window.log": {
+      "sha256": "02f77f94b187c93e13e039342b9982da5f29057219a1e9987a4b9c9aea281956",
+      "bytes": 1897
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/logs/native-sicily-window-trees.log": {
+      "sha256": "96d03ea387a78e6f4c19627b58c8d5730fe7914a466197b219b63ffdb4544096",
+      "bytes": 3505
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/logs/ostia-native-fine-cold-v2.log": {
+      "sha256": "792869d198507d08af0596b61355e32ccdc7af6708ff01890204cf679125813e",
+      "bytes": 125
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-1/aricia-native-original.png": {
+      "sha256": "62dfb54543fb157a463f31b420ce678035267b9069dd49f397fa973472031669",
+      "bytes": 2408912
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-1/central-italy-native-overview.png": {
+      "sha256": "fcb2839e1fe43e3b063c67c30f772aa8344d8ff48184baf3b1d6e4b85b2bacc2",
+      "bytes": 1660753
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-1/neapolis-native-original.png": {
+      "sha256": "8b0864da0f932c934bac85d5c9e2602ca1284905fa69f54a042f9f24d41f4ca5",
+      "bytes": 1825096
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-1/ostia-native-coast.png": {
+      "sha256": "67902d0e2acccff83f9354fb3c2ac3cfa59cdb7d3f64fd5492fd07b625b67b33",
+      "bytes": 1514490
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-1/ostia-native-original.png": {
+      "sha256": "5bc57e69176eeb2035f958afb825168e349d5049b1c7132bd134c37333399a66",
+      "bytes": 1947467
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-1/roma-native-original.png": {
+      "sha256": "9a7e75f9cf7ea3cb9a2035332cb69c46b2d1539da29755b644f61e4bafaa4951",
+      "bytes": 2046829
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-1/sicily-native-tree-close.png": {
+      "sha256": "05bfd7d4e857c280e83141c9bd829d64966d782f0aaed32e0633ba3a2bb6508f",
+      "bytes": 2697740
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-1/sicily-trees-coast.png": {
+      "sha256": "2b95eeea2004e78727b4d66da97243772df887dc0df2742e0097e09e924038c2",
+      "bytes": 1959523
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-1/validation.json": {
+      "sha256": "e6c32493bfd4d3381aff032a81f4133ecfa354b1c963373b3d8518539a125c49",
+      "bytes": 771
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-2/aricia-native-original.png": {
+      "sha256": "5b9278a625f1bc3d083182ece2575eed8ec81adea8c5d16c2b45bb9454213646",
+      "bytes": 2408991
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-2/central-italy-native-overview.png": {
+      "sha256": "011c11942cb5400412aa6093a701db35a73f6649fe901d358f768e5790ec9f5b",
+      "bytes": 1660271
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-2/neapolis-native-original.png": {
+      "sha256": "c19fb5ed3bf3ccb0ce31a929d447923d187bf8695e9f700770d73a17e30f27be",
+      "bytes": 1824838
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-2/ostia-native-coast.png": {
+      "sha256": "5ab7727a34419884260b40552c6a69d1b3f335f4fb375add09ef96f1188d46a8",
+      "bytes": 2068168
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-2/ostia-native-original.png": {
+      "sha256": "7cb987ba2741549286aceb34a797a2addbc81c0e52f9531330d7da029ded6cba",
+      "bytes": 2095353
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-2/roma-native-original.png": {
+      "sha256": "c3c326ffd72f82c7913a51c096888e4b22360f7c6fe726f7c4daf811e76a04ab",
+      "bytes": 2050483
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-2/sicily-native-tree-close.png": {
+      "sha256": "122ca3e18e7bdb5f4974b3aca32b72e072c0adc62275f782d3efff92aaad6656",
+      "bytes": 2696625
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-2/sicily-trees-coast.png": {
+      "sha256": "4b908da079fb053a709b87cd912baf5c92420f634677e7502e9de5af4f7cb01a",
+      "bytes": 1960036
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-2/validation.json": {
+      "sha256": "1e35d9d0d411ba454a41c8ca58d6c0f8ecf185cc9fa1bcf5fd3d82afb511c04e",
+      "bytes": 916
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-3/aricia-native-original.png": {
+      "sha256": "3ed8c13a1303b8a6cdd1cdd08999f3f8de7ca42c0093b85c54f00c18fc58cb3c",
+      "bytes": 2409050
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-3/central-italy-native-overview.png": {
+      "sha256": "abcb2995c8a61ba468bb4cdf980a78e586ddd4ae5527977b192cd75d84f748cb",
+      "bytes": 1660432
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-3/neapolis-native-original.png": {
+      "sha256": "12d483872dfb3a499c72a7ffe58f6d94190e25ce55788c927e814079b03e8bcd",
+      "bytes": 1824655
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-3/ostia-native-coast.png": {
+      "sha256": "5cab5a0adfde50489c4321c6aa176c0f57d50ce5da4ae6915c41097462364c03",
+      "bytes": 2067597
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-3/ostia-native-original.png": {
+      "sha256": "f344668e1055c7fbb7f3ec624f06992eb39315a0feb14d9ff63cf8793d5d4aea",
+      "bytes": 2095453
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-3/roma-native-original.png": {
+      "sha256": "445df38ed1bf798cf9b56b291e0c9d7848ad512d8cb6d6ae0b18b2beff956141",
+      "bytes": 2050465
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-3/sicily-native-tree-close.png": {
+      "sha256": "5e6b29e170ceff04b3829263c03befe2e65be06e31e14877e1f5290126ea928a",
+      "bytes": 2693789
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-3/sicily-trees-coast.png": {
+      "sha256": "6b08f5179c18aa774b089b3ed6b7291c7854362596bd8150e1717511350871bc",
+      "bytes": 1960220
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/review-3/validation.json": {
+      "sha256": "5a381d6e6a5c3c908cdfef7a69c11e6a9b70fb8a1971b039a35847b1e2a7b4b4",
+      "bytes": 772
+    },
+    "godot-prototype/evidence/terrain3d/native-expansion/sicily-window.json": {
+      "sha256": "4e01346ed81973cc5b57a60545fe2145cf74fd02ea0190266fcab7e476c3728b",
+      "bytes": 219
+    }
+  },
+  "remaining": "Southern Italian parent is verified data only. Complete its detailed coast/presentation, northern/Adriatic Italy, Greece, Anatolia and remaining original inventory in authorized order. Fine coasts, banks/harbors and gameplay parity remain before any regional cutover."
+}

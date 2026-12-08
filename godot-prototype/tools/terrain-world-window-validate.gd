@@ -9,7 +9,8 @@ func run():
 	var output="res://evidence/terrain3d/world-original-material/window-validation.json"
 	var inspect_roma="--inspect-roma" in OS.get_cmdline_user_args()
 	var sicily="--sicily-native" in OS.get_cmdline_user_args()
-	var scene_path="res://sicily_native.tscn" if sicily else "res://terrain3d_world.tscn"
+	var italy="--native-italy" in OS.get_cmdline_user_args()
+	var scene_path="res://native_region.tscn" if italy else ("res://sicily_native.tscn" if sicily else "res://terrain3d_world.tscn")
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--window-evidence="):output=arg.trim_prefix("--window-evidence=")
 	if FileAccess.file_exists(output):push_error("Retain completed window evidence; choose a new output");quit(1);return
@@ -23,11 +24,11 @@ func run():
 	for i in 2:
 		ui.show_terrain3d_map(scene_path)
 		var window=ui.terrain_map_window
-		check(is_instance_valid(window) and window.title==("Sicily · native Terrain3D ground and ocean" if sicily else "Terrain3D · Campaign world areas"),"Native map opens with its own title")
+		check(is_instance_valid(window) and window.title==("Italy - native Terrain3D landscape" if italy else ("Sicily · native Terrain3D ground and ocean" if sicily else "Terrain3D · Campaign world areas")),"Native map opens with its own title")
 		check(not world.is_processing() and root.disable_3d,"Campaign processing/rendering pauses")
 		var view=window.get_child(0)
-		if sicily:
-			check(view.native_ready and view.terrain.data.get_regions_active().size()==4 and view.terrain.ocean_enabled,"Actual Sicily native terrain and ocean load inside the campaign window")
+		if sicily or italy:
+			check(view.native_ready and view.terrain.data.get_regions_active().size()==(16 if italy else 4) and view.terrain.ocean_enabled,"Actual native terrain and ocean load inside the campaign window")
 			for frame in 6:await process_frame
 			check(window.force_native and not window.is_embedded() and not window.transient and not window.popup_window and not window.unresizable,"Sicily has a native resizable OS window with normal minimize/maximize controls")
 			check(window.mode==Window.MODE_MAXIMIZED,"Sicily opens maximized")
@@ -55,7 +56,7 @@ func run():
 			await view.inspect_roma();check(is_instance_valid(view.roma_detail.actors) and view.roma_detail.grounded_instances==121,"Roma city loads inside the actual campaign map window")
 		ui.show_terrain3d_map(scene_path)
 		check(ui.terrain_map_window==window,"Repeated open keeps the existing window")
-		if sicily and i==1:window.close_requested.emit()
+		if (sicily or italy) and i==1:window.close_requested.emit()
 		else:view.return_requested.emit()
 		for frame in 180:
 			await process_frame

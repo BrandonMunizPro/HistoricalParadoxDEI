@@ -20,15 +20,18 @@ var rejected_houses=0
 var catana_instances=0
 var details_error=""
 var detail_manifest={}
+var native_trees
 func _ready():pass
 func _input(_event):pass
 func _unhandled_input(_event):pass
 func native_view():return sicily_view_ref.get_ref() if sicily_view_ref!=null else null
+func detail_manifest_path():return "res://data/terrain3d/sicily-native/detail-v6/manifest.json"
+func contains_river_point(p):return p[0]>12. and p[0]<15.8 and p[1]>36.4 and p[1]<38.35
 func prepare(view):
-	var path="res://data/terrain3d/sicily-native/detail-v2/manifest.json"
+	var path=detail_manifest_path()
 	if not FileAccess.file_exists(path):details_error="Missing original Sicily detail manifest";push_error(details_error);return
 	detail_manifest=JSON.parse_string(FileAccess.get_file_as_string(path))
-	if detail_manifest.frameOriginLonLat!=[15.305,37.854] or detail_manifest.settlements!=view.marker_records:
+	if detail_manifest.frameOriginLonLat!=[view.frame.origin_lon,view.frame.origin_lat] or detail_manifest.settlements!=view.marker_records:
 		details_error="Sicily detail frame or original settlement identities changed";push_error(details_error);return
 	for input in detail_manifest.sources:
 		var binding=detail_manifest.sources[input]
@@ -47,7 +50,7 @@ func prepare(view):
 		var lines=r.geometry.coordinates if r.geometry.type=="MultiLineString" else [r.geometry.coordinates]
 		for line in lines:
 			for p in line:
-				if p[0]>12. and p[0]<15.8 and p[1]>36.4 and p[1]<38.35:return true
+				if contains_river_point(p):return true
 		return false)
 	presentation=preload("res://environment_rules.gd").new(self)
 	political_map=PhysicalView.new()
@@ -64,7 +67,7 @@ func prepare(view):
 	if ripples!=null:ripples.generate_mipmaps();inland_water_material.set_shader_parameter("ripple_normals",ImageTexture.create_from_image(ripples))
 	inland_water_material=native_materials.adapt(inland_water_material)
 	if inland_water_material==null:details_error=native_materials.last_error;push_error(details_error);return
-	sync_view();build_towns();build_catana();count_catana();prepared=true
+	sync_view();build_towns();build_catana();count_catana();native_trees=preload("res://native_region_trees.gd").new(self);prepared=true
 	print("SICILY_SOURCE_DETAILS_READY towns=",town_counts.size()," houses=",house_count," catana_parts=",catana_instances," source_rivers=",hydrology.rivers.size())
 func terrain_publication_revision():return detail_revision
 func sample_placement_surface(lon,lat,_legacy_policy:Callable):
@@ -162,6 +165,7 @@ func _process(delta):
 		build_towns();for child in city_root.get_children():child.free()
 		build_catana();count_catana();river_signature=""
 	scenery.tick();adapt_scenery()
+	if native_trees!=null:native_trees.tick()
 	if is_instance_valid(native_view().detail_status):native_view().detail_status.text="Original Sicily landscape" if visible_detail_ready() else "Loading original landscape..."
 	for material in native_materials.cache.values():
 		if material is ShaderMaterial:
@@ -172,6 +176,7 @@ func _process(delta):
 func visible_detail_ready():return prepared and details_error.is_empty() and scenery.visible_pending_cells().is_empty() and not river_building
 func shutdown():
 	prepared=false;set_process(false);distance=9999.;river_signature="closed"
+	if native_trees!=null:native_trees.shutdown();native_trees=null
 	if scenery!=null:
 		for group in [scenery.roots,scenery.local_roots]:
 			for root in group.values():root.visible=false;root.queue_free()

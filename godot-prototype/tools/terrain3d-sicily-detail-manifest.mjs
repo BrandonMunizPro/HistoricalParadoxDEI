@@ -1,11 +1,11 @@
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import {PNG} from 'pngjs';
-const base='godot-prototype/',out=base+'data/terrain3d/sicily-native/detail-v2/manifest.json';
+const base='godot-prototype/',out=base+'data/terrain3d/sicily-native/detail-v6/manifest.json';
 if(fs.existsSync(out))throw Error('Retain completed detail manifests; use a new revision');
 const sources={},bind=p=>{if(sources['res://'+p])return;const bytes=fs.readFileSync(base+p),text=/\.(gd|gdshader|gdshaderinc|json|tres)$/.test(p);sources['res://'+p]={sha256:crypto.createHash('sha256').update(text?bytes.toString('utf8').replace(/\r\n/g,'\n'):bytes).digest('hex'),encoding:text?'utf8-lf':'raw'};};
 for(const p of [
- 'sicily_native_map.gd','sicily_native_detail_world.gd','sicily_native_surface.gd','sicily_native_ground_detail.gdshaderinc',
+ 'sicily_native_map.gd','sicily_native_detail_world.gd','sicily_native_surface.gd','sicily_native_ground_detail.gdshaderinc','native_region_trees.gd',
  'world.gd','regional_scenery.gd','environment_rules.gd','habitat.gd','habitat.gdshaderinc','canopy_assets.gd','vegetation_quality.gd','vegetation_quality.gdshader','vegetation_impostor.gdshader','foliage.gdshader','scenery_fade.gdshaderinc','neutral_settlement.gd',
  'terrain_coordinate_frame.gd','terrain_surface_authority.gd','terrain_placement_bridge.gd','terrain_campaign_materials.gd','terrain_shader_preparation.gd','terrain_campaign_owner_revision.gd','terrain_campaign_revision_set.gd','terrain_instance_source.gd','scenery_buffers.gd','inland_water.gdshader','political_map.gdshaderinc','river_geometry.gd',
  'data/terrain3d/actor-material-review.json','data/environment-presentation.json','data/foundation-settings.json','data/settlement-presentation.json','data/sites.json','data/world.json','data/regional/manifest.json','data/global/ecology.png','data/environment/river-corridors.png','data/egypt/alluvium.png','data/hydrology.json','data/visual/water-ripples.png',
@@ -17,6 +17,8 @@ for(const root of ['assets/vegetation-quality/','assets/regional-vegetation/']){
  for(const entry of JSON.parse(fs.readFileSync(base+root+'impostors.json')))bind((entry.root?entry.root.replace('res://',''):root)+entry.name+'-atlas.res');
 }
 for(const name of ['oak','ash','pine','bark-Color','bark-NormalGL','bark-Roughness'])bind('assets/vegetation-quality/'+name+'.res');
+for(const name of fs.readdirSync(base+'assets/vegetation-quality/').filter(p=>p.endsWith('.bin')))bind('assets/vegetation-quality/'+name);
+for(const name of ['olive.glb','scots-pine.glb','ATTRIBUTION.md'])bind('assets/regional-vegetation/'+name);
 const mask=PNG.sync.read(fs.readFileSync(base+'data/terrain3d/sicily-native/sicily-original-land.png'));
 const settlements=JSON.parse(fs.readFileSync(base+'data/settlement-presentation.json')).records.filter(r=>{
  const x=Math.round((r.lon-11.8)*512),y=Math.round((38.6-r.lat)*512);if(x<0||y<0||x>=mask.width||y>=mask.height)return false;

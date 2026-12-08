@@ -1,0 +1,128 @@
+{
+  "patches": [
+    {
+      "frameOriginLonLat": [
+        13.5,
+        41.5
+      ],
+      "id": "roma",
+      "imageSize": [
+        1024.0,
+        1024.0
+      ],
+      "importChecks": 2025,
+      "maximumImportErrorMetres": 3.814697265625e-06,
+      "metresPerRenderUnit": 1.0,
+      "nativeDirectory": "res://data/terrain3d/native-regions/italy-central-details-v2/roma/regions",
+      "nativeHashes": {
+        "terrain3d-07-04.res": "3144fb4f1c6dbacadf7f7fc5644063cb9635cea191e3a09eab1db3d46141d79f",
+        "terrain3d-07-05.res": "4238ba386bac7803d73f8e4bf2b910564785cce061e0f9b9eafeb1119c078136",
+        "terrain3d-08-04.res": "d79ea4c77c7329d8e2dd9f70ac958ee8ff9ef3c5948f2cec3edf2305cb9d18ca",
+        "terrain3d-08-05.res": "9406e68bc602b019ad2f61fa0d1c3bd03adbcdf136df3238ebb57423891c6a79"
+      },
+      "ownershipRectMetres": [
+        -86067.3125,
+        -49267.390625,
+        6300.0,
+        10817.390625
+      ],
+      "sourceManifest": "res://data/terrain3d/italy-details/roma-v3/manifest.json",
+      "sourceVertices": 109368.0,
+      "spacingMetres": 25.0,
+      "startMetres": [
+        -102400.0,
+        -64000.0
+      ]
+    },
+    {
+      "frameOriginLonLat": [
+        13.5,
+        41.5
+      ],
+      "id": "ostia",
+      "imageSize": [
+        1024.0,
+        1024.0
+      ],
+      "importChecks": 2025,
+      "maximumImportErrorMetres": 2.86102294921875e-06,
+      "metresPerRenderUnit": 1.0,
+      "nativeDirectory": "res://data/terrain3d/native-regions/italy-central-details-v2/ostia/regions",
+      "nativeHashes": {
+        "terrain3d-08-03.res": "d3eb74c2652be6754016fe3f8024c070bb19e7284ff03cfdaaaeaf27555ef795",
+        "terrain3d-08-04.res": "a8517b61367a4f51de5fd7220417091585e002187c2b600a09531f2c9c4463e6",
+        "terrain3d-09-03.res": "2277d14c128a1cbc21966acb4596371f2e43ee1685d6c76ddf128b6ff72613d2",
+        "terrain3d-09-04.res": "c0954e0a338aa4c4aae709e14b5f7bf7619898e49fb81455b8b443af8149786e"
+      },
+      "ownershipRectMetres": [
+        -111667.3125,
+        -36467.390625,
+        19100.0,
+        10817.390625
+      ],
+      "sourceManifest": "res://data/terrain3d/italy-coast/ostia-v3/manifest.json",
+      "sourceVertices": 331576.0,
+      "spacingMetres": 25.0,
+      "startMetres": [
+        -115200.0,
+        -51200.0
+      ]
+    },
+    {
+      "frameOriginLonLat": [
+        13.5,
+        41.5
+      ],
+      "id": "aricia",
+      "imageSize": [
+        1024.0,
+        1024.0
+      ],
+      "importChecks": 2025,
+      "maximumImportErrorMetres": 5.340576171875e-05,
+      "metresPerRenderUnit": 1.0,
+      "nativeDirectory": "res://data/terrain3d/native-regions/italy-central-details-v2/aricia/regions",
+      "nativeHashes": {
+        "terrain3d-06-02.res": "70f1becb603ffc02e16b22aa7582d7b0732a0cd5f4b5b859e7246d2ef83e374d",
+        "terrain3d-06-03.res": "3b3d77b2900b6119f56eed195a467e380fe352be58a979739e997bfd421cd3cd",
+        "terrain3d-07-02.res": "5acb8a52cecb9ec9b7d25360309c7a57cf5d1f9f78ee04732c4b98c8a8759b8f",
+        "terrain3d-07-03.res": "b7f940562dac310d62ff5a1be2bef9cd4f921958f690157bf097539b6a48525c"
+      },
+      "ownershipRectMetres": [
+        -73267.3125,
+        -30067.390625,
+        9217.3125,
+        12700.0
+      ],
+      "sourceManifest": "res://data/terrain3d/italy-details/aricia-v1/manifest.json",
+      "sourceVertices": 187960.0,
+      "spacingMetres": 25.0,
+      "startMetres": [
+        -89600.0,
+        -38400.0
+      ]
+    }
+  ],
+  "regionCutover": false,
+  "schemaVersion": 1.0,
+  "scope": "Metre-space derivatives of existing 25 m Roma/Aricia and Ostia coast height assets, reprojected into central Italy frame with 500 m source edge blending. Outside captured source coverage uses the native parent, not invented detail.",
+  "sources": {
+    "res://data/terrain3d/italy-coast/ostia-v3/manifest.json": "9d0437d534669b3a811dbabc41ff6532a0b6d3948bc53dc2aba5f1778ddda9b1",
+    "res://data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-09_03.res": "64851161297a5c25e2d69e5e4bf63d186564d3bc2a4c4597b0497c842c83d2de",
+    "res://data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-09_04.res": "6ab1d518077d8d15f47e188bcd8d19ff3f9341cd17265e22e1b42eedb2ceaba7",
+    "res://data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-10_03.res": "2a9ba3b5c359ce0e41372f29c4db3b59ada3687405f45413b83e4e855324c491",
+    "res://data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-10_04.res": "6be82fed6fca4a234d09d8e5cc203e258d13510d0b6be9f00892431ae9b139ac",
+    "res://data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-11_03.res": "be9072eadebbb9658bbb1abe03ae5c70d2168b4ee3c84fca32bc04a84b1af978",
+    "res://data/terrain3d/italy-coast/ostia-v3/regions/terrain3d-11_04.res": "7195aeb91a19587f77081ff0ac3a09806711c647b880cf1f8e22324429d590ca",
+    "res://data/terrain3d/italy-details/aricia-v1/manifest.json": "74678f8b6c4625e51406ba163207ab30451873e061fe6c466bdf34b419a0d288",
+    "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-04_04.res": "8a296b571c9947cde96bf40884f52bcafcd093cefe401d1a85b452123b30abb1",
+    "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-04_05.res": "c75c1ca4edb11d061a9c2096bf21cccd5edf55f8ffb87d380dc342eaa8ff839d",
+    "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-05_04.res": "6fee2ffea9cd96155ed23236bd33b04ff1bf649808534269b38a91e02b7f4a88",
+    "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-05_05.res": "3b229df3fb62deab07c1bcdbe3961a5ea79842b32edbaa0d7af339fa23cb8746",
+    "res://data/terrain3d/italy-details/roma-v3/manifest.json": "0824946788daf1d5d90879086fcc4911a8d86748cdf470ab534bc05d2b3381d4",
+    "res://data/terrain3d/italy-details/roma-v3/regions/terrain3d-07_01.res": "c2659fb9324f1a4f07cd0d3d4f75fb4fc2276c5ae7001b96bb7ffa514f316781",
+    "res://data/terrain3d/italy-details/roma-v3/regions/terrain3d-07_02.res": "8cbe24625aee153d6a2d0ea8c5f5ed8f9dbff341156ad68c205567278fb03569",
+    "res://data/terrain3d/native-regions/italy_central-v1/manifest.json": "225a3f72bc58906b9392c3f1898c57e078edad3e57c346e7cbe882722b598a13"
+  },
+  "status": "cold_verified_native_city_patches"
+}

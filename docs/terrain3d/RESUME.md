@@ -2,6 +2,13 @@
 
 ## Active objective
 
+8 December latest authorization: the user loves the accepted native Sicily view
+and authorizes better trees plus regional expansion: Italian peninsula next,
+then Greece, Anatolia, then all original-map regions. This supersedes the prior
+Sicily-only limit below. Preserve the successful native metre-space plugin
+ground/ocean pipeline and original details/identities; do not restart the rejected
+kilometre-scaled replacement map. No sub-agent delegation requested.
+
 Latest steering: the user accepted the native Sicily coast/water look and asked
 for the original Sicily map's level of detail plus fullscreen and normal window
 controls. Preserve the accepted native ground/ocean baseline. Sicily only.
@@ -30,6 +37,64 @@ visuals. Blender reference and deferred scope: [DEFERRED-ROMAN-ART.md](DEFERRED-
 Do not start that art redesign during the active migration.
 
 ## Current checkpoint
+
+**8 December latest completed milestone: native trees and central Italy.**
+Read [NATIVE-REGIONAL-ROLLOUT.md](NATIVE-REGIONAL-ROLLOUT.md). Sicily now promotes
+nearby original anchors into actual native Terrain3D tree instances; original
+far woodland is restored on zoom-out/travel/shutdown. Final GPU review-3 passed
+1,034 checks, with 216 native trees across eight assets, zero sampled root-height
+error, all original city bases/XZ retained, and the original coast's interior
+land/water sides verified. Roma/Ostia/Aricia retain 600/45/45 instances; Roma's
+121 architectural contacts and 5,442 support/wall vertices are grounded natively.
+All 44 original central-area settlement records remain; no second campaign boots.
+
+Italy's campaign native OS window and Sicily's regression each passed 26 checks
+(two open/close cycles, minimize/maximize, F11/Escape and return-state restoration).
+Final GPU/window/cold processes exited 0 with no script/shader/renderer errors.
+Evidence/receipt: godot-prototype/evidence/terrain3d/native-expansion/.
+Receipt binds 261 implementation inputs and proves all 43 bookmarked original
+water files unchanged. Earlier reviews remain with their diagnosed failures;
+review-3 is the final accepted automated verification. Source raw-image/export
+warnings remain. Implementation is verified locally; commit/push is next.
+
+Use Open-Italy-Terrain3D.cmd or Open-Italy-Terrain3D-Fullscreen.cmd, or the new
+Italy entry in the original campaign menu/settings. Central Italy parent,
+three 25 m city patches and 8 m Ostia native coast are active private visual
+consumers (runtime manifests detail-v6 and italy-central-presentation-v3).
+Southern parent is cold-verified data only. No new region is published live.
+Next concrete work: southern Italian detailed coast/presentation (Calabria and
+the original settlements), then northern/Adriatic Italy, Greece, Anatolia and
+the remaining original source sections in that order. Detailed river/harbor
+contacts, other fine coasts, zoom/edge and gameplay parity remain cutover gates.
+
+**8 December expansion in progress:** Italy central (Roma/Ostia/Neapolis)
+parent data is built in native metres: 16 regions, 100 m spacing, 409.6 km window;
+4,356 cold-loaded source comparisons, maximum error 0.000121485 m, exit 0.
+`native-regions/italy_central-v1/manifest.json` records source/hash bindings.
+This is parent data only, not a completed viewer, fine coast or live region.
+Installed plugin demo has instancing/LOD examples but no tree pack. A bounded
+native tree consumer is being implemented with the existing licensed 3D assets,
+preserving original scatter anchors and far woodland. Native INSTANCE_CUSTOM
+differs from the original scenery shader and needs explicit adaptation.
+New detail-v3 binds the current tree integration; GPU validation is in progress.
+Next: verify actual tree geometry, finish central Italy viewer with original
+Roma/Ostia assets, then southern/northern/Adriatic work windows before Greece.
+
+Later in-progress checkpoint: real native tree geometry rendered successfully;
+first GPU review checks passed but its log caught non-contiguous per-terrain
+mesh slots after travelling between city patches. Fixed by installing slots in
+native order per terrain; a clean second review is running. Current runtime
+bindings are Sicily detail-v6 and Italy central-presentation-v3. Three converted
+25 m city patches passed 6,075 cold samples, max 0.000053406 m. The rejected first
+city conversion exceeded native region-map bounds near Ostia; only v2 is used.
+Ostia now has its own 8 m native coast/ocean from the original signed coast field,
+original 25 m inland relief and the accepted Sicily shore grading: 4,489 cold
+samples, max 0.000003808 m. This avoids the old lowered bed/surface dependency
+and coarse-ocean triangles observed in review-1. Southern Italy parent data also
+passed 4,356 cold samples, max 0.000116476 m; presentation/fine coasts are pending.
+Launch Italy with Open-Italy-Terrain3D.cmd (or -Fullscreen); campaign menu entry
+uses the same native OS window/fullscreen/return lifecycle as accepted Sicily.
+No new region is live. Final visual and window checks remain before committing.
 
 **8 December: original Sicily detail and fullscreen implemented and verified.**
 Read the new 8 December section of [SICILY-NATIVE-COAST.md](SICILY-NATIVE-COAST.md).
