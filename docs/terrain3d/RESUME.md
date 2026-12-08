@@ -76,9 +76,10 @@ user accepted the native coast look; do not restart material-only water experime
 or whole-world expansion. Next milestone: another Sicily fine coast and its
 existing detail, preserving the shared authority and current window controls.
 All completed data/evidence records are retained. New bound-code changes require
-a new detail manifest revision. Implementation and native data committed as a15c498f. Final evidence/docs are in
-the containing checkpoint commit; remote push verification is pending until that
-commit is sent to origin/main.
+a new detail manifest revision. Implementation/native data: a15c498f. Final evidence/docs: b81c0d6f. Both were
+successfully pushed to origin/main. All receipt inputs and evidence artifacts are
+tracked; worktree was clean after that push. This checkpoint records the confirmed
+push and will also be pushed. Original water bookmark remains on origin unchanged.
 
 **7 December: native Sicily coast/water trial implemented and verified.**
 Read [SICILY-NATIVE-COAST.md](SICILY-NATIVE-COAST.md) and its release-v7 evidence.
