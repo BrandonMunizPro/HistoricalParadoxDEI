@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**8 December Aegean/Piraeus completed; preparing commit/push.** Read
+**8 December Aegean/Piraeus completed and pushed.** Read
 [AEGEAN-NATIVE-COAST.md](AEGEAN-NATIVE-COAST.md) and
 `godot-prototype/evidence/terrain3d/native-aegean/implementation-receipt.json`.
 Runtime aegean-presentation-v1, parent aegean-parent-v2 and fine
@@ -65,11 +65,18 @@ GPU/source/cold/window runs exited 0 with no script/shader/renderer errors;
 existing raw-image/export warnings remain. Receipt binds 307 inputs and all
 43 original bookmarked water files are unchanged. Accepted earlier runtime
 manifests, completed data and evidence remain intact. No region is live.
+Implementation/data/evidence commit
+`212c131b8dfda1711a8a1111c07005a12971069b` was successfully pushed to origin/main.
+The implementation worktree was clean. All 330 receipt inputs/evidence/receipt
+artifacts are tracked, including proof logs. The final index audit matched all
+307 source-input and 22 evidence hashes against the receipt before committing.
+This checkpoint records the confirmed push; continue the next authorized region
+without repeating approval or regenerating completed manifests.
 
 Launch `Open-Aegean-Terrain3D.cmd`, its fullscreen variant, or the Aegean menu
 entry. Western-Anatolian parent anatolia_west-v1 is cold-verified preparation
-only: 16 native 100 m regions, 4,356/max 0.000120179 m. Next: commit/push this
-milestone, then refine western Anatolia with original source precedence, original
+only: 16 native 100 m regions, 4,356/max 0.000120179 m. Next: refine western
+Anatolia with original source precedence, original
 Ephesus/Kusadasi fine coast and its original-detail viewer/GPU proof, followed
 by central/eastern Anatolia. Remaining fine shores, bank/harbor contacts,
 regional climate/material distinctions, building-session/gameplay parity and
