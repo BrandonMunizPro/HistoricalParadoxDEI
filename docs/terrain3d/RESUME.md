@@ -38,6 +38,82 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**8 December western Anatolia completed; preparing commit/push.** Read
+[WESTERN-ANATOLIA-NATIVE-COAST.md](WESTERN-ANATOLIA-NATIVE-COAST.md) and
+`godot-prototype/evidence/terrain3d/native-anatolia-west/implementation-receipt.json`.
+Runtime anatolia-west-presentation-v1, parent anatolia-west-parent-v3 and fine
+ephesus-kusadasi-v1 are wired to launchers/campaign menu. All 49 original
+records/statuses/notices, 1,843 supported houses, one source river, habitat/scenery
+and bounded actual Terrain3D tree instances remain. One shared private native
+lake/land authority supplies detail clients. Source-lake-46-0 keeps all 73 source
+XZ vertices/71 triangles and its original rendered level. Its full mesh/bed extend
+into a sourced 204.8 km eastern guard, while the active settlement census remains
+49. Native plugin ground/ocean and actual rocky/sandy controls follow accepted
+Sicily. No region/gameplay state is published or live.
+
+Guarded parent cold: 6,468/max 0.00000000000011 m. Fine cold: 6,468/max
+0.000060654 m/zero source fallbacks. Original-function source proof v4:
+21,985 masks/zero mismatches, 18,789 Anatolian land samples/max 0.242641 m,
+eight island selections/one land sample/max 0.002382 m; original Vector2 versus
+scalar-double construction. 104 authored lake/bank samples are separate; complete
+lake native coverage and exact original XZ/topology/level pass. Source v1/v2 and
+failed beach preflight remain; final census/preflight corrected test/target scope,
+without editing source coasts. Final GPU review-1 passed 368 checks: 7,252 coast
+samples/zero mismatches; 318 scenery contacts/max 0.000061036 m; 71 actual lake
+triangles at original level, six water contacts/zero level error or exposed bed;
+2,035 fine-parent compatibility samples/max 0 m. Actual original reference uses
+the final native geographic camera pose. Western/Aegean-regression OS windows
+passed 26 each. All final GPU/source/cold/window exits 0, no script/shader/renderer
+errors. Existing raw-image/export warnings remain. Receipt binds 341 inputs and
+verifies all 43 original bookmarked water files unchanged. Completed older
+runtime manifests/data/evidence remain intact.
+
+Launch `Open-Western-Anatolia-Terrain3D.cmd`, its fullscreen variant or the
+campaign entry. Central Anatolia parent anatolia_central-v1 is cold-verified
+preparation only: 16 native 100 m regions, 4,356/max 0.000237311 m. Next:
+commit/push this milestone, then census central Anatolia's original records/waters
+and all overlapping source precedence, build its native original-detail view
+and local terrain, verify actual GPU/authority/window proof, then eastern
+Anatolia. Other fine shores, bank/harbor contacts, regional climate/material
+distinctions, building-session/gameplay parity and zoom edges remain cutover gates.
+
+**Earlier western-Anatolian build checkpoint.** New parent
+anatolia-west-parent-v2 cold verification passed 4,356 samples/max
+0.00000000000011 m. Original island/Anatolian/mainland source precedence is
+retained. One original inland-water record, source-lake-46-0 (73 vertices,
+71 triangles), is retained with its original level; native 25 m beds/150 m bank
+grading are authored presentation. The active window contains 49 unchanged
+original settlement records. Fine ephesus-kusadasi-v1 is building six native
+2048-vertex regions at 8 m from four original GLO-30 crops and eight original
+closed GSHHG rings. Original sources, completed data and runtime manifests are
+untouched. Next: independent source/lake proof, fine cold/bookmark preflight,
+shared native lake/land authority and original-detail integration, actual GPU
+and native-window comparison, then commit/push. No new region is live.
+
+Independent source-validation-v3 passes 14,724 mask contacts/zero mismatches;
+12,433 original Anatolian land contacts/max 0.150032 m versus original Vector2
+samplers, and eight island-scope selections (one land contact/max 0.002382 m).
+39 samples in authored lake/bank bounds are separated from source-relief parity.
+The exact original water topology and level match. Source-validation v1/v2
+remain intact: their failures were inappropriate minimum island-land/contact
+counts inherited from the larger Aegean window, not terrain discrepancies.
+The western view and shared original lake/land authority are wired; fine coast
+build and bookmark/GPU/window verification remain. Central Anatolia parent data
+preparation is building separately; no central view or cutover claim.
+
+The original water extends beyond the active eastern edge. New guarded parent
+anatolia-west-parent-v3 adds 204.8 km east coverage, retains the 49 active records
+and complete source water geometry, and passes 6,468 cold samples/max
+0.00000000000011 m. Final source-validation-v4 passes 21,985 masks/zero mismatches,
+18,789 Anatolian land contacts/max 0.242641 m and eight island selections/one land
+contact/max 0.002382 m. It verifies native coverage at every original lake vertex;
+104 authored lake/bank samples are separated. Fine coast cold: 6,468/max
+0.000060654 m, zero fallbacks. Bookmark preflight v2 passes native Dilek rock and
+the existing classified sandy strip. V1's failed beach-target preflight remains.
+Runtime anatolia-west-presentation-v1 binds 153 inputs; GPU review-1 is running.
+Read [WESTERN-ANATOLIA-NATIVE-COAST.md](WESTERN-ANATOLIA-NATIVE-COAST.md).
+Central Anatolia parent preparation is now cold-verified: 4,356/max 0.000237311 m.
+
 **8 December Aegean/Piraeus completed and pushed.** Read
 [AEGEAN-NATIVE-COAST.md](AEGEAN-NATIVE-COAST.md) and
 `godot-prototype/evidence/terrain3d/native-aegean/implementation-receipt.json`.
