@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**8 December Adriatic integration completed; preparing commit/push.** Read
+**8 December Adriatic integration completed and pushed.** Read
 [ADRIATIC-NATIVE-COAST.md](ADRIATIC-NATIVE-COAST.md) and its evidence/receipt.
 The new native Adriatic viewer
 loads 24 parent regions and four 8 m Conero fine regions, with the original 30
@@ -59,10 +59,16 @@ Adriatic and northern-regression OS window tests passed 26 checks each. Final
 GPU/window/source/cold exits 0, no script/shader/renderer errors. Receipt binds
 277 inputs and verifies all 43 original bookmarked water files unchanged.
 No region is live or cut over to gameplay. Launchers/menu/settings are wired.
+Implementation/data/evidence commit
+`2f99af3db853ef5a322bafa71331bca6b741aebd` was successfully pushed to origin/main;
+HEAD and origin/main matched and the worktree was clean after the push. All
+294 receipt inputs/evidence/receipt artifacts are tracked, including proof logs
+excluded by the general ignore rule. This checkpoint records that confirmed
+push. Completed manifests, captures and validations are retained.
 
 Western Greece parent greece_west-v1 is now cold-verified preparation only:
 16 native 100 m regions, 4,356 samples, max 0.000120796 m. No Greek viewer or
-fine coast yet. Next: commit/push this milestone, then source a bounded original
+fine coast yet. Next: source a bounded original
 Patrae fine coast, build the original-detail western-Greek view and verify actual
 GPU/authority comparisons. Continue Greece then Anatolia; remaining other fine
 shores, bank contacts, building-session/gameplay and zoom edges remain gates.
