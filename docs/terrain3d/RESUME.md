@@ -57,6 +57,11 @@ water files unchanged. Earlier reviews remain with their diagnosed failures;
 review-3 is the final accepted automated verification. Source raw-image/export
 warnings remain. Implementation is verified locally; commit/push is next.
 
+Implementation/data/evidence commit `8012290e422d4fefabb4e7a8dbea6d9a1489b57b`
+was successfully pushed to origin/main. Worktree was clean after the push.
+This checkpoint records that confirmed push; continue the southern Italy work
+above without repeating authorization or restarting the accepted Sicily view.
+
 Use Open-Italy-Terrain3D.cmd or Open-Italy-Terrain3D-Fullscreen.cmd, or the new
 Italy entry in the original campaign menu/settings. Central Italy parent,
 three 25 m city patches and 8 m Ostia native coast are active private visual
