@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "accessedUTC": "2026-12-08T16:18:04.535Z",
+  "source": "Original Copernicus GLO-30 point samples, same dataset as original campaign",
+  "bounds": {
+    "west": 13.15,
+    "east": 13.9,
+    "south": 43.3,
+    "north": 43.9
+  },
+  "layers": [
+    {
+      "id": "N43E013",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N43_00_E013_00_DEM/Copernicus_DSM_COG_10_N43_00_E013_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/adriatic-conero-v1/source/N43E013.bin",
+      "sha256": "627d8132597d5679bd5c931df6dd3f1f9c12947a3b8f04154fe3177d74c1dfd8",
+      "width": 2702,
+      "height": 2162,
+      "firstSampleLonLat": [
+        13.15,
+        43.9
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        540,
+        360,
+        3242,
+        2522
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "configSha256": "f9059ffe5a3b0f27c0e1236ca5fcd93b9bbae98dcf3c7e8d1bc486607f28d6d3",
+  "scope": "Modern DSM; native 8 m interpolation adds no measured detail. Authored shore/submerged grading is recorded separately."
+}

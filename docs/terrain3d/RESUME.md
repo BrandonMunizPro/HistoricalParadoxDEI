@@ -38,6 +38,60 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**8 December completed locally: northern original-detail view and Ligurian coast.**
+Read [NORTHERN-NATIVE-COAST.md](NORTHERN-NATIVE-COAST.md). Runtime bindings:
+italy-north-presentation-v2, italy-north-parent-v4 and liguria-v1. Northern
+launchers/campaign menu are wired. Original 17 records/IDs/notices, 720 supported
+neutral houses, scenery/habitat/native trees and 54 source rivers are retained.
+Original Alpine triangle relief/1.5 presentation and snow/rock fields are on
+actual native geometry/PBR. All 18 original lakes retain their IDs/water levels,
+corrected original rings and island topology, with one shared private visible
+land/water authority for all presentation clients. No region is live.
+
+Parent v4 has 24 native 100 m regions: original active 409.6 km window plus a
+204.8 km sourced northern terrain guard, addressing the false sea seen at the
+Alpine data edge in review-1. Cold: 6,468, max 0.000000000000114 m. Ligurian
+fine: six 2048-vertex regions, 49.152 x 32.768 km, 8 m interpolation of original
+GLO-30; 6,468 cold checks, max 0.000060673 m, zero source fallbacks.
+
+Final GPU review-3: 501 checks passed; 7,231 independent original coast samples /
+zero mismatches; all 18 lakes/64 water contacts have zero level error; original
+island hole checked against actual water triangles. Scenery: 323 contacts, max
+0.000030518 m. Fine-parent compatibility: 2,035 / max 0 m. Northern/southern
+native windows: 26 each, passed. Final native/GPU/cold/window exits 0 and no
+final script/shader/renderer errors. Original raw-image/export warnings remain.
+Actual original Ligurian comparison is captured at the final native geographic
+bookmark/range/pitch/yaw/FOV; its hash and camera pose are in review-3 evidence.
+
+Adriatic Ancona/Conero fine data is now cold-verified with the explicit-config
+pipeline: 4,356 samples, max 0.000028348 m, four 2048-vertex regions, 8 m grid,
+zero source fallbacks, against the verified Adriatic parent. It is preparation
+only, not a finished viewer or live area. Next: its original-detail viewer and
+fine-coast GPU/authority checks, then Greece and Anatolia. Remaining fine shores,
+lake/river bank and original building-session/gameplay parity stay cutover gates.
+Release receipt binds 303 inputs and verifies all 43 bookmarked original water
+files unchanged. Implementation/data/evidence are verified locally; commit/push
+is next. Completed earlier candidates and their evidence remain intact.
+
+**Earlier northern build checkpoint.**
+
+**Northern Italy in progress after the latest “keep going”.** Original Alpine
+source triangle relief and original lake shapes/levels are transferred into a
+new metre-native parent, italy-north-parent-v3: 4,356 cold comparisons, max
+0.00000000000011 m, exit 0. V2's flat lake guard is retained; V3 instead grades
+authored beds up to original lake levels and banks back to original relief.
+18 original lake records and island-hole topology are retained in lakes.json.
+Original sourced Alpine snow/bare-rock color fields are included in the native
+PBR material; there is no shader-only height displacement.
+
+The Ligurian fine coast is building from exact original closed-ring coastline
+and original GLO-30 crops joined across 9E. Reusable bounded config/source/mask/
+native tools are added for subsequent regions; completed southern/Sicily data
+are untouched. Northern viewer/land-water authority/detail clients, menu and
+launchers are implemented, but GPU/cold coast proofs are still pending. Next:
+cold-verify Liguria, bind presentation, compare actual native views against the
+original map, verify lakes/holes/levels and window lifecycle, then commit/push.
+
 **8 December latest completed milestone: southern window and Strait fine coast.**
 Read [SOUTHERN-NATIVE-COAST.md](SOUTHERN-NATIVE-COAST.md). Southern Italy now opens
 through the campaign menu and dedicated maximized/fullscreen launchers. Actual

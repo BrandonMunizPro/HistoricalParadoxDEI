@@ -26,6 +26,13 @@ settlements or campaign state. Load only the active window and its bounded detai
 
 ## Implementation
 
+Northern follow-on: read [NORTHERN-NATIVE-COAST.md](NORTHERN-NATIVE-COAST.md).
+Northern original-detail viewer, Ligurian native fine coast/ocean, original Alpine
+relief/snow, 18 original lakes/levels/holes and all 17 source settlement records
+are implemented and GPU-verified. Runtime presentation-v2 uses guarded native
+parent-v4 and liguria-v1. Ancona/Conero Adriatic fine data is next preparation;
+its viewer/authority/graphics checks precede Greece and Anatolia. No live cutover.
+
 Southern Italy follow-on is implemented: read [SOUTHERN-NATIVE-COAST.md](SOUTHERN-NATIVE-COAST.md).
 Open the new Southern Italy campaign entry/launcher for the original 18 records
 and the fine Strait coast, including the dedicated Pellaro sandy beach and

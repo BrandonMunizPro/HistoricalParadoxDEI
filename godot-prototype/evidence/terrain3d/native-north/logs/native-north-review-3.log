@@ -1,0 +1,147 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/alpine/normals.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] configure_ground (res://native_north_map.gd:34)
+       [1] make_terrain (res://sicily_native_map.gd:102)
+       [2] _ready (res://native_region_map.gd:70)
+       [3] _ready (res://native_north_map.gd:12)
+       [4] run (res://tools/native-north-review.gd:118)
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/visual/water-ripples.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://sicily_native_detail_world.gd:66)
+       [1] prepare (res://native_south_details.gd:12)
+       [2] prepare (res://native_north_details.gd:5)
+       [3] _ready (res://native_region_map.gd:79)
+       [4] _ready (res://native_north_map.gd:12)
+       [5] run (res://tools/native-north-review.gd:118)
+SICILY_SOURCE_DETAILS_READY towns=17 houses=720 catana_parts=0 source_rivers=54
+NATIVE_REGION_READY parent=24 fine_patches=1 identities=17
+REGIONAL_SCENERY_READY local|184|886 asset_variants=28 plants=1631 rocks=169
+REGIONAL_SCENERY_READY local|183|886 asset_variants=28 plants=1574 rocks=226
+REGIONAL_SCENERY_READY local|185|886 asset_variants=28 plants=428 rocks=279
+REGIONAL_SCENERY_READY local|184|885 asset_variants=28 plants=13 rocks=2
+REGIONAL_SCENERY_READY local|184|887 asset_variants=28 plants=1587 rocks=213
+REGIONAL_SCENERY_READY local|183|885 asset_variants=28 plants=0 rocks=0
+REGIONAL_SCENERY_READY local|185|885 asset_variants=28 plants=0 rocks=0
+REGIONAL_SCENERY_READY local|183|887 asset_variants=28 plants=1443 rocks=357
+REGIONAL_SCENERY_READY local|185|887 asset_variants=28 plants=1448 rocks=352
+REGIONAL_SCENERY_READY local|182|886 asset_variants=28 plants=53 rocks=6
+REGIONAL_SCENERY_READY local|182|885 asset_variants=28 plants=0 rocks=0
+REGIONAL_SCENERY_READY local|182|887 asset_variants=28 plants=681 rocks=517
+REGIONAL_SCENERY_READY local|178|888 asset_variants=28 plants=1531 rocks=269
+REGIONAL_SCENERY_READY local|177|888 asset_variants=28 plants=1308 rocks=492
+REGIONAL_SCENERY_READY local|179|888 asset_variants=28 plants=1627 rocks=173
+REGIONAL_SCENERY_READY local|178|887 asset_variants=28 plants=169 rocks=18
+REGIONAL_SCENERY_READY local|178|889 asset_variants=28 plants=1569 rocks=231
+REGIONAL_SCENERY_READY local|177|887 asset_variants=28 plants=0 rocks=0
+REGIONAL_SCENERY_READY local|179|887 asset_variants=28 plants=1099 rocks=87
+REGIONAL_SCENERY_READY local|177|889 asset_variants=28 plants=350 rocks=689
+REGIONAL_SCENERY_READY local|179|889 asset_variants=28 plants=1567 rocks=233
+REGIONAL_SCENERY_READY local|183|909 asset_variants=28 plants=1467 rocks=333
+REGIONAL_SCENERY_READY local|182|909 asset_variants=28 plants=1589 rocks=211
+REGIONAL_SCENERY_READY local|184|909 asset_variants=28 plants=1184 rocks=616
+REGIONAL_SCENERY_READY local|183|908 asset_variants=28 plants=1172 rocks=628
+REGIONAL_SCENERY_READY local|183|910 asset_variants=28 plants=1609 rocks=191
+REGIONAL_SCENERY_READY local|182|908 asset_variants=28 plants=1322 rocks=478
+REGIONAL_SCENERY_READY local|184|908 asset_variants=28 plants=1614 rocks=186
+REGIONAL_SCENERY_READY local|182|910 asset_variants=28 plants=1648 rocks=152
+REGIONAL_SCENERY_READY local|184|910 asset_variants=28 plants=1600 rocks=200
+REGIONAL_SCENERY_READY N44E10 asset_variants=28 plants=1463 rocks=337
+REGIONAL_SCENERY_READY local|212|913 asset_variants=28 plants=1603 rocks=197
+REGIONAL_SCENERY_READY local|211|913 asset_variants=28 plants=1523 rocks=277
+REGIONAL_SCENERY_READY local|213|913 asset_variants=28 plants=208 rocks=189
+REGIONAL_SCENERY_READY local|212|912 asset_variants=28 plants=320 rocks=46
+REGIONAL_SCENERY_READY local|212|914 asset_variants=28 plants=1678 rocks=122
+REGIONAL_SCENERY_READY local|211|912 asset_variants=28 plants=601 rocks=365
+REGIONAL_SCENERY_READY local|213|912 asset_variants=28 plants=43 rocks=8
+REGIONAL_SCENERY_READY local|211|914 asset_variants=28 plants=1633 rocks=167
+REGIONAL_SCENERY_READY local|213|914 asset_variants=28 plants=1539 rocks=261
+REGIONAL_SCENERY_READY N44E11 asset_variants=28 plants=1406 rocks=394
+REGIONAL_SCENERY_READY N45E10 asset_variants=28 plants=1441 rocks=359
+REGIONAL_SCENERY_READY N45E11 asset_variants=28 plants=1461 rocks=339
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/roma-landscape-mask.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] make_material (res://world.gd:301)
+       [1] _ready (res://world.gd:198)
+       [2] _ready (res://northern_italy_world.gd:50)
+       [3] original_reference (res://tools/native-north-review.gd:101)
+       [4] run (res://tools/native-north-review.gd:132)
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/visual/relief.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] make_material (res://world.gd:306)
+       [1] _ready (res://world.gd:198)
+       [2] _ready (res://northern_italy_world.gd:50)
+       [3] original_reference (res://tools/native-north-review.gd:101)
+       [4] run (res://tools/native-north-review.gd:132)
+WARNING: Loaded resource as image file, this will not work on export: 'res://assets/foundation/rocky-ground.jpg'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] make_material (res://world.gd:327)
+       [1] _ready (res://world.gd:198)
+       [2] _ready (res://northern_italy_world.gd:50)
+       [3] original_reference (res://tools/native-north-review.gd:101)
+       [4] run (res://tools/native-north-review.gd:132)
+WARNING: Loaded resource as image file, this will not work on export: 'res://assets/foundation/rocky-normal.jpg'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] make_material (res://world.gd:327)
+       [1] _ready (res://world.gd:198)
+       [2] _ready (res://northern_italy_world.gd:50)
+       [3] original_reference (res://tools/native-north-review.gd:101)
+       [4] run (res://tools/native-north-review.gd:132)
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/visual/water-ripples.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] make_water (res://world.gd:631)
+       [1] _ready (res://world.gd:205)
+       [2] _ready (res://northern_italy_world.gd:50)
+       [3] original_reference (res://tools/native-north-review.gd:101)
+       [4] run (res://tools/native-north-review.gd:132)
+PRODUCTION_VIEW_RESOLVED campaign distance=1100.0
+GEOGRAPHY_READY sites=35 research=687 Catana=15.088142,37.502959 startup_ms=4618
+ITALY_SICILY_SURFACE_READY enabled=true original_work_areas=6 reference_texture_sets=3
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/northern-italy-reference/lake-bed.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://northern_italy_world.gd:54)
+       [1] original_reference (res://tools/native-north-review.gd:101)
+       [2] run (res://tools/native-north-review.gd:132)
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/alpine/normals.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://alpine_surface.gd:24)
+       [1] _ready (res://northern_italy_world.gd:74)
+       [2] original_reference (res://tools/native-north-review.gd:101)
+       [3] run (res://tools/native-north-review.gd:132)
+CAMPAIGN_OCEAN_READY balanced resolution=256.0 cascades=3.0
+REGIONAL_SCENERY_READY local|184|886 asset_variants=28 plants=1622 rocks=178
+REGIONAL_SCENERY_READY local|183|886 asset_variants=28 plants=1625 rocks=175
+REGIONAL_SCENERY_READY local|185|886 asset_variants=28 plants=483 rocks=264
+REGIONAL_SCENERY_READY local|184|885 asset_variants=28 plants=6 rocks=2
+REGIONAL_SCENERY_READY local|184|887 asset_variants=28 plants=1661 rocks=139
+REGIONAL_SCENERY_READY local|183|885 asset_variants=28 plants=0 rocks=0
+REGIONAL_SCENERY_READY local|185|885 asset_variants=28 plants=0 rocks=0
+WORLD_COAST_READY (-340.8, -320.0)/8.0 {"bankSegments":0,"beachSegments":7,"rockSegments":169,"segments":176,"vertices":61560}
+REGIONAL_SCENERY_READY local|183|887 asset_variants=28 plants=1506 rocks=294
+BUILDING_CHAINS_READY {"authoredMeshes":18,"groups":9,"instances":9,"landscapeDraws":12,"maxPlanMs":13.027,"planCalls":8,"planCpuMs":19.796,"preparationMs":26490,"rebuildMs":273.868,"rejections":{},"saveError":""}
+REGIONAL_SCENERY_READY local|185|887 asset_variants=28 plants=1484 rocks=316
+REGIONAL_SCENERY_READY N44E9 asset_variants=28 plants=1461 rocks=339
+REGIONAL_SCENERY_READY N45E9 asset_variants=28 plants=1424 rocks=376
+REGIONAL_SCENERY_READY N44E10 asset_variants=28 plants=1458 rocks=342
+REGIONAL_SCENERY_READY N43E10 asset_variants=28 plants=1414 rocks=386
+REGIONAL_SCENERY_READY N45E10 asset_variants=28 plants=1436 rocks=364
+REGIONAL_SCENERY_READY N42E9 asset_variants=28 plants=1002 rocks=298
+REGIONAL_SCENERY_READY N42E10 asset_variants=28 plants=224 rocks=70
+REGIONAL_SCENERY_READY N44E11 asset_variants=28 plants=1406 rocks=394
+REGIONAL_SCENERY_READY N43E11 asset_variants=28 plants=1393 rocks=407
+REGIONAL_SCENERY_READY N45E11 asset_variants=28 plants=1457 rocks=343
+REGIONAL_SCENERY_READY N41E9 asset_variants=28 plants=705 rocks=265
+REGIONAL_SCENERY_READY N42E11 asset_variants=28 plants=1413 rocks=387
+DETAIL_VIEW_REVEALED ms=55783 distance=1.2 pending=0
+NATIVE_NORTH_REVIEW {"checks":501,"closedCoast":{"mismatches":0,"samples":7231},"comparisonPose":{"distanceMetres":1100.0,"fov":42.0,"lat":44.3018894156546,"lon":9.20921823262656,"pitch":35.0,"yaw":-26.6612711823092},"failures":[],"lakes":{"exposedBedSamples":0,"holeSamples":1,"lakes":18,"maximumLevelErrorMetres":0.0,"waterSamples":64},"originalComparisonSha256":"7bec8b83f50d7b3c34638e972af056c00e5bfe67d80cc209139aae976336fcff","passed":true,"sceneryContacts":{"maximumErrorMetres":0.000030517578125,"samples":323},"scope":"Actual native northern coast, original Alpine relief and lake geometry/levels/holes, original identities/scenery and shared visible surface authority. Private visual consumer, not gameplay or bank-contact cutover.","terrainGuard":{"fineParentSamples":2035,"maximumParentDifferenceMetres":0.0}}
