@@ -1,0 +1,48 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+SICILY_NATIVE_MATERIAL fine=false overlay=2 displacement=0.0
+SICILY_NATIVE_MATERIAL fine=true overlay=2 displacement=0.0
+SICILY_NATIVE_MATERIAL fine=false overlay=2 displacement=0.0
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/terrain3d/sicily-native/sicily-original-land.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] load_markers (res://sicily_native_map.gd:206)
+       [1] _ready (res://sicily_native_map.gd:167)
+       [2] show_terrain3d_map (res://ui/campaign_ui.gd:377)
+       [3] run (res://tools/terrain-world-window-validate.gd:25)
+SICILY_SANDY_FOCUS [15.2748889899915, 37.8333265870404]
+SICILY_ROCKY_FOCUS [15.2995511038835, 37.8509936107269]
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/visual/water-ripples.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://sicily_native_detail_world.gd:66)
+       [1] _ready (res://sicily_native_map.gd:168)
+       [2] show_terrain3d_map (res://ui/campaign_ui.gd:377)
+       [3] run (res://tools/terrain-world-window-validate.gd:25)
+CATANA_SCENERY_READY buildings=7 interpretive=true
+SICILY_SOURCE_DETAILS_READY towns=14 houses=587 catana_parts=747 source_rivers=7
+SICILY_NATIVE_READY parent=12 fine=4 native_ocean=true
+SICILY_NATIVE_MATERIAL fine=false overlay=2 displacement=0.0
+SICILY_NATIVE_MATERIAL fine=true overlay=2 displacement=0.0
+SICILY_NATIVE_MATERIAL fine=false overlay=2 displacement=0.0
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/terrain3d/sicily-native/sicily-original-land.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] load_markers (res://sicily_native_map.gd:206)
+       [1] _ready (res://sicily_native_map.gd:167)
+       [2] show_terrain3d_map (res://ui/campaign_ui.gd:377)
+       [3] run (res://tools/terrain-world-window-validate.gd:25)
+SICILY_SANDY_FOCUS [15.2748889899915, 37.8333265870404]
+SICILY_ROCKY_FOCUS [15.2995511038835, 37.8509936107269]
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/visual/water-ripples.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://sicily_native_detail_world.gd:66)
+       [1] _ready (res://sicily_native_map.gd:168)
+       [2] show_terrain3d_map (res://ui/campaign_ui.gd:377)
+       [3] run (res://tools/terrain-world-window-validate.gd:25)
+CATANA_SCENERY_READY buildings=7 interpretive=true
+SICILY_SOURCE_DETAILS_READY towns=14 houses=587 catana_parts=747 source_rivers=7
+SICILY_NATIVE_READY parent=12 fine=4 native_ocean=true
+WORLD_WINDOW_VALIDATION {"checks":26,"failures":[],"passed":true,"scope":"Actual campaign UI map-window methods, two open/load/reopen/return cycles with a minimal processing owner; not a full campaign or gameplay parity test"}
