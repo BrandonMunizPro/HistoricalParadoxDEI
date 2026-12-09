@@ -9,16 +9,18 @@ and the existing regional publication gates are met.
 
 ## Work order
 
-Latest native views include eastern Anatolia's Mazaka/Erciyes relief and original
-details, following central Anatolia's Ancyra window,
+Latest native views include Levant/Cyprus with detailed Byblos/Berytus and Kourion
+coasts, following eastern Anatolia's Mazaka/Erciyes and central Anatolia's Ancyra,
 central Italy, southern Strait, northern Liguria, Adriatic Ancona/Conero,
 western Greece, Aegean and western Anatolia. Read
-[EASTERN-ANATOLIA-NATIVE-LANDSCAPE.md](EASTERN-ANATOLIA-NATIVE-LANDSCAPE.md) and
-[RESUME.md](RESUME.md) for current bindings and exact proof. Eastern Anatolia
-retains five original identities, 213 supported houses and seventeen source rivers,
-using one private native authority. Levant/Cyprus has cold-verified parent
-preparation only; its original-source/coast/water audit and detailed viewer come
-next, then Egypt and Africa following the approved queue. Historical results below remain retained evidence of
+[LEVANT-CYPRUS-NATIVE-COAST.md](LEVANT-CYPRUS-NATIVE-COAST.md) and
+[RESUME.md](RESUME.md) for current bindings and exact proof. Levant/Cyprus retains
+28 original identities and 1,021 supported houses under one private authority.
+A widened native parent includes all of original Cyprus and Nea Paphos. Each fine
+coast uses its matching native plugin ocean at close range. Egypt delta has
+cold-verified parent preparation only; its original-source/coast/water audit and
+detailed viewer come next, then remaining Egypt/Africa following the approved
+queue. Historical results below remain retained evidence of
 earlier milestones, not the latest runtime revision. No area is a live cutover.
 
 | Order | Work area | Required carryover |

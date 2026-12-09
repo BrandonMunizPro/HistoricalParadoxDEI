@@ -38,6 +38,42 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**9 December Levant/Cyprus implemented and verified; release audit pending.**
+Read [LEVANT-CYPRUS-NATIVE-COAST.md](LEVANT-CYPRUS-NATIVE-COAST.md) and
+`godot-prototype/evidence/terrain3d/native-levant-cyprus/implementation-receipt.json`.
+Original census: 28 complete settlement
+records after extending the active/native window 102.4 km west, including Nea
+Paphos and the whole original Cyprus coast. No original lake meshes intersect.
+New parent levant-cyprus-parent-v2 follows original source precedence,
+with a 5x4 native region footprint [-307200,-204800,512000,409600]. Original
+GLO-30 crops and closed-ring masks supply Byblos/Berytus (six fine native
+regions) and Kourion/Cyprus (four). Mainland mask preserves twenty original
+closed land rings; Cyprus fine mask preserves one. Parent cold passes 5,412/max
+0.000000000000114 m; mainland fine 6,468/max 0.000121951 m; Cyprus fine
+4,356/max 0.000058098 m; no source fallbacks. Source proof v2 passes 18,425
+masks/zero mismatches, max source height differences 0.154376 m Anatolia,
+0.147420 m Levant and 0.085392 m islands. Sixteen Arabian transition witnesses
+pass/max 0.021440 m; one near-scope-threshold sample is separate. Proof v1 is
+retained and v2 adds the small transition coverage without changing terrain.
+All four runtime rocky/sandy bookmarks pass headless preflight. Runtime
+levant-cyprus-presentation-v1 binds 152 inputs and loads 28 original records,
+1,021 supported houses and zero source rivers/lakes. One private authority
+supplies two fine coasts, selecting only the active close plugin ocean. GPU
+review-1 passes 336 checks: 7,251 mainland plus 4,736 island original closed-coast
+samples/zero mismatches; 273 scenery contacts/max 0.000003815 m; native tree
+instances 256/18/232/189 across rocky/sandy mainland/island poses. Actual rocky/
+sandy controls and two-patch/parent ocean switching pass; canonical Kourion and
+Nea Paphos, full Cyprus native envelope and single shared authority pass.
+Both matched original-renderer references and all native coast/town/overview
+captures are retained. Final GPU/source/cold/bookmark/window exits 0 without
+script/shader/renderer errors; stock raw-image/export warnings remain.
+Receipt binds 370 inputs and 29 evidence files and verifies all 43 original
+bookmarked water files unchanged. Levant/eastern-Anatolia regression windows
+pass 26 each. Egypt delta preparation
+egypt_delta-v1 passes 4,356 cold/max 0.000059755 m, data only. Next: receipt/index
+audit and push, then Egypt source/coast/water audit before detailed viewer work.
+Completed runtime bindings and original water remain untouched; no live region.
+
 **9 December eastern Anatolia completed and pushed.**
 Read [EASTERN-ANATOLIA-NATIVE-LANDSCAPE.md](EASTERN-ANATOLIA-NATIVE-LANDSCAPE.md)
 and `godot-prototype/evidence/terrain3d/native-anatolia-east/implementation-receipt.json`.
