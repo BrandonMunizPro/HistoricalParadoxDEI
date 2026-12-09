@@ -56,9 +56,14 @@ Verification is recorded under
   zero mismatches; both dry island holes; 304 rendered original water triangles,
   zero exposed-bed samples and zero authority water-level error. Rendered level
   roundoff is 0.000000000000227 m.
-- Central Anatolia OS window checks passed 26; the western Anatolia regression
-  is recorded alongside it. Final GPU/source/cold/window logs and exit results
+- Central Anatolia and western Anatolia regression OS window checks passed 26
+  each. Final GPU/source/cold/window logs and exit results
   are bound by the implementation receipt. Stock image/export warnings remain.
+
+Implementation/data/evidence commit `5b77c75c0a98ce4ab088cb7c3e74b49e47672fbd`
+is pushed to origin/main. The receipt binds 313 inputs and 23 evidence files;
+all 337 unique artifacts are tracked and their staged source/evidence hashes
+passed audit. All 43 bookmarked original water files match the original tag.
 
 Actual GPU captures include
 Ancyra, sourced relief, Gordion, Pessinus, Tyana, all four lakes, the regional

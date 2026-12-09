@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**9 December central Anatolia implemented and verified; release audit pending.**
+**9 December central Anatolia completed and pushed.**
 Read [CENTRAL-ANATOLIA-NATIVE-LANDSCAPE.md](CENTRAL-ANATOLIA-NATIVE-LANDSCAPE.md)
 and `godot-prototype/evidence/terrain3d/native-anatolia-central/implementation-receipt.json`.
 Runtime anatolia-central-presentation-v1, parent anatolia-central-parent-v2 and
@@ -70,7 +70,12 @@ Final GPU/source/cold/window exits 0 with no script/shader/renderer errors;
 stock raw-image/export warnings remain. Receipt binds 313 inputs and 23 evidence
 files and verifies all 43 original bookmarked water files unchanged. Older
 completed runtime manifests/data/proofs remain intact.
-Next concrete action after commit/push: eastern Anatolia original-source/water
+Implementation/data/evidence commit
+`5b77c75c0a98ce4ab088cb7c3e74b49e47672fbd` is confirmed on origin/main.
+All 337 unique receipt artifacts are tracked; all 313 input and 23 evidence
+hashes passed audit against Git's staged blobs. Scoped diff check passed;
+source license copies retain original bytes. This checkpoint is documentation only.
+Next concrete action: eastern Anatolia original-source/water
 audit before native detail implementation. Its anatolia_east-v1 is data-only
 preparation. Remaining fine shores, river/bank/harbor contacts, climate/material,
 zoom-edge and building-session/gameplay parity still gate full campaign cutover.
