@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**9 December southern Egypt implemented and verified; push pending.**
+**9 December southern Egypt implemented, verified and pushed.**
 Read [SOUTHERN-EGYPT-NATIVE-LANDSCAPE.md](SOUTHERN-EGYPT-NATIVE-LANDSCAPE.md).
 Original frame [32,25.5] retains thirteen records, 569 supported houses and eight
 source river features. Parent egypt-south-parent-v2 has 28 native regions at
@@ -59,8 +59,12 @@ pass 26 each. Final source/cold/GPU/window processes exit 0 with no script,
 shader or renderer errors; existing raw-image/export warnings remain. Nubia/Kush parent preparation only: 4,356 cold samples,
 maximum 0.000056737 m. No Nubia viewer or gameplay publication.
 Receipt binds 399 inputs and 42 evidence files; all 43 original water bookmark
-files are unchanged. Next: finish staged Git hash audit and push; then Nubia/Kush
-original source/Nile/oasis audit. Bank contacts, a visible straight regional
+files are unchanged. All 442 unique receipt artifacts are tracked; staged Git
+hash audit passes 399 inputs/42 evidence, with clean whitespace under the sealed
+source/license policy. Implementation/data/evidence commit
+`f65490bb58e82d1f18871fa3a56ad84a9f243943` is pushed to origin/main.
+Next: Nubia/Kush original source/Nile/oasis audit, then fine original-detail
+viewer and the remaining approved African work areas. Bank contacts, a straight regional
 terrain/source transition in the wide lake capture, zoom edges and gameplay
 parity remain cutover gates. No campaign region is live.
 

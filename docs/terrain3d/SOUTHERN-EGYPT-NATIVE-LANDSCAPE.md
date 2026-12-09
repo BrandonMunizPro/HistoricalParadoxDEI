@@ -62,7 +62,11 @@ Southern v2 and delta-regression window checks pass 26 each. Final source, cold,
 GPU and window processes exit 0 with no script, shader or renderer errors;
 existing raw-image/export warnings remain. No completed record is overwritten.
 The immutable receipt binds 399 inputs and 42 evidence files, and confirms all
-43 original bookmarked water files unchanged. Staged Git audit/push are pending.
+43 original bookmarked water files unchanged. All 442 unique receipt artifacts
+are tracked and their staged input/evidence hashes pass. Whitespace audit permits
+sealed source EOF blank lines and excludes byte-identical original licenses.
+Implementation/data/evidence commit
+`f65490bb58e82d1f18871fa3a56ad84a9f243943` is pushed to origin/main.
 
 Open `Open-Southern-Egypt-Terrain3D.cmd`, its fullscreen variant, or the new
 campaign map/settings entry. Normal maximize/minimize, F11 and cooperative
