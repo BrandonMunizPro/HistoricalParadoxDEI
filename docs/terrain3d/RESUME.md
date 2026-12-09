@@ -38,6 +38,32 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**9 December southern Egypt implemented and verified; push pending.**
+Read [SOUTHERN-EGYPT-NATIVE-LANDSCAPE.md](SOUTHERN-EGYPT-NATIVE-LANDSCAPE.md).
+Original frame [32,25.5] retains thirteen records, 569 supported houses and eight
+source river features. Parent egypt-south-parent-v2 has 28 native regions at
+100 m and a 307.2 km southern guard beneath original source-lake-15-0: 940 source
+vertices, 946 triangles, four island holes, level 269 rendered metres. Thebes/Nile
+and Aswan/Philae each have four native regions at 8 m. Cold checks pass
+7,524 parent and 4,356 each fine pocket, zero source fallbacks. Source proof:
+20,702 masks/zero mismatches; Egypt height max 0.084506 m, Nubia 0.026254 m;
+14,842 habitat/control samples, maximum blend difference 0.001964882.
+First GPU/original-renderer comparison passes 230 checks, 9,472 fine coverage
+samples/zero mismatches, 161 scenery contacts and 1,950 original river triangles;
+2,500 independent lake classifications agree, all four holes remain dry.
+Actual captures exposed distant fine draw-ring cutouts. Presentation v2 retains
+v1 and switches to complete parent rendering above 40 km. Final GPU review-2
+passes 233 checks, including complete-parent distance rendering and restoration
+of fine clipping on close navigation. Southern v2/delta-regression window checks
+pass 26 each. Final source/cold/GPU/window processes exit 0 with no script,
+shader or renderer errors; existing raw-image/export warnings remain. Nubia/Kush parent preparation only: 4,356 cold samples,
+maximum 0.000056737 m. No Nubia viewer or gameplay publication.
+Receipt binds 399 inputs and 42 evidence files; all 43 original water bookmark
+files are unchanged. Next: finish staged Git hash audit and push; then Nubia/Kush
+original source/Nile/oasis audit. Bank contacts, a visible straight regional
+terrain/source transition in the wide lake capture, zoom edges and gameplay
+parity remain cutover gates. No campaign region is live.
+
 **9 December Egypt delta/northern Nile completed and pushed.**
 Read [EGYPT-DELTA-NATIVE-COAST.md](EGYPT-DELTA-NATIVE-COAST.md) and
 `godot-prototype/evidence/terrain3d/native-egypt-delta/implementation-receipt.json`.

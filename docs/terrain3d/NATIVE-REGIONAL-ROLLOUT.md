@@ -9,19 +9,20 @@ and the existing regional publication gates are met.
 
 ## Work order
 
-Latest native views include Egypt's Alexandria/Canopus coast and Memphis/Nile
-interior with original alluvium habitat and source river ribbons, following
-Levant/Cyprus, eastern Anatolia's Mazaka/Erciyes and central Anatolia's Ancyra,
-central Italy, southern Strait, northern Liguria, Adriatic Ancona/Conero,
-western Greece, Aegean and western Anatolia. Read
-[EGYPT-DELTA-NATIVE-COAST.md](EGYPT-DELTA-NATIVE-COAST.md) and
-[RESUME.md](RESUME.md) for current bindings and exact proof. Egypt delta retains
-seventeen original identities, 698 supported houses and ten source river features
-under one private authority. Original floodplain and arid material inputs remain.
-Southern Egypt has cold-verified parent preparation only; its original-source/
-Nile/water audit and detailed viewer come next, then remaining Egypt/Africa in the
-queue. Historical results below remain retained evidence of
-earlier milestones, not the latest runtime revision. No area is a live cutover.
+Latest native views add southern Egypt's Thebes/Nile and Aswan/Philae pockets,
+original Egypt/Nubia habitat and the full original southern lake/four island
+holes. Read [SOUTHERN-EGYPT-NATIVE-LANDSCAPE.md](SOUTHERN-EGYPT-NATIVE-LANDSCAPE.md)
+and [RESUME.md](RESUME.md) for current revision, exact proof and remaining gates.
+Thirteen original records, 569 supported houses and eight original source river
+features use one private authority. The lake's southern terrain guard does not
+expand the settlement census or publish campaign state. Nubia/Kush has cold-
+verified parent preparation only; its original source/Nile/oasis audit and detail
+viewer come next, followed by remaining Egypt/Africa in the approved queue.
+
+Earlier native viewers retain Egypt delta/northern Nile, Levant/Cyprus, eastern,
+central and western Anatolia, Aegean, western Greece, Adriatic, northern, southern
+and central Italy, and Sicily. Historical results below remain retained evidence,
+not the latest runtime revision. No area is a live gameplay cutover.
 
 | Order | Work area | Required carryover |
 |---|---|---|
