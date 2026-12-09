@@ -1,0 +1,51 @@
+{
+  "authoredLakeAreaSamplesSkipped": 675,
+  "failures": [
+    "Original source census/land coverage differs",
+    "Original source relief differs: anatolia"
+  ],
+  "landReliefSamplesBySource": {
+    "anatolia": 14076,
+    "arabian_plateau": 0,
+    "levant": 0,
+    "mediterranean_islands": 0,
+    "mesopotamia_iran_west": 0,
+    "original_parent": 0,
+    "pontic_caucasus": 0
+  },
+  "maskMismatches": [
+    {
+      "actual": -80.0,
+      "geo": {
+        "lat": 41.116211548703106,
+        "lon": 31.286483458679545
+      },
+      "source": "anatolia"
+    }
+  ],
+  "maskSamples": 14088,
+  "maximumOriginalFunctionDifferenceMetres": {
+    "anatolia": 85.7012855411158,
+    "arabian_plateau": 0.0,
+    "levant": 0.0,
+    "mediterranean_islands": 0.0,
+    "mesopotamia_iran_west": 0.0,
+    "original_parent": 0.0,
+    "pontic_caucasus": 0.0
+  },
+  "nearScopeThresholdSkipped": 0,
+  "originalHoleRings": 2,
+  "originalLakeRecords": 4,
+  "originalWaterTriangles": 304,
+  "passed": false,
+  "scope": "Original unmodified sampler function bodies and source precedence, including inactive overlapping scopes. Exact original water vertices/indices/levels and all native coverage. Authored lake/bank bounds are separated from source parity.",
+  "selectionSamplesBySource": {
+    "anatolia": 14088,
+    "arabian_plateau": 0,
+    "levant": 0,
+    "mediterranean_islands": 0,
+    "mesopotamia_iran_west": 0,
+    "original_parent": 0,
+    "pontic_caucasus": 0
+  }
+}

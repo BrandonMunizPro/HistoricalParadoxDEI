@@ -38,6 +38,43 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**9 December central Anatolia implemented and verified; release audit pending.**
+Read [CENTRAL-ANATOLIA-NATIVE-LANDSCAPE.md](CENTRAL-ANATOLIA-NATIVE-LANDSCAPE.md)
+and `godot-prototype/evidence/terrain3d/native-anatolia-central/implementation-receipt.json`.
+Runtime anatolia-central-presentation-v1, parent anatolia-central-parent-v2 and
+fine ancyra-interior-v1 are wired to launchers/campaign menu. All seven original
+records/statuses/notices, 301 supported houses and original habitat/scenery remain.
+One shared private native lake/land authority supplies every detail client.
+Four original lakes retain 308 source vertices, 304 triangles, six boundary loops,
+two island holes and exact original rendered levels. All fit the parent without
+a guard. The Ancyra fine pocket uses original GLO-30 relief/closed continental
+coverage without invented coasts or offshore ocean. No campaign region is live.
+
+Cold reload: 4,356 samples each; parent max 0.000000000000114 m, fine
+0.000121927 m, eastern preparation 0.000239789 m. Source proof v2: 14,088 scalar
+masks/zero mismatches; 14,075 Anatolian land samples/max 0.209045 m against
+original Vector2 height functions. 675 authored lake/bank samples are separate.
+The failed first source proof is retained; one original Vector2 mask conversion
+moves a sample 0.069877 m across a texel threshold. Final proof reports that
+separately using the unchanged mask function body with scalar coordinates.
+Initial fine/east cold commands emitted relative-log directory errors; clean
+read-only sealed reload with an absolute log path reverified all three outputs.
+
+GPU review-1 passed 568 checks: 4,736 fine coverage samples/zero mismatches,
+519 scenery contacts/zero height error, 146 actual native tree instances,
+2,500 actual lake-triangle/classification samples/zero mismatches, two dry holes,
+304 water triangles/zero exposed beds/zero authority-level error. Rendered level
+roundoff is 0.000000000000227 m. Actual original comparison uses the final native
+geographic Ancyra pose. Central/western-regression OS windows passed 26 each.
+Final GPU/source/cold/window exits 0 with no script/shader/renderer errors;
+stock raw-image/export warnings remain. Receipt binds 313 inputs and 23 evidence
+files and verifies all 43 original bookmarked water files unchanged. Older
+completed runtime manifests/data/proofs remain intact.
+Next concrete action after commit/push: eastern Anatolia original-source/water
+audit before native detail implementation. Its anatolia_east-v1 is data-only
+preparation. Remaining fine shores, river/bank/harbor contacts, climate/material,
+zoom-edge and building-session/gameplay parity still gate full campaign cutover.
+
 **8 December western Anatolia completed and pushed.** Read
 [WESTERN-ANATOLIA-NATIVE-COAST.md](WESTERN-ANATOLIA-NATIVE-COAST.md) and
 `godot-prototype/evidence/terrain3d/native-anatolia-west/implementation-receipt.json`.
