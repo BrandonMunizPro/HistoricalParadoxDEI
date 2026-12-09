@@ -17,7 +17,8 @@ func run():
 	var aegean="--native-aegean" in OS.get_cmdline_user_args()
 	var west_anatolia="--native-west-anatolia" in OS.get_cmdline_user_args()
 	var central_anatolia="--native-central-anatolia" in OS.get_cmdline_user_args()
-	var scene_path="res://native_anatolia_central.tscn" if central_anatolia else "res://native_anatolia_west.tscn" if west_anatolia else "res://native_aegean.tscn" if aegean else "res://native_greece.tscn" if greece else "res://native_adriatic.tscn" if adriatic else "res://native_north.tscn" if north else ("res://native_south.tscn" if south else ("res://native_region.tscn" if italy else ("res://sicily_native.tscn" if sicily else "res://terrain3d_world.tscn")))
+	var east_anatolia="--native-east-anatolia" in OS.get_cmdline_user_args()
+	var scene_path="res://native_anatolia_east.tscn" if east_anatolia else "res://native_anatolia_central.tscn" if central_anatolia else "res://native_anatolia_west.tscn" if west_anatolia else "res://native_aegean.tscn" if aegean else "res://native_greece.tscn" if greece else "res://native_adriatic.tscn" if adriatic else "res://native_north.tscn" if north else ("res://native_south.tscn" if south else ("res://native_region.tscn" if italy else ("res://sicily_native.tscn" if sicily else "res://terrain3d_world.tscn")))
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--window-evidence="):output=arg.trim_prefix("--window-evidence=")
 	if FileAccess.file_exists(output):push_error("Retain completed window evidence; choose a new output");quit(1);return
@@ -31,11 +32,11 @@ func run():
 	for i in 2:
 		ui.show_terrain3d_map(scene_path)
 		var window=ui.terrain_map_window
-		check(is_instance_valid(window) and window.title==("Central Anatolia - native Terrain3D landscape" if central_anatolia else "Western Anatolia - native Terrain3D landscape" if west_anatolia else "Aegean - native Terrain3D landscape" if aegean else "Western Greece - native Terrain3D landscape" if greece else "Adriatic - native Terrain3D landscape" if adriatic else "Northern Italy - native Terrain3D landscape" if north else ("Southern Italy - native Terrain3D landscape" if south else ("Italy - native Terrain3D landscape" if italy else ("Sicily · native Terrain3D ground and ocean" if sicily else "Terrain3D · Campaign world areas")))),"Native map opens with its own title")
+		check(is_instance_valid(window) and window.title==("Eastern Anatolia - native Terrain3D landscape" if east_anatolia else "Central Anatolia - native Terrain3D landscape" if central_anatolia else "Western Anatolia - native Terrain3D landscape" if west_anatolia else "Aegean - native Terrain3D landscape" if aegean else "Western Greece - native Terrain3D landscape" if greece else "Adriatic - native Terrain3D landscape" if adriatic else "Northern Italy - native Terrain3D landscape" if north else ("Southern Italy - native Terrain3D landscape" if south else ("Italy - native Terrain3D landscape" if italy else ("Sicily · native Terrain3D ground and ocean" if sicily else "Terrain3D · Campaign world areas")))),"Native map opens with its own title")
 		check(not world.is_processing() and root.disable_3d,"Campaign processing/rendering pauses")
 		var view=window.get_child(0)
-		if sicily or italy or south or north or adriatic or greece or aegean or west_anatolia or central_anatolia:
-			check(view.native_ready and view.terrain.data.get_regions_active().size()==(24 if north or adriatic or west_anatolia else (16 if italy or south or greece or aegean or west_anatolia or central_anatolia else 4)) and ((not view.patch_nodes[0].ocean_enabled and view.original_lakes.records.size()==4) if central_anatolia else (view.patch_nodes[0].ocean_enabled if south or north or adriatic or greece or aegean or west_anatolia else view.terrain.ocean_enabled)),"Actual native terrain and ocean load inside the campaign window")
+		if sicily or italy or south or north or adriatic or greece or aegean or west_anatolia or central_anatolia or east_anatolia:
+			check(view.native_ready and view.terrain.data.get_regions_active().size()==(24 if north or adriatic or west_anatolia else (16 if italy or south or greece or aegean or west_anatolia or central_anatolia or east_anatolia else 4)) and ((not view.patch_nodes[0].ocean_enabled and not view.parent_terrain.ocean_enabled) if east_anatolia else ((not view.patch_nodes[0].ocean_enabled and view.original_lakes.records.size()==4) if central_anatolia else (view.patch_nodes[0].ocean_enabled if south or north or adriatic or greece or aegean or west_anatolia else view.terrain.ocean_enabled))),"Actual native terrain and ocean load inside the campaign window")
 			for frame in 6:await process_frame
 			check(window.force_native and not window.is_embedded() and not window.transient and not window.popup_window and not window.unresizable,"Sicily has a native resizable OS window with normal minimize/maximize controls")
 			check(window.mode==Window.MODE_MAXIMIZED,"Sicily opens maximized")
@@ -63,7 +64,7 @@ func run():
 			await view.inspect_roma();check(is_instance_valid(view.roma_detail.actors) and view.roma_detail.grounded_instances==121,"Roma city loads inside the actual campaign map window")
 		ui.show_terrain3d_map(scene_path)
 		check(ui.terrain_map_window==window,"Repeated open keeps the existing window")
-		if (sicily or italy or south or north or adriatic or greece or aegean or west_anatolia or central_anatolia) and i==1:window.close_requested.emit()
+		if (sicily or italy or south or north or adriatic or greece or aegean or west_anatolia or central_anatolia or east_anatolia) and i==1:window.close_requested.emit()
 		else:view.return_requested.emit()
 		for frame in 180:
 			await process_frame

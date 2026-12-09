@@ -38,6 +38,37 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**9 December eastern Anatolia implemented and verified; release audit pending.**
+Read [EASTERN-ANATOLIA-NATIVE-LANDSCAPE.md](EASTERN-ANATOLIA-NATIVE-LANDSCAPE.md)
+and `godot-prototype/evidence/terrain3d/native-anatolia-east/implementation-receipt.json`.
+Original active-frame census at
+[37,39]: five complete records (Amaseia, Mazaka, Tyana, Zeugma, Samosata), no
+original lake meshes. Original-source parent anatolia-east-parent-v2 is saved
+and cold-verified: 4,356 samples/max 0.000000000000114 m. It follows original
+Levant/frontier/Anatolian precedence; source counts are 16,755,074 Anatolian and
+22,142 Levant vertices, with no original land-mask changes. Source proof v2
+passes 14,763 mask samples/zero mismatches: 14,743 Anatolian land heights/max
+0.194530 m and 20 Levant/max 0.008244 m. Frontier scopes are audited inactive.
+First proof incorrectly required active Pontic coverage and is retained as a
+failed test assumption; original scope/data were unchanged. Mazaka/Erciyes fine
+terrain has six native 2,048-cell regions at 8 m from two original GLO-30 crops
+and all-land closed continental coverage. Fine cold passes 6,468 samples/max
+0.000240911 m. Runtime anatolia-east-presentation-v1 seals 151 original bindings;
+viewer loads five settlements, 213 supported houses and 17 source rivers.
+Eastern/central-regression native window checks pass 26 each. GPU review-1
+passes 553 checks: 7,252 continental coverage samples/zero mismatches, 527
+scenery contacts/max 0.000122070 m, 256 native tree instances and actual fine
+Erciyes relief at 5,783.704 rendered metres (includes 1.5 presentation scale).
+All five settlement, relief, overview and matched original Mazaka captures are
+retained. Final GPU/source/cold/window exits 0 with no script/shader/renderer
+errors; existing raw-image/export warnings remain. Receipt binds 323 inputs,
+twenty evidence files and verifies all 43 original bookmarked water files unchanged.
+Levant/Cyprus preparation levant_cyprus-v1 is cold-verified, 4,356 samples/max
+0.000207960 m, data only. Next: receipt/index audit and push; then original
+Levant/Cyprus source/coast/water audit before detailed native viewer work,
+following the approved queue toward Egypt and Africa.
+Older completed bindings and original water remain untouched; no new live region.
+
 **9 December central Anatolia completed and pushed.**
 Read [CENTRAL-ANATOLIA-NATIVE-LANDSCAPE.md](CENTRAL-ANATOLIA-NATIVE-LANDSCAPE.md)
 and `godot-prototype/evidence/terrain3d/native-anatolia-central/implementation-receipt.json`.

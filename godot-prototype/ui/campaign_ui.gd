@@ -326,6 +326,7 @@ func show_menu():
 	button(modal_box,"Aegean - native Terrain3D landscape",show_terrain3d_map.bind("res://native_aegean.tscn"))
 	button(modal_box,"Western Anatolia - native Terrain3D landscape",show_terrain3d_map.bind("res://native_anatolia_west.tscn"))
 	button(modal_box,"Central Anatolia - native Terrain3D landscape",show_terrain3d_map.bind("res://native_anatolia_central.tscn"))
+	button(modal_box,"Eastern Anatolia - native Terrain3D landscape",show_terrain3d_map.bind("res://native_anatolia_east.tscn"))
 	button(modal_box,"Sicily · Terrain3D coast and ocean",show_terrain3d_map.bind("res://sicily_native.tscn"))
 	button(modal_box,"Terrain3D world map · choose an area",show_terrain3d_map.bind("res://terrain3d_world.tscn"))
 	for name in ["New Campaign","Load","Save"]:
@@ -349,6 +350,7 @@ func show_settings():
 	button(modal_box,"Aegean - native Terrain3D landscape",show_terrain3d_map.bind("res://native_aegean.tscn"))
 	button(modal_box,"Western Anatolia - native Terrain3D landscape",show_terrain3d_map.bind("res://native_anatolia_west.tscn"))
 	button(modal_box,"Central Anatolia - native Terrain3D landscape",show_terrain3d_map.bind("res://native_anatolia_central.tscn"))
+	button(modal_box,"Eastern Anatolia - native Terrain3D landscape",show_terrain3d_map.bind("res://native_anatolia_east.tscn"))
 	button(modal_box,"Sicily · Terrain3D coast and ocean",show_terrain3d_map.bind("res://sicily_native.tscn"))
 	button(modal_box,"Open Terrain3D world map · all regions",show_terrain3d_map.bind("res://terrain3d_world.tscn"))
 	button(modal_box,"Open Terrain3D map preview · Roma",show_terrain3d_map)
@@ -364,7 +366,7 @@ func show_terrain3d_map(scene_path="res://terrain3d_roma.tscn"):
 	terrain_map_window=Window.new();terrain_map_window.title="Terrain3D · Roma map preview"
 	terrain_map_window.own_world_3d=true;terrain_map_window.size=Vector2i(1280,800);terrain_map_window.min_size=Vector2i(800,600)
 	terrain_map_window.msaa_3d=Viewport.MSAA_4X
-	if scene_path in ["res://sicily_native.tscn","res://native_region.tscn","res://native_south.tscn","res://native_north.tscn","res://native_adriatic.tscn","res://native_greece.tscn","res://native_aegean.tscn","res://native_anatolia_west.tscn","res://native_anatolia_central.tscn"]:
+	if scene_path in ["res://sicily_native.tscn","res://native_region.tscn","res://native_south.tscn","res://native_north.tscn","res://native_adriatic.tscn","res://native_greece.tscn","res://native_aegean.tscn","res://native_anatolia_west.tscn","res://native_anatolia_central.tscn","res://native_anatolia_east.tscn"]:
 		terrain_map_window.hide()
 		terrain_map_window.force_native=true;terrain_map_window.transient=false
 		terrain_map_window.unresizable=false;terrain_map_window.popup_window=false
@@ -372,6 +374,7 @@ func show_terrain3d_map(scene_path="res://terrain3d_roma.tscn"):
 	var preview=load(scene_path).instantiate()
 	if scene_path=="res://native_region.tscn":terrain_map_window.title="Italy - native Terrain3D landscape"
 	if scene_path=="res://native_south.tscn":terrain_map_window.title="Southern Italy - native Terrain3D landscape"
+	if scene_path=="res://native_anatolia_east.tscn":terrain_map_window.title="Eastern Anatolia - native Terrain3D landscape"
 	if scene_path=="res://native_anatolia_central.tscn":terrain_map_window.title="Central Anatolia - native Terrain3D landscape"
 	if scene_path=="res://native_anatolia_west.tscn":terrain_map_window.title="Western Anatolia - native Terrain3D landscape"
 	if scene_path=="res://native_aegean.tscn":terrain_map_window.title="Aegean - native Terrain3D landscape"
@@ -396,7 +399,7 @@ func show_terrain3d_map(scene_path="res://terrain3d_roma.tscn"):
 		terrain_map_window.queue_free();terrain_map_window=null
 	terrain_map_window.close_requested.connect(close_view);preview.return_requested.connect(close_view)
 	terrain_map_window.add_child(preview)
-	if scene_path in ["res://sicily_native.tscn","res://native_region.tscn","res://native_south.tscn","res://native_north.tscn","res://native_adriatic.tscn","res://native_greece.tscn","res://native_aegean.tscn","res://native_anatolia_west.tscn","res://native_anatolia_central.tscn"]:
+	if scene_path in ["res://sicily_native.tscn","res://native_region.tscn","res://native_south.tscn","res://native_north.tscn","res://native_adriatic.tscn","res://native_greece.tscn","res://native_aegean.tscn","res://native_anatolia_west.tscn","res://native_anatolia_central.tscn","res://native_anatolia_east.tscn"]:
 		terrain_map_window.show();terrain_map_window.mode=Window.MODE_MAXIMIZED
 	else:terrain_map_window.popup_centered()
 func close_modal():
