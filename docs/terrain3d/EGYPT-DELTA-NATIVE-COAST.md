@@ -80,7 +80,10 @@ no script, shader or renderer errors; existing raw-image/export warnings remain.
 
 The immutable implementation receipt binds 436 inputs and 78 evidence files,
 including retained failed candidates, and verifies all 43 original bookmarked
-water files unchanged. Release/index hashes are recorded in `RESUME.md`.
+water files unchanged. All 515 unique receipt artifacts are tracked and all input/
+evidence hashes passed staged Git audit. Implementation/data/evidence commit
+`968b970eca83034ce58d49ebb86d01181bd4b53f` is pushed to origin/main. Whitespace
+audit permits EOF blank lines and excludes byte-identical original source licenses.
 
 Next is southern Egypt's original source/Nile/water audit, then its native detail
 viewer and remaining Egyptian/African sections in the approved queue. The

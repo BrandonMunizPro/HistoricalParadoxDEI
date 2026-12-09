@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**9 December Egypt delta/northern Nile implemented and verified; release audit pending.**
+**9 December Egypt delta/northern Nile completed and pushed.**
 Read [EGYPT-DELTA-NATIVE-COAST.md](EGYPT-DELTA-NATIVE-COAST.md) and
 `godot-prototype/evidence/terrain3d/native-egypt-delta/implementation-receipt.json`.
 Original frame [30.5,30.5]
@@ -78,9 +78,18 @@ water files unchanged. Edge-authoring emitted missing
 camera diagnostics; the read-only cold wrapper registers a camera and final cold
 logs are clean. Southern Egypt parent
 egypt_south-v1 is data-only preparation, cold 4,356/max 0.000064943 m.
-Next: receipt/index audit and push, then southern Egypt source/Nile/water audit. No region
-is live; previous bindings and
-bookmarked original water remain untouched.
+Implementation/data/evidence commit `968b970eca83034ce58d49ebb86d01181bd4b53f`
+is confirmed on origin/main. All 515 unique receipt artifacts are tracked; all
+436 input and 78 evidence hashes pass against staged Git blobs. Whitespace audit
+passes with EOF blank lines permitted and original source licenses excluded from
+style checks; their bytes match the original copies. On Windows, read the whole
+Git index once rather than passing all 515 paths as command-line arguments.
+This checkpoint is documentation only. Next: southern Egypt source/Nile/water
+audit before its detailed native viewer and GPU/window proof, then remaining
+Egyptian/African areas. River/bank/harbor contacts, remaining shores, climate/
+material distinctions, zoom edges and building-session/gameplay parity still
+gate full campaign cutover. No region is live; previous bindings and bookmarked
+original water remain untouched.
 
 **9 December Levant/Cyprus completed and pushed.**
 Read [LEVANT-CYPRUS-NATIVE-COAST.md](LEVANT-CYPRUS-NATIVE-COAST.md) and
