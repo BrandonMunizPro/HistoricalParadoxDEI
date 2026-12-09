@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**9 December Levant/Cyprus implemented and verified; release audit pending.**
+**9 December Levant/Cyprus completed and pushed.**
 Read [LEVANT-CYPRUS-NATIVE-COAST.md](LEVANT-CYPRUS-NATIVE-COAST.md) and
 `godot-prototype/evidence/terrain3d/native-levant-cyprus/implementation-receipt.json`.
 Original census: 28 complete settlement
@@ -70,8 +70,17 @@ script/shader/renderer errors; stock raw-image/export warnings remain.
 Receipt binds 370 inputs and 29 evidence files and verifies all 43 original
 bookmarked water files unchanged. Levant/eastern-Anatolia regression windows
 pass 26 each. Egypt delta preparation
-egypt_delta-v1 passes 4,356 cold/max 0.000059755 m, data only. Next: receipt/index
-audit and push, then Egypt source/coast/water audit before detailed viewer work.
+egypt_delta-v1 passes 4,356 cold/max 0.000059755 m, data only.
+Implementation/data/evidence commit `c82a6892d7996b26aace958f9ac24af8b175c939`
+is confirmed on origin/main. All 400 unique receipt artifacts are tracked; all
+370 input and 29 evidence hashes pass against staged Git blobs. Whitespace audit
+passes with EOF blank lines permitted to preserve sealed runtime bytes; original
+license copies are excluded from style checks and verified byte-for-byte.
+This checkpoint is documentation only. Next: Egypt delta/Nile original-source,
+coast and water audit before detailed native viewer work, then remaining Egypt
+and African areas in the approved queue. Bank/harbor/river contacts, remaining
+fine shores, climate/material distinctions, zoom-edge and building-session/
+gameplay parity remain full campaign cutover gates.
 Completed runtime bindings and original water remain untouched; no live region.
 
 **9 December eastern Anatolia completed and pushed.**

@@ -70,8 +70,10 @@ or renderer errors. Existing raw-image/export warnings remain.
 The immutable receipt under
 `godot-prototype/evidence/terrain3d/native-levant-cyprus/implementation-receipt.json`
 binds 370 inputs and 29 evidence files and verifies all completed regional runtime
-bindings and all 43 bookmarked original water files. Release/index audit and push
-hashes are recorded in `RESUME.md`. The whitespace audit permits extra EOF blank
+bindings and all 43 bookmarked original water files. All 400 unique receipt
+artifacts are tracked and their input/evidence hashes passed staged Git audit.
+Implementation/data/evidence commit `c82a6892d7996b26aace958f9ac24af8b175c939`
+is pushed to origin/main. The whitespace audit permits extra EOF blank
 lines to preserve sealed runtime bytes, including one in native_levant_map.gd;
 original license copies are checked byte-for-byte and excluded from style checks.
 
