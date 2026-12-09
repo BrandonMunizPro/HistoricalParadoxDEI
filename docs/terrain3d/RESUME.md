@@ -38,6 +38,50 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**9 December Egypt delta/northern Nile implemented and verified; release audit pending.**
+Read [EGYPT-DELTA-NATIVE-COAST.md](EGYPT-DELTA-NATIVE-COAST.md) and
+`godot-prototype/evidence/terrain3d/native-egypt-delta/implementation-receipt.json`.
+Original frame [30.5,30.5]
+census has seventeen complete settlement records and ten source river features;
+no original lake meshes intersect. Final egypt-delta-parent-v3 is cold-verified,
+4,356 samples/max 0.000000000000114 m. Source proof v2 passes 14,763 masks/zero
+mismatches, 10,248 Egypt land heights/max 0.071005 m and 7,343 alluvium controls/
+max blend quantization error 0.001959465; habitat scope error is zero. Candidate
+parent-v2 clamped low near-heights before the original degree-edge blend,
+producing a 2.553414 m discrepancy; v3 applies the original final clamp instead.
+Candidate v2 and an intermediate v3-v3 namespace are retained, not active.
+Fine alexandria-canopus-v2 rebases only the outer 500 m to v3 (11,233 changed
+vertices/max 0.979618 m); Memphis v2 changes zero vertices. Fine interiors and
+controls remain intact. Cold checks: 6,468 coast/max 0.000003805 m; 4,356 inland/
+max 0.000015085 m. Six/four native fine regions retain thirty/one closed land rings.
+The Egypt-specific habitat proxy restores the original alluvium response to the
+existing scenery clients without constructing a second terrain/campaign renderer.
+Runtime egypt-delta-presentation-v3 binds 163 sources and loads seventeen original
+records, 698 supported houses and ten source rivers. Failed presentation-v1/
+first GPU run lacked the source bounds required by the scenery proxy; v2 retains
+original metadata and the candidate files remain. Native arid river water uses a
+private native-adapted original ripple material. V3 adds the original arid texture/
+colour recipe to native PBR ground, correcting the grey desert appearance in v2.
+V2 GPU/reference proof passes 352 checks. Material GPU review-3's strict JSON
+roundtrip equality checks failed despite equivalent camera/climate numbers;
+review-4 uses numeric tolerances and preserves review-3 evidence. Final review-4
+passes 348 checks against unchanged v3 geometry/material: 7,232 coastal and 4,736
+inland coverage samples/zero mismatches; 301 scenery contacts/max 0.000001907 m;
+2,036 rendered original Nile river triangles; original fertile/dry/Fayum climate
+and matching original coast/Nile image hashes/poses pass. Original palm proxies
+remain; the dry-desert bookmark correctly has zero promoted native trees.
+Egypt/Levant-regression native windows pass 26 each. Final source/cold/bookmark/
+GPU/window processes exit 0 without script/shader/renderer errors; existing
+raw-image/export warnings remain. Receipt binds 436 inputs and 78 evidence files
+(including retained failed candidates) and checks all 43 bookmarked original
+water files unchanged. Edge-authoring emitted missing
+camera diagnostics; the read-only cold wrapper registers a camera and final cold
+logs are clean. Southern Egypt parent
+egypt_south-v1 is data-only preparation, cold 4,356/max 0.000064943 m.
+Next: receipt/index audit and push, then southern Egypt source/Nile/water audit. No region
+is live; previous bindings and
+bookmarked original water remain untouched.
+
 **9 December Levant/Cyprus completed and pushed.**
 Read [LEVANT-CYPRUS-NATIVE-COAST.md](LEVANT-CYPRUS-NATIVE-COAST.md) and
 `godot-prototype/evidence/terrain3d/native-levant-cyprus/implementation-receipt.json`.

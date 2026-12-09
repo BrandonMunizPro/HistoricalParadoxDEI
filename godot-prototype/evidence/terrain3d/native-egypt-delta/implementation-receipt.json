@@ -1,0 +1,2703 @@
+{
+  "status": "native_egypt_delta_alexandria_coast_memphis_nile_original_alluvium_verified",
+  "regionCutovers": [],
+  "verification": {
+    "gpuChecks": 348,
+    "originalComparisonGpuChecks": 352,
+    "coverage": [
+      {
+        "id": "alexandria_canopus_coast",
+        "mismatches": 0,
+        "rings": 30,
+        "samples": 7232
+      },
+      {
+        "id": "memphis_nile_interior",
+        "mismatches": 0,
+        "rings": 1,
+        "samples": 4736
+      }
+    ],
+    "sceneryContacts": {
+      "maximumErrorMetres": 0.0000019073486328125,
+      "samples": 301
+    },
+    "renderedRiverTriangles": 2036,
+    "climateProbes": [
+      {
+        "colour": [
+          0.0117647061124444,
+          0.7799999713897705,
+          0.2800000011920929,
+          0.44999998807907104
+        ],
+        "lat": 30.5,
+        "lon": 31.25
+      },
+      {
+        "colour": [
+          0.3254890739917755,
+          0.07999999821186066,
+          0.9200000166893005,
+          0
+        ],
+        "lat": 30.100000381469727,
+        "lon": 29.200000762939453
+      },
+      {
+        "colour": [
+          0.01986798644065857,
+          0.5713725686073303,
+          0.4707450866699219,
+          0.3158823549747467
+        ],
+        "lat": 29.308300018310547,
+        "lon": 30.84440040588379
+      }
+    ],
+    "originalReferences": {
+      "coast": "f802de262ee0504cf0ea3e327d57863b905070fc3df567de3f690c905aa84643",
+      "nile": "b6dac62d5ef6d33f84dc08889b4130dee8f1100582cf5c1f19f416e8c9417b09"
+    },
+    "originalDetailCensus": {
+      "settlements": 17,
+      "supportedHouses": 698,
+      "sourceRivers": 10,
+      "originalLakes": 0
+    },
+    "edgeRebases": {
+      "coast": {
+        "changedVertices": 11233,
+        "controlsChanged": false,
+        "currentParent": "res://data/terrain3d/native-regions/egypt-delta-parent-v3/manifest.json",
+        "edgeWidthMetres": 500,
+        "interiorChanged": false,
+        "maximumAppliedCorrectionMetres": 0.9796184743007812,
+        "originalParent": "res://data/terrain3d/native-regions/egypt-delta-parent-v2/manifest.json"
+      },
+      "inland": {
+        "changedVertices": 0,
+        "controlsChanged": false,
+        "currentParent": "res://data/terrain3d/native-regions/egypt-delta-parent-v3/manifest.json",
+        "edgeWidthMetres": 500,
+        "interiorChanged": false,
+        "maximumAppliedCorrectionMetres": 0,
+        "originalParent": "res://data/terrain3d/native-regions/egypt-delta-parent-v2/manifest.json"
+      }
+    },
+    "originalSourceCheck": {
+      "alluviumControls": {
+        "maximumBlendDifference": 0.001959465444087982,
+        "maximumOriginalScopeDifference": 0,
+        "samples": 7343
+      },
+      "authoredLakeAreaSamplesSkipped": 0,
+      "failures": [],
+      "landReliefSamplesBySource": {
+        "anatolia": 0,
+        "egypt": 10248,
+        "levant": 0,
+        "mediterranean_islands": 0,
+        "original_parent": 0
+      },
+      "maskMismatches": [],
+      "maskSamples": 14763,
+      "maximumOriginalFunctionDifferenceMetres": {
+        "anatolia": 0,
+        "egypt": 0.07100473158061504,
+        "levant": 0,
+        "mediterranean_islands": 0,
+        "original_parent": 0
+      },
+      "nearScopeThresholdSkipped": 0,
+      "originalHoleRings": 0,
+      "originalLakeRecords": 0,
+      "originalVectorMaskPrecisionDifferences": [],
+      "originalWaterTriangles": 0,
+      "passed": true,
+      "scope": "Original sampler function bodies/source precedence, including inactive scopes. Mask function uses scalar geographic coordinates without Vector2 conversion; disagreements with original Vector2 rounding are reported separately. Original height functions retain Vector2 precision. Exact original water vertices/indices/levels and coverage; authored bank bounds separate.",
+      "selectionSamplesBySource": {
+        "anatolia": 0,
+        "egypt": 14763,
+        "levant": 0,
+        "mediterranean_islands": 0,
+        "original_parent": 0
+      }
+    },
+    "bookmarkPreflight": {
+      "bookmarks": [
+        {
+          "geo": {
+            "lat": 31.315590971961115,
+            "lon": 30.068862073259158
+          },
+          "heightMetres": 1.5802514553070068,
+          "sandy": true,
+          "title": "Canopus - original sandy coast",
+          "valid": true,
+          "yaw": -39.05203129859616
+        }
+      ],
+      "passed": true,
+      "scope": "Headless preflight of the actual runtime shore-selection methods against saved fine native geometry; no viewer quality or campaign publication claim."
+    },
+    "egyptWindowChecks": 26,
+    "levantWindowRegressionChecks": 26,
+    "finalNativeErrors": 0
+  },
+  "retainedCandidates": "Parent v2 near-height clamp differs by 2.553414 m; final v3 uses original final clamp. Misnamed v3-v3 namespace is retained, not active. First presentation/GPU candidate lacks habitat source bounds; final v3 uses metadata-complete proxy and original arid material. Initial edge authoring has headless camera diagnostics; final cold wrapper supplies camera. Failed first source proof/resource-cycle diagnostic and missing-path source log are retained; final proof is clean.",
+  "nextAreaPreparation": {
+    "id": "egypt_south",
+    "status": "data_only_cold_verified",
+    "importChecks": 4356,
+    "maximumImportErrorMetres": 0.00006494271974588628,
+    "viewerImplemented": false,
+    "regionCutover": false
+  },
+  "waterBookmark": {
+    "tag": "water-sicily-original-2026-12-07",
+    "commit": "3cc6bb983c9949001a744ed1fb61aa598ffeacd3",
+    "unchangedFiles": {
+      "godot-prototype/coastal_beach.gdshader": "9f2373bebf6d3c6c639a88750c7c27c536280c1f7b63ba76d5f1a1692738debb",
+      "godot-prototype/coastal_focus.gd": "f42f1f92fb7e5ed4ec673686af957b5df40fc0d97be701c38a9f9f9d033326ab",
+      "godot-prototype/coastal_surf.gdshader": "29bb43b2c07ef4b1cae37f1a761eaebf759adb7ebaa30656947cf322e461234b",
+      "godot-prototype/ocean/LICENSE-GodotOceanWaves.txt": "b201c376a2da0cd55c29a18db507744eee447723fe1d495f50af2d180b24384a",
+      "godot-prototype/ocean/README.md": "98ad6c9a400b1bab52693c9f2f2a13093d296dae5491f973fd4a4a85926f775a",
+      "godot-prototype/ocean/cascade_parameters.gd": "3c2c258b9a9314c14ea7445aa678d7ab1dfe1f9378d3cd43bef4db65fe957de9",
+      "godot-prototype/ocean/cascade_parameters.gd.uid": "b88d19c3097b780271460bcda562bfde6ca9ba023c9bfeb6023f50196f30e184",
+      "godot-prototype/ocean/coast_field.glsl": "6b31d96fc6928ca15fefc98c4e3ab01e64965058bcc90cff7905190d060adce8",
+      "godot-prototype/ocean/coast_field.glsl.import": "778e9a0f1202637d6d12210f8b4668279c9595f09564a9b022da9798cfef613f",
+      "godot-prototype/ocean/coastal_contact.gdshaderinc": "37996e4d598b1ef05ba38264ee15990af462f44d471bff87263f3f7ec01b2161",
+      "godot-prototype/ocean/coastal_contact.gdshaderinc.uid": "4ff70fbfb97586a89e069ab16e1a68d4f7d611aeb42abeb880ff769b1de94ec3",
+      "godot-prototype/ocean/compute/fft_128.glsl": "000e968710937990778990c6c93f731926c0b06fd7831893fc95342b084769a4",
+      "godot-prototype/ocean/compute/fft_128.glsl.import": "66aca88db43102b5d16aa41714778ce814688e1aa3b22285f6d1b355566adcea",
+      "godot-prototype/ocean/compute/fft_256.glsl": "70cf2310f89dcf691f29e3d1dded139992764c12056b3510348b818bb7f73ab2",
+      "godot-prototype/ocean/compute/fft_256.glsl.import": "0db7ae9de026dfe404e87fe3950791125587e37fc3439d71f5806c529d6d0a93",
+      "godot-prototype/ocean/compute/fft_512.glsl": "9159403efe79ee2e51fbea0ed9f46ab84cef37a2e223916166e2920059adb79e",
+      "godot-prototype/ocean/compute/fft_512.glsl.import": "c3276b749a14d28b9e8fe08420f65e218924006ec13c52f10058866c01e05f74",
+      "godot-prototype/ocean/compute/fft_butterfly.glsl": "543b41e32c9a50aacd1ee763a02f5d86b8fbe20e550b7e84ecd7738c255628f3",
+      "godot-prototype/ocean/compute/fft_butterfly.glsl.import": "716a6bff8e2f8664cabc74919376f1a18d0d79b27a358aa44dfd5112bd0e3167",
+      "godot-prototype/ocean/compute/fft_unpack.glsl": "ad28dcb61b7ee96057a0070828922df6dc0eba1fd0afc1f8b0b19ecb9c98056a",
+      "godot-prototype/ocean/compute/fft_unpack.glsl.import": "3c8801ee6b9b1374251ee939f19f5b800f2e89f8d51c644e8aa9f17e0c4dd16b",
+      "godot-prototype/ocean/compute/normal_mip.glsl": "f5ac45d8b20d6762ce56dee4fd866acebd374ee9a37f89ee979913cb6159d086",
+      "godot-prototype/ocean/compute/normal_mip.glsl.import": "ee3bc9c3918a0c36ea41f3510de5ef6abb840b53a423d024683e95adbeca771d",
+      "godot-prototype/ocean/compute/spectrum_compute.glsl": "7d752c08b0e10190a4b84ea5ecba3adba9e190668d2ad9fdadc97eeae0114c89",
+      "godot-prototype/ocean/compute/spectrum_compute.glsl.import": "44e08e03905e553e5552cbf9ee5c15b12ab08fc45647ca352e87a5473d6128a6",
+      "godot-prototype/ocean/compute/spectrum_modulate.glsl": "e0572476eb0ff1de99d01d47962dc0619739fbff27e75b16dc801990b184b763",
+      "godot-prototype/ocean/compute/spectrum_modulate.glsl.import": "eaff6779e9579f213e919fc7d30d246fc120bea9aa5aa621f0fc745c85859fda",
+      "godot-prototype/ocean/compute/temporal_normal.glsl": "82a69a81af1b0bca334f52f83c03fc720c9c971d1c43ea7a12686a9f52b423cf",
+      "godot-prototype/ocean/compute/temporal_normal.glsl.import": "7a285e9007d27b36027458c0ccfe4526df22c875619efa1f5aec55212f7013cc",
+      "godot-prototype/ocean/compute/transpose.glsl": "f866d399a014ae916e5283d1bbd6edbaf6cb7e56e71bed078e6a45df2b3f853e",
+      "godot-prototype/ocean/compute/transpose.glsl.import": "853868ae0643027388f78325dbd237b8efd6c6ede8c43d7ca3df29bf504ac509",
+      "godot-prototype/ocean/fft.gd": "3c8ce1207878af6569c91fd3d1c347ed3110018b7edacb3a9906f3a93f9fc795",
+      "godot-prototype/ocean/fft.gd.uid": "1901518fe65c3b5fdde512b6224dc13603e8be4b0a10c4a8c415caf4a1bcedf8",
+      "godot-prototype/ocean/ocean_controller.gd": "8e1e177e26e86ba0eaa07cfddac35ce52df032abade6ddd8f8686bc29feb6904",
+      "godot-prototype/ocean/ocean_controller.gd.uid": "526564cef3387e238c79114a1a41675a73771ce931560f1a0a735548b9317be8",
+      "godot-prototype/ocean/ocean_surface.gdshader": "1d28170e4b8603288fb1652e9d4d8d059e358413d1c671d4e56b129d412d2128",
+      "godot-prototype/ocean/ocean_surface.gdshader.uid": "075f083fcce01d55c5caee606bb76ff0d696fbdfa3060c05967d3e1c40c1a565",
+      "godot-prototype/ocean/render_context.gd": "7b8637cf81611b0798fe6437e58796f5cbb65c1bcdae9f38f0777155f525fced",
+      "godot-prototype/ocean/render_context.gd.uid": "1243ff7cf73e5d1142437f07dd4b8794c522d8a6a44ea57fe9ba2648b3b7d40f",
+      "godot-prototype/ocean/strategic_water.gdshaderinc": "e29feb52717663ff1385dbdb21b6048997d295905f09b451ebb985872a489563",
+      "godot-prototype/ocean/strategic_water.gdshaderinc.uid": "f54a601849a8d847b017eb4c77c2f68ae12117d6cbb3a8dd828f7b333e83edf3",
+      "godot-prototype/ocean/upstream.json": "378350570ea14c43cf0c1036505888da5780fbda828bb9f078be235e8d2333a6",
+      "godot-prototype/world_coast.gd": "b6a847ac4a49285462cb71f9bd3ee89b5b3348f005faf894275c61fe84b8144a"
+    }
+  },
+  "inputs": {
+    "godot-prototype/data/terrain3d/sicily-native/detail-v6/manifest.json": {
+      "sha256": "7e7f872d42d83637c349ab12ef1a1790a605d97934ed6a5a4bfe555bf3202e78",
+      "encoding": "utf8-lf",
+      "bytes": 31212
+    },
+    "godot-prototype/sicily_native_map.gd": {
+      "sha256": "2f74d960922979eeaf325e2b3eda42899228adb674ae4999ba5a7d13d2fbc074",
+      "encoding": "utf8-lf",
+      "bytes": 22770
+    },
+    "godot-prototype/sicily_native_detail_world.gd": {
+      "sha256": "5ecc909947a305d6c43164b61b3cdc12e73995fd612aeba98c6335101f4a9b45",
+      "encoding": "utf8-lf",
+      "bytes": 11687
+    },
+    "godot-prototype/sicily_native_surface.gd": {
+      "sha256": "746f2facbf1e2db5a31273acdaddbd6f547a44ada3f2be3b29a79984bb0b824d",
+      "encoding": "utf8-lf",
+      "bytes": 1070
+    },
+    "godot-prototype/sicily_native_ground_detail.gdshaderinc": {
+      "sha256": "ee68c7f4bca47e50bc6ca62fda3447841f2fa147ba6f299cfcb4ca8e353c88fd",
+      "encoding": "utf8-lf",
+      "bytes": 1674
+    },
+    "godot-prototype/native_region_trees.gd": {
+      "sha256": "40f1da5cbe6354e099380c227e1c65682dcf467e46341c42042d876de8f715b7",
+      "encoding": "utf8-lf",
+      "bytes": 8831
+    },
+    "godot-prototype/world.gd": {
+      "sha256": "57506f28fd11a8bf83ebb303c32d883a94f45d53beda812c14a2411f5bf07b44",
+      "encoding": "utf8-lf",
+      "bytes": 73837
+    },
+    "godot-prototype/regional_scenery.gd": {
+      "sha256": "bd92d2608014b9c23011fe7193caf89646c8efa03ab0abb06013798756b99300",
+      "encoding": "utf8-lf",
+      "bytes": 27939
+    },
+    "godot-prototype/environment_rules.gd": {
+      "sha256": "8dd41df2b6e16ba05f60c1142003694f3ed5fa3bce721374051c60f2f220f19b",
+      "encoding": "raw",
+      "bytes": 5717
+    },
+    "godot-prototype/habitat.gd": {
+      "sha256": "76ff4bc65a6e2a98636bcd7488848cb7aafd374a9b7a40fc2f1d369f37201086",
+      "encoding": "utf8-lf",
+      "bytes": 725
+    },
+    "godot-prototype/habitat.gdshaderinc": {
+      "sha256": "812fa9559ceb58ba24e1bb624300e3de8563ca277668afd8802d925bcb9ee16e",
+      "encoding": "utf8-lf",
+      "bytes": 721
+    },
+    "godot-prototype/canopy_assets.gd": {
+      "sha256": "710e7b5b741a02db18f2e6895920d93757a632286656c74c0433a390c802f3a4",
+      "encoding": "utf8-lf",
+      "bytes": 7616
+    },
+    "godot-prototype/vegetation_quality.gd": {
+      "sha256": "bea7747c4590e710e26c95f67c473eabf2bfef8a07fb1beff1c9cb79c6a0c35f",
+      "encoding": "utf8-lf",
+      "bytes": 5838
+    },
+    "godot-prototype/vegetation_quality.gdshader": {
+      "sha256": "2b093d136c09a862368db594998b355933089ec2a68e415cc8dc4ea2a26151a8",
+      "encoding": "utf8-lf",
+      "bytes": 2017
+    },
+    "godot-prototype/vegetation_impostor.gdshader": {
+      "sha256": "9c047bd2d84d605ba5c1e869d32237a4698659814aa45bea413735fe0880226a",
+      "encoding": "utf8-lf",
+      "bytes": 2924
+    },
+    "godot-prototype/foliage.gdshader": {
+      "sha256": "672d7fdecaa88c4a45253dd137b16f699a79b15f0a9c7fd549b9fc9d306ca7a3",
+      "encoding": "utf8-lf",
+      "bytes": 1805
+    },
+    "godot-prototype/scenery_fade.gdshaderinc": {
+      "sha256": "ad7b67e6cd013920b11a97948dd6e688ee842b5cb98d0eae64a231bf32fe2ba7",
+      "encoding": "utf8-lf",
+      "bytes": 244
+    },
+    "godot-prototype/neutral_settlement.gd": {
+      "sha256": "1c0cbe488353646d12cb429f512a70ea458ff3436ba12de73429c9713f1b068d",
+      "encoding": "utf8-lf",
+      "bytes": 2182
+    },
+    "godot-prototype/terrain_coordinate_frame.gd": {
+      "sha256": "cefe3e73345d5128b803ff8940d8b4f12a5d79011992f48f0fe329c8261d3163",
+      "encoding": "utf8-lf",
+      "bytes": 2608
+    },
+    "godot-prototype/terrain_surface_authority.gd": {
+      "sha256": "f3a41274c24c3b6a307bdf56182ede933aa17e4409b5f39b9bbb84bda775c398",
+      "encoding": "utf8-lf",
+      "bytes": 17209
+    },
+    "godot-prototype/terrain_placement_bridge.gd": {
+      "sha256": "1caff31fab515714037be05f02f2470bf0839739aeda2716e04d5f98fdb02895",
+      "encoding": "utf8-lf",
+      "bytes": 956
+    },
+    "godot-prototype/terrain_campaign_materials.gd": {
+      "sha256": "486717e0f9eb8284df521373973f5c762b693e209168de85301926d4fd628924",
+      "encoding": "utf8-lf",
+      "bytes": 18219
+    },
+    "godot-prototype/terrain_shader_preparation.gd": {
+      "sha256": "5b6ae81d3cc31d1347b8086bfcad37c45158737f0b8ca790f2c19f49b120238e",
+      "encoding": "utf8-lf",
+      "bytes": 2385
+    },
+    "godot-prototype/terrain_campaign_owner_revision.gd": {
+      "sha256": "2b0ec22b2b7a7154b829c63cac61ffdcd528bcd31fe9e2ace25884c6b4cf4467",
+      "encoding": "utf8-lf",
+      "bytes": 1143
+    },
+    "godot-prototype/terrain_campaign_revision_set.gd": {
+      "sha256": "7ebe313e1464302ec09965971e6bf27e1da9ed566cde3be50155eac0119d671d",
+      "encoding": "utf8-lf",
+      "bytes": 1672
+    },
+    "godot-prototype/terrain_instance_source.gd": {
+      "sha256": "177acba8ec9918d5e7b94304f0b691b509fc2ed3fe9a36a1f9b374499482a686",
+      "encoding": "utf8-lf",
+      "bytes": 1968
+    },
+    "godot-prototype/scenery_buffers.gd": {
+      "sha256": "21037c0124582d69c59e3fee2b877d676038cebd5a1be518d8577512ccc97c02",
+      "encoding": "utf8-lf",
+      "bytes": 770
+    },
+    "godot-prototype/inland_water.gdshader": {
+      "sha256": "a10f5027278c7bf1c9e907b70953bac55a9e2bc4a22c520514060800a13b6c99",
+      "encoding": "utf8-lf",
+      "bytes": 4728
+    },
+    "godot-prototype/political_map.gdshaderinc": {
+      "sha256": "88f93bb3e6cc11b52cfd443a0fe206a654fd030b276df242300c182e3ea5da55",
+      "encoding": "utf8-lf",
+      "bytes": 3399
+    },
+    "godot-prototype/river_geometry.gd": {
+      "sha256": "9210fd4ba7a24ab2f26e38b3c1229a77c155fd4421ac760d6d946483e787086a",
+      "encoding": "utf8-lf",
+      "bytes": 749
+    },
+    "godot-prototype/data/terrain3d/actor-material-review.json": {
+      "sha256": "4fdadc6c8f21a556296b6bfc5d8839a9f40d458792b638e44aea8cec317837a5",
+      "encoding": "utf8-lf",
+      "bytes": 20785
+    },
+    "godot-prototype/data/environment-presentation.json": {
+      "sha256": "8421112e134e4532ae8eb16d4b91391ebfabea8b86ce8a6daebb60b0010d494f",
+      "encoding": "utf8-lf",
+      "bytes": 3213
+    },
+    "godot-prototype/data/foundation-settings.json": {
+      "sha256": "fc70958b71cdfaff505ad22c0ddf70eeee720b3e11b470179404e25dc7bf3b5a",
+      "encoding": "utf8-lf",
+      "bytes": 623
+    },
+    "godot-prototype/data/settlement-presentation.json": {
+      "sha256": "a1e47c480dc64aceba859d60dc34eeab7591df07f5679c1a203cf7efcd0bde24",
+      "encoding": "utf8-lf",
+      "bytes": 389376
+    },
+    "godot-prototype/data/sites.json": {
+      "sha256": "0917ea2a9974523d2cbf8a9c30974c969c103c2c7d48b2d4e872eb6065c561bb",
+      "encoding": "utf8-lf",
+      "bytes": 10186
+    },
+    "godot-prototype/data/world.json": {
+      "sha256": "b03af96de0fd385b854c2d65a6b0796aad37ff7e572c4bac28c6c48a1cde9a1f",
+      "encoding": "utf8-lf",
+      "bytes": 71525
+    },
+    "godot-prototype/data/regional/manifest.json": {
+      "sha256": "5aaf5a3eef2bfff901cf1ff2e7a9b09a33cdfbd3bd78296b93f53f86b81b845b",
+      "encoding": "utf8-lf",
+      "bytes": 559
+    },
+    "godot-prototype/data/global/ecology.png": {
+      "sha256": "b98ef95d7ae36552f7e0f959e3621ef06757664f79adbacb02cd656da8d35cad",
+      "encoding": "raw",
+      "bytes": 2345795
+    },
+    "godot-prototype/data/environment/river-corridors.png": {
+      "sha256": "881ed8e626bf29b44555c10f37e0d4c169e012365f5f0279f6bcb6098e9d3470",
+      "encoding": "raw",
+      "bytes": 263191
+    },
+    "godot-prototype/data/egypt/alluvium.png": {
+      "sha256": "a202668ed4c96795cd360fd17abb225e6bc65e12ad61185687ade7e8554b88d2",
+      "encoding": "raw",
+      "bytes": 34840
+    },
+    "godot-prototype/data/hydrology.json": {
+      "sha256": "65d6abed760cd21b7e92a72ca3c6ae75015ca99c01027a9548d4c846af9b1dce",
+      "encoding": "utf8-lf",
+      "bytes": 1109108
+    },
+    "godot-prototype/data/visual/water-ripples.png": {
+      "sha256": "6faec7c97d2484c89f985ef48ed41377dfa61b0882fc6d56492dd11878b70e07",
+      "encoding": "raw",
+      "bytes": 124919
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-original-land.png": {
+      "sha256": "6402f186c1fa0270128a93232457926bb6b7e6e9c0615e0b9738a7a3c01732bf",
+      "encoding": "raw",
+      "bytes": 15836
+    },
+    "godot-prototype/data/terrain3d/sicily-native/sicily-v2/manifest.json": {
+      "sha256": "3ee32914cef5644761e87a1f907aae64ec16471016eb17a68742f79c6daadd4b",
+      "encoding": "utf8-lf",
+      "bytes": 3161
+    },
+    "godot-prototype/data/terrain3d/sicily-native/taormina-v7/manifest.json": {
+      "sha256": "f9acbf0feb930f86f8d679e870f5cf9275e358e2b0d3559cea6f68df209b7f28",
+      "encoding": "utf8-lf",
+      "bytes": 117826
+    },
+    "godot-prototype/data/terrain3d/sicily-native/etna-v2/manifest.json": {
+      "sha256": "5728d6317d4a44b56e16c1d14f61ef46bb975caae14ce498c3bd18d750854e8c",
+      "encoding": "utf8-lf",
+      "bytes": 1831
+    },
+    "godot-prototype/assets/slice/limestone-scree.png": {
+      "sha256": "0e426ad1750e4258042a41c5c3820243d8c7933affb967176fd15d9143854ef0",
+      "encoding": "raw",
+      "bytes": 4357741
+    },
+    "godot-prototype/assets/slice/mediterranean-mosaic.png": {
+      "sha256": "89df6bf16df952fea854d05e96e28332073b2e62ccba3b1d6e53e009c1bf9229",
+      "encoding": "raw",
+      "bytes": 4176835
+    },
+    "godot-prototype/assets/environment/arid-ground.png": {
+      "sha256": "795dc2223306775c96ddc1cc4dcc3a820573ada21d25a1155c82f50c8a40c222",
+      "encoding": "raw",
+      "bytes": 4373744
+    },
+    "godot-prototype/assets/terrain3d/terrain-assets.tres": {
+      "sha256": "23249570f57f662271fa993a69c57090287fc8540ccba57b5351b0c97b30f17f",
+      "encoding": "utf8-lf",
+      "bytes": 1699
+    },
+    "godot-prototype/demo/data/M_terrain.tres": {
+      "sha256": "7708b4b397d96de288fe97cfec3513b8d16986ab90d9f63712f6ed9dcfee15a6",
+      "encoding": "utf8-lf",
+      "bytes": 2504
+    },
+    "godot-prototype/addons/terrain_3d/extras/shaders/M_ocean.tres": {
+      "sha256": "b72fda3d5bd648d3ab2b17469428fc796c4a964aada2a42bace22a1e7bbec0de",
+      "encoding": "utf8-lf",
+      "bytes": 2070
+    },
+    "godot-prototype/addons/terrain_3d/extras/shaders/ocean_shader.gdshader": {
+      "sha256": "7adbbafb6efae9478e2e72c3ccaead4cd15f55b9082eda043ba228db39c02528",
+      "encoding": "utf8-lf",
+      "bytes": 11020
+    },
+    "godot-prototype/assets/terrain3d/grass-albedo-height.res": {
+      "sha256": "e27e16391e048b8ec9a3712c9724a3b5b59f97e619cacfd0e549e0a3dd3d9849",
+      "encoding": "raw",
+      "bytes": 4057312
+    },
+    "godot-prototype/assets/terrain3d/grass-normal-roughness.res": {
+      "sha256": "2359a163438795e828470497df788ead3868bea00a28f681dcb873597ee1e027",
+      "encoding": "raw",
+      "bytes": 4328359
+    },
+    "godot-prototype/assets/terrain3d/reference-0-albedo-height.res": {
+      "sha256": "f24aace89c1bb1612ad265db9025297e84ae82a1c3a0d3d49d1ac72f8a14b5bd",
+      "encoding": "raw",
+      "bytes": 4518202
+    },
+    "godot-prototype/assets/terrain3d/reference-0-normal-roughness.res": {
+      "sha256": "0ef8c5d99b99f45d52d4f0f7e3e24927232dc9eb298140fe55d8502287a72580",
+      "encoding": "raw",
+      "bytes": 4443097
+    },
+    "godot-prototype/assets/terrain3d/reference-1-albedo-height.res": {
+      "sha256": "85a67d1bfb348162148f6ffb1db533f777f0e0b9d42d15ba1d56bf9dd373e0b4",
+      "encoding": "raw",
+      "bytes": 4875454
+    },
+    "godot-prototype/assets/terrain3d/reference-1-normal-roughness.res": {
+      "sha256": "fb02c4c59a8b2ee0977aa8eaac31c3e2577b36952dc388e2ce6c4fb63ea2c2a7",
+      "encoding": "raw",
+      "bytes": 4736962
+    },
+    "godot-prototype/assets/terrain3d/rock-albedo-height.res": {
+      "sha256": "587ae20e9e41f29958174c752d759df5551a46d7575b9707aa7dd44a3d6fa884",
+      "encoding": "raw",
+      "bytes": 3859064
+    },
+    "godot-prototype/assets/terrain3d/rock-normal-roughness.res": {
+      "sha256": "ada87573877d60484c984a13937316c512620afe94e12b3902a8fa8c34516cdf",
+      "encoding": "raw",
+      "bytes": 3972849
+    },
+    "godot-prototype/assets/terrain3d/soil-albedo-height.res": {
+      "sha256": "a54f355c4ac0f2a0bd3036993eb6a5169669887be3d0c5e51d36555d3b11ef64",
+      "encoding": "raw",
+      "bytes": 2562778
+    },
+    "godot-prototype/assets/terrain3d/soil-normal-roughness.res": {
+      "sha256": "79977a71a4f64a1ca5475f832da61865e07a8cce8e71244e9f43e829cc60163d",
+      "encoding": "raw",
+      "bytes": 4001297
+    },
+    "godot-prototype/assets/vegetation-quality/impostors.json": {
+      "sha256": "05a493eef3f9dc57db450c1f735e8d97320441a7cf18f703c8f99b777780f9cb",
+      "encoding": "utf8-lf",
+      "bytes": 3736
+    },
+    "godot-prototype/assets/vegetation-quality/oak-0-atlas.res": {
+      "sha256": "3e07200b8feb33c2827d0e10bd82508625f8112f688f01ef0723b7a469059a74",
+      "encoding": "raw",
+      "bytes": 1883318
+    },
+    "godot-prototype/assets/vegetation-quality/oak-1-atlas.res": {
+      "sha256": "72b13c0be16abb1471f997796db16d7058e669ecc12e20110ceee782676fb59c",
+      "encoding": "raw",
+      "bytes": 1978558
+    },
+    "godot-prototype/assets/vegetation-quality/oak-2-atlas.res": {
+      "sha256": "767b088590566ecf73d28eec81694a8e84752c3b2a0f52a0c76ac8fc2f8091a3",
+      "encoding": "raw",
+      "bytes": 2129221
+    },
+    "godot-prototype/assets/vegetation-quality/oak-3-atlas.res": {
+      "sha256": "26ef616f133c5e76ac5d7373c192995d08db21f8570d1cbbecf267debf71697b",
+      "encoding": "raw",
+      "bytes": 1870143
+    },
+    "godot-prototype/assets/vegetation-quality/pine-0-atlas.res": {
+      "sha256": "54aa94b08a967f79f27636ae7efc8987680228cb7324f8b767a4e683e42db302",
+      "encoding": "raw",
+      "bytes": 1739800
+    },
+    "godot-prototype/assets/vegetation-quality/pine-1-atlas.res": {
+      "sha256": "96e9aaa247ef0d8fe3ff2c3166fecda75002f1589f2f5605f5b47584f0f12024",
+      "encoding": "raw",
+      "bytes": 1775199
+    },
+    "godot-prototype/assets/vegetation-quality/pine-2-atlas.res": {
+      "sha256": "aea2ee394c69cb4c6fbdf3191ddbd4e597b3e9d97c112c7386eced2a31f5a0f7",
+      "encoding": "raw",
+      "bytes": 1724521
+    },
+    "godot-prototype/assets/vegetation-quality/pine-3-atlas.res": {
+      "sha256": "b0ecb9cd835d9cdb5c14bfc0eb24ff4e950ec88a9781b6df5efd89db714c603d",
+      "encoding": "raw",
+      "bytes": 1789530
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-0-atlas.res": {
+      "sha256": "9b584a02768cda53069bb61d3e49651747885d16b9c15a4f5cc8a8a1783d5e42",
+      "encoding": "raw",
+      "bytes": 632525
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-1-atlas.res": {
+      "sha256": "227f63f2a1f30a7143fa39983bb9824190bdd06018a059d536beb0ab1f83da12",
+      "encoding": "raw",
+      "bytes": 629954
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-2-atlas.res": {
+      "sha256": "6f8ad67b9ed3e226db99d73a5d297fd662c751c16cc90ecb7d56e6d3f9d9a122",
+      "encoding": "raw",
+      "bytes": 599774
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-3-atlas.res": {
+      "sha256": "3aad9b4ffb84ac406573855303eaf68ff13ae8c8a7aaabbc0c1266af95a8c069",
+      "encoding": "raw",
+      "bytes": 628971
+    },
+    "godot-prototype/assets/vegetation-quality/ash-0-atlas.res": {
+      "sha256": "fc72b07cf1867fda3c6b29690aee7d88063ef3d8b2426ef4b7f70974b1d0d575",
+      "encoding": "raw",
+      "bytes": 2159072
+    },
+    "godot-prototype/assets/vegetation-quality/ash-1-atlas.res": {
+      "sha256": "b86bf35c3fc7b3e7d99c88058fdd34de1ac5a83c84311feeb49ebef216be85de",
+      "encoding": "raw",
+      "bytes": 2410748
+    },
+    "godot-prototype/assets/vegetation-quality/ash-2-atlas.res": {
+      "sha256": "6df7112df5f83e4daf5a4e6fa3e0ddf3a00b1283d578d0333011769af1435822",
+      "encoding": "raw",
+      "bytes": 1862708
+    },
+    "godot-prototype/assets/vegetation-quality/ash-3-atlas.res": {
+      "sha256": "ec3ab55837b7de13a1a4c45d46cedeffaf7f5cfce1cd379292967c20e7f2a243",
+      "encoding": "raw",
+      "bytes": 1716616
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-0-atlas.res": {
+      "sha256": "288dc849c5c37d2ee0a78089acdbe0c3842e4546362071bb4549c570aa1fca02",
+      "encoding": "raw",
+      "bytes": 1940114
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-1-atlas.res": {
+      "sha256": "9e58b1c94b543f93303e929fc843330aef78df78ce7362f3c8ee6abe0f29cbdb",
+      "encoding": "raw",
+      "bytes": 1946392
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-2-atlas.res": {
+      "sha256": "cd700ec207ec4c5f3ac8754fcd0fde8beb772d819f12e77c234c330e20df9928",
+      "encoding": "raw",
+      "bytes": 2125492
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-3-atlas.res": {
+      "sha256": "780dd9977498da14c07f8177838f761e74607a93ad1456e1b5757f9ace447e15",
+      "encoding": "raw",
+      "bytes": 2139358
+    },
+    "godot-prototype/assets/regional-vegetation/impostors.json": {
+      "sha256": "5cdce6a0640042aedb03ea644f0edabff44ec92abdc0a926c122b2f6701d7ee2",
+      "encoding": "utf8-lf",
+      "bytes": 3848
+    },
+    "godot-prototype/assets/regional-vegetation/olive-0-atlas.res": {
+      "sha256": "f398aacfb90721bd97348a7a88bd769d610eae39dc5932f18ca71578ccffd8cf",
+      "encoding": "raw",
+      "bytes": 5815338
+    },
+    "godot-prototype/assets/regional-vegetation/olive-1-atlas.res": {
+      "sha256": "dabc8a98ee89f907b4d79109df8452db48d8f9f1df8bb4c032021bd8b98960c8",
+      "encoding": "raw",
+      "bytes": 3434239
+    },
+    "godot-prototype/assets/regional-vegetation/olive-2-atlas.res": {
+      "sha256": "9a2ea7b2adc80db8ef086440174ca01aa479f3a1405855a200dca00258e65bf0",
+      "encoding": "raw",
+      "bytes": 4031245
+    },
+    "godot-prototype/assets/regional-vegetation/olive-3-atlas.res": {
+      "sha256": "fa7b49007c672ecd2322f1fdbbadc37d24d093f72f6a0fc10f8622f46803506f",
+      "encoding": "raw",
+      "bytes": 4010382
+    },
+    "godot-prototype/assets/regional-vegetation/scots-pine-0-atlas.res": {
+      "sha256": "26f087ee1594201e550c763e3eff8e19c57dada98d6bc50f68abd3ab6288608b",
+      "encoding": "raw",
+      "bytes": 2596543
+    },
+    "godot-prototype/assets/regional-vegetation/scots-pine-1-atlas.res": {
+      "sha256": "71a1fa41fc6c0943589a5a47276cb6f70ca459e0beefdc7df3b9fd546f02bd37",
+      "encoding": "raw",
+      "bytes": 2597375
+    },
+    "godot-prototype/assets/regional-vegetation/scots-pine-2-atlas.res": {
+      "sha256": "fd37d6831c879fdb7e5904c47cd45021038c7235507584f2e9a301538a02b8be",
+      "encoding": "raw",
+      "bytes": 2597008
+    },
+    "godot-prototype/assets/regional-vegetation/scots-pine-3-atlas.res": {
+      "sha256": "acc7c4cc7f6d0ef50230eb37393e96cb7539426208c371cd5e7789593c928753",
+      "encoding": "raw",
+      "bytes": 2594022
+    },
+    "godot-prototype/assets/regional-vegetation/stone-pine-0-atlas.res": {
+      "sha256": "2a9a23fbfa7b641511754e8aab620b8ff40a3eeb289093d752d9bf4eae1446d6",
+      "encoding": "raw",
+      "bytes": 5480295
+    },
+    "godot-prototype/assets/regional-vegetation/stone-pine-1-atlas.res": {
+      "sha256": "c537c7cc0d3ef41222be393d7fb3312b805c8a17f916f16969614903fa93fe67",
+      "encoding": "raw",
+      "bytes": 3260667
+    },
+    "godot-prototype/assets/regional-vegetation/stone-pine-2-atlas.res": {
+      "sha256": "3c27aea6ae2a841490ca5e99e81b1090b22f576b4a981734757afe3749cee975",
+      "encoding": "raw",
+      "bytes": 3635619
+    },
+    "godot-prototype/assets/regional-vegetation/stone-pine-3-atlas.res": {
+      "sha256": "a3eeac53a3a31ad3997bcf90803dc450ef7e3fccae0a4510d3d7bf39604bf01e",
+      "encoding": "raw",
+      "bytes": 3901353
+    },
+    "godot-prototype/assets/regional-vegetation/date-palm-0-atlas.res": {
+      "sha256": "c4e84cf3a72092a6d4db0cf2471f9a50ed29a3800cb4822579db10b3a5c861ea",
+      "encoding": "raw",
+      "bytes": 5353761
+    },
+    "godot-prototype/assets/regional-vegetation/date-palm-1-atlas.res": {
+      "sha256": "77545fa502211c86fb0a4541c8bba21cd0fcc80fe285638046e50dade8871160",
+      "encoding": "raw",
+      "bytes": 3321631
+    },
+    "godot-prototype/assets/regional-vegetation/date-palm-2-atlas.res": {
+      "sha256": "a52ea61a8faf0bef6d544878d7f973f75ab3bcfa1dd432745dc3bd171c6aea26",
+      "encoding": "raw",
+      "bytes": 3892045
+    },
+    "godot-prototype/assets/regional-vegetation/date-palm-3-atlas.res": {
+      "sha256": "a00a4b34ea5f08edf71142f2e88809134659b09067461c5956cd4fc3dab7b472",
+      "encoding": "raw",
+      "bytes": 3734424
+    },
+    "godot-prototype/assets/vegetation-quality/oak.res": {
+      "sha256": "30bc4349e6c5c700dd061d720ab1a3f608e3aaef0da0ca1ccfd98bdff5842ec7",
+      "encoding": "raw",
+      "bytes": 1063622
+    },
+    "godot-prototype/assets/vegetation-quality/ash.res": {
+      "sha256": "675fa087f57d3483666051be24afb0e5a1a09273cbe4959d4e7b3bba8fc5265a",
+      "encoding": "raw",
+      "bytes": 773159
+    },
+    "godot-prototype/assets/vegetation-quality/pine.res": {
+      "sha256": "5f07339a00f1621bbb0eb5a94296bb3bdfc0a19aec9020f1a9f9e4cad5f9caa7",
+      "encoding": "raw",
+      "bytes": 1281233
+    },
+    "godot-prototype/assets/vegetation-quality/bark-Color.res": {
+      "sha256": "4abc5a3a7d08b6cd0c0674581bed8ebf84828b6306776ec26e480b2755de6249",
+      "encoding": "raw",
+      "bytes": 1971846
+    },
+    "godot-prototype/assets/vegetation-quality/bark-NormalGL.res": {
+      "sha256": "3a0369a334933561df4e81e8936c0eb9a161258b36f353a5f1dd4e6890290dbe",
+      "encoding": "raw",
+      "bytes": 1967685
+    },
+    "godot-prototype/assets/vegetation-quality/bark-Roughness.res": {
+      "sha256": "82819bd03a5011a6365f81b3334f5ba220b67a065be64961b4990210e646ee55",
+      "encoding": "raw",
+      "bytes": 634768
+    },
+    "godot-prototype/assets/vegetation-quality/ash-0.bin": {
+      "sha256": "5552ef8f664efda007539406b3f574220e8e3815410bb273854f867913ba5f9d",
+      "encoding": "raw",
+      "bytes": 1661580
+    },
+    "godot-prototype/assets/vegetation-quality/ash-1.bin": {
+      "sha256": "53fa64d699a384d84e6b3ef36d0cfe7b2083522873535b5cbab120c4ce533922",
+      "encoding": "raw",
+      "bytes": 1661580
+    },
+    "godot-prototype/assets/vegetation-quality/ash-2.bin": {
+      "sha256": "f2631fb95eeda125cfc94af851975456ebc973edc5c3beebdbb0c1e10bb97418",
+      "encoding": "raw",
+      "bytes": 1661580
+    },
+    "godot-prototype/assets/vegetation-quality/ash-3.bin": {
+      "sha256": "8b3adedc81306e619847dbd842039abd5493103f0fde2cfda478307310ba5c5d",
+      "encoding": "raw",
+      "bytes": 1661580
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-0.bin": {
+      "sha256": "2c4bec51649b12899f65a7ffdce757a13708d910f5e63157f6a1de0969e3e94e",
+      "encoding": "raw",
+      "bytes": 1336380
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-1.bin": {
+      "sha256": "21af14a7a7c1cab62bfe47a189738ba760ebaf502e9694d29d79bfbf3ffb6ac0",
+      "encoding": "raw",
+      "bytes": 1336380
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-2.bin": {
+      "sha256": "ef35c95c3ab97024eacad5adbc9e86e9be01c419a92079da8dcc4a4a6ce71e43",
+      "encoding": "raw",
+      "bytes": 1336380
+    },
+    "godot-prototype/assets/vegetation-quality/cypress-3.bin": {
+      "sha256": "ec02c3d0ee62c4ae30a1231176f98ba54d9972f1e9d13fe0bda44e9662090dfc",
+      "encoding": "raw",
+      "bytes": 1336380
+    },
+    "godot-prototype/assets/vegetation-quality/oak-0.bin": {
+      "sha256": "1aea05f208c57b36e14c9836401ceb3b680067f4aaab5dd79e630f8703f20e7a",
+      "encoding": "raw",
+      "bytes": 1353156
+    },
+    "godot-prototype/assets/vegetation-quality/oak-1.bin": {
+      "sha256": "03bb9000ce7796e0d1aaad020adebf42ef4e8636a4e9e569b8bbb444fc990c07",
+      "encoding": "raw",
+      "bytes": 1353156
+    },
+    "godot-prototype/assets/vegetation-quality/oak-2.bin": {
+      "sha256": "0c1272df77133bd492815da98ee64b90f81196cf3021d4a4317a854aef2b7289",
+      "encoding": "raw",
+      "bytes": 1353156
+    },
+    "godot-prototype/assets/vegetation-quality/oak-3.bin": {
+      "sha256": "b22767317e0855f296c7d23d66365385dda749ee1f1b7f8a57a4b2f22f9caf69",
+      "encoding": "raw",
+      "bytes": 1353156
+    },
+    "godot-prototype/assets/vegetation-quality/pine-0.bin": {
+      "sha256": "094510546d5705e44c5ad975b3497f798dd1fd16b72f46245fe180a07e1612b1",
+      "encoding": "raw",
+      "bytes": 1504108
+    },
+    "godot-prototype/assets/vegetation-quality/pine-1.bin": {
+      "sha256": "1bcaf8449572a3eacde06a17e8f5f34309b41d8abe22b0e5cf1edfca86b89f0c",
+      "encoding": "raw",
+      "bytes": 1504108
+    },
+    "godot-prototype/assets/vegetation-quality/pine-2.bin": {
+      "sha256": "7121a4824dae7c62fe14d1bf1446e41940d10cef7073d94db1c4c7748e9cf2de",
+      "encoding": "raw",
+      "bytes": 1504108
+    },
+    "godot-prototype/assets/vegetation-quality/pine-3.bin": {
+      "sha256": "f714901c5a793e430ab27ff9eca3cc93e21472e37b7389f7ab0452ececcf06b5",
+      "encoding": "raw",
+      "bytes": 1504108
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-0.bin": {
+      "sha256": "0015bbc9e2c78d78f957c52fb16c730a195bf67a44a072bdd02dc03ce64ece02",
+      "encoding": "raw",
+      "bytes": 339932
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-1.bin": {
+      "sha256": "ba67cca8d50ea0a2914ed4f90409573a567a829671aee314c6a53035a2817386",
+      "encoding": "raw",
+      "bytes": 339932
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-2.bin": {
+      "sha256": "f2945fcfc727869d12fd6529940da05ef8fd36b849850b3d156440053954e12d",
+      "encoding": "raw",
+      "bytes": 339932
+    },
+    "godot-prototype/assets/vegetation-quality/scrub-3.bin": {
+      "sha256": "54d6bd6c6bb7edbdc106011c086311704a7d59c0214243c7812e8cd25cf515a0",
+      "encoding": "raw",
+      "bytes": 339932
+    },
+    "godot-prototype/assets/regional-vegetation/olive.glb": {
+      "sha256": "7c6c7a5759af76c58d8237277cc848054beeb83469263c2ed3b902f5f46d36f7",
+      "encoding": "raw",
+      "bytes": 4211296
+    },
+    "godot-prototype/assets/regional-vegetation/scots-pine.glb": {
+      "sha256": "b049751122260755d281e85ba9d9f9b370c61d4ca86e39378e6fa23570041bff",
+      "encoding": "raw",
+      "bytes": 2105648
+    },
+    "godot-prototype/assets/regional-vegetation/ATTRIBUTION.md": {
+      "sha256": "08fc04feb441ffc2bb544b4a0c8e511d99a41a3b1ef8352cb1b8a7779a66aa59",
+      "encoding": "raw",
+      "bytes": 2281
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-presentation-v4/manifest.json": {
+      "sha256": "2db831cb4aea96d5c38589d31fec27da24de8b1b7418663262bd1f8a4432214a",
+      "encoding": "utf8-lf",
+      "bytes": 42631
+    },
+    "godot-prototype/native_region_map.gd": {
+      "sha256": "71c766776ff29ab056ad599ea23174b0ead41e64c4505199e1176fffdf26ed09",
+      "encoding": "utf8-lf",
+      "bytes": 12017
+    },
+    "godot-prototype/native_region_details.gd": {
+      "sha256": "82fc1c6700f1f22e6f2ff008c922c5e633d85feb79e75ad881710983fc122d70",
+      "encoding": "utf8-lf",
+      "bytes": 1623
+    },
+    "godot-prototype/native_region_city.gd": {
+      "sha256": "96cd4c44568eb1b307513bbc7527858947da847338d9eb46cff75d16efbc109c",
+      "encoding": "utf8-lf",
+      "bytes": 2529
+    },
+    "godot-prototype/terrain_world_roma_detail.gd": {
+      "sha256": "a5dd60072b9946475b7518d44e3cf231440fd788149f2c9dedda9fa33bb56c63",
+      "encoding": "utf8-lf",
+      "bytes": 6320
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_central-v1/manifest.json": {
+      "sha256": "225a3f72bc58906b9392c3f1898c57e078edad3e57c346e7cbe882722b598a13",
+      "encoding": "utf8-lf",
+      "bytes": 3246
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-central-details-v2/manifest.json": {
+      "sha256": "545c83dd6436de0c214c6c49c59ec6318c130fa3bd1926ec35ddf0bc57d9ab08",
+      "encoding": "utf8-lf",
+      "bytes": 6106
+    },
+    "godot-prototype/data/terrain3d/native-regions/ostia-native-coast-v2/manifest.json": {
+      "sha256": "2686d7d88e36406b8a9bed0f48fb6685bdc2ca249f69d2116ff51041489fe161",
+      "encoding": "utf8-lf",
+      "bytes": 31599
+    },
+    "godot-prototype/data/terrain3d/italy-details/roma-v3/manifest.json": {
+      "sha256": "0824946788daf1d5d90879086fcc4911a8d86748cdf470ab534bc05d2b3381d4",
+      "encoding": "utf8-lf",
+      "bytes": 45063
+    },
+    "godot-prototype/data/terrain3d/italy-details/roma-v3/actors.scn": {
+      "sha256": "1f8597f4c90de7c3c26dfc1ef2e4fefabb48cc5766394c70345fcb5567c60075",
+      "encoding": "raw",
+      "bytes": 21269271
+    },
+    "godot-prototype/data/terrain3d/italy-details/ostia-v1/manifest.json": {
+      "sha256": "7d6264563e220aba755fd2eb773235745fabc9295be3ae040998980ca600a577",
+      "encoding": "utf8-lf",
+      "bytes": 2450
+    },
+    "godot-prototype/data/terrain3d/italy-details/ostia-v1/actors.scn": {
+      "sha256": "3f5770f2cbc9c3a945320cc10c31120161466a6000e279c8a2b50856487ddb15",
+      "encoding": "raw",
+      "bytes": 4406
+    },
+    "godot-prototype/data/terrain3d/italy-details/aricia-v1/manifest.json": {
+      "sha256": "74678f8b6c4625e51406ba163207ab30451873e061fe6c466bdf34b419a0d288",
+      "encoding": "utf8-lf",
+      "bytes": 2447
+    },
+    "godot-prototype/data/terrain3d/italy-details/aricia-v1/actors.scn": {
+      "sha256": "a6ee8b3aea24bee9e4df66155fdd405d6bdf59a75dcdc360029afcf6fb95eef5",
+      "encoding": "raw",
+      "bytes": 4395
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-south-presentation-v4/manifest.json": {
+      "sha256": "6f3ca3d5675904c5a9d7b06052e0914555e99ea869c3d868603feaeece4010ae",
+      "encoding": "utf8-lf",
+      "bytes": 32324
+    },
+    "godot-prototype/native_south_map.gd": {
+      "sha256": "5cc02393ee566bcdb991f82b28141be55c33d3ec4f177b7fe3c979976b712c12",
+      "encoding": "utf8-lf",
+      "bytes": 3284
+    },
+    "godot-prototype/native_south_details.gd": {
+      "sha256": "4cdf378d0d2669c28714146b4a1bf5d618edc8316ea6639a63abe2dfc22af902",
+      "encoding": "utf8-lf",
+      "bytes": 883
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy_south-v1/manifest.json": {
+      "sha256": "f3875015f00086ac7025ca1a66ec4c31d69247c833a1dfc714b5eada9e9e695b",
+      "encoding": "utf8-lf",
+      "bytes": 3237
+    },
+    "godot-prototype/data/terrain3d/native-regions/calabria-strait-v4/manifest.json": {
+      "sha256": "7379c50d79f9f90825da9e8c7c115741d5595528dc17ed641a63eba15b07e875",
+      "encoding": "utf8-lf",
+      "bytes": 124519
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-north-presentation-v2/manifest.json": {
+      "sha256": "3d57c55dff817a76b81fb0bdac891c7c8d54862c296256e86d166d832916a1eb",
+      "encoding": "utf8-lf",
+      "bytes": 34730
+    },
+    "godot-prototype/native_north_map.gd": {
+      "sha256": "54797196cf36c3e8dbdd88e7bf3cbb3bfd5c779aab89953973f1968591269ee8",
+      "encoding": "utf8-lf",
+      "bytes": 6620
+    },
+    "godot-prototype/native_north_details.gd": {
+      "sha256": "00b40158ff94b229314ece68dc815c0a64504553a31d43059ef9d40a900d74f0",
+      "encoding": "utf8-lf",
+      "bytes": 500
+    },
+    "godot-prototype/native_north_surface.gd": {
+      "sha256": "02083f8d4e0df88b58d69657b5f67ee574f16a400f01b07648607be59a71b479",
+      "encoding": "utf8-lf",
+      "bytes": 984
+    },
+    "godot-prototype/native_north_lakes.gd": {
+      "sha256": "2789370bf88da404c62d04da632aa2432258a6027de301a2a4367ca6cd42148d",
+      "encoding": "utf8-lf",
+      "bytes": 1894
+    },
+    "godot-prototype/alpine_surface.gdshaderinc": {
+      "sha256": "c6bafdeaeae313abef868b1e781b0635af5379acd423de49898b9db7fbdcefe8",
+      "encoding": "utf8-lf",
+      "bytes": 1508
+    },
+    "godot-prototype/data/alpine/manifest.json": {
+      "sha256": "d40f30fb5c375783a0887f11858f226cfb3f638e3d33e7c5f2c95bc148126f67",
+      "encoding": "utf8-lf",
+      "bytes": 11020
+    },
+    "godot-prototype/data/alpine/source-metres.bin": {
+      "sha256": "0af9e1942c1198bcf8a7140f0a80e17e0183c8783b25d0b904f377a8380a3721",
+      "encoding": "raw",
+      "bytes": 2628612
+    },
+    "godot-prototype/data/alpine/normals.png": {
+      "sha256": "b2e66847b78a4fd8b8f9c7450df3ce71d55c3e27a9fd597a8796246c2e110bc5",
+      "encoding": "raw",
+      "bytes": 1175750
+    },
+    "godot-prototype/data/lakes.json": {
+      "sha256": "c96b1e3e115135c8378006664d9f72532ecca5963aa25393ec710f41db9900d5",
+      "encoding": "raw",
+      "bytes": 1725052
+    },
+    "godot-prototype/data/regional/lake-levels.json": {
+      "sha256": "d0ebc3a6604451b19f9cd5a421e1996780e32fedd49f4bfda4f941b8785bb180",
+      "encoding": "raw",
+      "bytes": 1175
+    },
+    "godot-prototype/data/northern-italy-reference/lake-rings.json": {
+      "sha256": "0fe4099c447e0f2ecd878f2776476cd195b864030c40b7dad198a59a4e4cbd25",
+      "encoding": "utf8-lf",
+      "bytes": 58327
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-north-parent-v4/manifest.json": {
+      "sha256": "56635dbb0bbfc09789d6df99ce102f8c278b52ab2a26a354457606156e898956",
+      "encoding": "utf8-lf",
+      "bytes": 7055
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-north-parent-v4/lakes.json": {
+      "sha256": "a8ca80fbb7635af53bb3605892f2ebe3f10483761e3007452c86a22ef1f1a184",
+      "encoding": "utf8-lf",
+      "bytes": 322650
+    },
+    "godot-prototype/data/terrain3d/native-regions/liguria-v1/manifest.json": {
+      "sha256": "cb966e05801b1aa53dfdb0f8729f769ee2f17767c0e43e0cd36ff2ab523a61d9",
+      "encoding": "utf8-lf",
+      "bytes": 81034
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-adriatic-presentation-v1/manifest.json": {
+      "sha256": "c02f9b75cf5bb00e766f131eddae04183bc79001dbb9384f357fb9c9fbd44926",
+      "encoding": "utf8-lf",
+      "bytes": 39812
+    },
+    "godot-prototype/native_adriatic_map.gd": {
+      "sha256": "f7fecbb6a907c8cf8abfaa9fc7028f47cae33a62f296357fbe386869a6cf2714",
+      "encoding": "utf8-lf",
+      "bytes": 4877
+    },
+    "godot-prototype/native_adriatic_details.gd": {
+      "sha256": "7650c613b9929f0d47ef8ed5943e21182d759f5398b140878a5bbebdc66612c3",
+      "encoding": "utf8-lf",
+      "bytes": 503
+    },
+    "godot-prototype/native_region_lakes.gd": {
+      "sha256": "be59e1eab70c9323185a49138a4e5833cdba1851f46404c28f60259ff582bb23",
+      "encoding": "utf8-lf",
+      "bytes": 3782
+    },
+    "godot-prototype/data/balkans/manifest.json": {
+      "sha256": "4bf4b3499b1cc9f77985e5cde897387c2f30666e07700da492bc0588f7508191",
+      "encoding": "raw",
+      "bytes": 21621
+    },
+    "godot-prototype/data/balkans/source-metres.bin": {
+      "sha256": "51011475954c3a52d56dff4bc694b12598c638598c2fef46f1b1b4451887e32f",
+      "encoding": "raw",
+      "bytes": 7219716
+    },
+    "godot-prototype/data/cartographic-rollout.json": {
+      "sha256": "c0722716a10508d34910c61b6ea9312ae4bf0a1866abd1fa71a008f64852ff17",
+      "encoding": "raw",
+      "bytes": 4584
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-adriatic-parent-v2/manifest.json": {
+      "sha256": "58480c59380713610af6481742a9cf9ec0b91dc4bc5cefa41a824550f836d4f1",
+      "encoding": "utf8-lf",
+      "bytes": 7129
+    },
+    "godot-prototype/data/terrain3d/native-regions/italy-adriatic-parent-v2/lakes.json": {
+      "sha256": "113c8f3d4853f049b9089e62271a16545e5fd3fe9f52a256be9c4593324adaf8",
+      "encoding": "utf8-lf",
+      "bytes": 19487
+    },
+    "godot-prototype/data/terrain3d/native-regions/adriatic-conero-v1/manifest.json": {
+      "sha256": "fcdd508e1ea87ecffc18487bac272090f8f1e365914201f1c1f723d12f87d820",
+      "encoding": "utf8-lf",
+      "bytes": 55410
+    },
+    "godot-prototype/data/terrain3d/native-regions/greece-west-presentation-v2/manifest.json": {
+      "sha256": "ec4ae3fde5e03949f4670ef85cdc575df92a55dce7e38ef6a4fa202bc82a4bbb",
+      "encoding": "utf8-lf",
+      "bytes": 63028
+    },
+    "godot-prototype/native_greece_map.gd": {
+      "sha256": "0f09ab0b2748760baca4764cd9ccc2384eb3ba6f90502b6620428357aa8cfe6a",
+      "encoding": "utf8-lf",
+      "bytes": 4571
+    },
+    "godot-prototype/native_greece_details.gd": {
+      "sha256": "8a374ae5d1980404bef83a0e28d7f8395fffc79caa62a8f5677f8bccd37a7115",
+      "encoding": "utf8-lf",
+      "bytes": 420
+    },
+    "godot-prototype/data/terrain3d/native-regions/greece-west-parent-v2/manifest.json": {
+      "sha256": "3fe8f5213908f4f165653003f0ac0ca4eb586712cf0f4ddbcb9c85f7fc7ad1e0",
+      "encoding": "utf8-lf",
+      "bytes": 5687
+    },
+    "godot-prototype/data/terrain3d/native-regions/patraic-gulf-v1/manifest.json": {
+      "sha256": "5ff1dc52c4fc68956eb5d79652963aa5ddb201de581197c382a509c7b7848f80",
+      "encoding": "utf8-lf",
+      "bytes": 98765
+    },
+    "godot-prototype/data/terrain3d/native-regions/aegean-presentation-v1/manifest.json": {
+      "sha256": "27e6b316afa4b75402a84f9226625bd0b62c2dbc1acdb9dc8362ae61fb803773",
+      "encoding": "utf8-lf",
+      "bytes": 63669
+    },
+    "godot-prototype/native_aegean_map.gd": {
+      "sha256": "cd0cf1d692ba829cae6f4afe8abb2c08e06f3f4a8d51e47084d3d37cbbb6db65",
+      "encoding": "utf8-lf",
+      "bytes": 3983
+    },
+    "godot-prototype/native_aegean_details.gd": {
+      "sha256": "f4814363fe99a2ba33c7c6aab4bed90c3191ef9e216dcb8937250559370bdebd",
+      "encoding": "utf8-lf",
+      "bytes": 408
+    },
+    "godot-prototype/data/frontier-regions.json": {
+      "sha256": "6152908ad57e73fef04863439a6208814dcb180fdfa63d846a055b491c33deac",
+      "encoding": "raw",
+      "bytes": 1201
+    },
+    "godot-prototype/data/mediterranean_islands/manifest.json": {
+      "sha256": "a128e0477ab35bc7dd842582824aabae4306ef7ac264e1944629c8595cd3a336",
+      "encoding": "raw",
+      "bytes": 34962
+    },
+    "godot-prototype/data/mediterranean_islands/coverage.png": {
+      "sha256": "ec6ba3a1569e1bcef9725ff34daf57c5b54db667895e1d595839b3c79fb10627",
+      "encoding": "raw",
+      "bytes": 33640
+    },
+    "godot-prototype/data/mediterranean_islands/source-metres.bin": {
+      "sha256": "b07fceb1275e57c47aff52cf0111cf8f4d48d06a223fad1b9a4ce4d0ef1c535e",
+      "encoding": "raw",
+      "bytes": 26629636
+    },
+    "godot-prototype/data/mediterranean_islands/far-heights.bin": {
+      "sha256": "2eea92f5abbf17f24e7af8a24d0f3e9ca0e371ee127505ea82716fae5eea8709",
+      "encoding": "raw",
+      "bytes": 1668484
+    },
+    "godot-prototype/data/mediterranean_islands/land.png": {
+      "sha256": "a78bc51c3a0c6ed8c9d227d8cff9f3778ba5d5fd96b5a25c54459abe7933f0b0",
+      "encoding": "raw",
+      "bytes": 48419
+    },
+    "godot-prototype/data/anatolia/manifest.json": {
+      "sha256": "69ca9cfb814a55162ded0db0a1a7018b1c09c68667a5f778c43044d29b637f68",
+      "encoding": "raw",
+      "bytes": 72635
+    },
+    "godot-prototype/data/anatolia/source-metres.bin": {
+      "sha256": "310c5230bafc7ee0786602bc5ccb9ad87075d200237ca4342acfd41d06f42498",
+      "encoding": "raw",
+      "bytes": 9450500
+    },
+    "godot-prototype/data/anatolia/far-heights.bin": {
+      "sha256": "29c287d68f982c7c2de8e65aee49b0e7020215b055581e358e97e3ca5dacacaa",
+      "encoding": "raw",
+      "bytes": 593156
+    },
+    "godot-prototype/data/anatolia/land.png": {
+      "sha256": "0ef1289c0bf17f0b5c0e289def871462e8386a465e4bb38e6f8cb00d210ce17f",
+      "encoding": "raw",
+      "bytes": 110537
+    },
+    "godot-prototype/data/terrain3d/native-regions/aegean-parent-v2/manifest.json": {
+      "sha256": "217bc37e349a18016a4615cf3d0c538d66ffb3cf46cd0ddf42cdd456caa83ee3",
+      "encoding": "utf8-lf",
+      "bytes": 7872
+    },
+    "godot-prototype/data/terrain3d/native-regions/piraeus-attica-v1/manifest.json": {
+      "sha256": "d7c6deaa5490b2982b74fdc5bbff8b292c4f81a688c869c19257ab5329f5ecd0",
+      "encoding": "utf8-lf",
+      "bytes": 246675
+    },
+    "godot-prototype/data/terrain3d/native-regions/anatolia-west-presentation-v1/manifest.json": {
+      "sha256": "a32f4a2ba72ca748032e479c546ed32d287fbac583768a00dde5a7bbd7cd3111",
+      "encoding": "utf8-lf",
+      "bytes": 57499
+    },
+    "godot-prototype/data/terrain3d/native-regions/anatolia-west-parent-v3/lakes.json": {
+      "sha256": "c9d4aecd371a6af18597ac3d338e1f042f363dc63fee1178c14673eaf4cc6596",
+      "encoding": "utf8-lf",
+      "bytes": 18585
+    },
+    "godot-prototype/native_anatolia_west_map.gd": {
+      "sha256": "48936d3f95f39a73d5907181702f58da5841b0a92215da72c4865ed9f637ad55",
+      "encoding": "utf8-lf",
+      "bytes": 5597
+    },
+    "godot-prototype/native_anatolia_west_details.gd": {
+      "sha256": "2821e0d9f46b65bbed232d455798b9d77378a5b11fc5a0989c9a02ab79c49e29",
+      "encoding": "utf8-lf",
+      "bytes": 511
+    },
+    "godot-prototype/data/terrain3d/native-regions/anatolia-west-parent-v3/manifest.json": {
+      "sha256": "710c4cd3a7c90acfd9682626ccd98c009f97f6d6a0aeb56cebbfe5eeb6cf64f5",
+      "encoding": "utf8-lf",
+      "bytes": 9357
+    },
+    "godot-prototype/data/terrain3d/native-regions/ephesus-kusadasi-v1/manifest.json": {
+      "sha256": "06f2d75af891a8ca8664d2929e846e8c48bd62698810ed5a244d1fa1df3c3a7f",
+      "encoding": "utf8-lf",
+      "bytes": 112476
+    },
+    "godot-prototype/data/terrain3d/native-regions/anatolia-central-presentation-v1/manifest.json": {
+      "sha256": "52f29a1cd2b53f98cc92e8f188be5b268a4ece554d084b8041202210d40783a8",
+      "encoding": "utf8-lf",
+      "bytes": 30999
+    },
+    "godot-prototype/native_region_topology_lakes.gd": {
+      "sha256": "e7975a52074424d05351ada4fd55709a028391e911d9259db262d97c20d93ef4",
+      "encoding": "utf8-lf",
+      "bytes": 2666
+    },
+    "godot-prototype/data/terrain3d/native-regions/anatolia-central-parent-v2/lakes.json": {
+      "sha256": "69c6c780c9ba7d1b0c3d3fc5f5266c26b014e67e5892963f20c7d009c6fc0c26",
+      "encoding": "utf8-lf",
+      "bytes": 76121
+    },
+    "godot-prototype/native_anatolia_central_map.gd": {
+      "sha256": "88ec20028bcf3ba1ea397fcaacf37dde7e770e3f8427f906e0d8e17615be77ad",
+      "encoding": "utf8-lf",
+      "bytes": 4625
+    },
+    "godot-prototype/native_anatolia_central_details.gd": {
+      "sha256": "7075248132e31d4933143ffdc808ef82b985bdce23f625fe73a958e7b2eca03b",
+      "encoding": "utf8-lf",
+      "bytes": 514
+    },
+    "godot-prototype/data/terrain3d/native-regions/anatolia-central-parent-v2/manifest.json": {
+      "sha256": "2b439dca9d5815b322473ce13ee656eebc3978ad765401976b30a3aeb4f414c8",
+      "encoding": "utf8-lf",
+      "bytes": 9803
+    },
+    "godot-prototype/data/terrain3d/native-regions/ancyra-interior-v1/manifest.json": {
+      "sha256": "bae6ea7289a358677e750884fdc3161eebcac0600fa81f1c0f645dddf0f3c15b",
+      "encoding": "utf8-lf",
+      "bytes": 3144
+    },
+    "godot-prototype/data/terrain3d/native-regions/anatolia-east-presentation-v1/manifest.json": {
+      "sha256": "5ebaa6de12593abe2d43d432e4f826d6271b55e7eb3557ec7c77df9ca21e3c32",
+      "encoding": "utf8-lf",
+      "bytes": 29363
+    },
+    "godot-prototype/data/terrain3d/native-regions/anatolia-east-parent-v2/lakes.json": {
+      "sha256": "e90b276659da41b9ec3ae7ab1a070f56f0a8411ff1842ad16335acb3c44dd08f",
+      "encoding": "utf8-lf",
+      "bytes": 210
+    },
+    "godot-prototype/native_anatolia_east_map.gd": {
+      "sha256": "adbc1b2e591711abcfb96b9bc468f99516022f9f029c2ca9b5eb1ba4506ef3e6",
+      "encoding": "utf8-lf",
+      "bytes": 2939
+    },
+    "godot-prototype/native_anatolia_east_details.gd": {
+      "sha256": "f5e9ac19a8b98f057ce1b2f797eceaf577c1017882aa618f8b461d27f4e0dbd7",
+      "encoding": "utf8-lf",
+      "bytes": 423
+    },
+    "godot-prototype/data/terrain3d/native-regions/anatolia-east-parent-v2/manifest.json": {
+      "sha256": "036e3c2bd29b3abd7ca4fd5c598a3577d6961bc1de8e41f35c21d8c0cda85c85",
+      "encoding": "utf8-lf",
+      "bytes": 10073
+    },
+    "godot-prototype/data/terrain3d/native-regions/mazaka-erciyes-v1/manifest.json": {
+      "sha256": "097557da9141f7fa0810df89675d8d833803b97acf78cdc6b80b94b44cdd5e4e",
+      "encoding": "utf8-lf",
+      "bytes": 3029
+    },
+    "godot-prototype/data/terrain3d/native-regions/levant-cyprus-presentation-v1/manifest.json": {
+      "sha256": "7fb124ba84e49988b8c829464cb3196c319753ad8c7bac01e15da1a065ca9fc9",
+      "encoding": "utf8-lf",
+      "bytes": 44892
+    },
+    "godot-prototype/data/terrain3d/native-regions/levant-cyprus-parent-v2/lakes.json": {
+      "sha256": "06db6691d0ae42bac1df0f887896450f0544a4125c88ccbd67e037d93f4c6b45",
+      "encoding": "utf8-lf",
+      "bytes": 212
+    },
+    "godot-prototype/native_levant_map.gd": {
+      "sha256": "b8b7eead82b0dac1cd6cc3aaaae0675ad1f4a428723a66521fbb9a51c8d85982",
+      "encoding": "utf8-lf",
+      "bytes": 5071
+    },
+    "godot-prototype/native_levant_details.gd": {
+      "sha256": "8153661427c495d5913eee29cc5ddd081ba68642727bd5d3570f060f6bb37902",
+      "encoding": "utf8-lf",
+      "bytes": 426
+    },
+    "godot-prototype/data/terrain3d/native-regions/levant-cyprus-parent-v2/manifest.json": {
+      "sha256": "4dcb197a9a2cbf0b0de723ca0f25aaffffb0bc73735da19d0cfc0561e7627bd8",
+      "encoding": "utf8-lf",
+      "bytes": 10939
+    },
+    "godot-prototype/data/terrain3d/native-regions/byblos-berytus-v1/manifest.json": {
+      "sha256": "08ab3492aec58016dc7dad4f2229484136a0ab1350e1d6adba7443326b8c6888",
+      "encoding": "utf8-lf",
+      "bytes": 75739
+    },
+    "godot-prototype/data/terrain3d/native-regions/kourion-cyprus-v1/manifest.json": {
+      "sha256": "773a0334cfc01490254facca46c8725bd17c2c040230fb2d4cefa35a0ff910ec",
+      "encoding": "utf8-lf",
+      "bytes": 57440
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-presentation-v1/manifest.json": {
+      "sha256": "c9eab12d4bcdb2e36e86134366faa528649aad3df3fc24d605d3f3d85bbc9f50",
+      "encoding": "utf8-lf",
+      "bytes": 38992
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/lakes.json": {
+      "sha256": "f1aff9d19a37289e41c8abd2d1a15925ee0c95635e85b05bd03d54c4f879043d",
+      "encoding": "raw",
+      "bytes": 214
+    },
+    "godot-prototype/native_egypt_map.gd": {
+      "sha256": "7e7eeecb0bf50945bf84475a08ab7248415303096cbc9d2c3a9506ba34eedcb9",
+      "encoding": "utf8-lf",
+      "bytes": 5741
+    },
+    "godot-prototype/native_egypt_details.gd": {
+      "sha256": "5affcb7ae5fb81a583e0afadf2116dfc80fea13bb1b1e3c6826242c04fe5203a",
+      "encoding": "utf8-lf",
+      "bytes": 981
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/manifest.json": {
+      "sha256": "c03c22c8cc590c75331c3b18b023a2d3037d427a33742f93b2ee87e827f902d9",
+      "encoding": "raw",
+      "bytes": 9661
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v2/manifest.json": {
+      "sha256": "51c581b0e11881e1dbe8324989f149a37ef6c8c440e4ff42b80be458796060a4",
+      "encoding": "utf8-lf",
+      "bytes": 83398
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v2/manifest.json": {
+      "sha256": "510cb5377840fd4a0fdb9d5e4744c364555e9304ab56d7dc5d534c1a1e223f0e",
+      "encoding": "utf8-lf",
+      "bytes": 4196
+    },
+    "godot-prototype/native_egypt_habitat.gd": {
+      "sha256": "601dbe8f4c7dd8742587980589b60b2b2fa7c498479c218d7dca0aac71090028",
+      "encoding": "utf8-lf",
+      "bytes": 356
+    },
+    "godot-prototype/native_egypt_ground.gdshaderinc": {
+      "sha256": "1e25e772c16be97f21ed0dff70e7806090b682b6afd32274d4a991d2c88b3973",
+      "encoding": "utf8-lf",
+      "bytes": 692
+    },
+    "godot-prototype/africa_regions.gd": {
+      "sha256": "bb8ca0c3f1970091b83c6d52869d98cde584ec91354792f0d2cc28993608a696",
+      "encoding": "utf8-lf",
+      "bytes": 2878
+    },
+    "godot-prototype/data/africa-regions.json": {
+      "sha256": "af0d0e2d9ac3429ee92024955f5d566b5c25e210677c63f59dd245e963cce89f",
+      "encoding": "utf8-lf",
+      "bytes": 3507
+    },
+    "godot-prototype/data/eastern-regions.json": {
+      "sha256": "8cf3d3d0d8959184786982aa06756bac474c0ece727431594278ae626932ea8d",
+      "encoding": "raw",
+      "bytes": 875
+    },
+    "godot-prototype/data/egypt/manifest.json": {
+      "sha256": "6e55e989d6c827da17137da1705021db787bb56da1e42bb3d2efb7abbd8fd4cc",
+      "encoding": "raw",
+      "bytes": 41193
+    },
+    "godot-prototype/data/egypt/alluvium-rules.json": {
+      "sha256": "326fa4a36bd27df41b5ad850f4e37e468adf41a8a6073dac76ffaac0a8f48a48",
+      "encoding": "raw",
+      "bytes": 1695
+    },
+    "godot-prototype/data/egypt/land.png": {
+      "sha256": "e0fa0dda661f2bf2f1f2bfb05e19b68ae47f9214899da15572dc3dcfe92ffd97",
+      "encoding": "raw",
+      "bytes": 50886
+    },
+    "godot-prototype/data/egypt/source-metres.bin": {
+      "sha256": "b11855f594e9f474b9e35d616aded047bc0775e9af02b5d3b9a86a2e087a941a",
+      "encoding": "raw",
+      "bytes": 4727300
+    },
+    "godot-prototype/data/egypt/far-heights.bin": {
+      "sha256": "88947fc3470e3d54d2946c6c6c52c32ad61df54dd0f457b914222887a6a1c9f0",
+      "encoding": "raw",
+      "bytes": 297092
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-presentation-v2/manifest.json": {
+      "sha256": "fc540d8aedafb50197b1c4dc4fd2621e899c0b1fec3e542a3a516623d6292299",
+      "encoding": "utf8-lf",
+      "bytes": 39159
+    },
+    "godot-prototype/native_egypt_map_v2.gd": {
+      "sha256": "c43e169d01b4c2d01475e7772be32395bb692ce5e2278caeb937bdb26610c338",
+      "encoding": "utf8-lf",
+      "bytes": 5744
+    },
+    "godot-prototype/native_egypt_details_v2.gd": {
+      "sha256": "3c37c78c0f60ae7395d3797c2b231e484df99a72981392fa070d008274fcc317",
+      "encoding": "utf8-lf",
+      "bytes": 984
+    },
+    "godot-prototype/native_egypt_habitat_v2.gd": {
+      "sha256": "e92c22abb47da870465a9ecb5d0d1f36fb292661c54dd80e458e4beb7d19c5a0",
+      "encoding": "utf8-lf",
+      "bytes": 215
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-presentation-v3/manifest.json": {
+      "sha256": "b08d08249b7f7769e4fb4ba5cc0668eb461c2c396b2745f19ddc1a8309158c12",
+      "encoding": "utf8-lf",
+      "bytes": 39162
+    },
+    "godot-prototype/native_egypt_map_v3.gd": {
+      "sha256": "46213b016fee603733f49d5c2bc61f17e063b2b66c9df6972d1959ff25d4bb1b",
+      "encoding": "utf8-lf",
+      "bytes": 6028
+    },
+    "godot-prototype/native_egypt_details_v3.gd": {
+      "sha256": "d2ad708f5680e6dc56c73ef8d85add3f1ffbfceca651aae244f68a995a2addd0",
+      "encoding": "utf8-lf",
+      "bytes": 984
+    },
+    "godot-prototype/native_egypt_ground_v3.gdshaderinc": {
+      "sha256": "ab6c3756c8b264d0ea270ea738eb7c91f16845ebdec1fd90f1faf2306d0fa875",
+      "encoding": "utf8-lf",
+      "bytes": 1181
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/manifest.json": {
+      "sha256": "33473c9d6999d1310906cfa87a8676171acb199b156658ae2cf89f346e3dc3f1",
+      "encoding": "raw",
+      "bytes": 3458
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d-01-01.res": {
+      "sha256": "c03f83a2f7b88d62a06cacd910d607d41ed9a01eef5f3be63a7ff41147104710",
+      "encoding": "raw",
+      "bytes": 2309865
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d-01-02.res": {
+      "sha256": "e71dce21852df7d647dbf08d76820403645b51dacb3f01feffd23f95af71934c",
+      "encoding": "raw",
+      "bytes": 93107
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d-01_00.res": {
+      "sha256": "69dcdc2c2df29077684d6aaa1328fdd03f15a975e2982da0d4a85f828f066fc2",
+      "encoding": "raw",
+      "bytes": 3638414
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d-01_01.res": {
+      "sha256": "f566f35042c1aba1cec169aad569af6dbd4d50f504addfa9c7e568913adcfd2c",
+      "encoding": "raw",
+      "bytes": 3632451
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d-02-01.res": {
+      "sha256": "e0181b140c5c8431bf0f3b6102f5cad6b2a06666a5132721c14b13ed053c3e79",
+      "encoding": "raw",
+      "bytes": 849581
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d-02-02.res": {
+      "sha256": "4697162368405e296ae91873dbec009d44080ea7d8360671cc9254d0f423264e",
+      "encoding": "raw",
+      "bytes": 84016
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d-02_00.res": {
+      "sha256": "d95ef6b325b960150d442ee67fed668d1ad9d4773f51a24e9e318c2800319e2c",
+      "encoding": "raw",
+      "bytes": 3305121
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d-02_01.res": {
+      "sha256": "0d1e982d29091f3d250784b83277c53c1b3388411091a29ebe07b1018b2d840f",
+      "encoding": "raw",
+      "bytes": 3678672
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d_00-01.res": {
+      "sha256": "2828eb87198d0dd21eb75ba5fb39e205dc622416aaad24eb182de1f81356318e",
+      "encoding": "raw",
+      "bytes": 3590207
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d_00-02.res": {
+      "sha256": "2dc7e54505724cbab9654428794fcd43181b0085089e02cda0a2b4c9ab4f3b64",
+      "encoding": "raw",
+      "bytes": 347096
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d_00_00.res": {
+      "sha256": "9d577d0527ac95098641f3234d3c73b1545081729da822eec207863da94b47b1",
+      "encoding": "raw",
+      "bytes": 3767985
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d_00_01.res": {
+      "sha256": "0c4b6de5950e947d2991e2c10e792bf2e5da031ab7974038e29988c1a85f3d0b",
+      "encoding": "raw",
+      "bytes": 3396395
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d_01-01.res": {
+      "sha256": "aeedf89b1c5a417ef44d622a6e6f61032cbdf1de2d6f407f7dd767248c56604b",
+      "encoding": "raw",
+      "bytes": 3210000
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d_01-02.res": {
+      "sha256": "c85043f3983603f225408be9316b1b45e1e80e4b3f667ec78e17167f2df743e9",
+      "encoding": "raw",
+      "bytes": 192494
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d_01_00.res": {
+      "sha256": "738d032255cb8bf4156f8e3b2a4abb7ab5feb5ed5d85518687d97b672e2fa7ef",
+      "encoding": "raw",
+      "bytes": 3664667
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_delta-v1/regions/terrain3d_01_01.res": {
+      "sha256": "8f6a026cff8b9acad57acdeb615373eaad66738b8ff5069f7b67e6e7a4e3fe83",
+      "encoding": "raw",
+      "bytes": 3765404
+    },
+    "godot-prototype/data/global/land.png": {
+      "sha256": "a832160a766a8026e2d1dd2757614ed7961a04ab202dabde3e942cb4bdb27f5b",
+      "encoding": "raw",
+      "bytes": 273647
+    },
+    "godot-prototype/data/regional/backdrop.height": {
+      "sha256": "843edf567d893dbdcd54b626c9a0ad09ae9de120388f95f831a851e436838f19",
+      "encoding": "raw",
+      "bytes": 806404
+    },
+    "godot-prototype/data/regional/land.png": {
+      "sha256": "72a9e89c05470c47f5e6f5924644b2289875a98c1b22272bbe8898990491be87",
+      "encoding": "raw",
+      "bytes": 141183
+    },
+    "godot-prototype/data/tiles/context.height": {
+      "sha256": "16f36b91ac3ff1c86171714f80c99dc0cae550c7f4a1b51a4984b86353896bba",
+      "encoding": "raw",
+      "bytes": 1052676
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/manifest.json": {
+      "sha256": "9560b4321fad577c34119b7134fb409871912cb83f18ee137b4fb8ed63dc3aea",
+      "encoding": "raw",
+      "bytes": 9661
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d-01-01.res": {
+      "sha256": "12de0fc940eb2503263748415db42f8f139fd7dc8a7662fa08c6c4ef31402d36",
+      "encoding": "raw",
+      "bytes": 2723509
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d-01-02.res": {
+      "sha256": "719b3c00dbf52b68aba786c9492efb0c6dee4ab03bbe3c023cedb40fc6e8be23",
+      "encoding": "raw",
+      "bytes": 93565
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d-01_00.res": {
+      "sha256": "67fa4a2b9cdc5a7df27cec3b4af639a4326e58388d34ae949ba9b64deb2bea2d",
+      "encoding": "raw",
+      "bytes": 3804925
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d-01_01.res": {
+      "sha256": "09c41be6cfaa590f7f3c1f9f11081de9f5ef9a69f863165adc74dc03bc9453bf",
+      "encoding": "raw",
+      "bytes": 3635853
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d-02-01.res": {
+      "sha256": "3fb0134dbda2eaae7ac2bd7d5aca8ea1ecbb2522bd58c1e2e745bdb00af9b8c9",
+      "encoding": "raw",
+      "bytes": 857519
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d-02-02.res": {
+      "sha256": "eddbeb5dab641c6f165898b77ceb41aacc7b637c2ff51a283fac4595daa2993b",
+      "encoding": "raw",
+      "bytes": 84027
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d-02_00.res": {
+      "sha256": "925efe2fd6b5315871b8242bfae81451f480ace1ef4037a7ed3b8ec41b7a6e29",
+      "encoding": "raw",
+      "bytes": 3338075
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d-02_01.res": {
+      "sha256": "5b574a11b8a11be50eeebf592391b6002ccdf70cd4179bd22b4a18547b013225",
+      "encoding": "raw",
+      "bytes": 3684882
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d_00-01.res": {
+      "sha256": "e2020253f5e08cf8d231689375f2a59640aa1c02d08070f4b79de52faaa4156b",
+      "encoding": "raw",
+      "bytes": 3657987
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d_00-02.res": {
+      "sha256": "1f6547b7eb80c6cf9c4b706a881d49f00f30d13ea06ba027b20b4c5b6e9f4dbd",
+      "encoding": "raw",
+      "bytes": 426518
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d_00_00.res": {
+      "sha256": "e810f3c8722f5bc6bb33fd5e4724c6cff1c66ae02cc9d2888ff415ba6823fd6e",
+      "encoding": "raw",
+      "bytes": 4064338
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d_00_01.res": {
+      "sha256": "9be7322e9fb65e08aa62da8e76401af5d2ad7a7a731d8c16a0db9f6581ba5842",
+      "encoding": "raw",
+      "bytes": 3811482
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d_01-01.res": {
+      "sha256": "20f20f801ed29a2386751fb14176dd9eb0b54245165b91544894332e6453109c",
+      "encoding": "raw",
+      "bytes": 3678379
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d_01-02.res": {
+      "sha256": "5b84129956904a5faeb037f5a618b910fa7dd93920737e3a609318ca8ca5a6fa",
+      "encoding": "raw",
+      "bytes": 251357
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d_01_00.res": {
+      "sha256": "7ad950713f7a3ddffc289ca0ca06f763e237db32b8de10f6db9162d65bd34e26",
+      "encoding": "raw",
+      "bytes": 3668487
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/regions/terrain3d_01_01.res": {
+      "sha256": "93efdfb387557ca3e3357a822d63e8232a00b1e9d14894b0249735247262c865",
+      "encoding": "raw",
+      "bytes": 3765168
+    },
+    "godot-prototype/anatolia_scope.gdshaderinc": {
+      "sha256": "4c17c284e48348b971adfdf5b8e0ade5f37acf8162bac7fabc908fd5367528d6",
+      "encoding": "raw",
+      "bytes": 414
+    },
+    "godot-prototype/anatolia_surface.gd": {
+      "sha256": "94e45c74ab7d0029d1cf66f96cc309febe82fbb8f7d1608817cae06f1b0ec20a",
+      "encoding": "raw",
+      "bytes": 9842
+    },
+    "godot-prototype/balkans_surface.gd": {
+      "sha256": "6d304bad6e3c427a53e70cab30c2da95bf6540e67cb3261220d1c1b149cd8795",
+      "encoding": "raw",
+      "bytes": 7928
+    },
+    "godot-prototype/balkans_surface.gdshaderinc": {
+      "sha256": "e4edba9da6689cb642e28250b3721aa6979211adb83091ed524b88780a6fb3c5",
+      "encoding": "raw",
+      "bytes": 812
+    },
+    "godot-prototype/cartography_rollout.gd": {
+      "sha256": "7a19725422d795c6bc313582c56cee606c2afbe997741a5d13830a35aad744bc",
+      "encoding": "raw",
+      "bytes": 2377
+    },
+    "godot-prototype/data/balkans/land.png": {
+      "sha256": "f6d2121f9b59941f8e1258ce5328d7bc6fa753c95b8fb1a7a6c42f0c01ee99c5",
+      "encoding": "raw",
+      "bytes": 123736
+    },
+    "godot-prototype/data/levant/manifest.json": {
+      "sha256": "3e116793a2f3501f90bcea5c65fc07a2d081d8615c5f6f8b43e13bd9fdb5a0c7",
+      "encoding": "raw",
+      "bytes": 32968
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v2/lakes.json": {
+      "sha256": "f1aff9d19a37289e41c8abd2d1a15925ee0c95635e85b05bd03d54c4f879043d",
+      "encoding": "raw",
+      "bytes": 214
+    },
+    "godot-prototype/eastern_surface.gd": {
+      "sha256": "16d522f9a5baa1dca962d2a628cff8def70cf2de2b6ecbcebfb9bf34be8eb8b8",
+      "encoding": "raw",
+      "bytes": 25662
+    },
+    "godot-prototype/frontier_regions.gd": {
+      "sha256": "91d9c206cf9eba54ba6da88345c86e34437fb24cdb9b6d5efe5583002655dd6f",
+      "encoding": "raw",
+      "bytes": 1535
+    },
+    "godot-prototype/tools/terrain3d-lake-topology.mjs": {
+      "sha256": "d36cf30f326f2a0f4926db160e211bbfd9c73a14bbab2915e9d43a96e962ae8d",
+      "encoding": "utf8-lf",
+      "bytes": 2885
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/manifest.json": {
+      "sha256": "2eaa0ab1b24f80154e7d4bbd438611f2331cf696716305570ff202304fb42149",
+      "encoding": "utf8-lf",
+      "bytes": 9670
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d-01-01.res": {
+      "sha256": "422730ba4a910b1c6fe17553a6e6fb8b22cbdc0bae3fdc4379323422973b7c86",
+      "encoding": "raw",
+      "bytes": 2705598
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d-01-02.res": {
+      "sha256": "0fa46343bff99bbafe72e949639bc8567785587c3e2d85d4e746248108128823",
+      "encoding": "raw",
+      "bytes": 93546
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d-01_00.res": {
+      "sha256": "1fc95498d1a92a9bedc15c00a78492164ffa273a3a45ef111009f1ebaf52adc2",
+      "encoding": "raw",
+      "bytes": 3803258
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d-01_01.res": {
+      "sha256": "d945b7cb264ede9d5c7b3fc3162f0f79331905940f316254e961f5d5e8787703",
+      "encoding": "raw",
+      "bytes": 3635872
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d-02-01.res": {
+      "sha256": "86f2a77e6cd49bc00a183ecce387a01aaa3d4dd13235b5a7c6af6c5e6f491b12",
+      "encoding": "raw",
+      "bytes": 856457
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d-02-02.res": {
+      "sha256": "41ad2e6baf2d50bba3fbd1b675353d935187b01edcaede00c5f180129e978aa5",
+      "encoding": "raw",
+      "bytes": 84025
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d-02_00.res": {
+      "sha256": "775f54f0319e0922055d6996e1179f3d77b919fe06055556edf5b8ef238fe9ad",
+      "encoding": "raw",
+      "bytes": 3325833
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d-02_01.res": {
+      "sha256": "5d9dff9873c354aa183737c4f3403561a8deb64800a0d22101ea2d32b6038738",
+      "encoding": "raw",
+      "bytes": 3684921
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d_00-01.res": {
+      "sha256": "e11e7e35d581970f05a9063d8e60622eca366becb4ed31f3be6684b9238b0fa1",
+      "encoding": "raw",
+      "bytes": 3653107
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d_00-02.res": {
+      "sha256": "bf592846dcc52f87f3418e308b096298d4f85dd8840ad16724a9c1cad6ad29d9",
+      "encoding": "raw",
+      "bytes": 425932
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d_00_00.res": {
+      "sha256": "97fd14064770a8c690fa8d476e42df2d6dc9a1a06ad6cc36a51d08a280c415da",
+      "encoding": "raw",
+      "bytes": 4064073
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d_00_01.res": {
+      "sha256": "be4d2b7bd43843c56d4bf86443373d0d237a9d12b435bc967d995f6dcb331438",
+      "encoding": "raw",
+      "bytes": 3807874
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d_01-01.res": {
+      "sha256": "e198ba3558b2265c854f447436e18fe778383ea95c2b2c5ca49443122a7a62f8",
+      "encoding": "raw",
+      "bytes": 3668623
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d_01-02.res": {
+      "sha256": "bc5239d0a3983bc254805762472f24391cc1554ebe49faca50944d1d524e9015",
+      "encoding": "raw",
+      "bytes": 250565
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d_01_00.res": {
+      "sha256": "2770b2b9a3e8ad360f630a28e2310c0d6f8ff4e2933ed3cab90d2d1b4111fffe",
+      "encoding": "raw",
+      "bytes": 3668490
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/regions/terrain3d_01_01.res": {
+      "sha256": "a7ce339116e47d928d92eb8edc3b4c3c8f9a10e2d331ccbf93bd949b08a87ee7",
+      "encoding": "raw",
+      "bytes": 3765172
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3-v3/lakes.json": {
+      "sha256": "f1aff9d19a37289e41c8abd2d1a15925ee0c95635e85b05bd03d54c4f879043d",
+      "encoding": "raw",
+      "bytes": 214
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d-01-01.res": {
+      "sha256": "5a061fb55fc9cae1b702a650055b7aae1106d65ed0f38bc70881054c1979f029",
+      "encoding": "raw",
+      "bytes": 2705567
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d-01-02.res": {
+      "sha256": "d26efda06cc3ad2d55fd664340ef8ce7f3b1a282b52a1cb59a55e6c648c9e38b",
+      "encoding": "raw",
+      "bytes": 93564
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d-01_00.res": {
+      "sha256": "a97d23229685233d4fd58844407675f5c3dd71357be9f637ca00edc350a9687f",
+      "encoding": "raw",
+      "bytes": 3803153
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d-01_01.res": {
+      "sha256": "38a9805d622d7fc2816aeade8de2e964f50cd02a53693c8195580eaf6538ebf5",
+      "encoding": "raw",
+      "bytes": 3635853
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d-02-01.res": {
+      "sha256": "0d8856e495cc901eabdc642cb5603a501b0cca6d1b40bb77bf8c09f7235eca23",
+      "encoding": "raw",
+      "bytes": 856473
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d-02-02.res": {
+      "sha256": "ea38a6b98f18ad6d6adf2b51b8cc28f678c1e5f8c371bd8c22eba5f5d7621f3a",
+      "encoding": "raw",
+      "bytes": 84027
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d-02_00.res": {
+      "sha256": "d802bb6268544df1aee12b6ce93a2e9a0262ebabbaea2977a02062cd862e47bd",
+      "encoding": "raw",
+      "bytes": 3325815
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d-02_01.res": {
+      "sha256": "8ea2b7c5ffb8d98eff52a3503b49cb42a13c641c7fdb3e8ba7f4bf90fe6415b0",
+      "encoding": "raw",
+      "bytes": 3684882
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d_00-01.res": {
+      "sha256": "1e53e91fd5dbf51d53753d3995b79ccab3ffc161cda1d3849f708c9b37f8f0b4",
+      "encoding": "raw",
+      "bytes": 3652996
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d_00-02.res": {
+      "sha256": "085a67aca27fc03d2bf7639a6478aba479c6366c379ef10eb5c6fd4868bb692f",
+      "encoding": "raw",
+      "bytes": 425908
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d_00_00.res": {
+      "sha256": "24b119e5eb4ce75e621515dcd7a3160dc50bcc6e7e2f45e2070a81ffe059085b",
+      "encoding": "raw",
+      "bytes": 4063987
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d_00_01.res": {
+      "sha256": "927bfd5c792f7cfa5f768d847130a5a9ff08ac52df5ba8d864c82fd80f3d0801",
+      "encoding": "raw",
+      "bytes": 3807591
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d_01-01.res": {
+      "sha256": "5045d14d583ad3cfbc57dac0e0dc1d5908b00efa960802c7073b001683cd6159",
+      "encoding": "raw",
+      "bytes": 3668154
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d_01-02.res": {
+      "sha256": "043e6886e332fec2f7e2a1fa347335bd8a25a6fb0f17edf5d5f7243d041f2d84",
+      "encoding": "raw",
+      "bytes": 250540
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d_01_00.res": {
+      "sha256": "10bbda345f13d2397b4fd6f97e944db122f5cc72750c242fc2a5d6e4057aed15",
+      "encoding": "raw",
+      "bytes": 3668484
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt-delta-parent-v3/regions/terrain3d_01_01.res": {
+      "sha256": "b78a0e4eb27428b38c4f8fd7fbf0a7aa4a96dd414a82065a3cf7004d26aa7583",
+      "encoding": "raw",
+      "bytes": 3765169
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/manifest.json": {
+      "sha256": "3d114b99249aab20258cfc6d792d877936ad5a06489e48798ca6469cfb09a854",
+      "encoding": "raw",
+      "bytes": 82479
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/regions/terrain3d-03-05.res": {
+      "sha256": "2defb1ba2098251ccddffb71f2d645aa568423536504d800f2a346dad65459cc",
+      "encoding": "raw",
+      "bytes": 2686128
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/regions/terrain3d-03-06.res": {
+      "sha256": "01dd4791508e2b08ccf519e7a9b06674514f02a9eab36e241a2c951a8c38b3d1",
+      "encoding": "raw",
+      "bytes": 3698391
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/regions/terrain3d-04-05.res": {
+      "sha256": "ab3825084ffeca04be1622ebe467351b11aadad64df5e241bf04b19349cfe573",
+      "encoding": "raw",
+      "bytes": 5485850
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/regions/terrain3d-04-06.res": {
+      "sha256": "805fcd95fdd30871b85f549991a6ddc3ce8b5fc230c853bc6b5eaa6394d32b83",
+      "encoding": "raw",
+      "bytes": 3360413
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/regions/terrain3d-05-05.res": {
+      "sha256": "704ad552d3b5d6aa65668dfaa1d342c4826c2d3961ca57e8dbaab84489aa281e",
+      "encoding": "raw",
+      "bytes": 3195098
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/regions/terrain3d-05-06.res": {
+      "sha256": "99db821c57599699ecddb19ba35279a48c0d0f783b0b9c992007a5a3aca68077",
+      "encoding": "raw",
+      "bytes": 346533
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/build-config.json": {
+      "sha256": "ecc813fe9382ed9414476023db85fc3ad45c8dc284d50f10fd93d1361e61ae0b",
+      "encoding": "raw",
+      "bytes": 529
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/coast/land.r8": {
+      "sha256": "be167c6a821d2d6ba4a1ac035244073abb1fc61431e6dba767594cef5a0e7f32",
+      "encoding": "raw",
+      "bytes": 25165824
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/coast/manifest.json": {
+      "sha256": "5be13ea0f1d8e55e2a02e8bdfe25c9bfdfc71222370b4dd4a504c017a4ecb29a",
+      "encoding": "raw",
+      "bytes": 878
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/coast/rings.json": {
+      "sha256": "5f58da5a61eba47a2bc09254cacb1f351c4a21380ba9af13f20df41d69339fd7",
+      "encoding": "raw",
+      "bytes": 56338
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/shore-type.res": {
+      "sha256": "a3b1847c63182670d500acac99efb4a4471bc28158971e7ab94a456b729042c2",
+      "encoding": "raw",
+      "bytes": 9906079
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/source/N31E029.bin": {
+      "sha256": "aa5656302f675dd2447ab0e4e0fc767012166f913aae930a0a8287c99d4a875f",
+      "encoding": "raw",
+      "bytes": 16848000
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/source/N31E030.bin": {
+      "sha256": "c11532994ab3d51f1b4ad4a871e8f3ee192510afe5ec5a72c351c6f714123290",
+      "encoding": "raw",
+      "bytes": 15172560
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/source/manifest.json": {
+      "sha256": "d70bba8ba13bfa53942d822fd2c60ce1c17015b19a773d6ad0b9c5e1dc8ef146",
+      "encoding": "raw",
+      "bytes": 2517
+    },
+    "godot-prototype/data/world-coasts/cells.bin": {
+      "sha256": "1f948828da11504c2de6e9d27d75f40fb5b74cce5ba225c7ab3ab93c2a5f8475",
+      "encoding": "raw",
+      "bytes": 4659952
+    },
+    "godot-prototype/data/world-coasts/indices.bin": {
+      "sha256": "cc0d44ad10408813112a4c6710ac09fc709942730eb3e2f58e9d05f6913977a5",
+      "encoding": "raw",
+      "bytes": 26540296
+    },
+    "godot-prototype/data/world-coasts/manifest.json": {
+      "sha256": "5a0be3957ddd470917cc5ee444c3dcac0e97cb22a3ce7a2aa10604504dc0ad25",
+      "encoding": "raw",
+      "bytes": 2139
+    },
+    "godot-prototype/data/world-coasts/segments-0.bin": {
+      "sha256": "9c7ad5faafbe8232872a4b7a1c14779a3eee657511ac31685fd11ba88ed7f741",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-1.bin": {
+      "sha256": "454e356e9e328308bb57774f41682886144d620913c3d66b086f7677b12e4e0e",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-10.bin": {
+      "sha256": "db7589a20c27d345a002952bc344c28763076eb452ab1d3ef3373e38e6cdfcdc",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-11.bin": {
+      "sha256": "7b2affb744a3b091debc842eaed2f80b3bf4979a6a60ff023604902d138615e5",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-12.bin": {
+      "sha256": "ae1d6ed455916007dc37828b4f8549ca0168e777a166b60e75b076895eb72531",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-13.bin": {
+      "sha256": "22552e4c4ecaf26e89637a7ca2c52593b4c88abe11a023cf678db07c644b9c10",
+      "encoding": "raw",
+      "bytes": 7578576
+    },
+    "godot-prototype/data/world-coasts/segments-2.bin": {
+      "sha256": "10c2374f99b136e22fbc4a037a33a4a708b156a73a7f49aa7f3b0b949c00d7eb",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-3.bin": {
+      "sha256": "2ccf2eb9f2e3a11623b192e2dda17c511cd7b8132cbcb7344045b61df34f80d8",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-4.bin": {
+      "sha256": "04d12c5173d212d5037bf197012e1bf0dd99086c978aa50b64adc245ec2382f3",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-5.bin": {
+      "sha256": "a5f25950d0917e9166d99c9f7cecfd5d0204d581f416590e20e807a913ea8ec0",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-6.bin": {
+      "sha256": "c1014cdb7d97b6ac8f564566b0a6469c8262f750e8a7e0c81acd3a0c5ad8c9cf",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-7.bin": {
+      "sha256": "5b6219f9032dc5641372259c7f98962a9554523cd5090ee89f81e5fd67fdf0bd",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-8.bin": {
+      "sha256": "0ade0699180352e22b8dd71df9b58a29d98be8a9152b72fa690ed220eb935753",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/world-coasts/segments-9.bin": {
+      "sha256": "f10efb162f3471015db3a496516e1815369c77413b9aabee6c235b1c9e3bfee3",
+      "encoding": "raw",
+      "bytes": 9600000
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v2/regions/terrain3d-03-05.res": {
+      "sha256": "dbb66d9b1c866fb1031e797d31e7f96146b6c6c8f73277ea6336e2cbf0f2ab6c",
+      "encoding": "raw",
+      "bytes": 2686128
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v2/regions/terrain3d-03-06.res": {
+      "sha256": "4a112e59e0fc7ab9e8a86e66a59d5447c2c71b5c78e76062044171f7def1fd3f",
+      "encoding": "raw",
+      "bytes": 3698391
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v2/regions/terrain3d-04-05.res": {
+      "sha256": "da529c8188193628ff1c7c8dc891450b675a4b1e16072db85f1949f3d3382096",
+      "encoding": "raw",
+      "bytes": 5464258
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v2/regions/terrain3d-04-06.res": {
+      "sha256": "afeebc7c464f5499dfeb58ba3c816889299b35d1bbace9cdd0efc49c8e3245a0",
+      "encoding": "raw",
+      "bytes": 3360414
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v2/regions/terrain3d-05-05.res": {
+      "sha256": "09d2a73649ac2cb92f9611fd916a349c5ee589ee2fdd21516610cccf70c59dc7",
+      "encoding": "raw",
+      "bytes": 3195148
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v2/regions/terrain3d-05-06.res": {
+      "sha256": "254a91f590d0f77d594edce72c835d33921b08115991b4c9b7a89f7ec3cdcfa5",
+      "encoding": "raw",
+      "bytes": 346536
+    },
+    "godot-prototype/tools/terrain3d-egypt-edge-rebase.gd": {
+      "sha256": "d224819596b418e65612a797f6b5867cd936eb7c6be6094ffa03d7f6677ecd9b",
+      "encoding": "utf8-lf",
+      "bytes": 4791
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/manifest.json": {
+      "sha256": "b5a6c6fde797eb8ed64e3ea8523ebb52f40760ac298e32e86eb7511d2de3e7a9",
+      "encoding": "raw",
+      "bytes": 3310
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/regions/terrain3d_04_03.res": {
+      "sha256": "84fc3a575ec19d091ca8c61a1429f37c28f750fd264bbe22e1a0aeb4e120faa6",
+      "encoding": "raw",
+      "bytes": 15384648
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/regions/terrain3d_04_04.res": {
+      "sha256": "1da4864fb60b1e40f6cb68ac2b01782f426943f435d213cbf63f111e3176db6b",
+      "encoding": "raw",
+      "bytes": 14837279
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/regions/terrain3d_05_03.res": {
+      "sha256": "3ba8a47216727135ea7449cb3c7fccd56a56274236ad6624007b7198148603ab",
+      "encoding": "raw",
+      "bytes": 16314577
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/regions/terrain3d_05_04.res": {
+      "sha256": "eca6e5283d03bffcf459203e055e97fe0c4379b7c5ee83bf04b37a9cf625daa5",
+      "encoding": "raw",
+      "bytes": 16222293
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/build-config.json": {
+      "sha256": "53e528f379d7731094737ddba292a1168acef9deae8a9defde562fd154684feb",
+      "encoding": "raw",
+      "bytes": 524
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/coast/land.r8": {
+      "sha256": "dffab0dd410657cb30c7b2fd7f2586a4792e8472e58882b3532581f8111a646d",
+      "encoding": "raw",
+      "bytes": 16777216
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/coast/manifest.json": {
+      "sha256": "11c7914f8becd77f4bb37499d83d9c90eb67ac6e5d1f8b633d930e26ccbc9bbb",
+      "encoding": "raw",
+      "bytes": 875
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/coast/rings.json": {
+      "sha256": "7b1a9e8064dfd796c2a3851c31f952d16fffa0d078432aad18957764447c0ed2",
+      "encoding": "raw",
+      "bytes": 199
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/source/N29E030.bin": {
+      "sha256": "2914aa2942d14b7d46f8d9d10a64b67f163439d2ecbd0e657f76fbb87098f1b3",
+      "encoding": "raw",
+      "bytes": 2340724
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/source/N29E031.bin": {
+      "sha256": "a5fe9e08c98ee155e21d2c8993cb998d637f9daf1be4aa5ad35f7defdc64937f",
+      "encoding": "raw",
+      "bytes": 15179044
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/source/N30E030.bin": {
+      "sha256": "e086176c720ef74064169e171735b8fb72fd0dd70553aa25397a2fa61485ee89",
+      "encoding": "raw",
+      "bytes": 779760
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/source/N30E031.bin": {
+      "sha256": "af6622d26c1395d58db407655478aa0d9242051035667e04867a3749842d0a9e",
+      "encoding": "raw",
+      "bytes": 5056560
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/source/manifest.json": {
+      "sha256": "760eab993682a6427bf6f1250ad6a5ab9f179e347bbcb287d8b8c96180a0c34a",
+      "encoding": "raw",
+      "bytes": 4535
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v2/regions/terrain3d_04_03.res": {
+      "sha256": "b0683364123fa8aab536c97c3c3898d92ecf3cde1e713ff08ab68b921e87283f",
+      "encoding": "raw",
+      "bytes": 15384648
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v2/regions/terrain3d_04_04.res": {
+      "sha256": "38234b9588b8dd2663851def6fb311cd6fbe5d81853d84407a4f2d800471ee14",
+      "encoding": "raw",
+      "bytes": 14837278
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v2/regions/terrain3d_05_03.res": {
+      "sha256": "35f17ed2ad3fe7ecb505df921e3dc9f73a4c1887e3c23e9d10c7ad0eaca0e7cc",
+      "encoding": "raw",
+      "bytes": 16314578
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v2/regions/terrain3d_05_04.res": {
+      "sha256": "eee03fdcf95a3038739f7278a60b87336ee4815f9429d9887dfa0627ae92b00a",
+      "encoding": "raw",
+      "bytes": 16222292
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/manifest.json": {
+      "sha256": "bac63eb93c257263597aa4bac13efba0d935a687b053826b9c03f263bd99b838",
+      "encoding": "utf8-lf",
+      "bytes": 3459
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d-01-01.res": {
+      "sha256": "bc33f2342f6f5206bf76d5929672f568ba596308dd3d85b81baff7d0d88b101c",
+      "encoding": "raw",
+      "bytes": 3666077
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d-01-02.res": {
+      "sha256": "b698ef81e573761cd28d1e802eb4f566b3bd42be92791db1a37c2d39807cb823",
+      "encoding": "raw",
+      "bytes": 3806015
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d-01_00.res": {
+      "sha256": "d1bc34c14c17a54b5c7c0ac9dac10d5dc1784ce523c8c99298da8b49f7f9acdf",
+      "encoding": "raw",
+      "bytes": 3556569
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d-01_01.res": {
+      "sha256": "a6d0aecdaeff2a49ba8e83f654b91f8266c0f3b2d06f6e04aea2edbd6f9195aa",
+      "encoding": "raw",
+      "bytes": 3659764
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d-02-01.res": {
+      "sha256": "b46ecc98340c57691a47eb3352e7532ff9263582a864a41b68b3ef45db0801a3",
+      "encoding": "raw",
+      "bytes": 3632495
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d-02-02.res": {
+      "sha256": "b00c83d2ff37a455c3141a45b37c1302292f9ad307a9e23c49704116f4cba601",
+      "encoding": "raw",
+      "bytes": 3666119
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d-02_00.res": {
+      "sha256": "1f197a52bbe50432ee347382f2a7a92028f684f55570c8b94da1b017d456fbbf",
+      "encoding": "raw",
+      "bytes": 3811804
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d-02_01.res": {
+      "sha256": "09f12c4284d78491e6bd1c3b4b1c8f4e45c17de0a2c3acff5e3a928f7d6b4cee",
+      "encoding": "raw",
+      "bytes": 3709605
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d_00-01.res": {
+      "sha256": "f60903a97ed52955545b2d250cb343d300b7fdee2bb54bf6936ec397dc2bce4c",
+      "encoding": "raw",
+      "bytes": 3820773
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d_00-02.res": {
+      "sha256": "51335bab67af6c48d6b16a02f54558adc891fd543de293f0bba6850408bce138",
+      "encoding": "raw",
+      "bytes": 3765040
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d_00_00.res": {
+      "sha256": "3234534461864e1e255ca8427e4a57cd9291834e7900de96d0ae4a265285ae87",
+      "encoding": "raw",
+      "bytes": 3742269
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d_00_01.res": {
+      "sha256": "506f3755ec01c892d223ade22fb8c3f8ab1f1d7de28cff396e0e2f9f3178f249",
+      "encoding": "raw",
+      "bytes": 3732894
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d_01-01.res": {
+      "sha256": "8450ac653f7710e49063f3658b1851e7b42e7d5d9fb25a54f72df9b01ccf0d4f",
+      "encoding": "raw",
+      "bytes": 3779408
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d_01-02.res": {
+      "sha256": "2fd21a8a26c8cae227a8338b46d783a0f0d2f17b7b7244c3b742885eadecba92",
+      "encoding": "raw",
+      "bytes": 3124519
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d_01_00.res": {
+      "sha256": "35a587697f1262a32a70e20e722d25a86aaed979de2c498e7252c2e43d75c454",
+      "encoding": "raw",
+      "bytes": 3720778
+    },
+    "godot-prototype/data/terrain3d/native-regions/egypt_south-v1/regions/terrain3d_01_01.res": {
+      "sha256": "a31e17735822963e390522b5e4db910910b0968b9d0aff7439ab63b734b0cac9",
+      "encoding": "raw",
+      "bytes": 3548934
+    },
+    "Open-Egypt-Delta-Terrain3D.cmd": {
+      "sha256": "c9ef7b50413ac3d7e0da2a727a9aa5a7b3f8eb0669e4d242f4c1c280b65a66e3",
+      "encoding": "utf8-lf",
+      "bytes": 177
+    },
+    "Open-Egypt-Delta-Terrain3D-Fullscreen.cmd": {
+      "sha256": "5cbbb1617480bcbb37d296f0e1db9bdd9167f561bba56d6f1e6b61924b01e00b",
+      "encoding": "utf8-lf",
+      "bytes": 178
+    },
+    "godot-prototype/native_egypt.tscn": {
+      "sha256": "c81e5c5d1f15b34926b90ba6c318f27cc76f30dab54ade94575c08c0f2ea3651",
+      "encoding": "raw",
+      "bytes": 191
+    },
+    "godot-prototype/ui/campaign_ui.gd": {
+      "sha256": "9914022fb60ca36e9a5beb85591554cd97dfd348db8d4543df8b88a46a3816ac",
+      "encoding": "utf8-lf",
+      "bytes": 34009
+    },
+    "godot-prototype/tools/terrain3d-egypt-delta-parent.gd": {
+      "sha256": "2255191a4f94f73c5c7da9db0ea0cb4a70dfa7b54b9158e952439f5dbad25f40",
+      "encoding": "utf8-lf",
+      "bytes": 3589
+    },
+    "godot-prototype/tools/terrain3d-egypt-delta-parent.mjs": {
+      "sha256": "ec2bea7e0ec1d28b0a5f42915212efbbea6e3cf434f87a33d79df0b1b7321553",
+      "encoding": "utf8-lf",
+      "bytes": 13886
+    },
+    "godot-prototype/tools/terrain3d-egypt-delta-parent-v3.gd": {
+      "sha256": "fbfbd0546ff82e14ad26d9056126e08a7bd0449ee5030f0d90c7144a29a28a53",
+      "encoding": "utf8-lf",
+      "bytes": 3592
+    },
+    "godot-prototype/tools/terrain3d-egypt-delta-parent-v3.mjs": {
+      "sha256": "381d72a4811b52f56dbdce70992a1065c71d95d2a2f4dd264c39aedde3b96302",
+      "encoding": "utf8-lf",
+      "bytes": 13911
+    },
+    "godot-prototype/tools/terrain3d-build-egypt-coast.gd": {
+      "sha256": "8c813828bb13f58854d63fcac36eceb56b298494aaae64474d9e4e3e1d5a8725",
+      "encoding": "utf8-lf",
+      "bytes": 11522
+    },
+    "godot-prototype/tools/terrain3d-build-egypt-interior.gd": {
+      "sha256": "6ebdbbb6a531e29e66bc837702e5e096190f555129c188a8cd8ebb289bd33f24",
+      "encoding": "utf8-lf",
+      "bytes": 5151
+    },
+    "godot-prototype/tools/terrain3d-egypt-edge-rebase-cold.gd": {
+      "sha256": "80c1e9b2be4177e2cfc5069111ab36b969d6556623373c33b28a7962b556c7c5",
+      "encoding": "utf8-lf",
+      "bytes": 164
+    },
+    "godot-prototype/tools/terrain3d-egypt-delta-manifest.mjs": {
+      "sha256": "bae46d7ffa26eb8a5fe71132daeb0dc8dc9e3bff8e6755c90b2e09975f3b3e06",
+      "encoding": "utf8-lf",
+      "bytes": 3194
+    },
+    "godot-prototype/tools/terrain3d-egypt-delta-manifest-v2.mjs": {
+      "sha256": "5cfc29a52fd7222bd0cf046500f85e42c5583111f64455958cd75855cedb42a4",
+      "encoding": "utf8-lf",
+      "bytes": 3229
+    },
+    "godot-prototype/tools/terrain3d-egypt-delta-manifest-v3.mjs": {
+      "sha256": "fe2101f37e7dc405fe3e5aae6cc781a27c5ace04091b4c54f4a2c20a4fdcb0ef",
+      "encoding": "utf8-lf",
+      "bytes": 3269
+    },
+    "godot-prototype/tools/terrain3d-egypt-delta-receipt.mjs": {
+      "sha256": "79d233694f32f03cfecdb125e7ec73a8a3a55568e080bf371e7626471b2dfb5a",
+      "encoding": "utf8-lf",
+      "bytes": 9327
+    },
+    "godot-prototype/tools/native-egypt-delta-review.gd": {
+      "sha256": "e4e1e7dae1eee2a634a22548c005bf309831b56e36bd19ba5c2b7a68adcd1100",
+      "encoding": "utf8-lf",
+      "bytes": 8507
+    },
+    "godot-prototype/tools/native-egypt-delta-review-v3.gd": {
+      "sha256": "a38fb288a73cb399a365c6b1d6c072741c7a42ac66d234a3fd92cc55ea98af34",
+      "encoding": "utf8-lf",
+      "bytes": 7258
+    },
+    "godot-prototype/tools/native-egypt-delta-review-v4.gd": {
+      "sha256": "de4ebd9256b9191cbd24e6a93ff24a0b83bedae949d587c6e73a49828758f2c7",
+      "encoding": "utf8-lf",
+      "bytes": 7732
+    },
+    "godot-prototype/tools/native-west-anatolia-review.gd": {
+      "sha256": "5604a10715bd7126ebd00a842a0ae1a87bd203579efba2d2db9d0e70db2d3dfb",
+      "encoding": "utf8-lf",
+      "bytes": 13652
+    },
+    "godot-prototype/tools/native-egypt-delta-source-check.gd": {
+      "sha256": "446817085bf66ebc48a0c4b6ce9e317f03944cf234fa2b0b6afe646cc2e5bcbd",
+      "encoding": "utf8-lf",
+      "bytes": 8680
+    },
+    "godot-prototype/tools/native-aegean-source-check.gd": {
+      "sha256": "0bb759aafb0698645a35bfc553ef28a9ade09dab016de9f3f23a163f48bc654d",
+      "encoding": "utf8-lf",
+      "bytes": 5962
+    },
+    "godot-prototype/tools/native-egypt-delta-bookmark-check.gd": {
+      "sha256": "2fdb3fe7f6ef599fcdd8a01f3216587538bd9a5212aa632499e977832a8fab58",
+      "encoding": "utf8-lf",
+      "bytes": 1948
+    },
+    "godot-prototype/tools/terrain-world-window-validate.gd": {
+      "sha256": "5bf2d356881565d2dac01865ca9d921666fcc3b3117aa60c2041a693589f52c9",
+      "encoding": "utf8-lf",
+      "bytes": 7301
+    },
+    "godot-prototype/tools/terrain3d-egypt-south-parent-preparation.gd": {
+      "sha256": "b1ae301b114a1f6e1613a9bf984de9545b876bdcd93b154326b611a94cb90bfa",
+      "encoding": "utf8-lf",
+      "bytes": 4825
+    },
+    "godot-prototype/tools/terrain3d-build-native-interior.gd": {
+      "sha256": "a100e9e35368dd93039a338257372072c068157aecbc0a898eff754146d84436",
+      "encoding": "utf8-lf",
+      "bytes": 4530
+    },
+    "godot-prototype/tools/terrain3d-build-region-coast.gd": {
+      "sha256": "adc66546757cacbf8392c0959f1f67dfdf3d55c1b1ae8ade04d2819b26345839",
+      "encoding": "utf8-lf",
+      "bytes": 10930
+    },
+    "godot-prototype/tools/terrain3d-region-coast-source.mjs": {
+      "sha256": "4a3726781347a9b4f016ed54a3b61977087fcf73784dee192736274ef2948bda",
+      "encoding": "utf8-lf",
+      "bytes": 2913
+    },
+    "godot-prototype/tools/terrain3d-region-coast-mask.mjs": {
+      "sha256": "a19610ff1a3fcdb494bed17888d646b3b08825e8bb7d6f10fce71bf77af65b30",
+      "encoding": "utf8-lf",
+      "bytes": 5938
+    },
+    "godot-prototype/terrain_world_area_sources.gd": {
+      "sha256": "b857cb784bbe603c8b6b2f398594a3e3f33b9e11d12499184b6852ab06d134aa",
+      "encoding": "utf8-lf",
+      "bytes": 6159
+    },
+    "godot-prototype/tools/terrain3d-build-sicily-native.gd": {
+      "sha256": "b5a7b6bd07bf02c2c174bc003d4bfb0952f67925edee1d14962fa53b176cccde",
+      "encoding": "utf8-lf",
+      "bytes": 13824
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/coast/GSHHG-LICENSE.TXT": {
+      "sha256": "dc53a4833bf9121360a5286917683f041439327353ffe0231206c6b746005b81",
+      "encoding": "raw",
+      "bytes": 1375
+    },
+    "godot-prototype/data/terrain3d/native-regions/alexandria-canopus-v1/coast/GSHHG-COPYING.LESSERv3": {
+      "sha256": "ea7d049c7705dc13afc202dd18e1827f3484f8212fd3fa7b82fc4a0c363432c9",
+      "encoding": "raw",
+      "bytes": 7816
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/coast/GSHHG-LICENSE.TXT": {
+      "sha256": "dc53a4833bf9121360a5286917683f041439327353ffe0231206c6b746005b81",
+      "encoding": "raw",
+      "bytes": 1375
+    },
+    "godot-prototype/data/terrain3d/native-regions/memphis-nile-v1/coast/GSHHG-COPYING.LESSERv3": {
+      "sha256": "ea7d049c7705dc13afc202dd18e1827f3484f8212fd3fa7b82fc4a0c363432c9",
+      "encoding": "raw",
+      "bytes": 7816
+    }
+  },
+  "evidence": {
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/bookmark-preflight.json": {
+      "sha256": "55bcb0822776b6c8165fad28249b5c67036ca8235c128b592d76024a70ca1999",
+      "bytes": 476
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/candidates/alexandria-canopus-edge-rebase.log": {
+      "sha256": "f4a67830c3cab74572fa4d89972577b0844f6cda2e542b5df2da8c5320f5a93f",
+      "bytes": 1679
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/candidates/egypt-delta-review-v3.log": {
+      "sha256": "75c7b692f67547447740438adc470be23974cbd03f1266ef1253200bb789e5fc",
+      "bytes": 9662
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/candidates/egypt-delta-review-v4.log": {
+      "sha256": "561a2830c9f30686930ccc9154f41b1b4df8622d008dd993a26239e7a96b4261",
+      "bytes": 490
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/candidates/egypt-delta-review.log": {
+      "sha256": "6b612e781048eebb0f0a86e1ddfc563b66e2850869f00716cc0c070d0965c85d",
+      "bytes": 63201
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/candidates/egypt-delta-source-check-v2.log": {
+      "sha256": "c020371e772840127785ebeb03e85a4d55dea37f7421b713a1ccea87b2db10c4",
+      "bytes": 578
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/candidates/egypt-delta-source-check.log": {
+      "sha256": "c537848f40735966b4f4c52b098d0b330f4eb56bc3ea2139dc2174080e02ec36",
+      "bytes": 1259
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/candidates/egypt-delta-window.log": {
+      "sha256": "ac0b441381f3d54965dbfeadb65e290fc6dfcc7bd8ce99b85b8b93ec04bbbc5c",
+      "bytes": 3908
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/candidates/memphis-nile-edge-rebase.log": {
+      "sha256": "fe8fb6c3c5cd2cdb3e4dcb2bffa0392f7eb1aaccfd5de10fd3c99ca02723fc4c",
+      "bytes": 1336
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/egypt-delta-window-v2.json": {
+      "sha256": "4e01346ed81973cc5b57a60545fe2145cf74fd02ea0190266fcab7e476c3728b",
+      "bytes": 219
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/egypt-delta-window-v3.json": {
+      "sha256": "4e01346ed81973cc5b57a60545fe2145cf74fd02ea0190266fcab7e476c3728b",
+      "bytes": 219
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/egypt-delta-window.json": {
+      "sha256": "4e01346ed81973cc5b57a60545fe2145cf74fd02ea0190266fcab7e476c3728b",
+      "bytes": 219
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/levant-window-regression.json": {
+      "sha256": "4e01346ed81973cc5b57a60545fe2145cf74fd02ea0190266fcab7e476c3728b",
+      "bytes": 219
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/logs/alexandria-canopus-v2-cold.log": {
+      "sha256": "c71b2f5d35cbeae0fca4b0b33b30859f595b3caf1466e5064c7533dd9799d997",
+      "bytes": 148
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/logs/egypt-delta-bookmark-check.log": {
+      "sha256": "259bdc80412a56f254bb210eafc9f6dc65b29271e7202e20506e2e7ad57fc26e",
+      "bytes": 473
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/logs/egypt-delta-levant-window-regression.log": {
+      "sha256": "3ec44a58888e774565616bf0d13985f7bd68c38de0225cdab0f655c792edba2c",
+      "bytes": 1927
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/logs/egypt-delta-parent-v3-cold-final.log": {
+      "sha256": "9752055ce1b09feaa6d36106855756e71df215867031b90a0cb7f6ab5cd4d81f",
+      "bytes": 130
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/logs/egypt-delta-review-v2.log": {
+      "sha256": "44495a297d21b683b65716ef8108a0c3d2192db9fe9ae7da0760b1b22a92c0ce",
+      "bytes": 20480
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/logs/egypt-delta-review-v4-final.log": {
+      "sha256": "a7fbe123e37d357f5c7900f2ee6fa2e0aa10d6e2e24ddcad74e05a63771c9caf",
+      "bytes": 8284
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/logs/egypt-delta-source-check-v2-final.log": {
+      "sha256": "2d1a6997af4bc1fa667514c9e13fa031eb1980f8aa3e92b9e92edddc95e7bed1",
+      "bytes": 1221
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/logs/egypt-delta-window-v3.log": {
+      "sha256": "8ce88f9b755279d61d4ea8cfc3dd3a015a4d23fb5df75c1f698f3f03b7cd6621",
+      "bytes": 2191
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/logs/egypt-south-parent-cold.log": {
+      "sha256": "749312b0092bc46b7706e473bd65282080a1107d6737ec23b1c77915e3705688",
+      "bytes": 139
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/logs/memphis-nile-v2-cold.log": {
+      "sha256": "508f0aca13ec256a39e08bb4f044abaf939436db9e03e0ed907c6c420ea0a933",
+      "bytes": 142
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-1/alexandria-native-original.png": {
+      "sha256": "fa5c5bb29631707e31f011439083f908e4b575b79b0fbb90c506a97f6bc472a6",
+      "bytes": 1859344
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-1/canopus-native-original.png": {
+      "sha256": "d9cd7a4add023fd2df00a5e7667c869d2d59e6a77393763a001bd69bf65ea575",
+      "bytes": 1615352
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-1/canopus-native-sand.png": {
+      "sha256": "f17568b5920b9569b549cb6874875599cdad99b0ce1eda457c768ebe1d1a2084",
+      "bytes": 1754866
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-1/egypt-delta-overview.png": {
+      "sha256": "9b74e1c2b8cfe3c026df7da29470f10c236d61c55d3ce0e810bc1dadf5cd8b0e",
+      "bytes": 1632331
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-1/herakleion-native-original.png": {
+      "sha256": "90ff1b00ede7e03f89a6220ca41ac4eacff584dcbb610e3fa852a315ed8bfbcf",
+      "bytes": 1246164
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-1/krokodilopolis-native-original.png": {
+      "sha256": "a1f431eec8db49a2dad449caa5796d5c438683455629ed3242d3be291096a94a",
+      "bytes": 2690266
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-1/memphis-native-original.png": {
+      "sha256": "f3d766b29c1cc1ec9735fa370d1fc9eece483b265786478b25cd1fc2716fa371",
+      "bytes": 2356348
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-1/naucratis-native-original.png": {
+      "sha256": "3254e2bd187157a510c822af5e4d1d5a0f131be6e01877d4d2e53e0cc41d097e",
+      "bytes": 1962312
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-1/nile-native-original-river.png": {
+      "sha256": "46ebb756ab0314dfa21f60c7c59d4e90435181ad0cb58078d161bfedb305369f",
+      "bytes": 2177746
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-1/sais-native-original.png": {
+      "sha256": "8453669c7a81542145356aeadeccc8011b666a1cf79eb42e80489fa97f9f5ad7",
+      "bytes": 1880254
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-1/western-desert-native-original.png": {
+      "sha256": "37819c92d27035238184ca25ce070daea04e2fadbf729a86d89d5436e263300c",
+      "bytes": 2553095
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/alexandria-native-original.png": {
+      "sha256": "3739e679211471eb3c2ff9b7f5e0b51befdb6757b7d4ee0800fcfd8785e59f09",
+      "bytes": 1859642
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/canopus-native-original.png": {
+      "sha256": "ed7385410dcac2892026043f38862d8559bbfc382fbccb64cf0c1597a4a2272b",
+      "bytes": 1615124
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/canopus-native-sand.png": {
+      "sha256": "79eae22ab05d1fc07151ef3090303d88042e4db76fd3143cdc33fb4a93d42b3e",
+      "bytes": 1755039
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/egypt-delta-overview.png": {
+      "sha256": "7664f369eb4c16de94e8739bb8da8494680cffacc283e426caa962c1d1ffb8eb",
+      "bytes": 1631454
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/herakleion-native-original.png": {
+      "sha256": "83d00765e98fe6f08750acb2fb3a97bc14dc3acaf15c48df2f6df683ca33a0cd",
+      "bytes": 1250540
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/krokodilopolis-native-original.png": {
+      "sha256": "29d0031a96b5b116693bcd77815c3587079ebc254f2d0462b71f5901a3d1604e",
+      "bytes": 2690295
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/memphis-native-original.png": {
+      "sha256": "c04db8ae6cf4ee890fb674187057343c5618e732de04837e96645756a89271f0",
+      "bytes": 2356591
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/naucratis-native-original.png": {
+      "sha256": "acdd82c418b3ab6c1170b306abae2cbc0e46dda2733f970c32e78a8d96433dce",
+      "bytes": 1962091
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/nile-native-original-river.png": {
+      "sha256": "587829b386586856490c1a44311544f09a508877bb99401ec293996af318d66d",
+      "bytes": 2178203
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/original-canopus-reference.png": {
+      "sha256": "f802de262ee0504cf0ea3e327d57863b905070fc3df567de3f690c905aa84643",
+      "bytes": 2141129
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/original-nile-reference.png": {
+      "sha256": "b6dac62d5ef6d33f84dc08889b4130dee8f1100582cf5c1f19f416e8c9417b09",
+      "bytes": 1912023
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/sais-native-original.png": {
+      "sha256": "eb133f9b5536e67cd87bd37fdc270dc923238b3e9bcfdf386d572e6c96a626b7",
+      "bytes": 1880245
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/validation.json": {
+      "sha256": "329307b6469eaa1f2dbb0db9a1ae9fbc5adc4501f15d06a0e48f627559ce90e8",
+      "bytes": 1856
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-2/western-desert-native-original.png": {
+      "sha256": "b3d8720048d1199cda20bbefefa57cd488b7f5861746066319d7febcc3adb57a",
+      "bytes": 2553077
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/alexandria-native-original.png": {
+      "sha256": "1f477cb655e066423a982e001cddc17536a22400e5f173c91f42033b94e81f86",
+      "bytes": 1507522
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/canopus-native-original.png": {
+      "sha256": "e3404dde949ff2ef5f7db08b9eec6acc275deb521f750580642034a81fcd8135",
+      "bytes": 1595582
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/canopus-native-sand.png": {
+      "sha256": "fa20bd01fce1a99d6b490c77cc6af96cfcddd7cd8d4236d20e442186b317d194",
+      "bytes": 1741305
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/egypt-delta-overview.png": {
+      "sha256": "e0e6aa4287a887e639a30d9d514fddfd31798a75bc7e3fd61cbf5d3c49bff770",
+      "bytes": 1212479
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/herakleion-native-original.png": {
+      "sha256": "d04276431288a810f1892510ed81efdc023fc1647ef7919d62d43308ee1becef",
+      "bytes": 1248518
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/krokodilopolis-native-original.png": {
+      "sha256": "5b3e0c422f9fb618bf15a6ff7e586e6fc8bd9e3c33bc6c6fc28a7a9a93c2a8e6",
+      "bytes": 2320072
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/memphis-native-original.png": {
+      "sha256": "dacd40d700ea684f5d14f8bd682738f64c43759fa75a31659120b08e7fcc60eb",
+      "bytes": 2164807
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/naucratis-native-original.png": {
+      "sha256": "f7aa2ad4e818d8c2849ba9c3b5252ee15dc0c4cfe3b1d8b779bbb41032df2950",
+      "bytes": 1962074
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/nile-native-original-river.png": {
+      "sha256": "d671990961fa5f93a4ddd9dc7994a5db17a88588061a957eaad8826e0255261b",
+      "bytes": 1994126
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/original-canopus-reference.png": {
+      "sha256": "f802de262ee0504cf0ea3e327d57863b905070fc3df567de3f690c905aa84643",
+      "bytes": 2141129
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/original-nile-reference.png": {
+      "sha256": "b6dac62d5ef6d33f84dc08889b4130dee8f1100582cf5c1f19f416e8c9417b09",
+      "bytes": 1912023
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/sais-native-original.png": {
+      "sha256": "f8518c86103c60c51de3d8a54ea62c993e54785c22a438ea493439f104c73967",
+      "bytes": 1880480
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/validation.json": {
+      "sha256": "5b4f88e6c7add3008c28b9aa9e3858713ba433829e5db1cf21804657ef1e64d5",
+      "bytes": 2113
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-3/western-desert-native-original.png": {
+      "sha256": "1145509402bf731d8d2378ef6018cdcaab3f534979988c619ebf65f959ca5535",
+      "bytes": 2325517
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/alexandria-native-original.png": {
+      "sha256": "0dcf150bbf37ed5540bac58f28ffb619b7cd8e656cae22e49bae015df30f09d8",
+      "bytes": 1508418
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/canopus-native-original.png": {
+      "sha256": "32d8b44e48379ee9107e255a800b04d851f1c346eaa347d2b78c162de0cccb13",
+      "bytes": 1600887
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/canopus-native-sand.png": {
+      "sha256": "534a3d67f12dac930c1597a605d18e906543c02cc0581d38114649acb8b4b10e",
+      "bytes": 1742623
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/egypt-delta-overview.png": {
+      "sha256": "087a390d534e6a104f2bb4f11659274805c6c72355ca413583d88f388a0ec5e8",
+      "bytes": 1213187
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/herakleion-native-original.png": {
+      "sha256": "fcba8d5882a67688d6f8c26cad0d97b26f3b8b8a40eca6717d677774afd526fe",
+      "bytes": 1248411
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/krokodilopolis-native-original.png": {
+      "sha256": "e77295b1f7bafd4d9c971a79f77cbea6037c757d512fa7340a853cf3f65e7531",
+      "bytes": 2320231
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/memphis-native-original.png": {
+      "sha256": "c5f21a152ca9b20cc3372ba84ef79d062de0d2345efa5c4615b4471392eae2d8",
+      "bytes": 2164670
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/naucratis-native-original.png": {
+      "sha256": "1dabe22c268558d5247eb4fccf22d080df3573fa9007ac32611b99dfe9808f61",
+      "bytes": 1962254
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/nile-native-original-river.png": {
+      "sha256": "e13aa364414a7646b11d96ee8b3a3c93977028e81b73703ad0926580d5e607bf",
+      "bytes": 1994057
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/original-canopus-reference.png": {
+      "sha256": "f802de262ee0504cf0ea3e327d57863b905070fc3df567de3f690c905aa84643",
+      "bytes": 2141129
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/original-nile-reference.png": {
+      "sha256": "b6dac62d5ef6d33f84dc08889b4130dee8f1100582cf5c1f19f416e8c9417b09",
+      "bytes": 1912023
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/sais-native-original.png": {
+      "sha256": "75a450edf5adb5c920b4e74fe13134cbf7f86da6eb3e4e5c03c6b28a211905a7",
+      "bytes": 1880273
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/validation.json": {
+      "sha256": "c17c3960e34ca5e8207af21b998965a0fc15781c3c2fadfae0b36702caa9e54a",
+      "bytes": 1856
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/review-4/western-desert-native-original.png": {
+      "sha256": "6868e4a09a88e192ebac6e823225cec48a8e5dcc3f7bc419392712f8c7b1740e",
+      "bytes": 2325510
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/source-validation-v2.json": {
+      "sha256": "14d3020ed3bca9c722270f250ee4268e412545412b9433504f2b0eae8ba341e3",
+      "bytes": 1306
+    },
+    "godot-prototype/evidence/terrain3d/native-egypt-delta/source-validation.json": {
+      "sha256": "0f09fe3b0f2ebcd2ef733d6b5ce1e193ac5eee8ec30f21b8480cad755eb491b9",
+      "bytes": 1353
+    }
+  },
+  "remaining": "Next: southern Egypt source/Nile/water audit and native original detail, then remaining Egypt/Africa. River/bank/harbor contacts, remaining fine shores, regional materials, zoom edges and building-session/gameplay parity remain campaign cutover gates."
+}

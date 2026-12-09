@@ -1,0 +1,82 @@
+{
+  "checks": 348,
+  "climateProbes": [
+    {
+      "colour": [
+        0.0117647061124444,
+        0.7799999713897705,
+        0.2800000011920929,
+        0.44999998807907104
+      ],
+      "lat": 30.5,
+      "lon": 31.25
+    },
+    {
+      "colour": [
+        0.3254890739917755,
+        0.07999999821186066,
+        0.9200000166893005,
+        0.0
+      ],
+      "lat": 30.100000381469727,
+      "lon": 29.200000762939453
+    },
+    {
+      "colour": [
+        0.01986798644065857,
+        0.5713725686073303,
+        0.4707450866699219,
+        0.3158823549747467
+      ],
+      "lat": 29.308300018310547,
+      "lon": 30.84440040588379
+    }
+  ],
+  "coastPose": {
+    "distanceMetres": 1100.0,
+    "fov": 42.0,
+    "lat": 31.315590971961115,
+    "lon": 30.068862073259158,
+    "pitch": 37.0,
+    "yaw": -39.05203129859616
+  },
+  "coverage": [
+    {
+      "id": "alexandria_canopus_coast",
+      "mismatches": 0,
+      "rings": 30,
+      "samples": 7232
+    },
+    {
+      "id": "memphis_nile_interior",
+      "mismatches": 0,
+      "rings": 1,
+      "samples": 4736
+    }
+  ],
+  "failures": [
+    "Retained original climate comparison still matches unchanged native habitat",
+    "Retained actual original reference has identical geographic camera pose and hash",
+    "Retained original climate comparison still matches unchanged native habitat"
+  ],
+  "nativeTreeInstances": 0,
+  "nilePose": {
+    "distanceMetres": 4000.0,
+    "fov": 42.0,
+    "lat": 29.849999984285592,
+    "lon": 31.249999998782243,
+    "pitch": 48.0,
+    "yaw": 15.0
+  },
+  "originalReferences": {
+    "coast": "f802de262ee0504cf0ea3e327d57863b905070fc3df567de3f690c905aa84643",
+    "nile": "b6dac62d5ef6d33f84dc08889b4130dee8f1100582cf5c1f19f416e8c9417b09"
+  },
+  "passed": false,
+  "riverTriangles": 2036,
+  "sceneryContacts": {
+    "maximumErrorMetres": 1.9073486328125e-06,
+    "samples": 301
+  },
+  "scope": "Actual native Egypt coast/interior and original alluvium climate, ten source rivers and seventeen identities. River meshes are original visual ribbons; bank/harbor contact and campaign gameplay parity are not certified."
+}
