@@ -55,8 +55,10 @@ renderer errors. Existing raw-image/export warnings remain.
 The immutable receipt under
 `godot-prototype/evidence/terrain3d/native-anatolia-east/implementation-receipt.json`
 binds 323 inputs and twenty evidence files. It verifies every completed regional
-runtime binding and all 43 original bookmarked water files. Implementation and
-push hashes are recorded in `RESUME.md` after release audit.
+runtime binding and all 43 original bookmarked water files. All 344 unique
+receipt artifacts are tracked and their input/evidence hashes passed audit
+against staged Git blobs. Implementation/data/evidence commit
+`488c4552caa10ecd3c073528725ef5b0a7b74886` is pushed to origin/main.
 
 The next work area follows the approved plan: Levant and Cyprus, then Egypt and
 Africa. The bounded `levant_cyprus-v1` parent passes 4,356 cold samples, maximum

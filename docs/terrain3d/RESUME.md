@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**9 December eastern Anatolia implemented and verified; release audit pending.**
+**9 December eastern Anatolia completed and pushed.**
 Read [EASTERN-ANATOLIA-NATIVE-LANDSCAPE.md](EASTERN-ANATOLIA-NATIVE-LANDSCAPE.md)
 and `godot-prototype/evidence/terrain3d/native-anatolia-east/implementation-receipt.json`.
 Original active-frame census at
@@ -64,9 +64,13 @@ retained. Final GPU/source/cold/window exits 0 with no script/shader/renderer
 errors; existing raw-image/export warnings remain. Receipt binds 323 inputs,
 twenty evidence files and verifies all 43 original bookmarked water files unchanged.
 Levant/Cyprus preparation levant_cyprus-v1 is cold-verified, 4,356 samples/max
-0.000207960 m, data only. Next: receipt/index audit and push; then original
-Levant/Cyprus source/coast/water audit before detailed native viewer work,
-following the approved queue toward Egypt and Africa.
+0.000207960 m, data only. Implementation/data/evidence commit
+`488c4552caa10ecd3c073528725ef5b0a7b74886` is confirmed on origin/main.
+All 344 unique receipt artifacts are tracked; all 323 input and twenty evidence
+hashes pass against the staged Git blobs. Scoped diff check passes; original
+source license copies retain their bytes. This checkpoint is documentation only.
+Next: original Levant/Cyprus source/coast/water audit before detailed native
+viewer work, following the approved queue toward Egypt and Africa.
 Older completed bindings and original water remain untouched; no new live region.
 
 **9 December central Anatolia completed and pushed.**
