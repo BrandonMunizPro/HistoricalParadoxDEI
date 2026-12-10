@@ -38,6 +38,37 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**10 December Tripolitania implemented and verified; push pending.**
+Read [TRIPOLITANIA-NATIVE-COAST.md](TRIPOLITANIA-NATIVE-COAST.md).
+Original [14,32] retains Oea, Sabratha, Leptis Magna, 127 supported houses and zero
+river/lake records. Parent-v2 has sixteen 100 m regions; cold passes 4,356/max
+0.000000000000114 m. Source proof: 14,763 masks/zero mismatches, 9,294 land
+heights/max 0.041823 m, 6,655 parent habitat samples/max blend difference
+0.001958340, scope error zero. Three fine pockets have four native 8 m regions
+each, four/one/one original closed land rings and 4,356 cold checks each: Leptis
+max 0.000015185 m, Oea 0.000003814 m, Sabratha 0.000007539 m, no source land
+fallbacks. Oea's absent N33E012/N33E013 DEM tiles are explicit HTTP 404/zero-land
+water-only padding, with no measured marine claim. Runtime presentation-v1 binds
+194 sources. First GPU candidate fails a >50 contact minimum with 43 samples/
+0.000007629 m max error; initial concurrent GPU/window startup also reports a
+shader-cache header diagnostic. Read-only audit finds Vulkan headers valid and
+separate GLES entries; no cache deletion. Final serial review-2 passes 447
+checks, 14,205 fine coverage/zero mismatches, 8,438 habitat samples/max blend
+error 0.001968790, 380 adaptive scenery contacts/max 0.000007629 m, and 14,763
+actual-native regional ocean-mask probes/zero mismatches. All three actual
+original coast references and four climate probes match geographic poses.
+Final serial GPU, Tripolitania and Siwa-regression windows are clean; 26 checks
+per window suite. All final source/build/cold/GPU/window processes exit 0 without
+script/shader/renderer errors; raw-image warnings remain. Receipt binds 473
+inputs/45 evidence and verifies all 43 original bookmarked water files unchanged.
+Staged Git hash audit and push remain. Skip optional Git auto maintenance.
+Next: Punic Africa/Carthage source/coast/settlement/lake audit. Data preparation
+only punic_africa-v1: 4,356 cold/max 0.000116761 m, frame [10,36], 31 original
+records including Cossyra and one original source-lake-116-0 (21 vertices/19
+triangles, level 2 m). Census is saved in Tripolitania evidence. No next-area
+viewer or source-scope/water proof is claimed. No campaign region is live;
+remaining shore/harbor contacts, materials, zoom edges and gameplay parity remain.
+
 **10 December eastern Cyrenaica/Siwa implemented, verified and pushed.**
 Read [SIWA-EASTERN-CYRENAICA-NATIVE-LANDSCAPE.md](SIWA-EASTERN-CYRENAICA-NATIVE-LANDSCAPE.md).
 Original [25.5,30.5] retains two records, 90 supported houses, zero source rivers/

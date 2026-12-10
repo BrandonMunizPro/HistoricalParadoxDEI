@@ -9,17 +9,18 @@ and the existing regional publication gates are met.
 
 ## Work order
 
-Latest native views add eastern Cyrenaica/Siwa's original oasis and Antipyrgos
-coast, with two complete records, 90 supported houses and original Egypt/alluvium
-plus Cyrenaica oasis/global habitat. Original lake and river-feature census are
-zero. Read [SIWA-EASTERN-CYRENAICA-NATIVE-LANDSCAPE.md](SIWA-EASTERN-CYRENAICA-NATIVE-LANDSCAPE.md)
-and [RESUME.md](RESUME.md) for exact proof/revision. Final private regional ocean
-uses original parent-land exclusion to prevent ocean appearing through low inland
-ground; close coastal ocean and all geography/identities remain. Next is
-Tripolitania's original source/coast/settlement audit and detail viewer. Its cold
-parent preparation is data only, with no original-scope proof or publication.
+Latest native views add Tripolitania's three original coasts: Leptis Magna,
+Oea and Sabratha. Three complete records and 127 supported houses retain source
+identities/layouts/scenery under one private native surface. Four/one/one closed
+original land rings and three independent close plugin oceans preserve the
+source coast definition; original river/lake census is zero. Read
+[TRIPOLITANIA-NATIVE-COAST.md](TRIPOLITANIA-NATIVE-COAST.md) and [RESUME.md](RESUME.md)
+for exact final proof and remaining gates. Original-parent ocean exclusion keeps
+regional waves off low inland ground. Next: Punic Africa/Carthage original
+source/coast/settlement/lake audit. Its cold parent and original census are
+preparation only, without a detailed viewer or gameplay publication.
 
-Earlier native viewers retain Cyrenaica, Nubia/Kush, southern Egypt, Egypt delta/northern Nile, Levant/Cyprus, eastern,
+Earlier native viewers retain eastern Cyrenaica/Siwa, Cyrenaica, Nubia/Kush, southern Egypt, Egypt delta/northern Nile, Levant/Cyprus, eastern,
 central and western Anatolia, Aegean, western Greece, Adriatic, northern, southern
 and central Italy, and Sicily. Historical results below remain retained evidence,
 not the latest runtime revision. No area is a live gameplay cutover.
