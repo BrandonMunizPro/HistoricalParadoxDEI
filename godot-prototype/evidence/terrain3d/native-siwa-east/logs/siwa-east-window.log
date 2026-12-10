@@ -1,0 +1,30 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/visual/water-ripples.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://sicily_native_detail_world.gd:66)
+       [1] prepare (res://native_south_details.gd:12)
+       [2] prepare (res://native_egypt_details_v3.gd:6)
+       [3] prepare (res://native_siwa_details.gd:4)
+       [4] _ready (res://native_region_map.gd:79)
+       [5] _ready (res://native_egypt_map_v3.gd:9)
+       [6] show_terrain3d_map (res://ui/campaign_ui.gd:419)
+       [7] run (res://tools/terrain-world-window-validate.gd:39)
+SICILY_SOURCE_DETAILS_READY towns=2 houses=90 catana_parts=0 source_rivers=0
+NATIVE_REGION_READY parent=16 fine_patches=2 identities=2
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/visual/water-ripples.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] prepare (res://sicily_native_detail_world.gd:66)
+       [1] prepare (res://native_south_details.gd:12)
+       [2] prepare (res://native_egypt_details_v3.gd:6)
+       [3] prepare (res://native_siwa_details.gd:4)
+       [4] _ready (res://native_region_map.gd:79)
+       [5] _ready (res://native_egypt_map_v3.gd:9)
+       [6] show_terrain3d_map (res://ui/campaign_ui.gd:419)
+       [7] run (res://tools/terrain-world-window-validate.gd:39)
+SICILY_SOURCE_DETAILS_READY towns=2 houses=90 catana_parts=0 source_rivers=0
+NATIVE_REGION_READY parent=16 fine_patches=2 identities=2
+WORLD_WINDOW_VALIDATION {"checks":26,"failures":[],"passed":true,"scope":"Actual campaign UI map-window methods, two open/load/reopen/return cycles with a minimal processing owner; not a full campaign or gameplay parity test"}

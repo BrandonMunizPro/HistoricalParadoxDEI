@@ -38,6 +38,36 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**10 December eastern Cyrenaica/Siwa implemented and verified; push pending.**
+Read [SIWA-EASTERN-CYRENAICA-NATIVE-LANDSCAPE.md](SIWA-EASTERN-CYRENAICA-NATIVE-LANDSCAPE.md).
+Original [25.5,30.5] retains two records, 90 supported houses, zero source rivers/
+lakes. Parent siwa-east-parent-v2 has sixteen native 100 m regions; cold passes
+4,356/max 0.00000000000003 m. Source proof: 14,763 masks/zero mismatches,
+10,688 Cyrenaica land heights/max 0.015229 m, 1,424 Egypt/max 0.016596 m;
+8,691 parent habitat controls/max blend difference 0.001961929, scope error zero.
+Native Siwa and Antipyrgos each have four 8 m regions, one/three original land
+rings, zero source fallbacks; 4,356 cold each, max 0.000007492/0.000014626 m.
+First GPU/original comparison passes 101 checks, 9,472 fine coverage/zero
+mismatches, 6,008 habitat samples/max 0.001962983, 58 scenery contacts/max
+0.000001907 m. Actual wide capture exposes regional ocean through low inland
+terrain. Presentation-v2 adds a private original-parent land mask to regional
+plugin ocean; close coastal water/ground/identities remain unchanged. The first
+mask-authoring candidate used incorrect typed-array byte conversion and is
+retained without a validation claim; corrected mask-v2 has explicit 0/255 bytes
+and requires independent actual native mask verification. Final v2 binds 189
+sources; GPU review-2 passes 151 checks and 14,763 actual-native ocean mask
+comparisons (12,112 land/2,651 water), zero mismatches. The actual wide capture
+removes the inland ocean leaks. Coverage/habitat/scenery counts remain as above.
+Actual original image reuse verifies passed v1 proof, matching geographic poses/
+climate and bound image hashes. Final Siwa/Cyrenaica-regression windows pass
+26 each. All source/build/cold/GPU/window processes exit 0 without script/shader/
+renderer errors; raw-image warnings remain. Receipt binds 447 inputs/32 evidence
+and verifies 43 original bookmarked water files unchanged. Tripolitania parent preparation only:
+4,356 cold/max 0.000060372 m, no detailed viewer/source-scope audit/publication.
+Next: staged hash audit and push (skip optional Git auto maintenance), then
+Tripolitania original coast/
+settlement/source audit. No Siwa/campaign region is live; full parity remains.
+
 **10 December Cyrenaica implemented, verified and pushed.**
 Read [CYRENAICA-NATIVE-COAST.md](CYRENAICA-NATIVE-COAST.md).
 Original [22,32] retains seven records, 262 supported houses, zero original river
