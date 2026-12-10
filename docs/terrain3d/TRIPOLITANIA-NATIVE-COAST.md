@@ -59,7 +59,13 @@ with 26 checks per window suite. All final source/build/cold/GPU/window processe
 exit 0 with no script, shader or renderer errors; existing raw-image/export
 warnings remain. Completed candidate records remain unchanged. The immutable
 receipt binds 473 inputs/45 evidence files and verifies all 43 original bookmarked
-water files unchanged. Staged Git hash audit and push remain pending.
+water files unchanged. All 519 unique receipt artifacts are tracked; staged Git
+hash audit passes 473 inputs/45 evidence files. Whitespace checks preserve
+sealed EOF blank lines and CRLF source bytes and exclude byte-identical original
+licenses. Ocean R8 masks are explicitly binary. Implementation/data/evidence
+commit `3c88f7f21b4836a047d71402ae37c33ae872a507` is pushed to origin/main.
+Commit/push skip optional auto maintenance after the earlier low-disk repack
+failure.
 
 Open `Open-Tripolitania-Terrain3D.cmd`, its fullscreen variant or the new campaign
 map/settings entry. Native maximize/minimize, F11 fullscreen and cooperative

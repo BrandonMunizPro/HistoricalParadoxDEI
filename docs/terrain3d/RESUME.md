@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**10 December Tripolitania implemented and verified; push pending.**
+**10 December Tripolitania implemented, verified and pushed.**
 Read [TRIPOLITANIA-NATIVE-COAST.md](TRIPOLITANIA-NATIVE-COAST.md).
 Original [14,32] retains Oea, Sabratha, Leptis Magna, 127 supported houses and zero
 river/lake records. Parent-v2 has sixteen 100 m regions; cold passes 4,356/max
@@ -61,7 +61,12 @@ Final serial GPU, Tripolitania and Siwa-regression windows are clean; 26 checks
 per window suite. All final source/build/cold/GPU/window processes exit 0 without
 script/shader/renderer errors; raw-image warnings remain. Receipt binds 473
 inputs/45 evidence and verifies all 43 original bookmarked water files unchanged.
-Staged Git hash audit and push remain. Skip optional Git auto maintenance.
+All 519 unique receipt artifacts are tracked; staged Git hash audit passes all
+473 inputs/45 evidence. Whitespace audit preserves sealed EOF blank lines and
+CRLF source bytes and excludes byte-identical original licenses; ocean R8 masks
+are explicitly binary. Implementation/data/evidence commit
+`3c88f7f21b4836a047d71402ae37c33ae872a507` is pushed to origin/main.
+Skip optional Git auto maintenance after the earlier low-disk repack failure.
 Next: Punic Africa/Carthage source/coast/settlement/lake audit. Data preparation
 only punic_africa-v1: 4,356 cold/max 0.000116761 m, frame [10,36], 31 original
 records including Cossyra and one original source-lake-116-0 (21 vertices/19
