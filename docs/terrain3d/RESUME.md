@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**10 December Numidia/Cirta/Milev implemented and verified; push next.**
+**10 December Numidia/Cirta/Milev implemented, verified and pushed.**
 Read [NUMIDIA-NATIVE-LANDSCAPE.md](NUMIDIA-NATIVE-LANDSCAPE.md).
 Original [5,36] retains both complete records, 65 supported original houses and
 zero river/lake records. Parent-v2 has sixteen native 100 m regions; cold passes
@@ -62,8 +62,12 @@ and Punic Africa regression are clean; window suites pass 26 each. All final
 source/build/cold/GPU/window exits 0 without script/shader/renderer errors;
 raw-image/export warnings remain. Receipt binds 517 inputs/34 evidence, all 43
 original bookmarked water files unchanged. Prior/current runtime binding preflight
-passes 348 unique inputs. Next immediate step: staged receipt hash/whitespace
-audit, commit/push without optional Git maintenance, then record exact data hash.
+passes 348 unique inputs. All 552 unique receipt artifacts are tracked; staged
+Git hash audit passes all 517 inputs/34 evidence files. Whitespace audit preserves
+sealed source EOF/CRLF bytes and excludes byte-identical original licenses; all
+new ocean/coast R8 masks are binary. Implementation/data/evidence commit
+`d33b6148b402c251e3a18dee77ded2f24ede0a48` is pushed to origin/main.
+Git commit/push skip optional auto maintenance after the prior low-disk repack.
 Next: eastern Numidia, prioritizing Calama and Thubursicum Numidarum which fall
 between existing [5,36] and [10,36] viewing windows. Preparation-v1 [7.5,35.7]
 is retained as a data-only candidate: part of the original lake lies outside its

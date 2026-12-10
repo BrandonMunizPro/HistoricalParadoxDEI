@@ -50,7 +50,12 @@ return/reopen. All final source/build/cold/GPU/window processes exit 0 without
 script/shader/renderer errors; existing raw-image/export warnings remain.
 Immutable receipt binds 517 inputs/34 evidence files and verifies all 43 original
 bookmarked water files unchanged. Prior/current runtime binding preflight passes
-348 unique inputs. Staged hash audit and commit/push are next.
+348 unique inputs. All 552 unique receipt artifacts are tracked; staged Git hash
+audit passes all 517 inputs/34 evidence files. Whitespace checks preserve sealed
+EOF/CRLF bytes and exclude byte-identical original source licenses; new ocean/
+coast R8 masks are binary. Implementation/data/evidence commit
+`d33b6148b402c251e3a18dee77ded2f24ede0a48` is pushed to origin/main.
+Commit/push skip optional Git auto maintenance after the prior low-disk repack.
 Do not claim full campaign/gameplay parity from these tests.
 
 Launch Open-Numidia-Terrain3D.cmd or its fullscreen variant, or the campaign
