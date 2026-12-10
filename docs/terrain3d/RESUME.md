@@ -38,6 +38,45 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**10 December Numidia/Cirta/Milev implemented and verified; push next.**
+Read [NUMIDIA-NATIVE-LANDSCAPE.md](NUMIDIA-NATIVE-LANDSCAPE.md).
+Original [5,36] retains both complete records, 65 supported original houses and
+zero river/lake records. Parent-v2 has sixteen native 100 m regions; cold passes
+4,356/max 0.00000000000011 m. All original scoped terrain/land masks are retained;
+independent source proof passes 14,763 masks/zero mismatches, 10,762 mainland
+heights/max 0.177367 m, 7,711 parent habitat samples/max blend 0.001969978,
+original climate/scope error zero. Native 8 m Cirta/Milev relief and original
+Numidian coast each have four regions; cold 4,356 each/max 0.000061013,
+0.000060960 and 0.000060714 m, source fallbacks zero. Original closed ring counts
+one/one/two. Coast N37E005 DEM HTTP 404 is explicit zero-land-mask-verified
+water-only padding, with no measured marine claim. Presentation-v1 binds 198
+sources. Actual GPU/source review-1 passes 10,524 checks: 14,207 fine coverage/
+zero mismatches, 9,472 direct original DEM inland relief samples/max 0.000061020 m,
+12,443 fine habitat/max blend 0.001967701 (35 authored coast samples separate),
+986 scenery contacts/max 0.000061036 m; 14,763 actual-native regional ocean-mask
+comparisons/zero mismatches (10,762 land/4,001 water). Inland close views disable
+all marine oceans, and the coastal bookmark activates only its own plugin ocean.
+Three actual original references/four climate probes match; native tree promotion
+zero at sampled interior, cap 256/proxies remain. Final serial GPU, native window
+and Punic Africa regression are clean; window suites pass 26 each. All final
+source/build/cold/GPU/window exits 0 without script/shader/renderer errors;
+raw-image/export warnings remain. Receipt binds 517 inputs/34 evidence, all 43
+original bookmarked water files unchanged. Prior/current runtime binding preflight
+passes 348 unique inputs. Next immediate step: staged receipt hash/whitespace
+audit, commit/push without optional Git maintenance, then record exact data hash.
+Next: eastern Numidia, prioritizing Calama and Thubursicum Numidarum which fall
+between existing [5,36] and [10,36] viewing windows. Preparation-v1 [7.5,35.7]
+is retained as a data-only candidate: part of the original lake lies outside its
+east boundary. Corrected v2 [7.6,35.7] fully contains the original lake bounds;
+it has 20 complete records, three source river records, one original lake at 2 m
+(21 vertices/19 triangles). Both next cold loads pass 4,356 samples: v1 max
+0.000120364 m, v2 max 0.000120663 m. Census and both candidates are preserved.
+Neither next preparation is a detailed viewer/source-precedence/visible-water
+proof. Continue v2 source/lake/river/settlement audit before western coverage.
+No region is live; shore/bank/harbor contacts, materials, zoom edges and full
+gameplay parity remain cutover gates. Approved Sicily and completed runtime
+source bindings remain unchanged.
+
 **10 December Punic Africa/Carthage implemented, verified and pushed.**
 Read [PUNIC-AFRICA-NATIVE-COAST.md](PUNIC-AFRICA-NATIVE-COAST.md).
 Original [10,36] retains all 31 complete records, 1,340 supported houses, seven

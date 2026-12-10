@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "accessedUTC": "2026-12-10T20:16:03.461Z",
+  "source": "Original Copernicus GLO-30 point samples, same dataset as original campaign; explicitly recorded absent ocean tiles have original-mask-verified zero placeholders",
+  "bounds": {
+    "west": 6.378816942324486,
+    "east": 6.830620660211402,
+    "south": 36.2187424977886,
+    "north": 36.59484512499911
+  },
+  "layers": [
+    {
+      "id": "N36E006",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_E006_00_DEM/Copernicus_DSM_COG_10_N36_00_E006_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/cirta-relief-v1/source/N36E006.bin",
+      "sha256": "f63d3af8307d3f03f25dc7e5411059203770397d6098ef5cc09cb4c3065b9387",
+      "width": 1629,
+      "height": 1356,
+      "firstSampleLonLat": [
+        6.378611111111111,
+        36.595
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        1363,
+        1458,
+        2992,
+        2814
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "configSha256": "92fb1095c882d5e61a5505d1f6a12fade4b0da0d9bd38a955a979c58a3e59c53",
+  "scope": "Modern DSM; native 8 m interpolation adds no measured detail. Authored shore/submerged grading is recorded separately."
+}

@@ -1,0 +1,131 @@
+{
+  "checks": 10524,
+  "climateProbes": [
+    {
+      "colour": [
+        0.15598350763320923,
+        0.6570128798484802,
+        0.3506537079811096,
+        0.0
+      ],
+      "lat": 36.36920166015625,
+      "lon": 6.611400127410889
+    },
+    {
+      "colour": [
+        0.4222823679447174,
+        0.7353121042251587,
+        0.2856547236442566,
+        0.0
+      ],
+      "lat": 36.45000076293945,
+      "lon": 6.26669979095459
+    },
+    {
+      "colour": [
+        0.3209429681301117,
+        0.9392956495285034,
+        0.15231263637542725,
+        0.0
+      ],
+      "lat": 36.81999969482422,
+      "lon": 6.0
+    },
+    {
+      "colour": [
+        0.00784325785934925,
+        0.29217275977134705,
+        0.48236048221588135,
+        0.0
+      ],
+      "lat": 35.5,
+      "lon": 5.5
+    }
+  ],
+  "coverage": [
+    {
+      "id": "cirta_relief",
+      "mismatches": 0,
+      "rings": 1,
+      "samples": 4736
+    },
+    {
+      "id": "milev_relief",
+      "mismatches": 0,
+      "rings": 1,
+      "samples": 4736
+    },
+    {
+      "id": "numidian_coast",
+      "mismatches": 0,
+      "rings": 2,
+      "samples": 4735
+    }
+  ],
+  "failures": [],
+  "fineHabitatControls": {
+    "authoredCoastalSamplesSeparate": 35,
+    "maximumBlendDifference": 0.001967700890132207,
+    "samples": 12443
+  },
+  "inlandRelief": [
+    {
+      "id": "cirta_relief",
+      "maximumDifferenceMetres": 6.101929625401681e-05,
+      "samples": 4736
+    },
+    {
+      "id": "milev_relief",
+      "maximumDifferenceMetres": 6.101901090005413e-05,
+      "samples": 4736
+    }
+  ],
+  "nativeTreeInstances": 0,
+  "originalLakes": 0,
+  "originalReferences": {
+    "cirta": "d5322d69ac558c2e5ec82d4eaefdf9e5a1d1cc9381ab8b06062680f24ab23345",
+    "milev": "999a86669a0f0b76340dd01bd00b9f89c66a40f240fa9f08445158560bcb6dfd",
+    "numidian-coast": "1d9103c6b2741f397109c483cc115f29ded10dd63101e74180b8fa979e18da9d"
+  },
+  "passed": true,
+  "referencePoses": [
+    {
+      "distanceMetres": 2200.0,
+      "fov": 42.0,
+      "lat": 36.36919999609729,
+      "lon": 6.611400050298876,
+      "pitch": 48.0,
+      "yaw": 35.0
+    },
+    {
+      "distanceMetres": 2200.0,
+      "fov": 42.0,
+      "lat": 36.44999998764849,
+      "lon": 6.2667000444570675,
+      "pitch": 48.0,
+      "yaw": 35.0
+    },
+    {
+      "distanceMetres": 1100.0,
+      "fov": 42.0,
+      "lat": 36.83880406806974,
+      "lon": 5.988732782837467,
+      "pitch": 37.0,
+      "yaw": -171.23191157460803
+    }
+  ],
+  "regionalOceanLandMask": {
+    "land": 10762,
+    "mismatches": 0,
+    "samples": 14763,
+    "water": 4001
+  },
+  "riverTriangles": 0,
+  "sceneryContacts": {
+    "maximumErrorMetres": 6.103515625e-05,
+    "samples": 986,
+    "sampling": "Adaptive per visible original multimesh, up to 32 samples per node within a 1024-point target budget"
+  },
+  "scope": "Actual native original Cirta/Milev relief and identities, one original Numidian coast and private plugin ocean, original African habitat and scenery on one surface authority. Original river/lake census remains zero. No gameplay publication or measured 8 m detail; remaining coast/bank/harbor contacts, materials, zoom edges and gameplay parity remain cutover gates.",
+  "sourceRivers": 0
+}

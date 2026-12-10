@@ -9,20 +9,23 @@ and the existing regional publication gates are met.
 
 ## Work order
 
-Latest native views add Punic Africa/Carthage: four original fine coasts at
-Carthago, Hippo Diarrhytus/lake, Hadrumetum/Ruspina and Cossyra. All 31 complete
-records, 1,340 supported houses, seven source rivers and the original northern
-lake (21 vertices/19 triangles, level 2 m) share one private native authority.
-Actual GPU review passes 874 checks, with 18,943 fine coverage probes/zero
-mismatches; native and Tripolitania-regression windows pass 26 each. Original
-island source/climate, regional land masks and lake exclusion on all plugin
-oceans preserve the original water/geography distinction. Read
-[PUNIC-AFRICA-NATIVE-COAST.md](PUNIC-AFRICA-NATIVE-COAST.md) and [RESUME.md](RESUME.md)
-for source/cold/lake/habitat/scenery proof and remaining gates. Next is Numidia/
-Cirta/Milev; its cold parent and original two-record census are preparation only,
-without a detailed viewer, source-precedence proof or gameplay publication.
+Latest native views add original Numidia [5,36]: Cirta and Milev each have native
+8 m relief, with a separate original Numidian coast/plugin ocean. Both complete
+records, 65 supported houses and original scenery share one private native
+authority; original river/lake census remains zero. Actual GPU/source review
+passes 10,524 checks, including 9,472 independent direct DEM relief samples,
+14,207 fine coverage probes/zero mismatches and 986 original scenery contacts.
+Native and Punic Africa-regression windows pass 26 each. Close inland views
+keep all marine oceans disabled. Read
+[NUMIDIA-NATIVE-LANDSCAPE.md](NUMIDIA-NATIVE-LANDSCAPE.md) and [RESUME.md](RESUME.md)
+for exact source/cold/GPU/window proof and remaining gates. Next is eastern
+Numidia: Calama and Thubursicum Numidarum sit between existing local windows.
+Use preparation-v2 [7.6,35.7], whose census retains 20 records, three source
+rivers and the entire original northern lake. Preparation-v1 [7.5,35.7] is a
+retained data-only candidate with lake bounds extending beyond the east edge.
+Neither preparation implements a detailed viewer or gameplay publication.
 
-Earlier native viewers retain Tripolitania, eastern Cyrenaica/Siwa, Cyrenaica, Nubia/Kush, southern Egypt, Egypt delta/northern Nile, Levant/Cyprus, eastern,
+Earlier native viewers retain Punic Africa/Carthage, Tripolitania, eastern Cyrenaica/Siwa, Cyrenaica, Nubia/Kush, southern Egypt, Egypt delta/northern Nile, Levant/Cyprus, eastern,
 central and western Anatolia, Aegean, western Greece, Adriatic, northern, southern
 and central Italy, and Sicily. Historical results below remain retained evidence,
 not the latest runtime revision. No area is a live gameplay cutover.

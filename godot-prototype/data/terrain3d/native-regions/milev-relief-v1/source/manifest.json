@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "accessedUTC": "2026-12-10T20:16:02.327Z",
+  "source": "Original Copernicus GLO-30 point samples, same dataset as original campaign; explicitly recorded absent ocean tiles have original-mask-verified zero placeholders",
+  "bounds": {
+    "west": 6.0137107566692745,
+    "east": 6.466703260652447,
+    "south": 36.1949313146221,
+    "north": 36.572089107594955
+  },
+  "layers": [
+    {
+      "id": "N36E006",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_E006_00_DEM/Copernicus_DSM_COG_10_N36_00_E006_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/milev-relief-v1/source/N36E006.bin",
+      "sha256": "b10d6110678671a56367baafd4f41d405d8ec6d70206bb7eca160561db6d17f3",
+      "width": 1633,
+      "height": 1360,
+      "firstSampleLonLat": [
+        6.0136111111111115,
+        36.57222222222222
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        49,
+        1540,
+        1682,
+        2900
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "configSha256": "b4574845999cb1449ba95c3ee6cbf2af948e59417f270b03845ef17c1d3568d2",
+  "scope": "Modern DSM; native 8 m interpolation adds no measured detail. Authored shore/submerged grading is recorded separately."
+}
