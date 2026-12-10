@@ -38,6 +38,42 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**10 December Punic Africa/Carthage implemented and verified; push next.**
+Read [PUNIC-AFRICA-NATIVE-COAST.md](PUNIC-AFRICA-NATIVE-COAST.md).
+Original [10,36] retains all 31 complete records, 1,340 supported houses, seven
+source rivers and one original 21-vertex/19-triangle lake at 2 m. Parent-v2 has
+sixteen native 100 m regions; cold 4,356/max 0.00000000000011 m. Independent
+source-v2 passes 14,748 masks/zero mismatches, 7,703 mainland heights/max
+0.078784 m and eight island heights/max 0.024183 m; two retained prepared-parent
+points outside active audited sources are separate. Fifteen authored lake-area
+probes are separate. Habitat 5,528/max blend 0.001967747, original climate/scope
+error zero. Initial source-v1 is a retained failed proof candidate (wrong ordered
+African sampler and two out-of-scope parent controls); terrain/tolerances unchanged.
+Four 8 m pockets retain Carthago/Hippo-lake/Hadrumetum-Ruspina/Cossyra closed
+original coasts: cold 4,356 each/max 0.000013443/0.000030211/0.000007607/
+0.000046740 m, zero source fallbacks. Presentation-v1 binds 199 sources; Cossyra
+uses original island terrain/frontier habitat. Lake bed/bank grading is authored
+in parent and Hippo fine; every private ocean excludes the original lake polygon.
+GPU review-1 passes 874 checks: 18,943 fine coverage/zero mismatches, 8,850 habitat
+samples/max blend 0.001967768; 775 scenery contacts/max 0.000003815 m. Regional
+ocean mask 14,763 samples/zero mismatches (7,722 land/7,041 water). Lake proof
+2,500 probes/zero mismatches, 19 original triangles, no exposed deep beds, zero
+queried/rendered level error. Seven source rivers render 1,402 ribbon triangles;
+227 near-lake-bank probes remain outside contact certification. Four actual
+original coast references and five climate probes match. Serial GPU, native and
+Tripolitania-regression windows are clean; window suites pass 26 each. All final
+source/build/cold/GPU/window exits 0 without script/shader/renderer errors;
+raw-image/export warnings remain. Receipt binds 502 inputs/41 evidence; all 43
+original bookmarked water files remain unchanged. Prior/current runtime binding
+preflight passes 338 unique inputs. Next immediate step: staged receipt hash/
+whitespace audit, commit/push without optional Git maintenance, then record hash.
+Next region: Numidia/Cirta/Milev [5,36], preparation-v1 cold 4,356/max
+0.000120348 m; saved original census has two records and zero rivers/lakes. No
+Numidia detailed viewer/source-precedence proof or campaign publication is claimed.
+Remaining shore/river-bank/harbor contacts, materials, zoom edges and full gameplay
+parity remain campaign cutover gates. Original approved Sicily and completed
+regional runtime bindings remain unchanged.
+
 **10 December Tripolitania implemented, verified and pushed.**
 Read [TRIPOLITANIA-NATIVE-COAST.md](TRIPOLITANIA-NATIVE-COAST.md).
 Original [14,32] retains Oea, Sabratha, Leptis Magna, 127 supported houses and zero

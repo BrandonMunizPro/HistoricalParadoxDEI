@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "accessedUTC": "2026-12-10T17:03:00.902Z",
+  "source": "Original Copernicus GLO-30 point samples, same dataset as original campaign; explicitly recorded absent ocean tiles have original-mask-verified zero placeholders",
+  "bounds": {
+    "west": 10.52101213704417,
+    "east": 10.95392912250982,
+    "south": 35.54421225080486,
+    "north": 35.90775198866025
+  },
+  "layers": [
+    {
+      "id": "N35E010",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_E010_00_DEM/Copernicus_DSM_COG_10_N35_00_E010_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/hadrumetum-coast-v1/source/N35E010.bin",
+      "sha256": "ac31b1ebc62d593074e2db81c25cec707e3a47661b0eb9177bc37267b54b1366",
+      "width": 1561,
+      "height": 1310,
+      "firstSampleLonLat": [
+        10.520833333333334,
+        35.90777777777778
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        1875,
+        332,
+        3436,
+        1642
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "configSha256": "160393c3e61da88c098c9be1bba0efe9d3a5b018685c8776963cc38439ea3d0c",
+  "scope": "Modern DSM; native 8 m interpolation adds no measured detail. Authored shore/submerged grading is recorded separately."
+}

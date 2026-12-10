@@ -9,18 +9,20 @@ and the existing regional publication gates are met.
 
 ## Work order
 
-Latest native views add Tripolitania's three original coasts: Leptis Magna,
-Oea and Sabratha. Three complete records and 127 supported houses retain source
-identities/layouts/scenery under one private native surface. Four/one/one closed
-original land rings and three independent close plugin oceans preserve the
-source coast definition; original river/lake census is zero. Read
-[TRIPOLITANIA-NATIVE-COAST.md](TRIPOLITANIA-NATIVE-COAST.md) and [RESUME.md](RESUME.md)
-for exact final proof and remaining gates. Original-parent ocean exclusion keeps
-regional waves off low inland ground. Next: Punic Africa/Carthage original
-source/coast/settlement/lake audit. Its cold parent and original census are
-preparation only, without a detailed viewer or gameplay publication.
+Latest native views add Punic Africa/Carthage: four original fine coasts at
+Carthago, Hippo Diarrhytus/lake, Hadrumetum/Ruspina and Cossyra. All 31 complete
+records, 1,340 supported houses, seven source rivers and the original northern
+lake (21 vertices/19 triangles, level 2 m) share one private native authority.
+Actual GPU review passes 874 checks, with 18,943 fine coverage probes/zero
+mismatches; native and Tripolitania-regression windows pass 26 each. Original
+island source/climate, regional land masks and lake exclusion on all plugin
+oceans preserve the original water/geography distinction. Read
+[PUNIC-AFRICA-NATIVE-COAST.md](PUNIC-AFRICA-NATIVE-COAST.md) and [RESUME.md](RESUME.md)
+for source/cold/lake/habitat/scenery proof and remaining gates. Next is Numidia/
+Cirta/Milev; its cold parent and original two-record census are preparation only,
+without a detailed viewer, source-precedence proof or gameplay publication.
 
-Earlier native viewers retain eastern Cyrenaica/Siwa, Cyrenaica, Nubia/Kush, southern Egypt, Egypt delta/northern Nile, Levant/Cyprus, eastern,
+Earlier native viewers retain Tripolitania, eastern Cyrenaica/Siwa, Cyrenaica, Nubia/Kush, southern Egypt, Egypt delta/northern Nile, Levant/Cyprus, eastern,
 central and western Anatolia, Aegean, western Greece, Adriatic, northern, southern
 and central Italy, and Sicily. Historical results below remain retained evidence,
 not the latest runtime revision. No area is a live gameplay cutover.
