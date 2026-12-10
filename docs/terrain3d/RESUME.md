@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**10 December Cyrenaica implemented and verified; push pending.**
+**10 December Cyrenaica implemented, verified and pushed.**
 Read [CYRENAICA-NATIVE-COAST.md](CYRENAICA-NATIVE-COAST.md).
 Original [22,32] retains seven records, 262 supported houses, zero original river
 features and zero lakes. Corrected sixteen-region parent cold passes 4,356/max
@@ -64,11 +64,16 @@ probes agree at matching geographic poses. Original interior fertility remains
 promotion is bounded at 256. Final Cyrenaica/Nubia-regression windows pass 26
 each. Final source/build/cold/control/GPU/window processes exit 0 without script,
 shader or renderer errors; raw-image warnings remain. Receipt binds 435 inputs/
-48 evidence and verifies 43 original bookmarked water files unchanged. Eastern Cyrenaica/Siwa parent preparation only: 4,356 cold samples,
+48 evidence and verifies 43 original bookmarked water files unchanged. All 484
+unique receipt artifacts are tracked; staged Git hash audit passes all 435
+inputs/48 evidence, with the sealed-source/license whitespace policy.
+Implementation/data/evidence commit
+`53f649aa2f59fb31d5f7ef5c6cfe9a4a9b6cb440` is pushed to origin/main.
+Git commit/push skip optional auto maintenance after the prior disk-space error.
+Eastern Cyrenaica/Siwa parent preparation only: 4,356 cold samples,
 maximum 0.000015258 m, no detailed viewer/source-scope audit/publication.
-Next: staged Git hash audit and push (skip optional Git auto maintenance), then
-eastern Cyrenaica/Siwa
-source/oasis audit before Tripolitania. No Cyrenaica is live; source coast/harbor
+Next: eastern Cyrenaica/Siwa original source/oasis audit and native detail
+viewer, then Tripolitania. No Cyrenaica is live; source coast/harbor
 contacts, other materials, zoom edges and gameplay remain cutover gates.
 
 **10 December Nubia/Kush implemented, verified and pushed.**

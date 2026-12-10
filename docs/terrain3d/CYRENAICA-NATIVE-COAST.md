@@ -75,7 +75,12 @@ Final Cyrenaica and Nubia-regression OS window checks pass 26 each. Final source
 build/cold, rock-control, GPU and window processes exit 0 with no script, shader
 or renderer errors; existing raw-image/export warnings remain. The immutable
 receipt binds 435 inputs and 48 evidence files and verifies all 43 original
-water bookmark files unchanged. Staged Git hash audit and push are pending.
+water bookmark files unchanged. All 484 unique receipt artifacts are tracked;
+staged Git hash audit passes all 435 inputs/48 evidence files. Whitespace checks
+preserve sealed source EOF blank lines and exclude byte-identical source licenses.
+Implementation/data/evidence commit
+`53f649aa2f59fb31d5f7ef5c6cfe9a4a9b6cb440` is pushed to origin/main. Commit/push
+skip optional automatic Git maintenance after the prior low-disk repack failure.
 
 Open `Open-Cyrenaica-Terrain3D.cmd`, its fullscreen variant or the new campaign
 map/settings entry. Native maximize/minimize, F11 fullscreen and cooperative
