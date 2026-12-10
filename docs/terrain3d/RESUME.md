@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**10 December eastern Cyrenaica/Siwa implemented and verified; push pending.**
+**10 December eastern Cyrenaica/Siwa implemented, verified and pushed.**
 Read [SIWA-EASTERN-CYRENAICA-NATIVE-LANDSCAPE.md](SIWA-EASTERN-CYRENAICA-NATIVE-LANDSCAPE.md).
 Original [25.5,30.5] retains two records, 90 supported houses, zero source rivers/
 lakes. Parent siwa-east-parent-v2 has sixteen native 100 m regions; cold passes
@@ -62,11 +62,18 @@ Actual original image reuse verifies passed v1 proof, matching geographic poses/
 climate and bound image hashes. Final Siwa/Cyrenaica-regression windows pass
 26 each. All source/build/cold/GPU/window processes exit 0 without script/shader/
 renderer errors; raw-image warnings remain. Receipt binds 447 inputs/32 evidence
-and verifies 43 original bookmarked water files unchanged. Tripolitania parent preparation only:
+and verifies 43 original bookmarked water files unchanged. All 480 unique receipt
+artifacts are tracked; staged Git hash audit passes 447 inputs/32 evidence.
+Binary R8 ocean masks are explicitly marked binary. Whitespace audit preserves
+sealed EOF blank lines/CRLF source bytes and excludes byte-identical licenses.
+Implementation/data/evidence commit
+`32bb3603ae4322a4b6fa385874f31e344a81a15b` is pushed to origin/main.
+Tripolitania parent preparation only:
 4,356 cold/max 0.000060372 m, no detailed viewer/source-scope audit/publication.
-Next: staged hash audit and push (skip optional Git auto maintenance), then
-Tripolitania original coast/
-settlement/source audit. No Siwa/campaign region is live; full parity remains.
+Next: Tripolitania original source/coast/settlement audit (Oea, Sabratha,
+Leptis Magna), then native detail/coastal ocean and original/GPU/window proof.
+Retain private regional ocean land exclusion for low inland ground where needed.
+Skip optional Git auto maintenance after the prior low-disk repack failure. No Siwa/campaign region is live; full parity remains.
 
 **10 December Cyrenaica implemented, verified and pushed.**
 Read [CYRENAICA-NATIVE-COAST.md](CYRENAICA-NATIVE-COAST.md).

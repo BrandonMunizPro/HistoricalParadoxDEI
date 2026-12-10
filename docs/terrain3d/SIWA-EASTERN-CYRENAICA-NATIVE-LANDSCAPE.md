@@ -67,8 +67,15 @@ All source/build/cold/GPU/window processes exit 0 without script, shader or
 renderer errors; existing raw-image/export warnings remain.
 
 The immutable receipt binds 447 inputs and 32 evidence files and verifies all
-43 original bookmarked water files unchanged. Staged Git hash audit and push
-are pending. Open `Open-Siwa-Eastern-Cyrenaica-Terrain3D.cmd`, its fullscreen
+43 original bookmarked water files unchanged. All 480 unique receipt artifacts
+are tracked; staged Git hash audit passes 447 inputs/32 evidence files. Ocean R8
+masks are explicitly binary. Whitespace audit preserves sealed EOF blank lines
+and CRLF source bytes, excluding byte-identical original licenses.
+Implementation/data/evidence commit
+`32bb3603ae4322a4b6fa385874f31e344a81a15b` is pushed to origin/main. Git commit/
+push skip optional auto maintenance after the prior low-disk repack failure.
+
+Open `Open-Siwa-Eastern-Cyrenaica-Terrain3D.cmd`, its fullscreen
 variant or the new campaign map/settings entry; normal OS minimize/maximize, F11
 and cooperative close/return use the accepted native flow. Next: Tripolitania source/coast/detail audit, following the
 approved Africa queue. Remaining source coasts, river/bank/harbor contacts,
