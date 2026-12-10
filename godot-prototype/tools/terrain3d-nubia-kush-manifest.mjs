@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const base='godot-prototype/',out=base+'data/terrain3d/native-regions/nubia-kush-presentation-v1/manifest.json';
+if(fs.existsSync(out))throw Error('Retain completed runtime bindings');
+const sources={},bind=p=>{const bytes=fs.readFileSync(base+p),text=/\.(gd|gdshader|gdshaderinc|json|tres)$/.test(p);sources['res://'+p]={sha256:crypto.createHash('sha256').update(text?bytes.toString('utf8').replace(/\r\n/g,'\n'):bytes).digest('hex'),encoding:text?'utf8-lf':'raw'};};
+const previous=JSON.parse(fs.readFileSync(base+'data/terrain3d/native-regions/egypt-south-presentation-v2/manifest.json'));
+for(const p of Object.keys(previous.sources))if(!['native_egypt_south_map','native_egypt_south_details','egypt-south-parent','thebes-nile-v1','aswan-philae-v1'].some(n=>p.includes(n)))bind(p.replace('res://',''));
+for(const p of ['native_nubia_map.gd','native_nubia_details.gd',...['nubia-kush-parent-v2','kawa-nile-v1','meroe-nile-v1'].map(n=>'data/terrain3d/native-regions/'+n+'/manifest.json')])bind(p);
+const rad=Math.PI/180,f0=41.5*rad,project=(lon,lat)=>{const f=lat*rad,dl=(lon-13.5)*rad,c=Math.acos(Math.max(-1,Math.min(1,Math.sin(f0)*Math.sin(f)+Math.cos(f0)*Math.cos(f)*Math.cos(dl)))),k=c<1e-10?1:c/Math.sin(c);return [6371008.8*k*Math.cos(f)*Math.sin(dl),-6371008.8*k*(Math.cos(f0)*Math.sin(f)-Math.sin(f0)*Math.cos(f)*Math.cos(dl))];},origin=project(32.5,18.2);
+const settlements=JSON.parse(fs.readFileSync(base+'data/settlement-presentation.json')).records.filter(r=>project(r.lon,r.lat).every((v,i)=>v-origin[i]>=-204800&&v-origin[i]<204800));
+fs.mkdirSync(out.slice(0,out.lastIndexOf('/')),{recursive:true});fs.writeFileSync(out,JSON.stringify({schemaVersion:1,status:'native_nubia_kush_regional_presentation',regionCutover:false,frameOriginLonLat:[32.5,18.2],metresPerRenderUnit:1,settlements,sources,scope:'Private native Nubia/Kush original identities, layouts, scenery and Nile ribbons; original African source order and oasis ecology. Two bounded original GLO-30 inland pockets. No invented shore or lake, campaign state fork or gameplay publication.'},null,2)+'\n');console.log('NUBIA_KUSH_PRESENTATION',settlements.length,'identities',Object.keys(sources).length,'bindings');

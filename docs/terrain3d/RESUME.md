@@ -38,6 +38,36 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**10 December Nubia/Kush implemented and verified; push pending.**
+Read [NUBIA-KUSH-NATIVE-LANDSCAPE.md](NUBIA-KUSH-NATIVE-LANDSCAPE.md).
+Original frame [32.5,18.2] retains four complete records: Meroe, Kawa,
+Musawwarat es-Sufra and Naqa, with 180 supported houses/thirteen original river
+features. Original lake census is zero. Parent nubia-kush-parent-v2 has sixteen
+100 m regions; Kawa/Nile and Meroe/Nile each have four native regions at 8 m.
+Parent cold: 4,356/max 0.000000000000114 m. Fine cold: 4,356 each, Kawa max
+0.000030436 m and Meroe 0.000030517 m, zero fallbacks. Source proof: 14,763
+land/mask samples, zero mismatches, max original Nubia height difference
+0.029806 m; 10,600 parent habitat samples/max blend error 0.001967665, scope
+error zero. Initial slow per-vertex habitat builds stopped before stage/native
+output; batch controls retain original GDScript relief/parent sampling. Fine GPU
+controls pass 9,472 independent points, max blend error 0.002108512 (<1/255).
+Presentation v1 original-renderer comparison passes 145 checks. Captures expose
+strong demo cliff normals over flat desert; v2 uses private subdued normal/AO,
+broader detiled detail and original arid albedo, preserving native PBR/geography.
+Final presentation-v2 binds 177 sources; GPU review-2 passes 194 checks, 9,472
+fine coverage samples/zero mismatches, 97 scenery contacts/max height error zero,
+and 1,292 original river triangles. Actual original image reuse verifies passed
+v1 proof, matching camera poses/climate and image hashes. Nubia v2 and southern
+Egypt-regression window checks pass 26 each. Final source/build/cold/GPU/window
+processes exit 0 with no script/shader/renderer errors; raw-image warnings remain.
+Nile ribbons retain local ground-contact gaps; these are not certified continuous
+banks. No Nubia/campaign region is live. Receipt binds 376 inputs and 37
+evidence files and verifies all 43 original water bookmark files unchanged.
+Staged hash audit and push are pending.
+Next: finish staged hash audit and push, then Cyrenaica original coast/source/
+settlement audit. No Cyrenaica preparation/viewer is claimed. Remaining bank/
+harbor contacts, regional materials, zoom edges and gameplay parity remain gates.
+
 **9 December southern Egypt implemented, verified and pushed.**
 Read [SOUTHERN-EGYPT-NATIVE-LANDSCAPE.md](SOUTHERN-EGYPT-NATIVE-LANDSCAPE.md).
 Original frame [32,25.5] retains thirteen records, 569 supported houses and eight

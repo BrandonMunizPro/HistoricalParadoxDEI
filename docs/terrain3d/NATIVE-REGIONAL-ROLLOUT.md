@@ -9,17 +9,16 @@ and the existing regional publication gates are met.
 
 ## Work order
 
-Latest native views add southern Egypt's Thebes/Nile and Aswan/Philae pockets,
-original Egypt/Nubia habitat and the full original southern lake/four island
-holes. Read [SOUTHERN-EGYPT-NATIVE-LANDSCAPE.md](SOUTHERN-EGYPT-NATIVE-LANDSCAPE.md)
-and [RESUME.md](RESUME.md) for current revision, exact proof and remaining gates.
-Thirteen original records, 569 supported houses and eight original source river
-features use one private authority. The lake's southern terrain guard does not
-expand the settlement census or publish campaign state. Nubia/Kush has cold-
-verified parent preparation only; its original source/Nile/oasis audit and detail
-viewer come next, followed by remaining Egypt/Africa in the approved queue.
+Latest native views add Nubia/Kush's Meroe/Nile and Kawa/Nile pockets, original
+Nubia oasis/global ecology and thirteen source river features. Four original
+records and 180 supported houses use one private native authority. Read
+[NUBIA-KUSH-NATIVE-LANDSCAPE.md](NUBIA-KUSH-NATIVE-LANDSCAPE.md) and
+[RESUME.md](RESUME.md) for current verification and remaining gates. The original
+lake census is zero. Musawwarat es-Sufra and Naqa retain original parent terrain.
+Next is Cyrenaica's original source/coast/settlement audit in the approved queue;
+no Cyrenaica parent preparation or viewer is claimed here.
 
-Earlier native viewers retain Egypt delta/northern Nile, Levant/Cyprus, eastern,
+Earlier native viewers retain southern Egypt, Egypt delta/northern Nile, Levant/Cyprus, eastern,
 central and western Anatolia, Aegean, western Greece, Adriatic, northern, southern
 and central Italy, and Sicily. Historical results below remain retained evidence,
 not the latest runtime revision. No area is a live gameplay cutover.
