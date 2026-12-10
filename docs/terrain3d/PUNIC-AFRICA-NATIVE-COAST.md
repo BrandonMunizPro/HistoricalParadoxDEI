@@ -61,7 +61,12 @@ return/reopen. All final source/build/cold/GPU/window processes exit 0 without
 script/shader/renderer errors; existing raw-image/export warnings remain. The
 immutable receipt binds 502 inputs/41 evidence files and verifies all 43 original
 bookmarked water files unchanged. Prior/current runtime binding preflight passes
-338 unique inputs. Staged release hashes and commit/push are the final step.
+338 unique inputs. All 544 unique receipt artifacts are tracked; staged Git hash
+audit passes all 502 inputs/41 evidence files. Whitespace checks preserve sealed
+EOF/CRLF source bytes and exclude byte-identical original licenses. Ocean R8
+masks are explicitly binary. Implementation/data/evidence commit
+`cac8cdbb6f8436c241e1d1f5c1e21f07dcc3096b` is pushed to origin/main.
+Commit/push skip optional Git maintenance after the prior low-disk repack failure.
 No region is live.
 
 Launch Open-Punic-Africa-Terrain3D.cmd or its fullscreen variant;

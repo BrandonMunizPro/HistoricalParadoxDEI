@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**10 December Punic Africa/Carthage implemented and verified; push next.**
+**10 December Punic Africa/Carthage implemented, verified and pushed.**
 Read [PUNIC-AFRICA-NATIVE-COAST.md](PUNIC-AFRICA-NATIVE-COAST.md).
 Original [10,36] retains all 31 complete records, 1,340 supported houses, seven
 source rivers and one original 21-vertex/19-triangle lake at 2 m. Parent-v2 has
@@ -65,8 +65,11 @@ Tripolitania-regression windows are clean; window suites pass 26 each. All final
 source/build/cold/GPU/window exits 0 without script/shader/renderer errors;
 raw-image/export warnings remain. Receipt binds 502 inputs/41 evidence; all 43
 original bookmarked water files remain unchanged. Prior/current runtime binding
-preflight passes 338 unique inputs. Next immediate step: staged receipt hash/
-whitespace audit, commit/push without optional Git maintenance, then record hash.
+preflight passes 338 unique inputs. All 544 unique receipt artifacts are tracked;
+staged hash audit passes all 502 inputs/41 evidence files. Whitespace audit
+preserves sealed source EOF/CRLF bytes and excludes byte-identical original
+licenses. Implementation/data/evidence commit `cac8cdbb6f8436c241e1d1f5c1e21f07dcc3096b`
+is pushed to origin/main; Git commit/push skip optional auto maintenance.
 Next region: Numidia/Cirta/Milev [5,36], preparation-v1 cold 4,356/max
 0.000120348 m; saved original census has two records and zero rivers/lakes. No
 Numidia detailed viewer/source-precedence proof or campaign publication is claimed.
