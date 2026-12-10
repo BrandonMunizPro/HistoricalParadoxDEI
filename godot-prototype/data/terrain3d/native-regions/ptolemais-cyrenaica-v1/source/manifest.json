@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "accessedUTC": "2026-12-10T13:46:57.035Z",
+  "source": "Original Copernicus GLO-30 point samples, same dataset as original campaign",
+  "bounds": {
+    "west": 21.148458200718384,
+    "east": 21.58378649399492,
+    "south": 32.449001867407915,
+    "north": 32.82730010316076
+  },
+  "layers": [
+    {
+      "id": "N32E021",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_E021_00_DEM/Copernicus_DSM_COG_10_N32_00_E021_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/ptolemais-cyrenaica-v1/source/N32E021.bin",
+      "sha256": "44857753a043637c491317ada0a1912c58c2dd1d433fe644ccc73f0c923c9e12",
+      "width": 1569,
+      "height": 1364,
+      "firstSampleLonLat": [
+        21.148333333333333,
+        32.8275
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        534,
+        621,
+        2103,
+        1985
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "configSha256": "055f9536743d9c66209f75bf6ca4d70a470372665c7edae6be12717aac061432",
+  "scope": "Modern DSM; native 8 m interpolation adds no measured detail. Authored shore/submerged grading is recorded separately."
+}

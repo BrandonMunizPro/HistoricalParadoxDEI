@@ -38,6 +38,39 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+**10 December Cyrenaica implemented and verified; push pending.**
+Read [CYRENAICA-NATIVE-COAST.md](CYRENAICA-NATIVE-COAST.md).
+Original [22,32] retains seven records, 262 supported houses, zero original river
+features and zero lakes. Corrected sixteen-region parent cold passes 4,356/max
+0.000000000000114 m. Source proof passes 14,763 masks/zero mismatches, 9,173
+land heights/max 0.044625 m; 6,570 parent habitat samples/max blend difference
+0.001966955 and zero proxy scope error. Apollonia/Cyrene and Ptolemais each use
+four native regions at 8 m, with three/six original closed land rings. Fine cold:
+4,356 each; maximum 0.000060815 m and 0.000030493 m, zero source land fallbacks.
+Absent Copernicus N33E021/N33E022 tiles have HTTP 404/zero original fine land
+nodes and explicit water-only raw placeholders; no measured marine claim.
+Presentation-v1/GPU review-1 is a retained failed candidate: Apollonia's sampled
+shore is low, not the intended high rocky bookmark; low rocky shore cells also
+inherited desert sand base. Ptolemais-v2 corrects 19,237 source-supported rocky
+shore control cells within 120 m, keeping every height byte unchanged and
+retaining habitat blends/overlay. Rock bookmark now targets Ptolemais, sand
+bookmark Apollonia. Final presentation-v2 binds 184 sources; GPU review-2 and
+repeat window checks pass: review-2 has 276 checks, 9,470 original coast samples/
+zero mismatches, 217 scenery contacts/max height error 0.000061035 m, and 7,175
+fine habitat samples/max blend difference 0.001979753 (<1/255); 87 beach-control
+samples are separate. Actual original Ptolemais/Cyrene captures and three climate
+probes agree at matching geographic poses. Original interior fertility remains
+0.578553; the desert UI label is not a calibrated dry-biome claim. Native tree
+promotion is bounded at 256. Final Cyrenaica/Nubia-regression windows pass 26
+each. Final source/build/cold/control/GPU/window processes exit 0 without script,
+shader or renderer errors; raw-image warnings remain. Receipt binds 435 inputs/
+48 evidence and verifies 43 original bookmarked water files unchanged. Eastern Cyrenaica/Siwa parent preparation only: 4,356 cold samples,
+maximum 0.000015258 m, no detailed viewer/source-scope audit/publication.
+Next: staged Git hash audit and push (skip optional Git auto maintenance), then
+eastern Cyrenaica/Siwa
+source/oasis audit before Tripolitania. No Cyrenaica is live; source coast/harbor
+contacts, other materials, zoom edges and gameplay remain cutover gates.
+
 **10 December Nubia/Kush implemented, verified and pushed.**
 Read [NUBIA-KUSH-NATIVE-LANDSCAPE.md](NUBIA-KUSH-NATIVE-LANDSCAPE.md).
 Original frame [32.5,18.2] retains four complete records: Meroe, Kawa,

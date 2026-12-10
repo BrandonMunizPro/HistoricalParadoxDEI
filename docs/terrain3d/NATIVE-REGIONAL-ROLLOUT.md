@@ -9,16 +9,19 @@ and the existing regional publication gates are met.
 
 ## Work order
 
-Latest native views add Nubia/Kush's Meroe/Nile and Kawa/Nile pockets, original
-Nubia oasis/global ecology and thirteen source river features. Four original
-records and 180 supported houses use one private native authority. Read
-[NUBIA-KUSH-NATIVE-LANDSCAPE.md](NUBIA-KUSH-NATIVE-LANDSCAPE.md) and
-[RESUME.md](RESUME.md) for current verification and remaining gates. The original
-lake census is zero. Musawwarat es-Sufra and Naqa retain original parent terrain.
-Next is Cyrenaica's original source/coast/settlement audit in the approved queue;
-no Cyrenaica parent preparation or viewer is claimed here.
+Latest native views add Cyrenaica's original Apollonia/Cyrene and Ptolemais
+coasts, retaining three/six closed original land rings, plugin coastal ocean,
+seven complete records, 262 supported houses and original oasis/global habitat.
+Original lake and river-feature census are zero. Read
+[CYRENAICA-NATIVE-COAST.md](CYRENAICA-NATIVE-COAST.md) and [RESUME.md](RESUME.md)
+for current revision and exact verification. Final coastal revision uses
+Ptolemais's higher rocky shore and Apollonia's low sandy shore; it preserves
+all source coastline/height bytes while correcting low rocky material IDs.
+Next is eastern Cyrenaica/Siwa's original source/oasis audit and detailed viewer,
+then Tripolitania in the approved Africa queue. Eastern parent preparation is
+data only; no eastern viewer or campaign publication is claimed.
 
-Earlier native viewers retain southern Egypt, Egypt delta/northern Nile, Levant/Cyprus, eastern,
+Earlier native viewers retain Nubia/Kush, southern Egypt, Egypt delta/northern Nile, Levant/Cyprus, eastern,
 central and western Anatolia, Aegean, western Greece, Adriatic, northern, southern
 and central Italy, and Sicily. Historical results below remain retained evidence,
 not the latest runtime revision. No area is a live gameplay cutover.
