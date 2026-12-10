@@ -65,15 +65,25 @@ unchanged image hashes. Final Nubia v2 and southern Egypt-regression window
 checks pass 26 each. Source, final build/cold, GPU and window processes exit 0
 with no script, shader or renderer errors; existing raw-image/export warnings
 remain. The immutable receipt binds 376 inputs and 37 evidence files and
-confirms all 43 original bookmarked water files unchanged. Staged Git hash
-audit and push are pending.
+confirms all 43 original bookmarked water files unchanged. All 414 unique receipt
+artifacts are tracked and all staged source/evidence hashes pass. Whitespace
+audit preserves sealed EOF blank lines and excludes byte-identical licenses.
+Implementation/data/evidence commit
+`d4af19b58fdd1143b47dabb3df273edeb6db8c18` is pushed to origin/main.
+Git optional auto-repack ran out of disk after committing; the push succeeded.
+Only its verified failed temporary pack (3,720,347,648 bytes) was removed; existing
+packs/objects remain. Future large repacking needs more free disk. The checkpoint
+commit skips optional auto maintenance. This does not change the passing runtime
+proofs.
 
 Open `Open-Nubia-Kush-Terrain3D.cmd`, its fullscreen variant or the new campaign
 map/settings entry. Normal OS maximize/minimize, F11 and cooperative return/close
 follow the accepted native viewers. No completed record or runtime manifest is
 overwritten.
+
 The Kawa/Nile capture shows local ribbon/ground interruptions: source routes
-remain unchanged and bank/contact continuity is not certified by this milestone. Remaining source shores, river bank/harbor contacts, regional materials,
+remain unchanged and bank/contact continuity is not certified by this milestone. Remaining source shores, river bank/harbor contacts, regional
+materials,
 zoom edges and building-session/gameplay parity remain full campaign cutover
 gates. Next after this viewer: Cyrenaica original coast/source/settlement audit,
 following the approved regional queue.

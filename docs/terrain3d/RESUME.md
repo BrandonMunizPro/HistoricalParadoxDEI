@@ -38,7 +38,7 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
-**10 December Nubia/Kush implemented and verified; push pending.**
+**10 December Nubia/Kush implemented, verified and pushed.**
 Read [NUBIA-KUSH-NATIVE-LANDSCAPE.md](NUBIA-KUSH-NATIVE-LANDSCAPE.md).
 Original frame [32.5,18.2] retains four complete records: Meroe, Kawa,
 Musawwarat es-Sufra and Naqa, with 180 supported houses/thirteen original river
@@ -63,8 +63,16 @@ processes exit 0 with no script/shader/renderer errors; raw-image warnings remai
 Nile ribbons retain local ground-contact gaps; these are not certified continuous
 banks. No Nubia/campaign region is live. Receipt binds 376 inputs and 37
 evidence files and verifies all 43 original water bookmark files unchanged.
-Staged hash audit and push are pending.
-Next: finish staged hash audit and push, then Cyrenaica original coast/source/
+All 414 unique receipt artifacts are tracked; staged Git hash audit passes all
+376 inputs/37 evidence files. Whitespace audit preserves sealed EOF blank lines
+and excludes byte-identical original source licenses. Implementation/data/evidence
+commit `d4af19b58fdd1143b47dabb3df273edeb6db8c18` is pushed to origin/main.
+Git optional auto-repack ran out of disk after recording this commit; push
+succeeded. Its failed read-only temporary pack tmp_pack_1MtFj2 was verified
+and removed (3,720,347,648 bytes), leaving all existing packs/objects intact.
+Checkpoint commits skip optional auto maintenance; a large repack still needs
+more free disk. This is separate from the passing rendering/build proofs.
+Next: Cyrenaica original coast/source/
 settlement audit. No Cyrenaica preparation/viewer is claimed. Remaining bank/
 harbor contacts, regional materials, zoom edges and gameplay parity remain gates.
 
