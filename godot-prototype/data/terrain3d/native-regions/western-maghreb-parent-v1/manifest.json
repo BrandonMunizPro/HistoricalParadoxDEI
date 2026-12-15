@@ -1,0 +1,95 @@
+{
+  "auditedAfricaRegions": [
+    "africa_maghreb_east",
+    "africa_maghreb_west"
+  ],
+  "auditedHispania": true,
+  "frameOriginLonLat": [
+    -1.5,
+    35.0
+  ],
+  "heightRangeMetres": [
+    -80.0,
+    2706.937667941088
+  ],
+  "id": "western_maghreb",
+  "imageSize": [
+    4096.0,
+    4096.0
+  ],
+  "importChecks": 4356,
+  "lakeData": "res://data/terrain3d/native-regions/western-maghreb-parent-v1/lakes.json",
+  "landPixels": 10636487.0,
+  "maximumImportErrorMetres": 1.1368683772161603e-13,
+  "metresPerRenderUnit": 1.0,
+  "nativeDirectory": "res://data/terrain3d/native-regions/western-maghreb-parent-v1/regions",
+  "nativeHashes": {
+    "terrain3d-01-01.res": "cba2784c23c560664cb4aef98cea75d6f89a50bcdeed9024fc714f09b3a3556c",
+    "terrain3d-01-02.res": "bf1807548621444e916e031f8e5c6ecf6218cb926759e38d661a8822b708f72b",
+    "terrain3d-01_00.res": "f1065b2525fc90c0423381a2926bc8a45331fd489351d2b32f448e49a386564a",
+    "terrain3d-01_01.res": "f301852ee12a7ccc03ef3334561d185b8bd459696d852ecfe68f4c7c4e4577a9",
+    "terrain3d-02-01.res": "39f9a73ab034a90f177050497edc09aef9eb5c914372e61273ba37340c78eec1",
+    "terrain3d-02-02.res": "c72c0cacfc6e79f512f482799810fc2761dc95b5101e3deee7c3b606ba91a709",
+    "terrain3d-02_00.res": "4a76ddf5290634d95a619b2ce7008527d1cdb1f111aadb34655c51ad2124ecb4",
+    "terrain3d-02_01.res": "00188639945e1274b55dd91314fd2928b91fae981b43061498cfc8130ee2a357",
+    "terrain3d_00-01.res": "abf5b27ef8fa6273859e10ee1d790867d99b0ea6dd3ad6058c61f4f8015b2578",
+    "terrain3d_00-02.res": "e8b463b99320e034c8caa8f8abcbe351a1d3f9a9eb5e2bb76e5531e9b98eea71",
+    "terrain3d_00_00.res": "a388a68e2f9b4dcbb9c800584a584efc8fdbfa0ae7d804d80bd535b624498778",
+    "terrain3d_00_01.res": "80987be0c8f324607e7b2dcfefa3f1f75305868f632987d2cc48a8191663b2d5",
+    "terrain3d_01-01.res": "eb071fd7e165538a391c342b85b48ddcea452c35f2d5fdf7a98964868414c9cb",
+    "terrain3d_01-02.res": "3115d4e29f11ac3a2e970f81ed4a5296e4b106af568749273df29678bf612a91",
+    "terrain3d_01_00.res": "c063bc66548adc8143668ba5394959fd636ae914483183b9a4281036b925b5b3",
+    "terrain3d_01_01.res": "64ee22fec1c1b823b54b962096d26a2e1cf85cbeb8ef7b86af037656e98ce6af"
+  },
+  "nativeRegionSize": 1024.0,
+  "regionCutover": false,
+  "schemaVersion": 1.0,
+  "scope": "Original scoped near/far triangular placement relief, degree-edge morph, original land masks and ordered African/Iberian habitat. Original global-mask water only outside active sources; no unverified source land fallback. Native 100 m regridding, no measured marine relief or campaign publication.",
+  "sourceCounts": {
+    "africa_maghreb_east": 5786298.0,
+    "africa_maghreb_west": 8749670.0,
+    "hispania": 2241248.0
+  },
+  "sourcePrecedence": [
+    "original_ordered_african_scopes",
+    "original_hispania_scope",
+    "original_global_mask_verified_water_only"
+  ],
+  "sources": {
+    "res://africa_regions.gd": "bb8ca0c3f1970091b83c6d52869d98cde584ec91354792f0d2cc28993608a696",
+    "res://data/africa-regions.json": "af0d0e2d9ac3429ee92024955f5d566b5c25e210677c63f59dd245e963cce89f",
+    "res://data/africa_maghreb_east/far-heights.bin": "cbe58e81a617b91e6518037daeac60f0e4c5066d46b7369e45963eafec670396",
+    "res://data/africa_maghreb_east/land.png": "5cccbe6cdd1f65718588f57c8f0c0d2cc44ab9b3e2f867b1d681fe8890f979ec",
+    "res://data/africa_maghreb_east/manifest.json": "86df69f10771ab8b5830898dec789e2dc4d9294932c24f5ae9af3b18cf07da0a",
+    "res://data/africa_maghreb_east/oases.png": "01003b3419ce235c31f032517b16c977c87fd163b89c0ef0fc7c794e94a03a62",
+    "res://data/africa_maghreb_east/source-metres.bin": "4c950d7f984d47863ed5d839735dc6814f732f2aec20db3edddd0f69928e0484",
+    "res://data/africa_maghreb_west/far-heights.bin": "41e61f8e96c41966247cec0ddbd05bf62384b270d968b5e28dad308fa8820fc5",
+    "res://data/africa_maghreb_west/land.png": "1313bdb79111247089b1be743412912880da876a4c7350e1e1ac6c552c493293",
+    "res://data/africa_maghreb_west/manifest.json": "e636f48fd1672d8e196eaa2fad2fc867640ab0193c26843b1c6a6291749020f1",
+    "res://data/africa_maghreb_west/oases.png": "2203b9b0bf50732b437af6f490e11dacd9c4a3a053fb840c8ccf5bf60318eff6",
+    "res://data/africa_maghreb_west/source-metres.bin": "f4d0097d8d263325328471820f0158f392384fbc7178ea15de1a115923cb8e90",
+    "res://data/global/ecology.png": "b98ef95d7ae36552f7e0f959e3621ef06757664f79adbacb02cd656da8d35cad",
+    "res://data/global/land.png": "a832160a766a8026e2d1dd2757614ed7961a04ab202dabde3e942cb4bdb27f5b",
+    "res://data/hispania-region.json": "111248d8df51a64ffa34a1ebcaca08e62e65287eab67339df98528710856d519",
+    "res://data/hispania/far-heights.bin": "bb41b3d095266d9ac4af257beb1d59dc0bd1ec50a372fa6391047f0e98b0b8c3",
+    "res://data/hispania/land.png": "ec6be66fa7ad3aa2b567ae8a807cbef3620fbb540cd1b1dec1afb4e18e70f89e",
+    "res://data/hispania/manifest.json": "7d75b0caeeafcd33bc0ea9763d56071995e4f53a6d68de6362f96a72b28239d5",
+    "res://data/hispania/oases.png": "d64bcd8961e43c1fddd08beaa3ce0a27d3cb8100a31c4d7d41de64ef5788fc4e",
+    "res://data/hispania/source-metres.bin": "0e09491d47250bc9e700e17fbdad208a229be7a8dbf260f6cce2f5f92d3b5857",
+    "res://data/terrain3d/native-regions/western-maghreb-parent-v1/lakes.json": "e8de24b6ba242aeaaf26e22eb86bcbb5da7931b2d7461448dda53894759fa749",
+    "res://eastern_surface.gd": "16d522f9a5baa1dca962d2a628cff8def70cf2de2b6ecbcebfb9bf34be8eb8b8",
+    "res://environment_rules.gd": "8dd41df2b6e16ba05f60c1142003694f3ed5fa3bce721374051c60f2f220f19b",
+    "res://evidence/terrain3d/native-western-maghreb/western-coverage-census-v1.json": "c1db1f56d8882e179a76e12906887b724831dff1090faa20cc3313404f50bd91",
+    "res://hispania_regions.gd": "61c7e34bc59e1d4ae63d698b5d9fce46179bf11f0acc2de9dea33c724e0267dc",
+    "res://terrain_coordinate_frame.gd": "cefe3e73345d5128b803ff8940d8b4f12a5d79011992f48f0fe329c8261d3163",
+    "res://tools/terrain3d-western-africa-sources.mjs": "33ef344132f09a55ec2e125775414ac150034a3ba931fb1ee46f44e2b3264169",
+    "res://tools/terrain3d-western-maghreb-parent.gd": "b5b0ac4349d85a7c897e795e9b11f2ee6ebdc95c76bfed8250f078b466705510",
+    "res://tools/terrain3d-western-maghreb-parent.mjs": "3585bd87ed9459d153b0afe7180059173b84d5d8820cd436576aad26457236b1"
+  },
+  "spacingMetres": 100.0,
+  "startMetres": [
+    -204800.0,
+    -204800.0
+  ],
+  "status": "cold_verified_native_original_central_maghreb_parent"
+}
