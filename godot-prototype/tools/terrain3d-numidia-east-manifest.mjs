@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const base='godot-prototype/',out=base+'data/terrain3d/native-regions/numidia-east-presentation-v1/manifest.json';
+if(fs.existsSync(out))throw Error('Retain completed runtime bindings');
+const sources={},bind=p=>{const bytes=fs.readFileSync(base+p),isText=/\.(gd|gdshader|gdshaderinc|json|tres)$/.test(p);sources['res://'+p]={sha256:crypto.createHash('sha256').update(isText?bytes.toString('utf8').replace(/\r\n/g,'\n'):bytes).digest('hex'),encoding:isText?'utf8-lf':'raw'};};
+const previous=JSON.parse(fs.readFileSync(base+'data/terrain3d/native-regions/numidia-presentation-v1/manifest.json'));
+for(const path of Object.keys(previous.sources))bind(path.replace('res://',''));
+for(const path of ['native_numidia_east_map.gd','native_numidia_east_details.gd','native_numidia_east_habitat.gd','native_numidia_east_ground.gdshaderinc','native_north_surface.gd','native_region_topology_lakes.gd','native_region_lakes.gd','data/africa_tripolitania/manifest.json','data/africa_tripolitania/oases.png','data/terrain3d/native-regions/numidia-east-parent-v3/lakes.json','data/terrain3d/native-regions/numidia-east-ocean-mask-v1/manifest.json','data/terrain3d/native-regions/numidia-east-ocean-mask-v1/land.r8',...['numidia-east-parent-v3','calama-relief-v1','thubursicum-relief-v1','hippo-regius-coast-v1','numidia-east-lake-v2'].map(name=>'data/terrain3d/native-regions/'+name+'/manifest.json')])bind(path);
+const census=JSON.parse(fs.readFileSync(base+'evidence/terrain3d/native-numidia/next-numidia-east-census-v2.json'));
+if(census.records.length!==20||!census.fullOriginalLakeBoundsCovered)throw Error('Original corrected-window census changed');
+fs.mkdirSync(out.slice(0,out.lastIndexOf('/')),{recursive:true});
+fs.writeFileSync(out,JSON.stringify({schemaVersion:1,status:'native_eastern_numidia_regional_presentation',regionCutover:false,frameOriginLonLat:[7.6,35.7],metresPerRenderUnit:1,settlements:census.records,sources,scope:'Private native eastern Numidia: original complete settlement identities/statuses and layouts, ordered African/frontier habitat, shared-authority scenery and source river/lake water. Native fine Calama/Thubursicum relief, Hippo Regius coast and whole original northern lake; original 2 m level/topology, original closed marine coasts and accepted Sicily shore presentation. Close inland/lake views disable marine oceans. Private oceans exclude the original inland lake. No campaign state fork, approval promotion or gameplay publication.'},null,2)+'\n');
+console.log('NUMIDIA_EAST_PRESENTATION',census.records.length,'identities',Object.keys(sources).length,'bindings');

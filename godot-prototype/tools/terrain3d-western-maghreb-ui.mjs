@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const base='godot-prototype/',out=base+'evidence/terrain3d/native-western-maghreb/',priorPath=base+'evidence/terrain3d/native-central-maghreb/implementation-receipt-v1.json',prior=JSON.parse(fs.readFileSync(priorPath));
+const sha=b=>crypto.createHash('sha256').update(b).digest('hex'),normalize=b=>b.toString('utf8').replace(/\r\n/g,'\n'),ui=base+'ui/campaign_ui.gd';
+const uiBytes=fs.readFileSync(ui),attributeBytes=fs.readFileSync('.gitattributes');
+for(const [p,bytes] of [[ui,uiBytes],['.gitattributes',attributeBytes]])if(sha(prior.inputs[p].encoding==='utf8-lf'?normalize(bytes):bytes)!==prior.inputs[p].sha256)throw Error('Prior integration baseline changed: '+p);
+if(fs.existsSync(out+'intentional-integration-delta-v1.json'))throw Error('Retain completed integration delta');
+fs.writeFileSync(out+'previous-campaign-ui.gd',uiBytes,{flag:'wx'});fs.writeFileSync(out+'previous-gitattributes',attributeBytes,{flag:'wx'});
+const before=normalize(uiBytes),oldButton='button(modal_box,"Central Maghreb - native Terrain3D landscape",show_terrain3d_map.bind("res://native_central_maghreb.tscn"))',newButton='button(modal_box,"Western Maghreb - native Terrain3D landscape",show_terrain3d_map.bind("res://native_western_maghreb.tscn"))';
+if(before.split(oldButton).length!==3)throw Error('Both prior menu/settings destinations must exist');
+const oldTitle='if scene_path=="res://native_central_maghreb.tscn":terrain_map_window.title="Central Maghreb - native Terrain3D landscape"';
+const after=before.replaceAll(oldButton,oldButton+'\n\t'+newButton).replaceAll('"res://native_central_maghreb.tscn"]','"res://native_central_maghreb.tscn","res://native_western_maghreb.tscn"]').replace(oldTitle,oldTitle+'\n\tif scene_path=="res://native_western_maghreb.tscn":terrain_map_window.title="Western Maghreb - native Terrain3D landscape"');
+const addedText='\ngodot-prototype/native_western_maghreb* -text\nOpen-Western-Maghreb-Terrain3D*.cmd -text\ngodot-prototype/data/terrain3d/native-regions/western-maghreb-ocean-mask-v*/land.r8 binary\ngodot-prototype/data/terrain3d/native-regions/western-maghreb-west-coast-v1/coast/land.r8 binary\ngodot-prototype/data/terrain3d/native-regions/western-maghreb-east-coast-v1/coast/land.r8 binary\n';
+fs.writeFileSync(ui,after);fs.writeFileSync('.gitattributes',Buffer.concat([attributeBytes,Buffer.from(addedText)]));
+fs.writeFileSync(out+'intentional-integration-delta-v1.json',JSON.stringify({schemaVersion:1,priorReceipt:priorPath,ui:{path:ui,encoding:'utf8-lf',previousSha256:sha(before),currentSha256:sha(after),oldButton,newButton,oldTitle},attributes:{path:'.gitattributes',encoding:'utf8-lf',previousSha256:sha(normalize(attributeBytes)),currentSha256:sha(normalize(fs.readFileSync('.gitattributes'))),previousRawSha256:sha(attributeBytes),addedText},scope:'Exact additive western Maghreb menu/settings/native-window routing and new byte-preservation/binary-mask rules. Original full snapshots match the prior sealed receipt; no other prior UI or runtime sources change.'},null,2)+'\n',{flag:'wx'});
+console.log('WESTERN_MAGHREB_EXACT_ADDITIVE_UI_AND_ATTRIBUTES');

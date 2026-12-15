@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const base='godot-prototype/',out=base+'data/terrain3d/native-regions/western-maghreb-presentation-v1/manifest.json';
+if(fs.existsSync(out))throw Error('Retain completed presentation bindings');
+const sources={},bind=p=>{const bytes=fs.readFileSync(base+p),isText=/\.(gd|gdshader|gdshaderinc|json|tres)$/.test(p);sources['res://'+p]={sha256:crypto.createHash('sha256').update(isText?bytes.toString('utf8').replace(/\r\n/g,'\n'):bytes).digest('hex'),encoding:isText?'utf8-lf':'raw'};};
+const previous=JSON.parse(fs.readFileSync(base+'data/terrain3d/native-regions/central-maghreb-presentation-v1/manifest.json'));
+for(const path of Object.keys(previous.sources))bind(path.replace('res://',''));
+for(const path of ['native_western_maghreb_map.gd','native_western_maghreb_details.gd','native_western_maghreb_ground.gdshaderinc','data/terrain3d/native-regions/western-maghreb-ocean-mask-v1/manifest.json','data/terrain3d/native-regions/western-maghreb-ocean-mask-v1/land.r8',...['western-maghreb-parent-v1','western-maghreb-west-coast-v1','western-maghreb-east-coast-v1'].map(name=>'data/terrain3d/native-regions/'+name+'/manifest.json')])bind(path);
+const census=JSON.parse(fs.readFileSync(base+'evidence/terrain3d/native-western-maghreb/western-coverage-census-v1.json')).candidates.find(c=>c.id==='western_maghreb');
+if(census.records.length||census.sourceRivers.length||census.lakes.length)throw Error('Original empty western work-window census changed');
+fs.mkdirSync(out.slice(0,out.lastIndexOf('/')),{recursive:true});fs.writeFileSync(out,JSON.stringify({schemaVersion:1,status:'native_original_western_maghreb_coast_presentation',regionCutover:false,frameOriginLonLat:[-1.5,35],metresPerRenderUnit:1,settlements:census.records,sources,scope:'Private native original western Maghreb terrain, two original coast pockets and plugin oceans, shared-authority original scenery and ordered African/Iberian habitat. All three original source scopes are active, including the small original Iberian land portion. Original settlement/river/lake census is zero. Source material classification determines the coastal presentation; no town, harbor or water route is introduced. No campaign publication.'},null,2)+'\n');console.log('WESTERN_MAGHREB_PRESENTATION',Object.keys(sources).length,'sources');
