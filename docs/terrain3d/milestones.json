@@ -1,6 +1,61 @@
 {
     "objective":  "Terrain3D campaign and settlement migration with full feature parity",
     "checkpoint":  "RESUME.md",
+    "latestBoundedSceneryAlignment": {
+        "verifiedOn":"2026-12-14",
+        "status":"verified_private_bounded_native_scenery_alignment",
+        "campaignMigrationStatus":"in_progress",
+        "regionCutover":false,
+        "checks":{"exactGpuSourceBuffersAndLifecycle":9772,"liveMotion":25,"liveCoreRoute":70},
+        "maxAlignmentUpdateMs":{"before":94.271,"after":13.838},
+        "sampleLimit":128,
+        "observedMaxSamplesPerTick":80,
+        "rendererReadbacks":0,
+        "minimumVisibleAlignedInstances":7156,
+        "finalMotionMaxFrameMs":432.844,
+        "evidence":"../../godot-prototype/evidence/terrain3d/continuous-scenery-adaptation-v1/receipt.json",
+        "scope":"Original scenery producer retained behind a campaign decorator; source CPU uploads, bounded native-Y correction, complete batch publication, partial-node hiding, owner revisions and retirement/close cancellation. One tree-selection wake per completed cell. No region activation or whole-map frame budget claim.",
+        "next":"Split measured cold region initialization starting South, preserving regional hooks and source validation; continue shared fine ground and actor ownership."
+    },
+    "latestPreparedTrees": {
+        "verifiedOn":"2026-12-14",
+        "status":"verified_private_original_geometry_preparation",
+        "campaignMigrationStatus":"in_progress",
+        "regionCutover":false,
+        "checks":{"sourceGeometryMaterialsOwnershipAndFallback":795,"liveMotion":22,"liveCoreRoute":70},
+        "maxTreeUpdateMs":{"before":767.621,"after":211.495},
+        "finalMotionMaxFrameMs":350.202,
+        "evidence":"../../godot-prototype/evidence/terrain3d/continuous-prepared-trees-v1/receipt.json",
+        "scope":"Prepare unchanged original olive/pine geometry; checked background resources with complete cleanup; one new species per update while source proxies remain. Final live motion and core route exit cleanly. No region cutover or whole-map frame budget guarantee.",
+        "next":"Bound native scenery adaptation/uploads, split cold region initialization, continue shared fine terrain and actor ownership."
+    },
+    "latestCameraMotionFix": {
+        "verifiedOn": "2026-12-14",
+        "status": "verified_private_local_motion_patch",
+        "campaignMigrationStatus": "in_progress",
+        "regionCutover": false,
+        "baselineBareBaseFrames":176,
+        "fixedBareBaseFrames":0,
+        "motionFrames":240,
+        "checks":{"motion":21,"startupSettingsWindow":19,"liveCoreRoute":70,"catalog":46,"coastCacheOwnership":6},
+        "evidence":"../../godot-prototype/evidence/terrain3d/continuous-motion-v1/receipt.json",
+        "scope":"Preserve detailed vegetation while cells stream; hide covered original 3D and suppress new duplicate scenery jobs while retaining simulation/UI; screen-size native-tree detail and original proxies. Local motion proof, not global streaming or gameplay publication.",
+        "next":"Bound remaining native GPU/cell-upload hitches and cold region initialization; move fine ground/scenery onto shared ownership."
+    },
+    "latestContinuousCoverage": {
+        "verifiedOn": "2026-12-14",
+        "status": "verified_private_visual_stage",
+        "campaignMigrationStatus": "in_progress",
+        "regionCutover": false,
+        "metresPerRenderUnit": 1,
+        "preparedLandscapeRoutes": 23,
+        "originalSourceSections": 25,
+        "originalSettlementIdentityBindings": 581,
+        "checks": {"directGpuSubstrate":1367,"liveCampaignRoute":288,"fullBootWindowModesAndFeatureFallback":19,"catalogAndInitialIslandMainlandOwnership":46},
+        "evidence": "../../godot-prototype/evidence/terrain3d/continuous-coverage-v1/receipt.json",
+        "scope": "Continuous private whole-map substrate and geographic presentation of prepared landscapes under the original campaign camera/UI/model. Detailed regional scenes still have separate private terrains; no gameplay or fine-seam certificate.",
+        "next": "Move fine regional ground, shore/water and actors onto the continuous authority; integrate picking/live contacts and bound initialization/publication before default activation."
+    },
     "regionCutovers":  [
 
                        ],

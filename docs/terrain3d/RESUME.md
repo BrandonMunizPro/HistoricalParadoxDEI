@@ -2,6 +2,27 @@
 
 ## Active objective
 
+14 December follow-up: the user prioritizes **whole-map coverage and connection
+before regional cleanup**, as with the original map. Existing plugin regions may
+need visual edits; retain their accepted visuals and defer that polish while
+assembling one navigable campaign landscape. The separate integration launcher
+currently opens the original campaign with conditional native regional
+presentations, not a completed unified plugin map. Do not present that bridge as
+the delivered migration. The newer coverage-stage verification is recorded in
+the current checkpoint; the 66-check run below is the earlier integration baseline.
+Next implementation work remains shared ground ownership and continuous coverage,
+starting Sicily/Strait/southern Italy, then connecting the prepared regions and
+filling missing original-map geography. Preserve gameplay/state/identity contracts;
+coverage-first does not authorize incorrect picking or building contacts.
+
+14 December steering supersedes separate-viewer expansion: integrate the accepted
+native regional work into **one continuous original campaign map**, then fill
+missing geography inside that map. Start Sicily -> southern Italy -> central
+Italy. Preserve the original campaign UI, camera/navigation, settlement identities,
+building model and saves; original rendering remains available where integration
+is unfinished. Separate regional viewers are diagnostic tools, not the destination.
+Do not continue southern Hispania viewer expansion as the next priority.
+
 8 December latest authorization: the user loves the accepted native Sicily view
 and authorizes better trees plus regional expansion: Italian peninsula next,
 then Greece, Anatolia, then all original-map regions. This supersedes the prior
@@ -37,6 +58,857 @@ visuals. Blender reference and deferred scope: [DEFERRED-ROMAN-ART.md](DEFERRED-
 Do not start that art redesign during the active migration.
 
 ## Current checkpoint
+
+<!-- sequential-publication-start -->
+### Repository publication — 15 December
+
+All terrain, regional/runtime integration and verification evidence have been published as 18 separately pushed commits. This final documentation commit completes the 19-commit checkpoint.
+Each batch is at most 150 MiB of source files and is pushed before the next
+commit. Last verified published commit: `06008a6abf82189219b70e5c1a487abbe5502a1e` (Preserve Terrain3D migration validation and visual evidence (3/3)).
+The latest scenery receipt verifies 8,107 inputs / 21 evidence files; original
+region manifests and completed validation records are retained. No new region
+activation or migration feature is claimed by this repository checkpoint.
+Local restart journal: `.runtime/commit-push/progress.json`. Continue cold region
+initialization after publication.
+<!-- sequential-publication-end -->
+
+### Bounded native scenery alignment verified — 14 December
+
+The user authorized continuing after prepared-tree verification. Added additive
+`campaign_continuous_scenery.gd`, a decorator around the existing private scenery
+producer. It keeps original generation/cache/placements, claims newly uploaded
+nodes before the sealed synchronous adapter sees them, hides only unfinished new
+batches and corrects Y over successive ticks (128 sample maximum, 2 ms cooperative
+target). Completed buffers/materials/visibility bounds publish together. Original
+ready vegetation remains visible. Native trees skip partial nodes and reselect
+once a whole cell finishes without requiring camera movement. Owner mutation revisions
+cover partial work; retirement and close cancel it before original shutdown.
+
+Exact GPU comparison with the sealed synchronous adapter passes **9,772 checks**,
+exit 0, including all non-Y buffer attributes, final full buffer equivalence,
+readiness/revision ownership, retirement and close. The first headless attempt
+failed because the dummy renderer returns empty MultiMesh buffers; it was stopped
+and the validator now explicitly requires a real renderer. Successful RTX log:
+`.runtime/terrain3d/continuous-scenery-source-exact-final.log`. This is synthetic surface
+equivalence, not live-map acceptance. Initial live motion passes 24 checks:
+`continuous-motion/2026-12-14T19-56-01/`, max native alignment tick 14.965 ms
+versus prior synchronous 94.271 ms. Minimum 7,156 actually visible aligned GPU
+instances; no visible partial batches. It also increased CPU tree reselection
+work, so the final candidate wakes selection once per completed cell rather
+than each species batch. Final exact GPU suite includes this batching and
+closed-state behavior. Prepared tree geometry is unchanged; its manifest binding
+was refreshed for the changed additive tree-selection script. A subsequent
+candidate retained a 65.112 ms alignment outlier, despite lower overall tree
+reselection work. Final code now uses `terrain_instance_source.gd`'s original
+CPU upload snapshots for new unadapted nodes instead of renderer readbacks,
+with conservative readback fallback for unbound nodes. GPU exact suite exercises
+both paths and verifies identical output. Final live run explicitly requires
+producer snapshots and zero renderer reads; stage timing is recorded rather
+than assuming the 2 ms cooperative target is a hard latency guarantee.
+Final RTX/D3D12 verification is complete:
+- Exact GPU source equivalence **9,772 checks**, exit 0:
+  `continuous-scenery-adaptation/2026-12-14T20-02-13/validation.json`.
+- Live motion **25 checks**, exit 0:
+  `continuous-motion/2026-12-14T20-02-19/validation.json`. Detailed vegetation
+  remains visible 240/240 frames, minimum 7,156 actually visible aligned GPU
+  instances, zero partial visible batches, 169 source snapshots and zero renderer
+  reads. Maximum alignment update **13.838 ms** versus prior **94.271 ms**;
+  sample chunk max 2.189 ms, atomic publication max 12.841 ms. Hard sample limit
+  128 holds (observed max 80). Mean motion frame 38.899 ms, p95 70.978 ms,
+  worst 432.844 ms; remaining large frame spikes are not resolved.
+- Live core route **70 checks**, exit 0:
+  `continuous-campaign/2026-12-14T20-03-52/validation.json`. Sicily, inland South,
+  Pellaro, central Italy and return preserve camera/UI/building model, geographic
+  projection/resize, original menu/base/strategic fallbacks, coast cache integrity
+  and producer cleanup. Final logs have no script/shader errors, worker cleanup
+  or leak warnings. A final null-scenery close guard also passes parse checking.
+
+Evidence paths above are relative to `godot-prototype/evidence/terrain3d/`.
+Receipt `continuous-scenery-adaptation-v1/receipt.json` binds **8,107 inputs and
+21 evidence files**, retaining **8,099 previous inputs unchanged**. Generator:
+`tools/terrain3d-scenery-adaptation-receipt.mjs` (`--verify`). Historical receipts
+and completed validation records remain unchanged. Full implementation/results:
+`CONTINUOUS-SCENERY-ALIGNMENT.md`. No region activation or whole-map frame budget
+claim. Next concrete implementation: split measured cold region initialization,
+starting South, without breaking regional hooks or source validation; then
+continue shared fine ground/actor ownership and native gameplay contacts.
+
+### Prepared original tree loading verified — 14 December
+
+The user authorized continuing after the local vegetation continuity fix.
+Added opt-in `--profile-load` diagnostic subclasses for South initialization,
+detail processing and campaign native trees; default regional scenes/data remain
+sealed. First live RTX/D3D12 motion profile passes **21 checks**, exit 0, in
+`godot-prototype/evidence/terrain3d/continuous-motion/2026-12-14T19-30-56/validation.json`.
+South synchronous setup measured 8278.973 ms: manifest/hash work 1678.393 ms,
+terrain construction 3743.434 ms (including 584.792 ms texture/asset construction),
+detail preparation 1932.682 ms. Detail process maximum 1094.534 ms; scenery
+adaptation maximum 109.070 ms. These measurements do not yet identify the
+remainder of that process spike. Native presentation stayed visible 240/240 frames.
+Second profile (`continuous-motion/2026-12-14T19-35-42/`) localized the expensive
+work: native tree asset preparation max 519.692 ms; tree update max 767.621 ms.
+Implemented prepared unchanged olive/pine geometry (2.66 MB), checked source and
+artifact hashes, background resource requests and independent per-owner material
+containers. Remaining families use their existing source binary-model path.
+Also bound new full model preparation to one species per update, retaining source
+proxies until replacement is ready. Added complete claiming/draining of background
+requests: intermediate GPU runs passed assertions but leaked 1–2 unclaimed
+background results at exit; those runs are retained and are not final acceptance.
+Final headless source equivalence / independent material ownership / background
+request completion / fallback validation passes **795 checks**, exit 0. Final
+RTX motion (`continuous-motion/2026-12-14T19-43-13/`) passes **22 checks**, exit 0,
+without script/shader errors, worker cleanup or leak warning. Max tree update
+211.495 ms versus 767.621 ms; maximum overall motion frame remains 350.202 ms.
+Detailed vegetation stays visible 240/240 frames with minimum 5,981 ready plants.
+Final live cross-region cleanup validation
+(`continuous-campaign/2026-12-14T19-44-40/`) passes **70 checks**, exit 0, without
+script/shader errors, worker cleanup or leak warnings. Sicily, South inland,
+Pellaro, central Italy and return retain original camera/UI/building model,
+fallbacks and coast cache integrity. Full implementation, measured limits and
+evidence: `CONTINUOUS-PREPARED-TREES.md`.
+No region cutover is claimed. Next concrete implementation: bound native scenery
+adaptation/uploads (94.271 ms measured maximum in final motion), then split
+measured synchronous cold setup without breaking regional hooks. Shared fine
+ground/actors and native gameplay contacts still remain migration requirements.
+Historical `continuous-motion-v1` receipt remains unchanged; new diagnostic code
+changes its bound controller/test inputs. New receipt:
+`continuous-prepared-trees-v1/receipt.json`, generator
+`tools/terrain3d-prepared-trees-receipt.mjs` (`--verify`).
+Receipt creation/verification passes: **8,103 inputs, 21 evidence files**.
+`git diff --check` exits 0; ledger JSON parses. No existing source save is changed.
+
+### Camera-motion vegetation fix verified — 14 December
+
+The user's disappearing-vegetation report is reproduced and fixed for local
+movement within covered native terrain. Baseline camera travel crossed scenery
+cells and revisited Pellaro: **176/240 frames** incorrectly hid the detailed view
+behind the bare base while ready vegetation still existed. Final candidate keeps
+the detailed scene visible **240/240 frames**, with **zero bare-base frames**,
+zero coverage failures and minimum **5,981 ready plants** throughout that route.
+This is a local continuity fix, not a claim of vegetation in every base-map area.
+
+Implemented in additive campaign code; sealed regional viewers/scripts, terrain,
+settlement identities, water geometry and art remain unchanged:
+- `campaign_continuous_terrain.gd` gates presentation on actual terrain readiness
+  and coverage, not whether every scenery/river job is finished. Ready vegetation
+  stays on screen while new cells load.
+- `campaign_continuous_render_lease.gd` hides the covered original Node3D world
+  and suppresses its new scenery jobs. Camera, UI, simulation and existing jobs
+  continue; original visibility/prefetch state restores on fallback/shutdown.
+  No global viewport-disable ownership is taken and cache modes are not changed.
+- `campaign_continuous_trees.gd` keeps original placements and lightweight tree
+  proxies. Full source models are selected by crown pixel size (20 px entry /
+  16 px retention), capped at 96; close native trees are verified uploaded.
+  Tree normal-matrix inversion is computed once per mesh rather than per vertex.
+- Application close stops new original jobs and joins existing scenery/river work.
+  Intermediate runs exposed a thread cleanup warning; final motion/startup/core
+  route logs have no such warning after the drain fix.
+
+Final RTX 3060 / D3D12 verification:
+- Motion **21 checks**, exit 0:
+  `godot-prototype/evidence/terrain3d/continuous-motion/2026-12-14T18-31-46/`.
+  Compared with baseline `2026-12-14T18-02-37/`: mean frame **64.664 -> 48.209 ms**,
+  p95 **116.428 -> 65.110 ms**, worst final frame **396.628 ms**. Original viewport
+  GPU time **19.567 -> 0.971 ms**. Short controlled desktop samples; not a sustained
+  FPS/global streaming guarantee. Original world processing/model/camera identities,
+  ready vegetation, close native trees and menu/quit restoration pass.
+- Full native Pellaro startup, Settings modes, research/static-water fallback,
+  F11/Escape and pending-worker close **19 checks**, exit 0:
+  `godot-prototype/evidence/terrain3d/continuous-boot/2026-12-14T18-34-30/`.
+- Live Sicily -> inland Calabria -> Pellaro -> central Italy -> Sicily plus
+  original menu/base/strategic fallback **70 checks**, exit 0:
+  `godot-prototype/evidence/terrain3d/continuous-campaign/2026-12-14T18-47-34/`.
+  Actual cache contents/array ownership are checked; requiring a positive detach
+  counter was obsolete once hidden work was suppressed. The earlier 69/70 run is
+  retained as a failed harness candidate. Focused cache ownership: **6 pass**.
+  Catalog/initial island-mainland ownership: **46 pass**.
+
+New immutable motion receipt:
+`godot-prototype/evidence/terrain3d/continuous-motion-v1/receipt.json`;
+verify with `node godot-prototype/tools/terrain3d-continuous-motion-receipt.mjs --verify`.
+The old coverage-v1 receipt remains a historical snapshot; its runtime-code hashes
+intentionally predate this patch. Do not rewrite it or sealed regional records.
+Motion reproduction and changed-code/new-evidence bindings are separate from it.
+
+Launch is unchanged: `./godot-prototype/run.ps1 -View continuous`.
+Remaining: native GPU time is still ~31 ms in the final sample, cold cell work
+still hitches, and this core route records a **27.532 s** regional transition.
+The geographic base remains without streamed vegetation where a detailed region
+is unavailable or finite coverage/frustum guards require fallback. Fine shared
+ground/scenery ownership, native picking/live contacts and final feature/OS
+lifecycle gates remain unfinished. No region is campaign-live; no default cutover.
+Next concrete work: profile/bound native cell adaptation and GPU scenery cost,
+then remove synchronous regional initialization while keeping current forests
+visible. Continue shared Sicily/Strait/southern ownership; no viewer expansion
+or Roman art redesign. Changes remain local, uncommitted and unpushed.
+
+### Earlier in-progress motion notes (superseded by the verified patch above)
+
+### Camera-motion vegetation fix in progress — 14 December follow-up
+
+User reports initial vegetation disappears while navigating and the map is laggy.
+Confirmed in code: the campaign controller replaces the entire detailed scene
+with the vegetation-free base whenever new scenery cells or river work are
+pending. Original 3D rendering and scenery generation also continue underneath.
+The prior coverage tests visited settled destinations and did not prove moving
+camera continuity. Do not repeat that coverage result as proof this bug is fixed.
+
+Implemented candidate: terrain readiness/coverage continues to guard presentation,
+but pending scenery no longer replaces ready vegetation with the bare base.
+Additive `campaign_continuous_render_lease.gd` hides only the covered original
+Node3D world and sets original scenery's new-job prefetch threshold to zero.
+It keeps camera/UI/simulation and existing producers running and restores prior
+visibility/scheduling on original fallback and shutdown. It does not change
+prebaking/cache destinations or any sealed regional scripts/assets/manifests.
+`show_base()` no longer resumes/repauses original rendering/ocean every frame.
+These changes parse; GPU motion/fallback and performance verification is pending.
+
+Baseline recording is running with a preserved pre-change controller at
+`.runtime/terrain3d/campaign-continuous-motion-baseline.gd`; log
+`.runtime/terrain3d/continuous-motion-baseline-1.log`. The new actual-campaign
+motion harness crosses local vegetation-cell boundaries and revisits Pellaro,
+measuring detail-pending/bare-base/native frames, real ready vegetation, uploaded
+native instances, frame times and original visibility/scheduling restoration.
+Next: collect baseline, run fixed candidate on the identical route, inspect
+captures and error logs, then verify existing startup/settings/window fallback.
+Do not run overlapping game instances when comparing desktop timing.
+
+The completed coverage-v1 receipt below remains an immutable historical snapshot;
+its code fingerprints intentionally differ during this follow-up. Retain it and
+write new motion evidence rather than overwriting the old record. No live region
+or full gameplay/streaming parity claim. Fine shared ownership and long regional
+initialization stalls remain separate work after this reported regression.
+
+### Continuous visual coverage stage verified — 14 December
+
+The first coverage stage is implemented and verified; **campaign migration remains
+IN PROGRESS, with no live regions**. One private metre-space substrate now covers
+the original map extent using all 25 source sections. A bounded four-region
+Terrain3D window supplies 100 m close ground; a sparse 6.4 km derived overview
+supplies distant coverage. All 581 source identity/coordinate/approval bindings
+remain intact. Twenty-three prepared detailed landscapes route geographically
+under the original campaign camera/UI/model in one OS window. Their detailed
+terrains are still separate private scenes, not yet one fine-ground authority.
+
+Launch from the repository root:
+`./godot-prototype/run.ps1 -View continuous`.
+It starts at original Pellaro, uses the tested RTX 3060 / Direct3D 12 adapter 0
+path, and defaults to geographic terrain at strategic zoom. Existing bookmarks
+also work with `-View <name> -Continuous`. `Open-Continuous-Campaign.cmd` has the
+same Pellaro/terrain/renderer defaults. The normal original launch is unchanged.
+Settings hides the separate regional launch buttons and provides one **Map view:
+Terrain / Political** toggle. Existing political shading is retained when chosen.
+Research markers, static water, management/inspection and functional-building
+proximity retain original rendering until native equivalents are integrated.
+Fresh Pellaro uses the original island mask to select southern mainland terrain;
+fresh Messana remains Sicily, while already loaded overlap ownership stays stable.
+
+Verified evidence:
+- Direct substrate: **1,367 GPU checks**, exit 0, on Intel Vulkan and RTX/D3D12.
+  RTX report: `godot-prototype/evidence/terrain3d/continuous-base/2026-12-14T16-35-58/`.
+- Actual original campaign, **live simulation and animated water**: **288 checks**,
+  exit 0, all 23 distinct landscapes / 25 route witnesses / 24 load transitions.
+  UI/camera/building-model identities and campaign terrain publication are retained;
+  native bounds/projection/resize, geographic base fallback and shutdown pass.
+  Report/captures: `godot-prototype/evidence/terrain3d/continuous-campaign/2026-12-14T16-54-46/`.
+  Log `.runtime/terrain3d/continuous-campaign-validation-10.log` has zero
+  script/shader/renderer errors; existing raw-image export warnings remain.
+- Actual boot/startup cover, correct detailed Pellaro, F11/Escape input, Settings
+  terrain/political roundtrip, research/static-water fallback and close with a
+  genuinely running terrain worker: **19 checks**, exit 0. Report/capture:
+  `godot-prototype/evidence/terrain3d/continuous-boot/2026-12-14T17-21-43/`;
+  log `.runtime/terrain3d/continuous-boot-gpu-4.log`. Earlier boot passes 9/10
+  checks are separately retained. OS close-signal delivery, minimization and
+  in-process reopen are not implied by the cooperative handler test.
+- Latest headless catalog/initial island/mainland routing: **46 checks**, exit 0.
+  Direct source/census arithmetic: **1,319 checks**, max 1.5290879673557356e-10 m.
+
+Coverage fingerprint receipt:
+`godot-prototype/evidence/terrain3d/continuous-coverage-v1/receipt.json`.
+Verify with `node godot-prototype/tools/terrain3d-continuous-coverage-receipt.mjs --verify`.
+This binds the visual-stage code/data/evidence, not a gameplay cutover certificate.
+The sealed snapshot verifies **8,087 input files and three validation reports**;
+captures remain retained in the report directories. A separate `--verify` run
+passes. Final GPU logs contain zero script/shader/renderer errors; launcher syntax
+and `git diff --check` pass. No test game process remains running.
+
+Limits remain material: observed regional transitions take **6.102–23.985 s**;
+direct RTX worker builds take 3.907–7.663 s and main-thread native publication
+327–537 ms. Async whole-scene initialization and interactive publication budgets
+are unfinished. Coarse overview and window-edge sampling do not certify fine
+shore/bank/water seams, arbitrary frusta, picking or live building contacts.
+Detailed scenery snapshots remain private; actual functional settlements still
+use the original campaign's renderer and state. Preserve all sealed datasets,
+canonical identities, feature/save contracts and original rollback rendering.
+
+**Next concrete action:** move prepared fine ground/shore/water into shared
+streamed ownership on the continuous substrate, starting Sicily/Strait/southern
+Italy, then transfer actual actors/picking/contacts to that authority/revision.
+Keep broad map coverage available while doing this; defer regional art cleanup
+and further standalone-viewer expansion. Meet publication/parity/budget gates
+before activating this as the normal campaign. Roman art remains deferred.
+All changes are local, uncommitted and unpushed. Earlier failed/partial runs are
+retained below; do not mistake them for accepted verification or regenerate them.
+
+### Earlier coverage verification notes (superseded by the stage above)
+
+### Latest verification update — coverage follow-up still in progress
+
+The additive whole-map base now passes **1,367 direct GPU checks** on both Intel
+Vulkan and **RTX 3060 / Direct3D 12**. Latest RTX evidence:
+`godot-prototype/evidence/terrain3d/continuous-base/2026-12-14T16-35-58/`;
+log `.runtime/terrain3d/continuous-base-d3d12-gpu-1.log`. Four native regions per
+window, camera rebasing, actual overview land pixels, all 581 original identity
+bindings, approved-only label census, sampled perimeter heights and cooperative
+close pass. RTX workers: 3,907–7,663 ms; main-thread native publication:
+327–537 ms. This still misses an interactive publication budget.
+Catalog geographic/resource checks: **44 passed**, 23 prepared landscape routes.
+The source policy and all generated derivatives remain additive, metre-native,
+private and explicitly not campaign-live. Source/census arithmetic: 1,319 passed.
+
+Integrated candidate 7: **67/68 assertions**, failing geographic strategic
+coverage because the original functional-building guard grew its radius at all
+zooms. Guard is now restricted to its old <=120 km detail range. Candidate 9's
+later base/strategic checks pass, but the run fails Sicily readiness after a
+325,563 ms initialization/warm-up. It is NOT accepted. Candidate 8's live Intel
+sweep reaches Sicily/south/central/Adriatic/Aegean/central Anatolia, then times
+out at eastern Anatolia with initialization still busy. It was explicitly stopped
+afterward; logs/captures remain, with no completed acceptance report. Two game
+processes overlapped for part of these runs, so no isolated performance claim.
+
+Vulkan currently enumerates only Intel. Selecting the installed NVIDIA Vulkan
+manifest per process fails initialization and Godot falls back to Direct3D 12.
+Direct3D adapter 0 exposes the RTX and passes the direct substrate suite. No
+Windows driver/settings changes were made. The additive launchers currently
+select Direct3D 12 / adapter 0. `run.ps1 -View continuous` starts original Pellaro
+under the integration; `-View <existing-name> -Continuous` keeps that bookmark.
+The default original launcher path stays unchanged. PowerShell launch script
+parses; full boot/window verification is still pending.
+
+**Earlier pending run, now completed above:** full live RTX/D3D12 candidate 10,
+`.runtime/terrain3d/continuous-campaign-validation-10.log`. No other game process
+was active at its launch. Finish/inspect this run; do not imply success from the
+direct substrate suite. Then run `tools/campaign-continuous-boot-validate.gd`
+with `--view=pellaro --building-test-no-save` for actual boot/startup/F11/Escape
+and cooperative close with pending native work. That harness parses but has not
+yet run. OS close delivery, minimization and reopen remain additional gates.
+
+The detailed regional scenes still own independent private terrains. Joining their
+fine ground/shore/water and actors into the base's authority remains substantive
+implementation work, beyond connecting their geographic camera routes. Gameplay
+picking/contacts, exact fine seams, bounded initialization and default activation
+remain unfinished. No campaign region is live; no full migration completion claim.
+
+### Whole-map connection work in progress — 14 December follow-up
+
+The user's "so go" authorizes implementation of continuous coverage first.
+Additive `campaign_continuous_base.gd` now supplies a whole-map metre-space
+overview plus a worker-built 100 m native close window on one private authority.
+It uses all 25 original physical-section source grids and retains all 581
+settlement identity/coordinate/approval records. Native ground is never scaled:
+the installed plugin clamps ground spacing above 100 m, independently verified.
+Each close window is four 256-node native regions; workers cancel/drain on close.
+The 6.4 km sparse overview is a distant representation, not fine regional terrain.
+The existing accepted detailed regional landscapes are not replaced by this base.
+
+New derivatives are under `data/terrain3d/continuous-base/`; completed original
+regional manifests/receipts remain unchanged. The controller now has the substrate
+under its regional presentations; geographic gaps/zoom may use it, while gameplay
+and political/management fallback remain original. A new read-only catalog routes
+the 21 prepared non-central regional scenes (plus existing Sicily/central), but
+the newly cataloged routes have NOT yet passed integrated GPU verification.
+`run.ps1 -View etna -Continuous` selects the additive boot using the familiar
+launcher. This command's full startup/window path is not yet verified.
+
+Verification so far: independent source/overview/census **1,319 checks pass**,
+maximum source difference 1.5290879673557356e-10 m. First direct substrate GPU
+run passes **1,363 arithmetic/lifecycle checks**, exit 0, on **Intel UHD Graphics**,
+not the previous RTX device. Evidence:
+`godot-prototype/evidence/terrain3d/continuous-base/2026-12-14T16-14-05/`.
+Five actual native windows built in 3,741–7,024 ms on a worker; all four regions,
+camera rebases, sampled overview/native edge heights and cancellation pass.
+Screenshot inspection caught invisible upper overview faces despite that test
+pass; this run is NOT visually accepted. Overview culling has been corrected and
+a second GPU invocation with actual visible-land pixel assertions is running
+(`.runtime/terrain3d/continuous-base-gpu-2.log`). Controller/base parsing and four
+retained routing checks pass. No actual campaign-wide feature or seam claim.
+
+Next: inspect corrected overview captures and GPU result, then run the actual
+campaign route with substrate fallback, cataloged regions and launcher lifecycle.
+Retain failed candidates. Shared fine-region ownership, exact shore/water parity,
+native gameplay picking/contacts and default activation remain unfinished.
+
+### Windows update / reboot handoff — 14 December
+
+Work is paused at the verified first continuous-camera integration checkpoint
+below. No development action needs to remain running across the reboot. The final
+GPU regression finished with exit 0; its report is saved on disk, not just in chat.
+All implementation changes are local and uncommitted/unpushed. Preserve existing
+uncommitted regional work; do not reset, clean or regenerate completed manifests.
+
+After restart, work from `C:/Users/brand/HistoricalGame` and read this checkpoint
+plus `CONTINUOUS-CAMPAIGN-INTEGRATION.md`. Resume the authorized **single original
+campaign map** integration, not separate regional viewer expansion.
+
+First concrete action: launch `Open-Continuous-Campaign.cmd` and verify its full
+startup/loading flow, F11/Escape restore behavior, and closing while native terrain
+is loading. The 66-check live route used the actual campaign scene but did not
+exercise that complete launcher/fullscreen path. Then address shared terrain
+ownership across Sicily/Strait/southern Italy and the 5.7–8.6 second initialization
+stalls, followed by actual building contacts/picking. Do not declare the map fully
+integrated or activate native gameplay from the existing camera-only proof.
+
+**14 December first continuous-camera integration verified; campaign migration IN PROGRESS.**
+Read [CONTINUOUS-CAMPAIGN-INTEGRATION.md](CONTINUOUS-CAMPAIGN-INTEGRATION.md).
+Additive `campaign_continuous_boot.tscn` boots the actual original campaign through
+its existing loading flow, then attaches `campaign_continuous_terrain.gd`.
+`Open-Continuous-Campaign.cmd` launches this integration branch. The normal default
+launcher and all sealed regional input scripts/data remain unchanged.
+The controller routes Sicily/south/central by the original camera's geographic
+focus, preserves ownership in overlaps, uses the existing metre camera bridge,
+and presents native scenery under the original campaign UI in the same OS window.
+Only one native regional presentation is retained; teardown awaits original
+scenery/river worker drain. Unsupported areas, strategic zoom, UI management,
+political views and functional-settlement proximity retain original rendering.
+Frustum probes on sea/6 km relief planes guard finite parent edges; these are
+conservative sampled guards, not a continuous terrain-seam certificate.
+No native providers are published to the campaign authority. Existing regional
+scenery remains a private presentation; native picking, live building contacts,
+continuous overlapping terrain ownership, async load budgets and full gameplay
+parity are still required before default activation.
+Final live candidate 6 passes **66 checks**, exit 0, on the RTX 3060 Laptop GPU.
+Retained report/captures:
+`godot-prototype/evidence/terrain3d/continuous-campaign/2026-12-14T13-30-42/`.
+Log: `.runtime/terrain3d/continuous-campaign-validation-6.log`; independent scan
+finds zero script/shader/renderer errors. Existing raw-image import/export
+warnings remain. The actual original campaign continues processing with water
+animation enabled through Sicily -> inland Calabria -> Pellaro -> central Italy
+-> Sicily. Original camera/UI/building-model identities and campaign publication
+remain unchanged; window resize/projection, menu/overview/uncovered-area fallback,
+regional menu adaptation and native worker release pass. Two actual source coast
+cache arrays detach correctly; zero incomplete entries are encountered.
+Recorded cold initialization: 5,828 / 7,394 / 8,555 / 5,738 ms. Loading stalls,
+duplicate rendering/scenery work and missing shared terrain ownership remain.
+Routing checks: **4 passed**; coast cache ownership checks: **6 passed**; boot and
+controller parse checks exit 0. F11/Escape ownership is carried separately by
+`campaign_window_controls.gd`; actual integrated fullscreen/full boot regression
+is still pending, rather than implied by the controlled route test.
+Live candidate 5 passed **65 assertions**, exit 0, but its log caught original
+`world_coast.gd:58` restoring a cache entry whose aliased mesh array had been
+cleared during local/global transitions. This is not a clean accepted run.
+Additive `campaign_coast_cache_guard.gd` detaches cached/working array ownership
+before source updates and rejects already incomplete cache entries; immutable
+source coast scripts remain unchanged. **6 ownership regression checks pass**.
+Source FFT processing is suspended during visible native rendering and restored on
+fallback. GPU warm-up/close drain no longer awaits an unbounded desktop draw.
+The harness now isolates UI input and includes native inland Calabria and the
+Pellaro fine coast, plus central Italy and Sicily revisit. Capture inspection of
+candidate 5 confirms actual inland ground/houses and fine sandy coast under the
+original campaign UI; no seamless boundary/gameplay certification follows.
+Final candidate 6 Sicily revisit capture is also visually inspected.
+The first GPU invocation retains an initial harness issue: manually paused source
+world with startup-cover gating; the harness now removes that cover only for its
+controlled-camera test. Final runtime boot still uses the real startup cover.
+Next: verify full launcher startup/fullscreen and close while loading, then build
+shared Sicily/Strait/southern ground ownership with original neighboring land and
+identities intact; replace synchronous scene initialization with bounded preload.
+Integrate actual campaign actor contacts/picking on the same certified surface
+before native gameplay/default activation. Do not resume separate-viewer expansion.
+Changes remain local, uncommitted and unpushed. No campaign-live claim.
+
+**11 December southern Hispania native water and Sexi detail verified locally.**
+Read [HISPANIA-NATIVE-WATER-SEXI-DETAIL.md](HISPANIA-NATIVE-WATER-SEXI-DETAIL.md).
+New native water component retains all 184 original raw vertices/182 triangles/
+one island hole and original levels. All 546 expanded vertices, native anchors,
+original float32 legacy shader XZ anchors and UVs checked; native vertex conversion
+reverses exactly to the original historical-mask shader body. No mask/source/
+raw-record/terrain edits or lake-bed grading. Components remain unregistered.
+Native review-1 retained FAILED: six GPU wet answers within 0.052 m of raw shore
+disagree with actual native pixels. Early bootstrap log retains missing explicit
+parent-policy initialization, corrected before comparison output. Policy-v3 uses
+GPU fallback except exact shore uncertainty (one legacy float32 coordinate ULP in
+metres plus one native float32 ULP, <0.15 m). No guess of wet/dry in that band.
+Native review-2 passes 7,873 checks: 6,552/7,098 queries ready; 219 old guards
+resolved by actual original triangle/mask GPU readback (5 water/214 ground), one
+bounded batch/cache. Remaining 546 raw-shore probes explicitly unavailable.
+Seventy-six actual native Terrain3D/water pixel tests match, 13 wet pixels, zero
+differences. Pending/missing-ground/capacity remain unavailable; revision cache
+invalidation passes. Diagnostic audit, not a full regional viewer/provider.
+Sexi fine-v1: four 2048-node 8 m native regions, one original closed coast ring,
+zero source fallbacks/lake grading, cold 4,356/max 0.000121178186 m. Canonical
+[-3.69,36.73] becomes fine land at 14.753197670 m (coarse parent -2.544518948 m),
+without moving or promoting its original record. Isolated actual layout review
+passes 102 checks: 15 supported houses/30 original-filter rejections; 75 footprint
+contacts/max base error 0.000003814697 m, minimum support 0.799999237 m. Shared
+private authority, original IDs/basis/offsets/colors and close plugin ocean remain.
+Fine coverage 4,735/zero mismatches; independent habitat 2,547/max blend
+0.001916322 plus six original authored shore controls/max 2.24393957e-8.
+Native-water-sexi-receipt-v1 seals 1,593 inputs/20 evidence. All 1,516 prior inputs
+and 47 prior evidence remain unchanged, including UI, attributes, native terrain
+and all 43 original water files. Successful final geometry/water/Sexi build/cold/
+layout/habitat processes exit 0 without script/shader/renderer errors; failed
+candidates/logs remain separately retained. Never overwrite completed records.
+Current verification:
+`node godot-prototype/tools/terrain3d-western-africa-native-water-sexi-receipt.mjs --verify`.
+Next concrete action: integrate verified water and Sexi fine terrain into a full
+private eleven-record southern Hispania presentation. Before provider registration,
+add GPU capability guards, cooperative pending query cancellation/drain on close,
+source revision handling and conservative unavailable float32 shore behavior.
+Then actual regional scenery/house/water/ground/original GPU and menu/window/
+fullscreen/return/reopen proofs. Current isolated harnesses are not full viewers
+or normal-campaign publication; no full boundary or water-area parity claim.
+Local, uncommitted and unpushed; no region is campaign-live. Preserve shared
+terrain authority, all canonical identities, original water and completed regions.
+Shore/bank/harbor/material/zoom/building-session/gameplay gates remain. Roman art
+stays deferred.
+
+**11 December southern Hispania source/eligibility and interior water-policy audit completed.**
+Read [HISPANIA-SOUTH-SOURCE-WATER-AUDIT.md](HISPANIA-SOUTH-SOURCE-WATER-AUDIT.md).
+Original parent [-4.8,38.2] and all prior runtime inputs stay unchanged.
+Source-v1: 14,763 masks/zero mismatches, 13,927 Hispania land heights/max
+0.105097597 m; habitat 13,927/max blend 0.001963958, original climate/scope errors
+zero. Separate 32,768-point southwest corner audit independently verifies all
+1,338 original African-selected nodes as water, no mismatches/threshold skips.
+Data-v1 passes 105 checks: eleven complete canonical unapproved records, all
+originally population eligible. Original/native frame max difference 0.109653659 m.
+Nearest settlement grid-node height errors <0.011304 m. Zero source rivers/two
+complete raw lake records, original topology/levels/island hole remain intact.
+Sexi is original source land at 19.145878713 m but coarse parent interpolates
+-2.544518948 m; nearest node agrees within 0.003543205 m. Preserve the coordinate,
+source eligibility and geometry; fine shore/footprint proof needed before houses.
+Water cohorts: 7,098 probes; zero triangle/ring interior mismatches or tested
+source/native height-allowance differences. Of 1,619 raw-triangle probes, original
+mask hides 1,330; remaining 289 include 161 height-allowed water/128 occluded.
+New unregistered native_hispania_south_water_policy.gd candidate returns original
+water IDs/levels only inside original polygons, unmasked and above native ground.
+Outside/masked/occluded preserves ground; missing ground unavailable. Query proof:
+6,333 available probes, 8 water/6,325 ground, zero mismatches; 549 raw-shore/216
+mask probes unavailable at explicit 2 m/10 m precision guards. Boundary parity
+and campaign/provider registration remain false. No blanket raw-polygon water.
+Actual GPU review-3 passes 19 checks: raw control 7,098/zero mismatches, original
+mask and controlled-native-depth 5,674 stable probes each/zero mismatches. Two
+mask-only precision differences lie inside the reported 10 m guard. Actual
+original campaign close lake views: 22/20 guarded interior probes, zero query
+candidate differences, one positive visible-water witness per lake. Original
+shader variant, unmodified-material references and diagnostic captures retained.
+Review-1 is retained FAILED (whole-lake Alcantara view had zero interior probes).
+Review-2 is retained FAILED (logical 1920x1080 camera coordinates sampled directly
+as 1280x720 image pixels). Review-3 corrects only logical-to-image mapping, records
+both dimensions, retains 4 km views and positive witnesses; no source, terrain,
+mask, material asset, water level or guard threshold changed.
+Source-water-audit-receipt-v1 seals 1,516 inputs/47 evidence; all 1,499 prior
+inputs/eight prior evidence unchanged, including UI, attributes, native data and
+43 original water files. Final source/edge/data/samples/query/GPU3 processes exit
+0 without script/shader/renderer errors; existing raw-image export warnings remain.
+Current verification:
+`node godot-prototype/tools/terrain3d-western-africa-hispania-south-audit-receipt.mjs --verify`.
+Next concrete action: validate actual native raw-water rendering through the
+original fragment mask and native terrain depth, resolve guarded edge queries,
+and build bounded fine settlement/coast detail with explicit Sexi coverage.
+Use the proven candidate only within certified scope; do not register it as a
+complete water provider or claim boundary/full area parity from 42 interior
+original-renderer probes. No lake-bed grading or reservoir resurrection.
+No southern Hispania viewer/GPU viewer/window/gameplay certification yet. Local,
+uncommitted and unpushed; no region is campaign-live. Preserve completed viewers,
+shared terrain authority, canonical identities and original water. Roman art stays
+deferred; shore/bank/harbor/material/zoom/building-session/gameplay gates remain.
+
+**11 December western coverage audit and southern Hispania cold preparation completed.**
+Read [WESTERN-COVERAGE-HISPANIA-SOUTH-PREPARATION.md](WESTERN-COVERAGE-HISPANIA-SOUTH-PREPARATION.md).
+Original scoped census: 69 records, 34 eastern Maghreb/three western Maghreb/32
+Hispania; original physical scopes do not change political or canonical IDs.
+Seven private viewer seals and retained actual successful GPU proofs are checked.
+Of 69 records, 39 are selected by those viewers, 30 are not; 15 have bounded fine
+geometry. All 37 scoped African settlement records are selected, but African
+terrain/water/feature completeness is not established. Western Sahara has zero
+settlement records; that is not terrain coverage. Full source rivers 51, with
+44 having vertices outside those seven parents; full vertices 2,030/outside
+1,865. Raw source lake records 16, with 15 having uncovered vertices. These are
+geometric facts about seven western parents, not full global feature parity.
+Independent Godot coverage validation passes 1,936 checks/zero failures.
+Selected southern Hispania [-4.8,38.2] has eleven original records and ten
+previously unselected identities, zero source rivers and two whole raw lake
+polygons. Original records: Gades, Malaca, Sexi, Abdera, Carmo, Corduba, Castulo,
+Hispalis, Acci, Basti, Tutugi. No new historical approval or population proof.
+Original Alcantara/Cijara reservoir masks are PARTIAL: 241/400 and 219/328 probes
+hidden. Retain raw topology/levels AND exact original per-fragment policy, not
+blanket wet/dry polygons. Raw total 184 vertices/182 triangles/three boundary
+rings/one hole, original levels 462.5/727.3584455220957 m. No lake-bed grading,
+reservoir resurrection, whole-record deletion or automatic lake water provider.
+Cold original-source parent-v1: sixteen 100 m native regions, 4,356 checks/max
+1.1368683772161603e-13 m. Vertices 16,775,878 Hispania/1,338 western Maghreb,
+land 15,811,744. Parent preparation only; source/water-visibility/eligibility/fine
+terrain/viewer/GPU/window/gameplay proofs remain outstanding. Data lake ledger
+explicitly marks raw polygons uncertified as water authority and carries original
+suppression bindings. Modern DSM remains the original proxy, not pre-dam relief.
+Coverage-receipt-v1 seals 1,499 inputs/eight evidence; all 1,154 prior inputs and
+33 prior evidence unchanged, including UI, attributes, native terrain and all
+43 original water files. Coverage ledger binds 1,474 inputs. Final scope/audit/
+import/cold processes exit 0 without script/shader/renderer errors.
+Current verification:
+`node godot-prototype/tools/terrain3d-western-africa-coverage-receipt.mjs --verify`.
+Next concrete action: southern Hispania independent original source/relief/mask/
+habitat and eleven-record population audit, then original reservoir fragment
+visibility/terrain-occlusion and shared water-query policy proof before a viewer.
+Keep original island hole, triangle indices/levels and per-fragment exclusions.
+Do not count raw geometry, cold preparation or planning manifests as live terrain.
+Local, uncommitted and unpushed; no region is campaign-live. Shore/bank/harbor/
+material/zoom/building-session/full gameplay gates remain. Preserve completed
+viewers, shared terrain authority, canonical identities and original water.
+Roman art remains deferred.
+
+**11 December Tingitana private native landscape implemented and verified locally.**
+Read [TINGITANA-NATIVE-LANDSCAPE.md](TINGITANA-NATIVE-LANDSCAPE.md), backed by
+[TINGITANA-SOURCE-DATA-AUDIT.md](TINGITANA-SOURCE-DATA-AUDIT.md).
+Unchanged original parent [-5.8,34.7] and five complete canonical research records
+remain authoritative. Four bounded 8 m fine areas cover original eligible
+Malaca/Tingis/Lixus/Volubilis. All cold loads pass 4,356 checks each; Malaca has
+six native regions/max 0.000060626659 m, others four each/max 0.000015181112,
+0.000015130919 and 0.000060929203 m. All retain one original closed ring, zero
+source fallbacks and bounded parent interpolation coverage. Independent Volubilis
+DEM proof passes 4,739 checks/4,736 samples/max 0.000060822330 m.
+Presentation-v1 binds 253 sources, five exact records and four original
+population-eligible layout IDs. Carteia stays at its original water coordinate,
+unapproved and excluded from population rendering; no invented land/houses or
+relocation. All five records remain selectable. Original layouts/bases/colors
+remain; shared-authority native footprint heights and foundation supports are
+conformed at actual transformed XZ. Marine oceans are selected per close coast;
+Volubilis interior disables all oceans; wide parent ground/land exclusion stays
+complete. One private surface authority; no published regions or campaign fork.
+GPU review-1 passes 13,907 checks. Fine coverage 18,942/zero mismatches; habitat
+12,235/max blend 0.001952936 plus 61 authored controls/max 2.89842195e-8. Actual
+houses 125 with 625 footprint contacts/max base error 0.000001907349 m, minimum
+foundation support 0.799963355 m. Town counts Malaca 42, Tingis 26, Lixus 16,
+Volubilis 41. Scenery 767/max 0.000015258789 m. Ocean 14,763/zero mismatches,
+8,581 land/6,182 water. Ten native captures, three actual original coast
+references/four climate probes and original campaign Carteia exclusion pass.
+Tree promotion zero at sampled interior; original proxies/cap 256 remain.
+Original rivers/lakes zero. Serial Tingitana/western Maghreb/eastern Numidia
+window suites pass 26 each. Final build/cold/relief/GPU/window/parser processes
+exit 0 without script/shader/renderer errors; raw-image export warnings remain.
+Viewer-receipt-v1 seals 1,154 inputs/33 evidence. Preservation passes 1,052
+unchanged prior inputs/all seven prior audit evidence, 376 selected runtime
+bindings and all 43 bookmarked original water files. Only exact additive UI/
+byte attributes change prior inputs, proven by original snapshots/exact delta.
+Do not overwrite completed source/data/viewer manifests, receipts or evidence.
+Current verification:
+`node godot-prototype/tools/terrain3d-tingitana-viewer-receipt.mjs --verify`.
+Next concrete action: build a read-only original Hispania/western-African
+settlement and water coverage ledger against the verified private viewing
+windows, then select the next bounded native parent frame from uncovered
+original records/features. Planning files alone cannot prove viewer coverage
+or campaign-live status. Preserve canonical identities and source precedence.
+Shore/bank/harbor/material/zoom acceptance, full building-session and campaign
+gameplay parity remain cutover gates. Local, uncommitted and unpushed; no region
+is campaign-live. Preserve completed regions, shared authority and original water.
+Roman art remains deferred.
+
+**11 December Tingitana source and five-record audit completed locally.**
+Read [TINGITANA-SOURCE-DATA-AUDIT.md](TINGITANA-SOURCE-DATA-AUDIT.md).
+Parent-v1 [-5.8,34.7] remains unchanged: sixteen 100 m regions, cold 4,356/max
+1.1368683772161603e-13 m. Source-v1 passes 14,763 masks/zero mismatches:
+7,991 western Maghreb land samples/max 0.101864129 m and 590 Hispania/max
+0.068611331 m. Selections 12,902 western/1,861 Hispania; eastern scope inactive.
+Habitat 8,581/max blend 0.001996718, original climate/scope errors zero.
+Data-audit-v1 passes 82 checks. All five complete canonical records/statuses and
+native parent coverage are preserved. Original world projection/native frame
+max difference 0.069170691 m. Nearest settlement grid nodes max 0.006019880 m.
+The unchanged original population eligibility loop accepts four and water-rejects
+unapproved Carteia at its original [-5.41,36.18] coordinate. Preserve all five
+records and original four-record eligibility; do not relocate Carteia or invent
+land/houses. Carteia parent interpolation is -70.16721344 m versus source water
+-80 m; arbitrary-coordinate coarse interpolation is disclosed separately, not a
+detail-placement proof. Its nearest native grid node agrees exactly. Independent
+complete original river/lake selection remains zero. Source/data/parser checks
+exit 0 without script/shader/renderer errors. No viewer/GPU/window proof exists.
+Source-data-receipt-v1 seals 1,054 inputs/seven evidence; all 1,025 prior inputs
+and 25 prior evidence remain unchanged without exceptions, including UI,
+attributes, native geometry and all 43 bookmarked original water files.
+Current verification:
+`node godot-prototype/tools/terrain3d-tingitana-audit-receipt.mjs --verify`.
+Next concrete action: bounded fine terrain for the four eligible original
+settlement layouts and original coast controls, then private Tingitana viewer
+with shared native surface authority. Keep Malaca's northern-edge fine pocket
+inside saved parent interpolation coverage. Retain all five original records
+and explicit Carteia population exclusion. Require actual detail contacts,
+original/native GPU comparison and window regressions before viewer completion.
+Campaign shore/bank/harbor/material/zoom/building-session and full gameplay gates
+remain. Local, uncommitted and unpushed; no region is live. Preserve completed
+regions, original water and shared authority. Roman art remains deferred.
+
+**11 December western Maghreb native coasts implemented and verified locally.**
+Read [WESTERN-MAGHREB-NATIVE-COAST.md](WESTERN-MAGHREB-NATIVE-COAST.md).
+Original [-1.5,35] parent-v1 stays unchanged; original settlement/river/lake census
+is zero. All three original African/Iberian scopes remain active. Source-v1:
+14,763 masks/zero mismatches; land samples 4,204 eastern Maghreb/max 0.060512046 m,
+5,107 western Maghreb/max 0.095684233 m, seven Hispania/max 0.023296901 m.
+Habitat 9,318/max blend 0.001975176, original climate/scope differences zero.
+Two original western/eastern fine coasts each have four native 8 m regions,
+one/four closed rings, 4,356 cold checks each/max 0.0000304175984/0.00003051571514 m,
+zero source fallbacks. Presentation-v1 binds 241 sources. Private native ground,
+original scenery/habitat, shared surface authority and original-land ocean
+exclusion are wired; close coasts activate exactly their own plugin ocean.
+GPU review-1 passes 6,872 checks: 9,470 fine coverage/zero mismatches; 6,135 habitat/
+max blend 0.001999265 plus 31 authored controls/max 2.80492446e-8; 660 scenery
+contacts/max 0.000030517578 m. Ocean 14,763/zero mismatches, 9,318 land/5,445 water.
+Two actual original renderer references/four climate probes match, including
+original Iberian land. Tree promotion zero at sampled interior; proxies/cap 256
+remain. Serial western Maghreb/central Maghreb/eastern Numidia window suites pass
+26 each. Final source/build/cold/GPU/window processes exit 0; no script, shader
+or renderer errors. Existing raw-image/export warnings remain.
+Receipt-v1 seals 1,025 inputs/25 evidence; 915 prior inputs/all 29 prior evidence
+remain unchanged, 364 selected runtime bindings pass, all 43 original water files
+stay unchanged. Only exact additive UI/byte attributes change prior inputs;
+original snapshots, delta and next-parent policy are bound. Do not rewrite prior
+receipts/manifests/evidence. Current verification:
+`node godot-prototype/tools/terrain3d-western-maghreb-receipt.mjs --verify`.
+Tingitana [-5.8,34.7] parent-v1 is cold data preparation only: sixteen native
+100 m regions, 4,356 checks/max 1.1368683772161603e-13 m; 14,726,569 western Maghreb
+and 2,050,647 Hispania source vertices. Original census copy preserves Malaca,
+Carteia, Tingis, Volubilis and Lixus IDs/coordinates/research approval statuses;
+zero source rivers/lakes. Inherited descriptive status text mentions central
+Maghreb, but actual ID/frame/directory/native geometry are Tingitana and bound.
+Next concrete action: independent Tingitana source-precedence, mask, relief,
+habitat and five-record audit before detailed terrain/settlement viewer work.
+No Tingitana independent source/GPU/window/viewer proof exists yet. All private
+viewers still need shore/bank/harbor/material/zoom/building-session and full
+campaign gameplay gates. Work is local, uncommitted and unpushed. No region is
+live. Preserve completed regions/features, shared authority and original water.
+The later Roman art pass remains deferred.
+
+**11 December central Maghreb native coasts implemented and verified locally.**
+Read [CENTRAL-MAGHREB-NATIVE-COAST.md](CENTRAL-MAGHREB-NATIVE-COAST.md).
+Original [1.7,35.4] retains zero settlement/river/lake records; no city, harbor or
+water route is introduced. Parent-v1 has sixteen native 100 m regions, cold
+4,356/max 1.1368683772161603e-13 m. All 16,777,216 nodes use original scopes:
+16,019,060 eastern Maghreb, 758,156 Hispania (water here); no source-land fallback.
+Source-v1 retains a failed test requiring western Maghreb land despite earlier
+eastern-source ownership. Unchanged data/tolerances pass source-v2: 14,763 masks/
+zero mismatches, 11,517 original heights/max 0.089769344 m and habitat/max blend
+0.001973644, original climate/scope errors zero. Hispania supplies 703 sampled
+water points; western scope supplies zero in this central window.
+Two fine original rocky/sandy coasts each use four native 8 m regions and retain
+two/three closed original rings. Cold 4,356 each/max 0.000057087752/0.000015160968 m,
+source fallbacks zero. Original DEM interpolation, accepted Sicily shore grading
+and parent transition remain; no measured 8 m/ancient bathymetry claim.
+Presentation-v1 binds 233 sources. All original scenery uses one private native
+surface authority and ordered African/Iberian habitat. Each close coast activates
+only its own plugin ocean; close inland views disable marine oceans. Wide parent
+ground and original-land ocean exclusion remain complete.
+Actual GPU review-1 passes 5,963 checks: 9,472 fine coverage/zero mismatches;
+5,330 habitat/max blend 0.001972001 plus 32 independently source-proven authored
+coast controls/max difference 1.4025e-8; 557 scenery contacts/max 0.000030517578 m.
+Ocean mask 14,763/zero mismatches (11,517 land/3,246 water). Two actual original
+references/three climate probes match. Native tree promotion zero at sampled
+interior; original proxies and cap 256 remain. Serial central Maghreb, Numidia
+and eastern Numidia window suites pass 26 each, exercising actual OS window/
+fullscreen/return/reopen/shutdown. Final source/build/cold/GPU/window exits 0
+without script/shader/renderer errors; raw-image/export warnings remain.
+Receipt-v1 seals 917 inputs/29 evidence. Preservation passes 739 unchanged prior
+inputs/62 prior evidence, exact additive UI routing/byte attributes and 356 unique
+selected runtime bindings. Bound original UI/attribute snapshots and supplemental
+next-parent byte policy prove the exact permitted changes. All prior versioned
+runtime sources/native geometry and all 43 bookmarked original water files remain
+unchanged. Main menu/settings and normal/fullscreen launchers are wired.
+Next western Maghreb [-1.5,35] parent-v1 is cold preparation only: sixteen native
+100 m regions, 4,356/max 1.1368683772161603e-13 m, zero original settlement/river/
+lake records. Authoring selected 5,786,298 eastern Maghreb, 8,749,670 western
+Maghreb and 2,241,248 Hispania vertices. An initial authoring attempt stopped
+before target/stage/native output until its unchanged census ledger copy existed;
+same builder/original ledger then completed. No independent next-area source/
+habitat audit, detailed viewer, GPU/window proof or publication is claimed.
+Later Tingitana [-5.8,34.7] remains census-only: Malaca, Carteia, Tingis, Volubilis,
+Lixus; zero source rivers/lakes. Canonical coordinates/statuses stay unchanged.
+Next concrete action: independent western Maghreb source-precedence/land/habitat
+audit, including active western African and Iberian scopes, then original fine
+coasts/shared-authority viewer and actual original/GPU/window proof before Tingitana.
+Work is local, uncommitted/unpushed. No region is live; shore/bank/harbor contacts,
+materials, zoom edges and full building-session/gameplay parity remain cutover
+gates. Preserve approved Sicily, completed regions and all existing features.
+
+**11 December eastern Numidia detailed viewer implemented and verified locally.**
+Read [EASTERN-NUMIDIA-NATIVE-LANDSCAPE.md](EASTERN-NUMIDIA-NATIVE-LANDSCAPE.md).
+Corrected [7.6,35.7] retains all 20 complete original records/statuses, 873
+supported original houses, three complete source rivers and the original northern
+lake (21 vertices/19 triangles/2 m level). Parent/source/data milestone below is
+retained. Fine Calama/Thubursicum/Hippo Regius each have four native 8 m regions:
+cold 4,356 each/max 0.000060961/0.000061012/0.000060847 m, zero source fallbacks.
+Lake-v2 uses 6144x4096/six 2048-node regions, whole original lake coverage and
+ownership clipped inside the parent: cold 6,468/max 0.000030428 m, zero fallbacks.
+Parent edge blends clamp to a complete saved sampling cell (204600 m); source
+heights/geography are unchanged. Authored 25 m lake beds/150 m banks remain
+presentation geometry, not surveyed bathymetry. Presentation-v1 binds 212 sources,
+including the original ordered Tripolitanian/eastern Maghreb/frontier habitat.
+All actors, scenery, river ribbons and lake water use one private native surface
+authority. Close inland/lake views disable marine oceans; each coastal bookmark
+enables only its own plugin ocean. Parent-land and original-lake ocean exclusion
+prevent inland marine flooding. Main menu/settings and both launchers are wired.
+Final GPU review-3 passes 13,468 checks: 20,286 owned fine coverage/zero mismatches;
+9,472 independent inland DEM probes/max 0.000077313352 m; 19,233 original habitat
+probes/max blend 0.001977093 plus 49 independently source-proven authored coast
+controls/max difference 2.034e-8. Ocean exclusion: 14,763/zero mismatches (12,457
+land/2,306 water). Scenery: 978 contacts/max 0.000061035156 m. Original lake:
+2,500 topology probes/zero mismatches, 19 rendered triangles, zero queried/rendered
+level error, 1,330 fine deep beds/max error zero. The 227 bank probes remain
+uncertified. Source rivers render 1,624 triangles; no continuous-bank claim.
+Four actual original-renderer references/five climate probes match. Final JSON
+link audit reports geographic difference 1.776e-15 degrees, climate 2.776e-17,
+zero angular/range error. Native tree promotion zero at sampled interior; original
+proxies and cap 256 remain. Serial eastern Numidia, Numidia and Punic Africa
+native-window suites pass 26 each: real maximize/minimize/fullscreen/restore,
+return/reopen and cooperative shutdown. Final GPU/window exits 0 without script,
+shader or renderer errors; existing raw-image/export warnings remain.
+Lake-v1 remains a failed candidate (1024-region coordinate budget and incomplete
+parent interpolation stencil); v2 adds finite-height/import-count guards. GPU
+review-1 retains two diagnosed test failures (smoothed shore classification and
+river inspection beyond original draw range). Independent source witness proves
+the authored shore blend; review-2 passes native checks but fails JSON string
+comparison. Review-3 uses explicit numeric units below serialization precision.
+No terrain/material/source or original height/control tolerances were changed.
+Preservation preflight passes 516 unchanged prior inputs/34 prior evidence,
+exact additive campaign UI routing and 335 unique selected runtime bindings.
+Removing only two new menu/settings buttons, two native-window path additions
+and one title assignment reconstructs the previous normalized UI hash. An interim
+text-decoding error was corrected before acceptance. All prior versioned runtime
+manifests/source files and both original eastern Numidia preparations are intact.
+Viewer-receipt-v1 seals 741 inputs/62 evidence, including failed candidates;
+all 43 original bookmarked water files remain unchanged. All three window suites
+pass 26 each. Work is local, uncommitted/unpushed.
+Next: western original coverage source/settlement/water census and selection of
+the next complete native window. Preserve approved Sicily and completed sources.
+No region is live; shore/bank/harbor contacts, materials, zoom edges and full
+building-session/gameplay parity remain campaign cutover gates.
+
+**11 December eastern Numidia parent/source/data audit completed locally.**
+Read [EASTERN-NUMIDIA-NATIVE-LANDSCAPE.md](EASTERN-NUMIDIA-NATIVE-LANDSCAPE.md).
+Corrected frame [7.6,35.7] now has a separate `numidia-east-parent-v3` with
+sixteen native 100 m regions. All 16,777,216 vertices retain original ordered
+sources (16,727,080 eastern Maghreb/50,136 Tripolitanian); 13,588 preparation-mask
+differences corrected. Original near/far relief, degree-edge morph and habitat
+remain. Cold 4,356/max 1.1368683772161603e-13 m. Independent source-v1 passes
+14,748 masks/zero mismatches; eastern Maghreb 12,409 heights/max 0.154559858 m,
+Tripolitania 38/max 0.002036431 m. Fifteen authored lake-area probes separate.
+Parent habitat 8,931/max blend 0.001981974, original climate/scope errors zero.
+Data-audit-v1 passes 245 checks: 63 parent source hashes/sixteen native hashes,
+all 20 complete original records/statuses and both Calama/Thubursicum identities
+retain coverage. Three complete unchanged source river records have 127 vertices:
+113 inside 500 m display inset/110 contiguous segments, 14 outside retained.
+Original lake retains 21 vertices/19 triangles/2 m level and full grid coverage;
+2,500 triangle/query probes/zero mismatches, 1,557 wet, 1,330 deep beds/max authored
+error 0.000001907349 m. All 227 near-bank samples remain uncertified. Parent
+authors 25 m beds/150 m bank transition at 8,011 vertices; not surveyed bathymetry.
+All Godot export/import/cold/source/data-audit exits 0; restricted headless logs
+retain the known root certificate store diagnostic, with no script/shader errors.
+Parent-data-receipt-v1 binds 145 inputs/seven evidence files, rechecks all
+517 prior Numidia receipt inputs/34 evidence files unchanged, and verifies all
+43 original bookmarked water files unchanged. No GPU/window proof, detailed
+viewer or campaign publication is claimed. Completed regional bindings and
+preparation v1/v2 are retained; work is local, not yet committed/pushed.
+Next: original-source fine Calama/Thubursicum relief and coast/lake detail, then
+versioned presentation, shared-authority scenery/actors/river/lake water and
+actual original/GPU/window proof. Preserve Tripolitanian scope/climate overlap;
+do not copy old Numidia's zero-water assumptions. No region is live; full parity
+and shore/bank/harbor/material/zoom gates remain. Continue western coverage later.
 
 **10 December Numidia/Cirta/Milev implemented, verified and pushed.**
 Read [NUMIDIA-NATIVE-LANDSCAPE.md](NUMIDIA-NATIVE-LANDSCAPE.md).
