@@ -1,0 +1,179 @@
+{
+  "checks": 6872,
+  "climateProbes": [
+    {
+      "colour": [
+        0.03299134597182274,
+        0.2658862769603729,
+        0.5281938314437866,
+        0.0
+      ],
+      "lat": 35.22412109375,
+      "lon": -3.2390313148498535
+    },
+    {
+      "colour": [
+        0.2957116961479187,
+        0.813305139541626,
+        0.2010689377784729,
+        0.0
+      ],
+      "lat": 35.7075309753418,
+      "lon": -0.8999325633049011
+    },
+    {
+      "colour": [
+        0.0799967497587204,
+        0.7356785535812378,
+        0.2713776230812073,
+        0.0
+      ],
+      "lat": 34.599998474121094,
+      "lon": -1.5
+    },
+    {
+      "colour": [
+        0.19559793174266815,
+        0.3725852370262146,
+        0.5214414596557617,
+        0.0
+      ],
+      "lat": 36.754764556884766,
+      "lon": -2.212407112121582
+    }
+  ],
+  "coverage": [
+    {
+      "id": "western_maghreb_west_coast",
+      "mismatches": 0,
+      "rings": 1,
+      "samples": 4735
+    },
+    {
+      "id": "western_maghreb_east_coast",
+      "mismatches": 0,
+      "rings": 4,
+      "samples": 4735
+    }
+  ],
+  "failures": [],
+  "fineHabitatControls": {
+    "authoredCoastalSamplesSeparate": 31,
+    "authoredControlWitnesses": [
+      {
+        "actualBlend": 0.9725490212440491,
+        "distanceMetres": 92.68744147119455,
+        "expectedBlend": 0.9725490196078431,
+        "id": "western_maghreb_west_coast",
+        "rawSand": 1.0,
+        "x": 3969,
+        "y": 466
+      },
+      {
+        "actualBlend": 0.5803921818733215,
+        "distanceMetres": 66.44943179683428,
+        "expectedBlend": 0.5803921568627451,
+        "id": "western_maghreb_west_coast",
+        "rawSand": 1.0,
+        "x": 3916,
+        "y": 527
+      },
+      {
+        "actualBlend": 0.5921568870544434,
+        "distanceMetres": 67.19139803069189,
+        "expectedBlend": 0.592156862745098,
+        "id": "western_maghreb_west_coast",
+        "rawSand": 1.0,
+        "x": 3863,
+        "y": 588
+      },
+      {
+        "actualBlend": 0.0,
+        "distanceMetres": 3.7027785465239167,
+        "expectedBlend": 0.0,
+        "id": "western_maghreb_west_coast",
+        "rawSand": 1.0,
+        "x": 3810,
+        "y": 649
+      },
+      {
+        "actualBlend": 1.0,
+        "distanceMetres": 103.70414733886719,
+        "expectedBlend": 1.0,
+        "id": "western_maghreb_west_coast",
+        "rawSand": 1.0,
+        "x": 3598,
+        "y": 893
+      },
+      {
+        "actualBlend": 1.0,
+        "distanceMetres": 101.8311767578125,
+        "expectedBlend": 1.0,
+        "id": "western_maghreb_west_coast",
+        "rawSand": 1.0,
+        "x": 3545,
+        "y": 954
+      },
+      {
+        "actualBlend": 0.3607843220233917,
+        "distanceMetres": 55.43994541833261,
+        "expectedBlend": 0.3607843137254902,
+        "id": "western_maghreb_west_coast",
+        "rawSand": 1.0,
+        "x": 2697,
+        "y": 1076
+      },
+      {
+        "actualBlend": 0.6431372761726379,
+        "distanceMetres": 69.82253145966905,
+        "expectedBlend": 0.6431372549019608,
+        "id": "western_maghreb_west_coast",
+        "rawSand": 1.0,
+        "x": 2644,
+        "y": 1137
+      }
+    ],
+    "maximumAuthoredControlDifference": 2.80492445936531e-08,
+    "maximumBlendDifference": 0.001999264955520663,
+    "samples": 6135
+  },
+  "nativeTreeInstances": 0,
+  "originalLakes": 0,
+  "originalReferences": {
+    "eastern-coast": "3691e4ecb67aa603d758f282bcb1ce1f189440d194e586805ff4c1855886a274",
+    "western-coast": "ca979e401f001256fa676ff15099d881cef8016ff3a5470200ef235a1f841b52"
+  },
+  "originalRivers": 0,
+  "originalSettlements": 0,
+  "passed": true,
+  "referencePoses": [
+    {
+      "distanceMetres": 1100.0,
+      "fov": 42.0,
+      "lat": 35.22368105632219,
+      "lon": -3.238875620831806,
+      "pitch": 37.0,
+      "yaw": 177.65278148832067
+    },
+    {
+      "distanceMetres": 1100.0,
+      "fov": 42.0,
+      "lat": 35.7076378281462,
+      "lon": -0.8986410021698409,
+      "pitch": 37.0,
+      "yaw": 170.76773834031397
+    }
+  ],
+  "regionalOceanLandMask": {
+    "land": 9318,
+    "mismatches": 0,
+    "samples": 14763,
+    "water": 5445
+  },
+  "sceneryContacts": {
+    "maximumErrorMetres": 3.0517578125e-05,
+    "samples": 660,
+    "sampling": "Adaptive per visible original multimesh, up to 32 samples per node within a 1024-point target budget"
+  },
+  "scope": "Actual original western Maghreb fine original coasts and plugin oceans, original African/Iberian habitat/scenery and zero original settlement/river/lake census. Original matching camera references and private shared authority; no invented towns/water or campaign publication. Shore/bank/harbor/material/zoom and full gameplay gates remain."
+}

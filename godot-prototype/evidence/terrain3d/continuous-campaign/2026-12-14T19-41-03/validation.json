@@ -1,0 +1,56 @@
+{
+  "checks": 70,
+  "details": {
+    "controller": {
+      "area": "",
+      "baseError": "",
+      "basePresented": true,
+      "baseReady": true,
+      "busy": false,
+      "campaignCameraUnchanged": true,
+      "campaignCutover": false,
+      "campaignPublicationUnchanged": true,
+      "coastCacheDetached": 0,
+      "coastCacheRejected": 0,
+      "detailReady": false,
+      "error": "",
+      "failedAreas": {},
+      "originalRequired": false,
+      "pending": "",
+      "pendingDetailFrames": 27,
+      "preparedAreas": 23,
+      "presented": false,
+      "renderLease": {
+        "acquisitions": 11,
+        "active": true,
+        "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+      },
+      "transitions": [
+        {
+          "area": "sicily",
+          "generation": 1,
+          "loadMs": 6278
+        },
+        {
+          "area": "south",
+          "generation": 2,
+          "loadMs": 24444
+        },
+        {
+          "area": "central",
+          "generation": 3,
+          "loadMs": 7498
+        },
+        {
+          "area": "sicily",
+          "generation": 4,
+          "loadMs": 5548
+        }
+      ]
+    },
+    "liveSimulation": true,
+    "scope": "Actual original campaign scene/UI/model and controlled geographic destinations; native presentation integration only, not gameplay/contact/continuous-seam certification"
+  },
+  "failures": [],
+  "passed": true
+}
