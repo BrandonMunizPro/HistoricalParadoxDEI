@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "accessedUTC": "2026-12-11T19:45:27.406Z",
+  "source": "Original Copernicus GLO-30 point samples, same dataset as original campaign; explicitly recorded absent ocean tiles have original-mask-verified zero placeholders",
+  "bounds": {
+    "west": -4.668305486691256,
+    "east": -4.207844353620683,
+    "south": 36.4568993267594,
+    "north": 36.831735832187384
+  },
+  "layers": [
+    {
+      "id": "N36W005",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_W005_00_DEM/Copernicus_DSM_COG_10_N36_00_W005_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/tingitana-malaca-coast-v1/source/N36W005.bin",
+      "sha256": "d80d4cb07739bf67e1deeaf30da6448938022a18e920e5e6c4a91f6be3e3ae8f",
+      "width": 1659,
+      "height": 1352,
+      "firstSampleLonLat": [
+        -4.668333333333333,
+        36.831944444444446
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        1194,
+        605,
+        2853,
+        1957
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "configSha256": "bbdb147bd554ac3564e98c96edb570a046ffa339a5316e592ec442e2d1f790fa",
+  "scope": "Modern DSM; native 8 m interpolation adds no measured detail. Authored shore/submerged grading is recorded separately."
+}
