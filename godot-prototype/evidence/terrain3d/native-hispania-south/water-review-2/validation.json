@@ -1,0 +1,106 @@
+{
+  "actualOriginalReferences": [
+    {
+      "actualOriginalVisibleWaterSamples": 1,
+      "candidateMatchesOriginalAtAllTestedInteriorSamples": false,
+      "id": "source-lake-78-0",
+      "interiorSamples": 10,
+      "nativeQueryCandidateDifferences": 2,
+      "orthographicHeightKilometres": 4.0,
+      "pixelAndMaskBoundaryGuardSamples": 14,
+      "positiveWitnessMarginMetres": 44.313602447509766,
+      "witnesses": [
+        {
+          "actualOriginalWaterVisible": true,
+          "localMetres": [
+            -61410.03515625,
+            -203295.40625
+          ],
+          "nativeHeightMetres": 406.9451904296875,
+          "nativeMaskHeightCandidate": false,
+          "pixel": [
+            690,
+            64
+          ],
+          "sourceHeightMetres": 406.94580579448694,
+          "waterLevelMetres": 462.5
+        },
+        {
+          "actualOriginalWaterVisible": false,
+          "localMetres": [
+            -60411.85546875,
+            -201533.3125
+          ],
+          "nativeHeightMetres": 431.26214599609375,
+          "nativeMaskHeightCandidate": true,
+          "pixel": [
+            960,
+            539
+          ],
+          "sourceHeightMetres": 431.2708724661791,
+          "waterLevelMetres": 462.5
+        }
+      ]
+    },
+    {
+      "actualOriginalVisibleWaterSamples": 0,
+      "candidateMatchesOriginalAtAllTestedInteriorSamples": false,
+      "id": "source-lake-84-0",
+      "interiorSamples": 12,
+      "nativeQueryCandidateDifferences": 1,
+      "orthographicHeightKilometres": 4.0,
+      "pixelAndMaskBoundaryGuardSamples": 1,
+      "positiveWitnessMarginMetres": 35.68999099731445,
+      "witnesses": [
+        {
+          "actualOriginalWaterVisible": false,
+          "localMetres": [
+            19951.2421875,
+            -121470.375
+          ],
+          "nativeHeightMetres": 673.6038818359375,
+          "nativeMaskHeightCandidate": true,
+          "pixel": [
+            960,
+            539
+          ],
+          "sourceHeightMetres": 670.6584665346891,
+          "waterLevelMetres": 727.3584455220957
+        }
+      ]
+    }
+  ],
+  "atlas": [
+    {
+      "compared": 7098,
+      "guardedMismatches": 0,
+      "maskBoundaryGuardSamples": 0,
+      "mismatches": 0,
+      "mode": "raw-control"
+    },
+    {
+      "compared": 5674,
+      "guardedMismatches": 2,
+      "maskBoundaryGuardSamples": 1424,
+      "mismatches": 0,
+      "mode": "original-mask"
+    },
+    {
+      "compared": 5674,
+      "guardedMismatches": 0,
+      "maskBoundaryGuardSamples": 1424,
+      "mismatches": 0,
+      "mode": "native-depth"
+    }
+  ],
+  "checks": 19,
+  "failures": [
+    "Actual original terrain/water has positive guarded interior probes: source-lake-84-0"
+  ],
+  "originalVisibilityParityAtTestedInteriorSamples": false,
+  "passed": false,
+  "regionCutover": false,
+  "scope": "Actual reviewed original water shader mask executed over point atlas, controlled native-height depth cohorts and actual original campaign terrain/lake diagnostic captures. Atlas geometry is not a regional viewer. Actual original visibility mismatches remain an explicit provider gate; no bed grading, whole-polygon wet/dry classification or campaign publication.",
+  "viewerImplemented": false,
+  "waterProviderReady": false
+}

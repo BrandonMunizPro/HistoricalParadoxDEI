@@ -1,0 +1,188 @@
+{
+  "checks": 21,
+  "details": {
+    "bareBaseFrames": 0,
+    "baseline": false,
+    "coverageFailures": 0,
+    "frameMs": {
+      "max": 877.558,
+      "mean": 41.50080000000001,
+      "p95": 87.279
+    },
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "loadProfile": {
+      "assets": {
+        "calls": 2,
+        "maxMs": 374.382,
+        "totalMs": 630.271
+      },
+      "details": {
+        "adapt_scenery": {
+          "calls": 532,
+          "maxMs": 268.139,
+          "totalMs": 843.9409999999997
+        },
+        "catana": {
+          "calls": 1,
+          "maxMs": 21.712,
+          "totalMs": 21.712
+        },
+        "prepare": {
+          "calls": 1,
+          "maxMs": 1563.251,
+          "totalMs": 1563.251
+        },
+        "process": {
+          "calls": 532,
+          "maxMs": 813.092,
+          "totalMs": 2773.256
+        },
+        "towns": {
+          "calls": 1,
+          "maxMs": 218.582,
+          "totalMs": 218.582
+        }
+      },
+      "initial_view": {
+        "calls": 1,
+        "maxMs": 8.258,
+        "totalMs": 8.258
+      },
+      "manifest_and_hashes": {
+        "calls": 2,
+        "maxMs": 1075.521,
+        "totalMs": 1178.098
+      },
+      "markers": {
+        "calls": 1,
+        "maxMs": 12.777,
+        "totalMs": 12.777
+      },
+      "ready": {
+        "calls": 1,
+        "maxMs": 5897.075,
+        "totalMs": 5897.075
+      },
+      "terrain_total": {
+        "calls": 2,
+        "maxMs": 1347.375,
+        "totalMs": 2662.317
+      },
+      "trees": {
+        "asset": {
+          "calls": 4608,
+          "maxMs": 519.692,
+          "totalMs": 712.145999999902
+        },
+        "height": {
+          "calls": 3104,
+          "maxMs": 10.435,
+          "totalMs": 51.60099999999644
+        },
+        "tick": {
+          "calls": 532,
+          "maxMs": 767.621,
+          "totalMs": 1623.4160000000004
+        }
+      }
+    },
+    "minimumReadyPlants": 5981,
+    "motionFrames": 240,
+    "nativeFrames": 240,
+    "nativeGpuMs": {
+      "max": 18.582000732421875,
+      "mean": 15.539904137452444,
+      "p95": 17.729000091552734
+    },
+    "nativePrimitives": 1125,
+    "nativeTrees": [
+      {
+        "instances": 20,
+        "species": 2,
+        "trianglesPerTree": 13806
+      },
+      {
+        "instances": 16,
+        "species": 3,
+        "trianglesPerTree": 13806
+      },
+      {
+        "instances": 2,
+        "species": 10,
+        "trianglesPerTree": 18756
+      },
+      {
+        "instances": 23,
+        "species": 20,
+        "trianglesPerTree": 45060
+      },
+      {
+        "instances": 22,
+        "species": 28,
+        "trianglesPerTree": 19872
+      },
+      {
+        "instances": 4,
+        "species": 8,
+        "trianglesPerTree": 18756
+      },
+      {
+        "instances": 5,
+        "species": 11,
+        "trianglesPerTree": 18756
+      },
+      {
+        "instances": 4,
+        "species": 9,
+        "trianglesPerTree": 18756
+      }
+    ],
+    "originalCellsBuilt": 2,
+    "originalCpuStagesMs": {
+      "camera_materials": {
+        "max": 0.747,
+        "mean": 0.29449166666666654,
+        "p95": 0.502
+      },
+      "city": {
+        "max": 0.156,
+        "mean": 0.05012500000000002,
+        "p95": 0.075
+      },
+      "markers": {
+        "max": 7.066,
+        "mean": 2.910512499999999,
+        "p95": 4.178
+      },
+      "rivers": {
+        "max": 0.221,
+        "mean": 0.06721249999999995,
+        "p95": 0.102
+      },
+      "scenery": {
+        "max": 0.464,
+        "mean": 0.1648291666666667,
+        "p95": 0.245
+      },
+      "tile_upload": {
+        "max": 0.768,
+        "mean": 0.038995833333333334,
+        "p95": 0.446
+      },
+      "ui": {
+        "max": 0.039,
+        "mean": 0.013016666666666642,
+        "p95": 0.024
+      }
+    },
+    "pendingFrames": 184,
+    "rootGpuMs": {
+      "max": 1.7719999551773071,
+      "mean": 1.1938291703661283,
+      "p95": 1.4550000429153442
+    },
+    "scope": "Actual live campaign motion within one regional terrain, real cells/native uploaded trees, viewport presentation and original fallback. Short desktop timings are measurements, not a whole-map streaming budget certificate."
+  },
+  "failures": [],
+  "passed": true
+}

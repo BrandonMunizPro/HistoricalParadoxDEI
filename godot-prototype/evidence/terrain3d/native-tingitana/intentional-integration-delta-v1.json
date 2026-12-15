@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "priorReceipt": "godot-prototype/evidence/terrain3d/native-tingitana/source-data-receipt-v1.json",
+  "ui": {
+    "path": "godot-prototype/ui/campaign_ui.gd",
+    "encoding": "utf8-lf",
+    "previousSha256": "1e92d026d33eb2621568a3713b991d2768e4df59ea8d4f4628054de6f7f634ec",
+    "currentSha256": "ce3a54fb49b769c7bae401eaf8ad190797b70d39dfd601e28bb6b9d1dbe6f875",
+    "oldButton": "button(modal_box,\"Western Maghreb - native Terrain3D landscape\",show_terrain3d_map.bind(\"res://native_western_maghreb.tscn\"))",
+    "newButton": "button(modal_box,\"Tingitana - native Terrain3D landscape\",show_terrain3d_map.bind(\"res://native_tingitana.tscn\"))",
+    "oldTitle": "if scene_path==\"res://native_western_maghreb.tscn\":terrain_map_window.title=\"Western Maghreb - native Terrain3D landscape\""
+  },
+  "attributes": {
+    "path": ".gitattributes",
+    "encoding": "utf8-lf",
+    "previousSha256": "720bcef18e0627f4aace1a17e2d699223d5b87a1caf17b7d4ef5f8c8c388e1d1",
+    "currentSha256": "69bb5c12bed517deed69256a100bdaf4886f062928ae6c6aea25c22df87a2b1f",
+    "previousRawSha256": "0f8bbda5272f940fb16ed3a41959cd1d351797992aac66c2012199a3dee5f4e0",
+    "addedText": "\ngodot-prototype/native_tingitana* -text\nOpen-Tingitana-Terrain3D*.cmd -text\ngodot-prototype/data/terrain3d/native-regions/tingitana-ocean-mask-v*/land.r8 binary\ngodot-prototype/data/terrain3d/native-regions/tingitana-*-v1/coast/land.r8 binary\n"
+  },
+  "scope": "Exact additive Tingitana menu/settings/native-window routing and new byte-preservation/binary-mask rules. Original full snapshots match the prior sealed receipt; no other prior UI or runtime sources change."
+}

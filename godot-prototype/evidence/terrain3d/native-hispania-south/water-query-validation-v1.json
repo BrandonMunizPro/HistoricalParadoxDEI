@@ -1,0 +1,23 @@
+{
+  "boundaryParityCertified": false,
+  "ground": 6325,
+  "groundReasons": {
+    "native-ground-occludes-water": 8,
+    "original-reservoir-mask": 839,
+    "original-unsuppressed-visible-height": 8,
+    "outside-original-triangles": 5478
+  },
+  "mismatches": [],
+  "missingGroundRejected": true,
+  "passed": true,
+  "providerRegistered": false,
+  "regionCutover": false,
+  "scope": "Candidate preserves ground for outside/masked/occluded raw polygons, returns exact original level only for unmasked above-ground water. Unsupported two-metre raw shore and ten-metre mask precision bands are explicitly unavailable, not silently wet or dry. No campaign/provider publication.",
+  "tested": 6333,
+  "unavailablePrecisionGuards": {
+    "mask-precision-guard": 216,
+    "raw-shore-precision-guard": 549
+  },
+  "viewerImplemented": false,
+  "water": 8
+}

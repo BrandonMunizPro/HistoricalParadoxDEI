@@ -1,0 +1,171 @@
+{
+  "checks": 21,
+  "details": {
+    "bareBaseFrames": 0,
+    "baseline": false,
+    "coverageFailures": 0,
+    "frameMs": {
+      "max": 776.545,
+      "mean": 40.04312083333333,
+      "p95": 77.317
+    },
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "loadProfile": {
+      "assets": {
+        "calls": 2,
+        "maxMs": 393.93,
+        "totalMs": 584.792
+      },
+      "details": {
+        "adapt_scenery": {
+          "calls": 518,
+          "maxMs": 109.07,
+          "totalMs": 707.8069999999993
+        },
+        "catana": {
+          "calls": 1,
+          "maxMs": 19.293,
+          "totalMs": 19.293
+        },
+        "prepare": {
+          "calls": 1,
+          "maxMs": 1932.682,
+          "totalMs": 1932.682
+        },
+        "process": {
+          "calls": 518,
+          "maxMs": 1094.534,
+          "totalMs": 2845.0489999999995
+        },
+        "towns": {
+          "calls": 1,
+          "maxMs": 200.519,
+          "totalMs": 200.519
+        }
+      },
+      "initial_view": {
+        "calls": 1,
+        "maxMs": 9.534,
+        "totalMs": 9.534
+      },
+      "manifest_and_hashes": {
+        "calls": 2,
+        "maxMs": 1431.544,
+        "totalMs": 1678.393
+      },
+      "markers": {
+        "calls": 1,
+        "maxMs": 16.277,
+        "totalMs": 16.277
+      },
+      "ready": {
+        "calls": 1,
+        "maxMs": 8278.973,
+        "totalMs": 8278.973
+      },
+      "terrain_total": {
+        "calls": 2,
+        "maxMs": 2106.683,
+        "totalMs": 3743.434
+      }
+    },
+    "minimumReadyPlants": 5981,
+    "motionFrames": 240,
+    "nativeFrames": 240,
+    "nativeGpuMs": {
+      "max": 36.64400100708008,
+      "mean": 20.328104122479758,
+      "p95": 23.312999725341797
+    },
+    "nativePrimitives": 1125,
+    "nativeTrees": [
+      {
+        "instances": 20,
+        "species": 2,
+        "trianglesPerTree": 13806
+      },
+      {
+        "instances": 16,
+        "species": 3,
+        "trianglesPerTree": 13806
+      },
+      {
+        "instances": 2,
+        "species": 10,
+        "trianglesPerTree": 18756
+      },
+      {
+        "instances": 23,
+        "species": 20,
+        "trianglesPerTree": 45060
+      },
+      {
+        "instances": 22,
+        "species": 28,
+        "trianglesPerTree": 19872
+      },
+      {
+        "instances": 4,
+        "species": 8,
+        "trianglesPerTree": 18756
+      },
+      {
+        "instances": 4,
+        "species": 11,
+        "trianglesPerTree": 18756
+      },
+      {
+        "instances": 5,
+        "species": 9,
+        "trianglesPerTree": 18756
+      }
+    ],
+    "originalCellsBuilt": 2,
+    "originalCpuStagesMs": {
+      "camera_materials": {
+        "max": 0.608,
+        "mean": 0.28051250000000005,
+        "p95": 0.412
+      },
+      "city": {
+        "max": 0.081,
+        "mean": 0.04622083333333335,
+        "p95": 0.059
+      },
+      "markers": {
+        "max": 3.474,
+        "mean": 2.7114708333333337,
+        "p95": 2.968
+      },
+      "rivers": {
+        "max": 0.295,
+        "mean": 0.06339166666666665,
+        "p95": 0.082
+      },
+      "scenery": {
+        "max": 0.303,
+        "mean": 0.1567000000000001,
+        "p95": 0.206
+      },
+      "tile_upload": {
+        "max": 0.689,
+        "mean": 0.04054583333333333,
+        "p95": 0.453
+      },
+      "ui": {
+        "max": 0.025,
+        "mean": 0.012129166666666644,
+        "p95": 0.019
+      }
+    },
+    "pendingFrames": 170,
+    "rootGpuMs": {
+      "max": 1.7879999876022339,
+      "mean": 0.8494083320101102,
+      "p95": 1.277999997138977
+    },
+    "scope": "Actual live campaign motion within one regional terrain, real cells/native uploaded trees, viewport presentation and original fallback. Short desktop timings are measurements, not a whole-map streaming budget certificate."
+  },
+  "failures": [],
+  "passed": true
+}

@@ -1,0 +1,112 @@
+{
+  "checks": 19,
+  "details": {
+    "bareBaseFrames": 0,
+    "baseline": false,
+    "coverageFailures": 0,
+    "frameMs": {
+      "max": 500.808,
+      "mean": 61.82307083333329,
+      "p95": 110.996
+    },
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "minimumReadyPlants": 5981,
+    "motionFrames": 240,
+    "nativeFrames": 240,
+    "nativeGpuMs": {
+      "max": 43.20800018310547,
+      "mean": 34.09654575188954,
+      "p95": 40.17499923706055
+    },
+    "nativePrimitives": 4303,
+    "nativeTrees": [
+      {
+        "instances": 51,
+        "species": 2,
+        "trianglesPerTree": 13806
+      },
+      {
+        "instances": 70,
+        "species": 28,
+        "trianglesPerTree": 19872
+      },
+      {
+        "instances": 52,
+        "species": 20,
+        "trianglesPerTree": 45060
+      },
+      {
+        "instances": 11,
+        "species": 9,
+        "trianglesPerTree": 18756
+      },
+      {
+        "instances": 44,
+        "species": 3,
+        "trianglesPerTree": 13806
+      },
+      {
+        "instances": 9,
+        "species": 11,
+        "trianglesPerTree": 18756
+      },
+      {
+        "instances": 13,
+        "species": 10,
+        "trianglesPerTree": 18756
+      },
+      {
+        "instances": 6,
+        "species": 8,
+        "trianglesPerTree": 18756
+      }
+    ],
+    "originalCellsBuilt": 2,
+    "originalCpuStagesMs": {
+      "camera_materials": {
+        "max": 0.729,
+        "mean": 0.3319541666666668,
+        "p95": 0.472
+      },
+      "city": {
+        "max": 0.097,
+        "mean": 0.04820000000000003,
+        "p95": 0.063
+      },
+      "markers": {
+        "max": 5.949,
+        "mean": 2.796541666666667,
+        "p95": 3.081
+      },
+      "rivers": {
+        "max": 0.12,
+        "mean": 0.06339583333333335,
+        "p95": 0.078
+      },
+      "scenery": {
+        "max": 0.345,
+        "mean": 0.15780416666666663,
+        "p95": 0.216
+      },
+      "tile_upload": {
+        "max": 0.71,
+        "mean": 0.05218333333333334,
+        "p95": 0.47
+      },
+      "ui": {
+        "max": 0.044,
+        "mean": 0.012637499999999987,
+        "p95": 0.019
+      }
+    },
+    "pendingFrames": 167,
+    "rootGpuMs": {
+      "max": 2.13100004196167,
+      "mean": 1.385512499511242,
+      "p95": 1.6690000295639038
+    },
+    "scope": "Actual live campaign motion within one regional terrain, real cells/native uploaded trees, viewport presentation and original fallback. Short desktop timings are measurements, not a whole-map streaming budget certificate."
+  },
+  "failures": [],
+  "passed": true
+}

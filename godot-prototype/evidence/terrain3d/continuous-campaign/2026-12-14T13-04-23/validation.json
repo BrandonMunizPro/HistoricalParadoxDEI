@@ -1,0 +1,33 @@
+{
+  "checks": 20,
+  "details": {
+    "controller": {
+      "area": "south",
+      "busy": false,
+      "campaignCameraUnchanged": true,
+      "campaignCutover": false,
+      "campaignPublicationUnchanged": true,
+      "error": "",
+      "failedAreas": {},
+      "pending": "",
+      "presented": false,
+      "transitions": [
+        {
+          "area": "sicily",
+          "generation": 1,
+          "loadMs": 5953
+        },
+        {
+          "area": "south",
+          "generation": 2,
+          "loadMs": 7312
+        }
+      ]
+    },
+    "scope": "Actual original campaign scene/UI/model with manually positioned campaign camera and paused source FFT; native presentation integration only, not live simulation/water coexistence/gameplay/contact/continuous-seam certification"
+  },
+  "failures": [
+    "Native campaign presentation ready at south: {\"area\":\"south\",\"busy\":false,\"campaignCameraUnchanged\":true,\"campaignCutover\":false,\"campaignPublicationUnchanged\":true,\"error\":\"\",\"failedAreas\":{},\"pending\":\"\",\"presented\":false,\"transitions\":[{\"area\":\"sicily\",\"generation\":1,\"loadMs\":5953},{\"area\":\"south\",\"generation\":2,\"loadMs\":7312}]}"
+  ],
+  "passed": false
+}

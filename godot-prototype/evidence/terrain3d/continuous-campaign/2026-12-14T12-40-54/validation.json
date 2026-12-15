@@ -1,0 +1,46 @@
+{
+  "checks": 44,
+  "details": {
+    "controller": {
+      "area": "",
+      "busy": false,
+      "campaignCameraUnchanged": true,
+      "campaignCutover": false,
+      "campaignPublicationUnchanged": true,
+      "error": "",
+      "failedAreas": {},
+      "pending": "",
+      "presented": false,
+      "transitions": [
+        {
+          "area": "sicily",
+          "generation": 1,
+          "loadMs": 7366
+        },
+        {
+          "area": "south",
+          "generation": 2,
+          "loadMs": 8852
+        },
+        {
+          "area": "central",
+          "generation": 3,
+          "loadMs": 8693
+        },
+        {
+          "area": "sicily",
+          "generation": 4,
+          "loadMs": 10713
+        }
+      ]
+    },
+    "scope": "Actual original campaign scene/UI/model with manually positioned campaign camera; native presentation integration only, not gameplay/contact/continuous-seam certification"
+  },
+  "failures": [
+    "Camera selects expected region south",
+    "Source and native camera projections agree within 0.1 pixels",
+    "Camera selects expected region sicily",
+    "Source and native camera projections agree within 0.1 pixels"
+  ],
+  "passed": false
+}

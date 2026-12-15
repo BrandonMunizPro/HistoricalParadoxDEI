@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "priorReceipt": "godot-prototype/evidence/terrain3d/native-central-maghreb/implementation-receipt-v1.json",
+  "ui": {
+    "path": "godot-prototype/ui/campaign_ui.gd",
+    "encoding": "utf8-lf",
+    "previousSha256": "53b97331adee071d0d429e42574dac6e3e8010ac4f625f9638a0db629dbcae85",
+    "currentSha256": "1e92d026d33eb2621568a3713b991d2768e4df59ea8d4f4628054de6f7f634ec",
+    "oldButton": "button(modal_box,\"Central Maghreb - native Terrain3D landscape\",show_terrain3d_map.bind(\"res://native_central_maghreb.tscn\"))",
+    "newButton": "button(modal_box,\"Western Maghreb - native Terrain3D landscape\",show_terrain3d_map.bind(\"res://native_western_maghreb.tscn\"))",
+    "oldTitle": "if scene_path==\"res://native_central_maghreb.tscn\":terrain_map_window.title=\"Central Maghreb - native Terrain3D landscape\""
+  },
+  "attributes": {
+    "path": ".gitattributes",
+    "encoding": "utf8-lf",
+    "previousSha256": "73efcd58030f470e273082ee91de499cc83450a68facc8c4f1a6a6959876bb9c",
+    "currentSha256": "e53071de51de44ec16ac4021219929af1c0a14caf0cc30595bfa27e468b93313",
+    "previousRawSha256": "7959fc3ba3e6d140003dee8ff9eed0e205d329bc8db2de19286a5af0bcda0f49",
+    "addedText": "\ngodot-prototype/native_western_maghreb* -text\nOpen-Western-Maghreb-Terrain3D*.cmd -text\ngodot-prototype/data/terrain3d/native-regions/western-maghreb-ocean-mask-v*/land.r8 binary\ngodot-prototype/data/terrain3d/native-regions/western-maghreb-west-coast-v1/coast/land.r8 binary\ngodot-prototype/data/terrain3d/native-regions/western-maghreb-east-coast-v1/coast/land.r8 binary\n"
+  },
+  "scope": "Exact additive western Maghreb menu/settings/native-window routing and new byte-preservation/binary-mask rules. Original full snapshots match the prior sealed receipt; no other prior UI or runtime sources change."
+}

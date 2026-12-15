@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "previousReceipt": "res://evidence/terrain3d/native-numidia-east/viewer-receipt-v1.json",
+  "ui": {
+    "path": "godot-prototype/ui/campaign_ui.gd",
+    "previousSha256": "20ed0e9ba6b7df14682eb32518351a7342cb09682b6e531c1b29e72485e532e9",
+    "currentSha256": "53b97331adee071d0d429e42574dac6e3e8010ac4f625f9638a0db629dbcae85",
+    "encoding": "utf8-lf",
+    "oldButton": "button(modal_box,\"Eastern Numidia - native Terrain3D landscape\",show_terrain3d_map.bind(\"res://native_numidia_east.tscn\"))",
+    "newButton": "button(modal_box,\"Central Maghreb - native Terrain3D landscape\",show_terrain3d_map.bind(\"res://native_central_maghreb.tscn\"))",
+    "oldTitle": "if scene_path==\"res://native_numidia_east.tscn\":terrain_map_window.title=\"Eastern Numidia - native Terrain3D landscape\""
+  },
+  "attributes": {
+    "path": ".gitattributes",
+    "previousSha256": "8f5084122a85d1c36f23fcaa928230fe403f7b90a83b735789e6a98331642753",
+    "currentSha256": "893bad2f5ed0144783b4628e947105e969e04e3eda03e8feff295226b0b0ce9e",
+    "addedText": "\ngodot-prototype/native_central_maghreb* -text\ngodot-prototype/native_western_africa_habitat.gd -text\ngodot-prototype/tools/*central-maghreb* -text\ngodot-prototype/tools/*western-africa* -text\nOpen-Central-Maghreb-Terrain3D*.cmd -text\ngodot-prototype/data/terrain3d/native-regions/central-maghreb-ocean-mask-v*/land.r8 binary\ngodot-prototype/data/terrain3d/native-regions/central-maghreb-west-coast-v1/coast/land.r8 binary\ngodot-prototype/data/terrain3d/native-regions/central-maghreb-east-coast-v1/coast/land.r8 binary\n"
+  },
+  "scope": "Exact additive menu/settings/native-window routing and byte-preservation/binary-mask attributes. Previous full byte snapshots remain bound to the last verified receipt. No unrelated campaign UI or prior runtime source changes."
+}

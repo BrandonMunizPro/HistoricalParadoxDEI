@@ -1,0 +1,55 @@
+{
+  "actualOriginalReferences": [
+    {
+      "actualOriginalVisibleWaterSamples": 0,
+      "candidateMatchesOriginalAtAllTestedInteriorSamples": true,
+      "id": "source-lake-78-0",
+      "interiorSamples": 0,
+      "nativeQueryCandidateDifferences": 0,
+      "pixelAndMaskBoundaryGuardSamples": 423,
+      "witnesses": []
+    },
+    {
+      "actualOriginalVisibleWaterSamples": 0,
+      "candidateMatchesOriginalAtAllTestedInteriorSamples": true,
+      "id": "source-lake-84-0",
+      "interiorSamples": 40,
+      "nativeQueryCandidateDifferences": 0,
+      "pixelAndMaskBoundaryGuardSamples": 403,
+      "witnesses": []
+    }
+  ],
+  "atlas": [
+    {
+      "compared": 7098,
+      "guardedMismatches": 0,
+      "maskBoundaryGuardSamples": 0,
+      "mismatches": 0,
+      "mode": "raw-control"
+    },
+    {
+      "compared": 5674,
+      "guardedMismatches": 2,
+      "maskBoundaryGuardSamples": 1424,
+      "mismatches": 0,
+      "mode": "original-mask"
+    },
+    {
+      "compared": 5674,
+      "guardedMismatches": 0,
+      "maskBoundaryGuardSamples": 1424,
+      "mismatches": 0,
+      "mode": "native-depth"
+    }
+  ],
+  "checks": 17,
+  "failures": [
+    "Actual original terrain/water has guarded interior probes: source-lake-78-0"
+  ],
+  "originalVisibilityParityAtTestedInteriorSamples": true,
+  "passed": false,
+  "regionCutover": false,
+  "scope": "Actual reviewed original water shader mask executed over point atlas, controlled native-height depth cohorts and actual original campaign terrain/lake diagnostic captures. Atlas geometry is not a regional viewer. Actual original visibility mismatches remain an explicit provider gate; no bed grading, whole-polygon wet/dry classification or campaign publication.",
+  "viewerImplemented": false,
+  "waterProviderReady": false
+}

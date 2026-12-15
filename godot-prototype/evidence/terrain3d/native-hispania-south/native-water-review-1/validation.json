@@ -1,0 +1,123 @@
+{
+  "actualNativeWaterPixels": 22,
+  "allReadyAfterReadback": 7098,
+  "captures": [
+    "res://evidence/terrain3d/native-hispania-south/native-water-review-1/native-water-contact-0.png",
+    "res://evidence/terrain3d/native-hispania-south/native-water-review-1/native-water-contact-1.png"
+  ],
+  "checks": 7873,
+  "failures": [
+    "Actual native Terrain3D depth/original water triangles agree with queried interior and boundary probes"
+  ],
+  "fallbackGround": 690,
+  "fallbackWater": 75,
+  "gpuBatches": 2,
+  "gpuUniqueResolved": 403,
+  "nativePixelTests": 108,
+  "nativeQueryDifferences": [
+    {
+      "actualLakeIndex": -1,
+      "expectedLakeIndex": 0,
+      "guarded": true,
+      "heightMetres": 462.37237548828125,
+      "lake": "source-lake-78-0",
+      "levelMetres": 462.5,
+      "pixel": [
+        64.5,
+        64.49995422363281
+      ],
+      "point": [
+        -12538.0341796875,
+        -196197.015625
+      ]
+    },
+    {
+      "actualLakeIndex": -1,
+      "expectedLakeIndex": 0,
+      "guarded": true,
+      "heightMetres": 457.71331787109375,
+      "lake": "source-lake-78-0",
+      "levelMetres": 462.5,
+      "pixel": [
+        64.5,
+        64.49995422363281
+      ],
+      "point": [
+        -12352.609375,
+        -196603.28125
+      ]
+    },
+    {
+      "actualLakeIndex": -1,
+      "expectedLakeIndex": 0,
+      "guarded": true,
+      "heightMetres": 451.5174560546875,
+      "lake": "source-lake-78-0",
+      "levelMetres": 462.5,
+      "pixel": [
+        64.5,
+        64.49995422363281
+      ],
+      "point": [
+        -13446.359375,
+        -187322.34375
+      ]
+    },
+    {
+      "actualLakeIndex": -1,
+      "expectedLakeIndex": 0,
+      "guarded": true,
+      "heightMetres": 455.8028869628906,
+      "lake": "source-lake-78-0",
+      "levelMetres": 462.5,
+      "pixel": [
+        64.5,
+        64.49995422363281
+      ],
+      "point": [
+        -19002.146484375,
+        -188141.859375
+      ]
+    },
+    {
+      "actualLakeIndex": -1,
+      "expectedLakeIndex": 1,
+      "guarded": true,
+      "heightMetres": 705.1887817382813,
+      "lake": "source-lake-84-0",
+      "levelMetres": 727.3584455220957,
+      "pixel": [
+        64.5,
+        64.49995422363281
+      ],
+      "point": [
+        19455.861328125,
+        -131895.609375
+      ]
+    },
+    {
+      "actualLakeIndex": -1,
+      "expectedLakeIndex": 1,
+      "guarded": true,
+      "heightMetres": 671.9171752929688,
+      "lake": "source-lake-84-0",
+      "levelMetres": 727.3584455220957,
+      "pixel": [
+        64.5,
+        64.49995422363281
+      ],
+      "point": [
+        21754.4453125,
+        -117083.5625
+      ]
+    }
+  ],
+  "oldGuardedQueries": 765,
+  "passed": false,
+  "providerRegistered": false,
+  "queryWater": 83,
+  "regionCutover": false,
+  "scope": "Actual original raw triangles at metre coordinates, original historical fragment masks and native Terrain3D depth. CPU-certified interior remains; previously unavailable boundaries use bounded asynchronous actual-triangle GPU rasterization. Pending and missing-ground states remain unavailable. Diagnostic audit component, not a campaign-live viewer.",
+  "sourceSamples": 7098,
+  "viewerImplemented": false
+}

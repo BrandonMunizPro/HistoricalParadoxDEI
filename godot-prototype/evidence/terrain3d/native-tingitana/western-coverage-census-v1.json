@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "status": "original_census_only",
+  "selectedNextArea": "central_maghreb",
+  "candidates": [
+    {
+      "id": "central_maghreb",
+      "frameOriginLonLat": [
+        1.7,
+        35.4
+      ],
+      "originProjectedKm": [
+        -1068.6066513203177,
+        608.0569184681701
+      ],
+      "records": [],
+      "sourceRivers": [],
+      "lakes": [],
+      "fullOriginalLakeBoundsCovered": true,
+      "regionCutover": false,
+      "viewerImplemented": false
+    },
+    {
+      "id": "western_maghreb",
+      "frameOriginLonLat": [
+        -1.5,
+        35
+      ],
+      "originProjectedKm": [
+        -1363.1739042957126,
+        608.9451026659372
+      ],
+      "records": [],
+      "sourceRivers": [],
+      "lakes": [],
+      "fullOriginalLakeBoundsCovered": true,
+      "regionCutover": false,
+      "viewerImplemented": false
+    },
+    {
+      "id": "tingitana",
+      "frameOriginLonLat": [
+        -5.8,
+        34.7
+      ],
+      "originProjectedKm": [
+        -1755.6329526903837,
+        567.195627783488
+      ],
+      "records": [
+        {
+          "id": "research:r16-ibe-malaca",
+          "name": "Malaca",
+          "lon": -4.42,
+          "lat": 36.72,
+          "uncertainty": "approximate",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point",
+          "referenceIds": [
+            "r16-ibe-malaca"
+          ],
+          "alternateNames": [
+            "Málaga"
+          ],
+          "sources": [
+            "Strabo, Geographia 3.4 (early 1st c. CE)",
+            "Ptolemy, Geographia (2nd c. CE)",
+            "Pleiades gazetteer (record id to be confirmed)",
+            "Barrington Atlas of the Greek and Roman World (map to be confirmed)"
+          ],
+          "approved": false
+        },
+        {
+          "id": "research:r16-ibe-carteia",
+          "name": "Carteia",
+          "lon": -5.41,
+          "lat": 36.18,
+          "uncertainty": "approximate",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point",
+          "referenceIds": [
+            "r16-ibe-carteia"
+          ],
+          "alternateNames": [
+            "El Rocadillo",
+            "San Roque (Carteia)",
+            "Kart (Punic)"
+          ],
+          "sources": [
+            "Strabo, Geographia 3.1 (early 1st c. CE)",
+            "Livy, Ab Urbe Condita 43 (late 1st c. BCE)",
+            "Pleiades gazetteer (record id to be confirmed)",
+            "Barrington Atlas of the Greek and Roman World (map to be confirmed)"
+          ],
+          "approved": false
+        },
+        {
+          "id": "research:r16-afr-tingis",
+          "name": "Tingis",
+          "lon": -5.810233,
+          "lat": 35.787546,
+          "uncertainty": "approximate",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point (Pleiades reprPoint)",
+          "referenceIds": [
+            "r16-afr-tingis"
+          ],
+          "alternateNames": [
+            "Tingi (Latin)",
+            "Tangier (modern)"
+          ],
+          "sources": [
+            "Pleiades gazetteer 275736 — https://pleiades.stoa.org/places/275736 (CC BY 3.0)",
+            "Strabo, Geographia 17.3"
+          ],
+          "approved": false
+        },
+        {
+          "id": "research:r16-afr-volubilis",
+          "name": "Volubilis",
+          "lon": -5.554869,
+          "lat": 34.072875,
+          "uncertainty": "approximate",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point (Pleiades reprPoint)",
+          "referenceIds": [
+            "r16-afr-volubilis"
+          ],
+          "alternateNames": [
+            "Oualili (Amazigh)"
+          ],
+          "sources": [
+            "Pleiades gazetteer 275740 — https://pleiades.stoa.org/places/275740 (CC BY 3.0)"
+          ],
+          "approved": false
+        },
+        {
+          "id": "research:r16-afr-lixus",
+          "name": "Lixus",
+          "lon": -6.109952,
+          "lat": 35.20024,
+          "uncertainty": "approximate",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point (Pleiades reprPoint)",
+          "referenceIds": [
+            "r16-afr-lixus"
+          ],
+          "alternateNames": [
+            "Lixos (Greek)",
+            "Larache (near, modern)"
+          ],
+          "sources": [
+            "Pleiades gazetteer 275666 — https://pleiades.stoa.org/places/275666 (CC BY 3.0)",
+            "Strabo, Geographia 17.3"
+          ],
+          "approved": false
+        }
+      ],
+      "sourceRivers": [],
+      "lakes": [],
+      "fullOriginalLakeBoundsCovered": true,
+      "regionCutover": false,
+      "viewerImplemented": false
+    }
+  ],
+  "inputs": {
+    "res://data/settlement-presentation.json": "a1e47c480dc64aceba859d60dc34eeab7591df07f5679c1a203cf7efcd0bde24",
+    "res://data/hydrology.json": "65d6abed760cd21b7e92a72ca3c6ae75015ca99c01027a9548d4c846af9b1dce",
+    "res://data/lakes.json": "c96b1e3e115135c8378006664d9f72532ecca5963aa25393ec710f41db9900d5",
+    "res://data/regional/lake-levels.json": "d0ebc3a6604451b19f9cd5a421e1996780e32fedd49f4bfda4f941b8785bb180",
+    "res://tools/terrain3d-lake-topology.mjs": "d36cf30f326f2a0f4926db160e211bbfd9c73a14bbab2915e9d43a96e962ae8d",
+    "res://tools/terrain3d-western-africa-census.mjs": "702cb6665cc013ded3c6caa345a491dfcb713f570ec7ff32e8edf41c01954db6"
+  },
+  "scope": "Original records and source water only, using the original native detail window predicate. No missing settlement is invented. Alternative local rendering windows retain canonical IDs and approval statuses; no campaign state duplication. Census alone does not establish original source precedence, detailed native geometry, rendered water or coverage between windows."
+}
