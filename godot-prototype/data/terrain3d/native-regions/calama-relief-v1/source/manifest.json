@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "accessedUTC": "2026-12-11T14:59:49.060Z",
+  "source": "Original Copernicus GLO-30 point samples, same dataset as original campaign; explicitly recorded absent ocean tiles have original-mask-verified zero placeholders",
+  "bounds": {
+    "west": 7.149673135288447,
+    "east": 7.568821193300012,
+    "south": 36.25235212779927,
+    "north": 36.59624185594022
+  },
+  "layers": [
+    {
+      "id": "N36E007",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_E007_00_DEM/Copernicus_DSM_COG_10_N36_00_E007_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/calama-relief-v1/source/N36E007.bin",
+      "sha256": "dc205d42321b2118a2939fc5efa8624538a60b1c6f8d81aaeaa1c2f3011b43c7",
+      "width": 1511,
+      "height": 1240,
+      "firstSampleLonLat": [
+        7.149444444444445,
+        36.59638888888889
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        538,
+        1453,
+        2049,
+        2693
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "configSha256": "0e0a7a8ea54831de56c988f17169a39d2db8cc31a4c397de63816e9b2fd27207",
+  "scope": "Modern DSM; native 8 m interpolation adds no measured detail. Authored shore/submerged grading is recorded separately."
+}
