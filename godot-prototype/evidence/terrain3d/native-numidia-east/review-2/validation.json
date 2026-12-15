@@ -1,0 +1,274 @@
+{
+  "checks": 13467,
+  "climateProbes": [
+    {
+      "colour": [
+        0.16757601499557495,
+        0.8978261351585388,
+        0.14341013133525848,
+        0.0
+      ],
+      "lat": 36.46440124511719,
+      "lon": 7.430300235748291
+    },
+    {
+      "colour": [
+        0.005354059860110283,
+        0.8254591226577759,
+        0.2002582848072052,
+        0.0
+      ],
+      "lat": 36.193599700927734,
+      "lon": 7.658100128173828
+    },
+    {
+      "colour": [
+        0.002770574763417244,
+        0.8317516446113586,
+        0.19864386320114136,
+        0.0
+      ],
+      "lat": 36.885799407958984,
+      "lon": 7.746099948883057
+    },
+    {
+      "colour": [
+        0.23563720285892487,
+        0.933709442615509,
+        0.11990595608949661,
+        0.0
+      ],
+      "lat": 37.22999954223633,
+      "lon": 9.600000381469727
+    },
+    {
+      "colour": [
+        0.0815683901309967,
+        0.3805486261844635,
+        0.3507453203201294,
+        0.0
+      ],
+      "lat": 33.95000076293945,
+      "lon": 9.699999809265137
+    }
+  ],
+  "coverage": [
+    {
+      "id": "calama_relief",
+      "mismatches": 0,
+      "outsideOwnershipPaddingSamples": 0,
+      "rings": 1,
+      "samples": 4736
+    },
+    {
+      "id": "thubursicum_relief",
+      "mismatches": 0,
+      "outsideOwnershipPaddingSamples": 0,
+      "rings": 1,
+      "samples": 4736
+    },
+    {
+      "id": "hippo_regius_coast",
+      "mismatches": 0,
+      "outsideOwnershipPaddingSamples": 0,
+      "rings": 1,
+      "samples": 4735
+    },
+    {
+      "id": "numidia_east_lake",
+      "mismatches": 0,
+      "outsideOwnershipPaddingSamples": 1152,
+      "rings": 2,
+      "samples": 6079
+    }
+  ],
+  "failures": [
+    "Original source references retain identical geographic poses and original/native climate probes"
+  ],
+  "fineHabitatControls": {
+    "authoredCoastalSamplesSeparate": 49,
+    "authoredControlWitnesses": [
+      {
+        "actualBlend": 1.0,
+        "distanceMetres": 111.63380432128906,
+        "expectedBlend": 1.0,
+        "id": "hippo_regius_coast",
+        "rawSand": 0.6598366498947144,
+        "smoothedShore": 0.6862972974777222,
+        "x": 3227,
+        "y": 954
+      },
+      {
+        "actualBlend": 0.9215686321258545,
+        "distanceMetres": 87.2631456335391,
+        "expectedBlend": 0.9215686274509803,
+        "id": "hippo_regius_coast",
+        "rawSand": 0.8277093172073364,
+        "smoothedShore": 0.8529512882232666,
+        "x": 2856,
+        "y": 1930
+      },
+      {
+        "actualBlend": 0.03921568766236305,
+        "distanceMetres": 34.00338890650598,
+        "expectedBlend": 0.0392156862745098,
+        "id": "hippo_regius_coast",
+        "rawSand": 0.5272104144096375,
+        "smoothedShore": 0.48698803782463074,
+        "x": 2909,
+        "y": 1930
+      },
+      {
+        "actualBlend": 1.0,
+        "distanceMetres": 103.1981201171875,
+        "expectedBlend": 1.0,
+        "id": "hippo_regius_coast",
+        "rawSand": 0.9999256134033203,
+        "smoothedShore": 0.9434140920639038,
+        "x": 2909,
+        "y": 1991
+      },
+      {
+        "actualBlend": 0.03921568766236305,
+        "distanceMetres": 34.12656743428724,
+        "expectedBlend": 0.0392156862745098,
+        "id": "hippo_regius_coast",
+        "rawSand": 1.0,
+        "smoothedShore": 1.0115169286727905,
+        "x": 2856,
+        "y": 2052
+      },
+      {
+        "actualBlend": 0.0,
+        "distanceMetres": 0.4673915313182175,
+        "expectedBlend": 0.0,
+        "id": "hippo_regius_coast",
+        "rawSand": 1.0,
+        "smoothedShore": 1.0270129442214966,
+        "x": 3068,
+        "y": 2418
+      },
+      {
+        "actualBlend": 1.0,
+        "distanceMetres": 98.6492691040039,
+        "expectedBlend": 1.0,
+        "id": "hippo_regius_coast",
+        "rawSand": 1.0,
+        "smoothedShore": 0.9754210710525513,
+        "x": 3121,
+        "y": 2479
+      },
+      {
+        "actualBlend": 0.7490196228027344,
+        "distanceMetres": 75.52242962476545,
+        "expectedBlend": 0.7490196078431373,
+        "id": "hippo_regius_coast",
+        "rawSand": 1.0,
+        "smoothedShore": 1.0431731939315796,
+        "x": 3492,
+        "y": 2662
+      }
+    ],
+    "maximumAuthoredControlDifference": 2.0335702344276285e-08,
+    "maximumBlendDifference": 0.001977092879159037,
+    "predicate": "Original 32 m source coast/DEM field and exact near-shore distance; displayed shore texture is smoothed and is not a classification oracle.",
+    "samples": 19233
+  },
+  "inlandRelief": [
+    {
+      "id": "calama_relief",
+      "maximumDifferenceMetres": 7.731335153948748e-05,
+      "samples": 4736,
+      "sourceLayers": 1
+    },
+    {
+      "id": "thubursicum_relief",
+      "maximumDifferenceMetres": 6.099094798628357e-05,
+      "samples": 4736,
+      "sourceLayers": 2
+    }
+  ],
+  "lakes": {
+    "deepBedExposedSamples": 0,
+    "fineBedSamples": 1330,
+    "holeSamples": 0,
+    "lakes": 1,
+    "maximumFineBedDifferenceFromDeepMetres": 0.0,
+    "maximumLevelErrorMetres": 0.0,
+    "maximumRenderedLevelErrorMetres": 0.0,
+    "minimumDeepBedMetres": -23.0,
+    "mismatches": 0,
+    "renderedTriangles": 19,
+    "shoreSamplesNotCertified": 227,
+    "topologySamples": 2500
+  },
+  "nativeTreeInstances": 0,
+  "originalReferenceReuse": {
+    "scope": "Actual original renderer captured by prior GPU review; its two failures were the diagnosed shore-control test and river inspection outside the original draw radius. Poses, climate probes and all four image hashes reverified; native data/materials unchanged.",
+    "sha256": "e1603c8557e44ca59c1784ae6f0301153c9cabf862ff2d4acfee3c15848425a5",
+    "validation": "res://evidence/terrain3d/native-numidia-east/review-1/validation.json"
+  },
+  "originalReferences": {
+    "calama": "c64f7cfba5c33f93928d457e95f074dd21f97d21f93eff0b259156c1cf91310d",
+    "hippo-regius": "2b7b6c6164b86385ff1f4a0ac6367906c2e389140b6cdb694b288ee076e765c5",
+    "northern-coast": "53863febfc3f85e561f926da22e9aaa448275ad7e9cfd3d321d7e0b9e75fe01f",
+    "thubursicum": "9b87ecf40721c565e1234d2b07aecd0995d5af96d7c40a856bfe63eb972991ec"
+  },
+  "passed": false,
+  "referencePoses": [
+    {
+      "distanceMetres": 2200.0,
+      "fov": 42.0,
+      "lat": 36.464400025442714,
+      "lon": 7.430299993532004,
+      "pitch": 48.0,
+      "yaw": 35.0
+    },
+    {
+      "distanceMetres": 2200.0,
+      "fov": 42.0,
+      "lat": 36.193599990854736,
+      "lon": 7.658100001232794,
+      "pitch": 48.0,
+      "yaw": 35.0
+    },
+    {
+      "distanceMetres": 1100.0,
+      "fov": 42.0,
+      "lat": 36.88400844567234,
+      "lon": 7.759788073339774,
+      "pitch": 37.0,
+      "yaw": 85.66447535191628
+    },
+    {
+      "distanceMetres": 1100.0,
+      "fov": 42.0,
+      "lat": 37.22383061157091,
+      "lon": 9.763726586912352,
+      "pitch": 37.0,
+      "yaw": 56.28868635088987
+    }
+  ],
+  "regionalOceanLandMask": {
+    "land": 12457,
+    "mismatches": 0,
+    "samples": 14763,
+    "water": 2306
+  },
+  "riverPose": {
+    "distanceMetres": 8000.0,
+    "fov": 42.0,
+    "lat": 36.640283986971625,
+    "lon": 9.220829040301307,
+    "pitch": 48.0,
+    "yaw": 15.0
+  },
+  "riverTriangles": 1624,
+  "sceneryContacts": {
+    "maximumErrorMetres": 6.103515625e-05,
+    "samples": 978,
+    "sampling": "Adaptive per visible original multimesh, up to 32 samples per node within a 1024-point target budget"
+  },
+  "scope": "Actual native eastern Numidia detail, original twenty identities, source relief/closed coasts and private plugin oceans, ordered African habitat and shared-authority scenery/rivers/lake water. Original full lake retains triangle topology and 2 m level. No gameplay publication or shore/bank/harbor certification; full parity/materials/zoom gates remain.",
+  "sourceRivers": 3
+}
