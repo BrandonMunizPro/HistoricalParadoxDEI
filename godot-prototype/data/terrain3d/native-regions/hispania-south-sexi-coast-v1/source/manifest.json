@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "accessedUTC": "2026-12-11T23:08:39.435Z",
+  "source": "Original Copernicus GLO-30 point samples, same dataset as original campaign; explicitly recorded absent ocean tiles have original-mask-verified zero placeholders",
+  "bounds": {
+    "west": -3.908181911936429,
+    "east": -3.4494368315317505,
+    "south": 36.556300736227385,
+    "north": 36.929425547605575
+  },
+  "layers": [
+    {
+      "id": "N36W004",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N36_00_W004_00_DEM/Copernicus_DSM_COG_10_N36_00_W004_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/hispania-south-sexi-coast-v1/source/N36W004.bin",
+      "sha256": "c860b140b3704507e690ef5571255b730037d7036a63d30a997e14e8dee3ada8",
+      "width": 1654,
+      "height": 1345,
+      "firstSampleLonLat": [
+        -3.9083333333333328,
+        36.92944444444444
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        330,
+        254,
+        1984,
+        1599
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "configSha256": "72d7c6144c3578529eb9e01eb1f1552245c6cc82446a9ef554a04248d7b74b0b",
+  "scope": "Modern DSM; native 8 m interpolation adds no measured detail. Authored shore/submerged grading is recorded separately."
+}
