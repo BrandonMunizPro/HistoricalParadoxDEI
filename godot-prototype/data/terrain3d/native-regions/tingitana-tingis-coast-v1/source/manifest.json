@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "accessedUTC": "2026-12-11T19:45:28.636Z",
+  "source": "Original Copernicus GLO-30 point samples, same dataset as original campaign; explicitly recorded absent ocean tiles have original-mask-verified zero placeholders",
+  "bounds": {
+    "west": -6.110336954349752,
+    "east": -5.651539524794116,
+    "south": 35.53914738025932,
+    "north": 35.91689249240819
+  },
+  "layers": [
+    {
+      "id": "N35W007",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_W007_00_DEM/Copernicus_DSM_COG_10_N35_00_W007_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/tingitana-tingis-coast-v1/source/N35W007.bin",
+      "sha256": "59fcdb5e2d693fd76a782219f89ae4ba4da41ce686253fd02a5b0c1f2e0c16c8",
+      "width": 398,
+      "height": 1362,
+      "firstSampleLonLat": [
+        -6.110555555555555,
+        35.91694444444445
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        3202,
+        299,
+        3600,
+        1661
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    },
+    {
+      "id": "N35W006",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_W006_00_DEM/Copernicus_DSM_COG_10_N35_00_W006_00_DEM.tif",
+      "path": "res://data/terrain3d/native-regions/tingitana-tingis-coast-v1/source/N35W006.bin",
+      "sha256": "17302cc917039b80b89e029952e4068b7538bca3a3165fe368871675d1696a91",
+      "width": 1256,
+      "height": 1362,
+      "firstSampleLonLat": [
+        -6,
+        35.91694444444445
+      ],
+      "pixelStepLonLat": [
+        0.0002777777777777778,
+        -0.0002777777777777778
+      ],
+      "window": [
+        0,
+        299,
+        1256,
+        1661
+      ],
+      "sourceDimensions": [
+        3600,
+        3600
+      ],
+      "geoKeys": {
+        "GTModelTypeGeoKey": 2,
+        "GTRasterTypeGeoKey": 2,
+        "GeographicTypeGeoKey": 4326,
+        "GeogCitationGeoKey": "WGS 84",
+        "GeogAngularUnitsGeoKey": 9102,
+        "GeogSemiMajorAxisGeoKey": 6378137,
+        "GeogInvFlatteningGeoKey": 298.257223563
+      }
+    }
+  ],
+  "configSha256": "e74660ac8392c70534c56c4203eb83d338336d09da6ac0b52c5b4267b61c6268",
+  "scope": "Modern DSM; native 8 m interpolation adds no measured detail. Authored shore/submerged grading is recorded separately."
+}
