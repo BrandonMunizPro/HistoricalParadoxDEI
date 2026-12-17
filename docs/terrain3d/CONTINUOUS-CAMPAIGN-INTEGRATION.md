@@ -1,8 +1,13 @@
 # Continuous campaign integration — 14 December 2026
 
-The destination is the original continuous campaign map. Existing landscapes
-supply local terrain and scenery; the campaign keeps navigation, UI, identities,
-building state and saves. Separate viewer completion is not campaign integration.
+The destination is one native continuous campaign map. The original supplies
+reference geography, navigation/state, UI, identities, building state and saves.
+Since 15 December the continuous boot selects a native visual owner with one
+campaign viewport/camera and no old-renderer fallback. See
+[NATIVE-VISUAL-OWNER.md](NATIVE-VISUAL-OWNER.md): 118 ownership/mode/travel and 14
+actual-launch checks pass. Shared fine streaming/contact migration remains open.
+The hybrid renderer/fallback descriptions and evidence below are historical,
+superseded by this correction. Separate viewer completion is not integration.
 
 Camera-motion follow-up: see [CONTINUOUS-CAMPAIGN-MOTION.md](CONTINUOUS-CAMPAIGN-MOTION.md).
 Bounded scenery alignment: see [CONTINUOUS-SCENERY-ALIGNMENT.md](CONTINUOUS-SCENERY-ALIGNMENT.md)

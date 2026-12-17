@@ -2,13 +2,30 @@
 
 ## Active objective
 
+15 December launcher steering: keep only the original reference/POC launcher and
+one launcher for the new native map. Do not create further regional/fullscreen/
+preview entry points. Root `Open-Italy-Sicily.cmd` remains the reference and
+`Open-Continuous-Campaign.cmd` remains the new map. The existing original
+`godot-prototype/run.ps1` command runner is retained for compatibility.
+
+15 December correction supersedes automatic renderer fallback: the user reports
+that orbit/pitch changes break the native view and expose old rendering, and again
+requires the original map as a reference rather than an underlying visible map.
+Stop optimizing the hybrid handoff as the destination. Implement one native visual
+world/camera with native context beyond regional coverage; original UI/state and
+identities remain reference services. Do not restore original terrain for orbit,
+menus or pending work. Verify arbitrary pitch/yaw, not only fixed-angle panning.
+Full shared fine ownership and feature/contact migration are still required;
+removing fallback alone must not be called a completed migration.
+
 14 December follow-up: the user prioritizes **whole-map coverage and connection
 before regional cleanup**, as with the original map. Existing plugin regions may
 need visual edits; retain their accepted visuals and defer that polish while
-assembling one navigable campaign landscape. The separate integration launcher
-currently opens the original campaign with conditional native regional
-presentations, not a completed unified plugin map. Do not present that bridge as
-the delivered migration. The newer coverage-stage verification is recorded in
+assembling one navigable campaign landscape. The former integration launcher
+opened the original campaign with conditional native regional presentations;
+the native visual owner replaces that hybrid rendering policy on 15 December.
+Fine regions still load geographically, so do not present this as completed
+shared fine-tile streaming. The newer verification is recorded in
 the current checkpoint; the 66-check run below is the earlier integration baseline.
 Next implementation work remains shared ground ownership and continuous coverage,
 starting Sicily/Strait/southern Italy, then connecting the prepared regions and
@@ -19,8 +36,9 @@ coverage-first does not authorize incorrect picking or building contacts.
 native regional work into **one continuous original campaign map**, then fill
 missing geography inside that map. Start Sicily -> southern Italy -> central
 Italy. Preserve the original campaign UI, camera/navigation, settlement identities,
-building model and saves; original rendering remains available where integration
-is unfinished. Separate regional viewers are diagnostic tools, not the destination.
+building model and saves; the former original-renderer fallback is superseded by
+the 15 December reference-only correction. Separate regional viewers remain
+diagnostic tools, not the destination.
 Do not continue southern Hispania viewer expansion as the next priority.
 
 8 December latest authorization: the user loves the accepted native Sicily view
@@ -58,6 +76,187 @@ visuals. Blender reference and deferred scope: [DEFERRED-ROMAN-ART.md](DEFERRED-
 Do not start that art redesign during the active migration.
 
 ## Current checkpoint
+
+### Shared coarse terrain and retained scenery verified privately — 15 December
+
+Implemented `campaign_coarse_stream.gd` and `campaign_region_cache.gd`. Same coarse
+and fine Terrain3D nodes, camera and world survive regional changes. A two-entry
+LRU cache (active plus one inactive) retains original regional scenery/source
+state; South -> Sicily -> South and strategic revisits reuse nine original South
+scenery cells. Third-source central Italy evicts inactive Sicily. Inactive sources
+stop scheduling and drain pending scenery/rivers/alignment against their original
+still-active frame before parking. Hidden GPU regions are cleared at strategic
+zoom. Cold source construction and geography-driven source/frame activation remain.
+Only the two existing map launchers remain; no terrain/art/manifests regenerated.
+
+Final RTX 3060 / D3D12 validations, under `godot-prototype/evidence/terrain3d/`:
+
+- **147 checks**, `retained-regions/2026-12-15T18-03-56/validation.json`: exact coarse
+  source height/control/uniforms; shared terrain/camera/world identities; source
+  cell retention and inactive quiescence; bounded cache/LRU; strategic revisits;
+  empty native datasets/cache and zero orphan MultiMesh nodes after close.
+- **20,037 checks**, `continuous-scenery-adaptation/2026-12-15T17-54-36/validation.json`:
+  exact source GPU buffers, bounded visible realignment, scheduling pause and close.
+- **118 checks**, `native-visual-owner/2026-12-15T18-06-07/validation.json`: 24 angles,
+  modes/menu and Sicily/central/South travel; zero original/base angle switches.
+- **14 checks**, `native-owner-boot/2026-12-15T18-09-06/validation.json`: exact native
+  launcher arguments, native-ready cover release at 44.266 s, F11/Escape/menu and
+  complete close. No pending visible scenery at release.
+
+All four final full consoles are clean, including exit-time resource/RID checks.
+Earlier 146-check route reports leaked resources after the normal log closed and
+are not accepted evidence. Cause: a non-rendering reference settlement coroutine
+still held detached meshes during Roma/Neapolis assembly. Native close now stops
+new reference updates and drains settlement/visual/building preparation as well
+as scenery/rivers, then flushes deferred deletion. Final close waited 3.201 s for
+that coroutine and left zero detached MultiMeshes. Original source code unchanged.
+Inspected screenshots show native ground, ocean and retained vegetation together.
+Fresh receipt `retained-regions-v1/receipt.json`; see
+[RETAINED-REGIONS.md](RETAINED-REGIONS.md) for exact scope and lifecycle details.
+Generation and immediate verification exit 0: 8,126 inputs, 20 evidence files,
+8,117 prior inputs unchanged; four permitted controller/fine/scenery/test changes.
+
+Remaining blockers: no peak RAM or frame-budget claim. Two CPU source/scenery
+entries stay resident. Route coarse publication 301-428 ms; cached restoration
+713/1,043 ms plus preceding parking work. Cold startup/loading still slow.
+Actual South fine ownership perimeter: 128 finite samples, maximum source/coarse
+delta **239.163 m** near **15.4719265 E, 38.1788796 N** (native vertices within two
+source spacings of the edge). This is an open seam blocker, not a crack-width
+measurement or boundary acceptance. Picking/building contacts remain uncertified.
+
+Next concrete action: implement and prove a consistent rendered/sampled correction
+at that actual fine/coarse ownership boundary, retaining immutable original
+rasters, source manifests and accepted coast/water behavior. Validate boundary
+heights/normals and motion across it before extending join certification along
+Sicily/Strait/southern Italy. Keep shared owners, retained scenery, original
+gameplay/state/settlement contracts and the two launchers. No public region live claim.
+
+### Shared fine terrain verified privately — 15 December
+
+Implemented one persistent host-owned fine Terrain3D node with at most a 2 by 2
+window of accepted source-native regions. Same fine node and native camera survive
+Strait -> Taormina -> Etna -> Taormina, including differing region dimensions.
+Parent/fine ownership uses actual resident masks; source fine nodes are retired.
+Coarse terrain/scenery still load as regional scenes. Original renderer remains
+non-rendering reference/UI/state only. This is not completed shared map streaming
+or a public region activation. Only the two approved launchers remain.
+
+Scenery keeps its previous complete visible GPU buffer during height realignment;
+repeated terrain updates restart unfinished sampling. Source cells and non-height
+attributes survive. Native tree selection waits using original scenery proxies.
+No native data, art, regional manifests or settlement identities regenerated.
+
+Final RTX 3060 / D3D12 checks, under `godot-prototype/evidence/terrain3d/`:
+
+- Fine streaming **58 checks**, `shared-fine-stream/2026-12-15T16-47-30/validation.json`:
+  exact height/control images, zero sampled source-height error, live custom
+  shader uniforms, actual water-disabled GPU ground contribution, retained cells,
+  six publications, maximum four tiles, minimum 7,156 visible instances on local
+  motion and zero renderer switches. Inspected Sicily image restores ground,
+  native ocean and vegetation together.
+- Scenery **20,036 checks**, `continuous-scenery-adaptation/2026-12-15T16-28-26/validation.json`:
+  exact original synchronous buffers, visible complete-buffer retention, repeated
+  authority changes, bounded samples, revision closure, retirement and close.
+- Orbit/modes/core travel **118 checks**, `native-visual-owner/2026-12-15T16-50-26/validation.json`:
+  24 pitch/yaw views, zero base/original angle switches, preserved camera/world,
+  menu, political/research/static water modes and Sicily/central/South travel.
+- Actual native launch **14 checks**, `native-owner-boot/2026-12-15T16-55-28/validation.json`:
+  exact launcher `--view=pellaro` arguments, native-ready cover release at 40.087 s,
+  F11/Escape/menu, original model identity and orderly close. No visible pending
+  scenery at release. Earlier run without the launcher argument is not evidence.
+
+All four final logs have no engine/script errors. Receipt:
+`shared-fine-stream-v1/receipt.json`; generator/verifier:
+`tools/terrain3d-shared-fine-receipt.mjs`. Prior-input preflight preserves 8,112
+inputs; only native owner, scenery decorator and scenery test changed. See
+[SHARED-FINE-STREAM.md](SHARED-FINE-STREAM.md) for implementation and pitfalls.
+Receipt generation and immediate verification exit 0: 8,121 inputs, 21 evidence
+files. Previous completed receipts/reports are retained unchanged.
+
+Remaining blockers: Strait publication still 273-425 ms (all measured source
+publications 25-425 ms); no frame-budget completion claim. Fine GPU map window
+uses at most 16,777,216 texels versus the Strait source's 25,165,824; CPU source
+images and initial full source loading remain, so no peak RAM reduction claim.
+Interior fine/parent height differences reached 292.78 m; this is not a seam
+measurement or boundary acceptance. Gameplay picking/building contact gates remain.
+
+Next concrete action: extend persistent ownership to coarse ground across
+Sicily/Strait/southern Italy and retain regional scenery, replacing scene-driven
+handoffs. Measure actual resident-window/source boundary heights, coasts and
+water continuity before calling any join seamless. Preserve current fine ground,
+native materials/ocean policy, existing gameplay/state contracts and two launchers.
+
+### Launcher consolidation completed — 15 December
+
+Exactly two root CMD launchers remain: original `Open-Italy-Sicily.cmd` and new
+`Open-Continuous-Campaign.cmd`, both unchanged. Archived 47 other root CMDs and
+eight top-level Godot preview PS1s under `docs/terrain3d/archived-launchers/` with
+non-executable `.txt` extensions. Archive manifest records original paths, sizes
+and exact SHA-256 hashes for all 55 files (11,409 bytes). No current native-owner
+receipt input is relocated; original `run.ps1` and commands such as `-View etna`
+continue to work. Developer tools/evidence scripts remain outside normal entry
+points. Root README identifies the two map versions.
+Verification: all 55 archive byte lengths/hashes match; only two root CMDs and
+the single original top-level project PS1 runner remain. Retained launchers and
+runner have no Git diff. Current native-owner receipt verifies 8,115 inputs and
+16 evidence files, exit 0. Milestone JSON parses and `git diff --check` exits 0.
+
+Workspace audit: approximately 47.1 GiB of disk storage, primarily Git (16.07),
+map data (14.50), evidence (7.59) and scratch (6.43). No Godot process was running.
+Launcher cleanup is not a RAM or substantial disk-space reduction. No assets,
+terrain data, completed evidence, Git history or caches were deleted. Details:
+`STORAGE-AUDIT-2026-12-15.md`. Next migration action remains shared native fine
+ground/scenery streaming; keep reference rendering disabled in the new map.
+
+### Native visual owner correction verified — 15 December
+
+Added `campaign_native_owner.gd` and `campaign_native_background.gd`; the continuous
+boot now selects the new owner. Implemented architecture: one native map world and
+persistent metre camera, original reference camera non-current and world hidden,
+regional tile-mask clipped distant geography in the same world, no angle/menu
+handoff to the old map. One private visual authority routes regional ground and
+reference-derived distant geography. Sealed regional scripts/data are untouched.
+The original baseline reproduces **8/24** pitch/yaw views switching to the coarse
+base (`native-visual-owner/2026-12-15T13-07-46/`). Those angle witnesses did not draw legacy
+ground, but the old policy also explicitly restores that renderer for menus/modes.
+The first new-owner GPU candidate keeps detailed South visible **24/24** with
+zero base/legacy switches; its viewport-enumeration assertion failed and is not
+final acceptance. PNGs at 8 and 48 degrees were visually inspected, showing stable
+native ground, water and vegetation. Added source-data native political/research/
+water adapters and asynchronous visual snapshots of functional building models.
+The renderer is now a sibling of the reference campaign in the actual boot.
+Final RTX/D3D12 ownership/modes/core travel validation passes **118 checks**, exit
+0, at `native-visual-owner/2026-12-15T13-13-36/validation.json`. All 24 pitch/yaw
+combinations retain detailed South; zero angle-driven base/legacy switches. The
+single map viewport and persistent camera/world survive menus, research, native
+static/animated water, political mode and travel through Sicily, central Italy
+and South. Native research labels match all 674 source-eligible references;
+35 approved labels retain identities. Plugin internal MouseViewport/DBufferViewport
+passes explain the initial enumeration failure; final topology distinguishes those
+utility passes from the campaign map viewport.
+
+Actual continuous launcher validation passes **14 checks**, exit 0, at
+`native-owner-boot/2026-12-15T13-20-23/validation.json`: native-ready cover release,
+reference camera inactive, independent sibling visual owner, original UI/model,
+F11, Escape, menu and close without restoring original ground. Startup now uses
+`campaign_native_loading.gd`, disables old landscape preparation and waits for
+native terrain/scenery (39.584 seconds measured). The first boot fixture failed
+F11 because it kept GUI input disabled; final input delivery is enabled and passes.
+Final logs have no script/shader, worker-cleanup or ObjectDB leak warnings.
+
+Evidence paths above are relative to `godot-prototype/evidence/terrain3d/`.
+Receipt `native-visual-owner-v1/receipt.json` verifies **8,115 inputs / 16 evidence
+files**, retaining **8,106 prior inputs unchanged**; only the existing continuous
+boot changes, plus newly bound native owner/context/features/loading/test code.
+Generator `tools/terrain3d-native-owner-receipt.mjs` (`--verify`). Details and
+limits: `NATIVE-VISUAL-OWNER.md`. Startup, low-angle and political PNGs inspected.
+No completed migration, native contact/picking parity or region activation claim.
+Functional building model snapshots render natively, but contact/placement parity
+remains gated. Next concrete implementation: shared fine ground/scenery streaming
+instead of focus-driven whole regional scene replacement, with adjacent coast/
+water continuity proof. Do not restore old rendering or resume polishing the old
+hybrid controller as the destination. Existing 14 December performance evidence
+describes that historical controller, not a new-owner performance certificate.
 
 <!-- sequential-publication-start -->
 ### Repository publication — 15 December

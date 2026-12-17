@@ -7,7 +7,8 @@ class View:
 	var frame=Frame.new()
 class Authority:
 	extends RefCounted
-	func sample_surface(lon,lat):return {"status":"ready" if lon>=0. else "missing","elevation_metres":12.+lon*.01+lat*.02}
+	var offset=0.
+	func sample_surface(lon,lat):return {"status":"ready" if lon>=0. else "missing","elevation_metres":offset+12.+lon*.01+lat*.02}
 class Materials:
 	extends RefCounted
 	var cache={}
@@ -59,6 +60,10 @@ func run():
 	check(source.actor_revision.pending==1 and adapter.source_revision()==-1,"Partial mutation keeps owner revision pending")
 	check(adapter.visible_pending_cells()==["test"] and not adapter.is_ready(),"Readiness includes native alignment work")
 	check(node.multimesh.buffer==before,"Partial work never publishes a partial GPU buffer")
+	adapter.source_paused=true;var paused_ticks=source.ticks
+	adapter.tick()
+	check(source.ticks==paused_ticks and not adapter.jobs.is_empty(),"Parking pauses new source scheduling while unfinished alignment can advance")
+	adapter.source_paused=false
 	var ticks=1
 	while not adapter.jobs.is_empty() and ticks<1000:
 		adapter.tick();candidate.adapt_scenery();ticks+=1
@@ -74,6 +79,21 @@ func run():
 	check(adapter.profile.maxSamplesPerTick<=128 and adapter.profile.samples==513,"Hard sample limit holds across every update")
 	check(source.actor_revision.pending==0 and adapter.is_ready(),"Completed work closes revision and readiness")
 	check(node.get_parent().get_meta("campaign_adaptation_revision",0)==1,"Completed node wakes native-tree selection without camera movement")
+	var grounded=node.multimesh.buffer;var visibility=node.visibility_range_end;var margin=node.extra_cull_margin
+	candidate.terrain_surface_authority.offset=100.;adapter.realign_existing();adapter.tick()
+	check(node.visible and node.multimesh.buffer==grounded and adapter.has_realignments(),"Realignment retains the previous complete visible GPU batch")
+	check(source.actor_revision.pending==1 and not adapter.is_ready(),"Realignment participates in owner readiness")
+	# Change authority again before completion: earlier samples must be restarted.
+	candidate.terrain_surface_authority.offset=200.;adapter.realign_existing()
+	var retries=0
+	while not adapter.jobs.is_empty() and retries<1000:adapter.tick();retries+=1
+	check(retries<1000 and source.actor_revision.pending==0 and adapter.is_ready(),"Repeated terrain changes finish without duplicate revision jobs")
+	for i in 513:
+		for offset in 20:
+			var index=i*20+offset
+			if offset==7 and i>=3:check(absf(node.multimesh.buffer[index]-grounded[index]-.2)<.000001,"All restarted height samples use the latest surface")
+			else:check(node.multimesh.buffer[index]==grounded[index],"Realignment retains attributes and missing-surface transforms")
+	check(node.visible and node.visibility_range_end==visibility and node.extra_cull_margin==margin,"Realignment never repeats native culling conversion")
 	var multiple=cell(candidate,"multiple",257);var group=multiple.get_parent();var twin=multiple.duplicate();twin.multimesh=multiple.multimesh.duplicate(true);group.add_child(twin)
 	adapter.tick()
 	check(group.get_meta("campaign_adaptation_revision",0)==0,"Partially aligned cell does not repeatedly wake native-tree selection")

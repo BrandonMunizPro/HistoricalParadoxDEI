@@ -2,6 +2,15 @@
 
 Repository for a historical strategy game.
 
+## Open a map
+
+- **Original reference / POC:** [Open-Italy-Sicily.cmd](Open-Italy-Sicily.cmd)
+- **New native map:** [Open-Continuous-Campaign.cmd](Open-Continuous-Campaign.cmd)
+
+These are the two map launchers. The new map uses F11 for fullscreen. Former
+regional, fullscreen and preview shortcuts are preserved as non-executable
+historical records under `docs/terrain3d/archived-launchers/`.
+
 ## What is established
 
 - The **campaign simulation is authoritative**. It owns strategic state: the

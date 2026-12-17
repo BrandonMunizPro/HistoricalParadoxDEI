@@ -7,7 +7,8 @@ var source
 var owner_ref:WeakRef
 var jobs=[]
 var closed=false
-var profile={"ticks":0,"maxTickMs":0.,"totalMs":0.,"maxSamplesPerTick":0,"samples":0,"completedNodes":0,"cancelledNodes":0,"peakPendingNodes":0,"sourceSnapshots":0,"rendererReads":0,"maxCaptureMs":0.,"maxSampleChunkMs":0.,"maxPublishMs":0.}
+var source_paused=false
+var profile={"ticks":0,"maxTickMs":0.,"totalMs":0.,"maxSamplesPerTick":0,"samples":0,"completedNodes":0,"cancelledNodes":0,"peakPendingNodes":0,"sourceSnapshots":0,"rendererReads":0,"maxCaptureMs":0.,"maxSampleChunkMs":0.,"maxPublishMs":0.,"retainedVisibleRealignments":0}
 func _init(original,owner):source=original;owner_ref=weakref(owner)
 func _get(property):return source.get(property) if source!=null else null
 func _set(property,value):
@@ -25,9 +26,32 @@ func resident_instances():return source.resident_instances()
 func resident_composition():return source.resident_composition()
 func resident_vegetation():return source.resident_vegetation()
 func pin_startup_cells():source.pin_startup_cells()
+func has_realignments():
+	for job in jobs:
+		if job.get("realign",false):return true
+	return false
+func realign_existing():
+	if closed:return
+	for group in [source.roots,source.local_roots]:
+		for id in group:
+			var root=group[id]
+			for node in root.get_children():
+				if not node is MultiMeshInstance3D or not node.has_meta("native_sicily_adapted"):continue
+				if node.get_meta("campaign_adapting",false):
+					# A second tile publication invalidates samples already taken by
+					# an unfinished job. Restart it against the current authority.
+					for job in jobs:
+						if job.node.get_ref()==node:job.index=0
+					continue
+				var snapshot=InstanceSource.snapshot(node.multimesh)
+				var buffer=snapshot.data if not snapshot.is_empty() else node.multimesh.buffer
+				node.set_meta("campaign_adapting",true);node.set_meta("campaign_realigning",true)
+				jobs.append({"id":id,"group":group,"root":weakref(root),"node":weakref(node),"buffer":buffer,"index":0,"visible":node.visible,"transform":node.global_transform,"realign":true})
+				# Keep the last complete GPU buffer on screen until replacement.
+				source.actor_revision.begin();profile.retainedVisibleRealignments+=1
 func tick():
 	if closed:return
-	source.tick()
+	if not source_paused:source.tick()
 	var began=Time.get_ticks_usec();var owner=owner_ref.get_ref()
 	if owner==null:return
 	for group in [source.roots,source.local_roots]:
@@ -68,9 +92,11 @@ func tick():
 		if job.index==node.multimesh.instance_count:
 			var publish_began=Time.get_ticks_usec()
 			node.multimesh.buffer=job.buffer
-			node.multimesh.mesh=owner.adapt_mesh(node.multimesh.mesh)
-			node.visibility_range_end*=1000.;node.visibility_range_end_margin*=1000.;node.extra_cull_margin*=1000.
+			if not job.get("realign",false):
+				node.multimesh.mesh=owner.adapt_mesh(node.multimesh.mesh)
+				node.visibility_range_end*=1000.;node.visibility_range_end_margin*=1000.;node.extra_cull_margin*=1000.
 			node.set_meta("campaign_adapting",false);node.visible=job.visible
+			node.set_meta("campaign_realigning",false)
 			jobs.pop_front();source.actor_revision.end();profile.completedNodes+=1
 			# One wake per completed cell, rather than re-sorting every resident
 			# tree after each small species batch. Proxies appear per batch.
@@ -86,6 +112,6 @@ func prepare_campaign_close():
 	closed=true
 	for job in jobs:
 		var node=job.node.get_ref()
-		if is_instance_valid(node):node.visible=false;node.remove_meta("native_sicily_adapted");node.remove_meta("campaign_adapting")
+		if is_instance_valid(node):node.visible=false;node.remove_meta("native_sicily_adapted");node.remove_meta("campaign_adapting");node.remove_meta("campaign_realigning")
 		source.actor_revision.end();profile.cancelledNodes+=1
 	jobs.clear()
