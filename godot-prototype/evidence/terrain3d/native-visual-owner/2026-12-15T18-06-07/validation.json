@@ -1,0 +1,423 @@
+{
+  "checks": 118,
+  "details": {
+    "angleBaseSwitches": 0,
+    "angleOriginalSwitches": 0,
+    "baseline": false,
+    "controller": {
+      "area": "south",
+      "baseError": "",
+      "basePresented": false,
+      "baseReady": true,
+      "busy": false,
+      "campaignCameraUnchanged": true,
+      "campaignCutover": false,
+      "campaignPublicationUnchanged": true,
+      "coarseStream": {
+        "profile": {
+          "maxResidentTexels": 16777216,
+          "maxResidentTiles": 16,
+          "publicationMs": [
+            277,
+            282,
+            368,
+            396
+          ],
+          "publications": 4,
+          "retiredSourceTerrains": 4,
+          "sourceTexels": 16777216,
+          "workerMs": []
+        },
+        "residentTiles": 16,
+        "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+        "terrainId": 219462766536
+      },
+      "coastCacheDetached": 0,
+      "coastCacheRejected": 0,
+      "detailReady": false,
+      "error": "",
+      "failedAreas": {},
+      "fineStream": {
+        "activeSource": "calabria_strait",
+        "profile": {
+          "maxResidentTexels": 16777216,
+          "maxResidentTiles": 4,
+          "publicationMs": [
+            397,
+            93,
+            423
+          ],
+          "publications": 3,
+          "retiredSourceTerrains": 8,
+          "sourceTexels": 25165824,
+          "workerMs": [
+            0,
+            0,
+            0
+          ]
+        },
+        "residentTiles": 4,
+        "revision": 7,
+        "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+        "terrainId": 219395657668,
+        "workerPending": false
+      },
+      "nativeCamera": 217382391536,
+      "nativeFeatures": {
+        "actorError": "",
+        "actorJob": {
+          "budgetOverruns": 0,
+          "buildProfile": {},
+          "buildStage": "shaders",
+          "captureProfile": {},
+          "cpuSourceBuffers": 0,
+          "error": "",
+          "materialProfile": {},
+          "maxPhaseUsec": {
+            "build": 102,
+            "validate": 0
+          },
+          "maxReadbackCallbackUsec": 0,
+          "maxStepUsec": 102,
+          "phase": "build",
+          "readbackBatches": 0,
+          "readbackTotalUsec": 0,
+          "shaderPreparation": {},
+          "sourceRevision": 26,
+          "steps": 2,
+          "validationDone": 0,
+          "validationProfile": {},
+          "validationTotal": 0
+        },
+        "approvedLabels": 35,
+        "functionalActorsReady": false,
+        "groundShaders": 18,
+        "researchEnabled": false,
+        "researchLabels": 674,
+        "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+        "waterTime": 16.294535333333343
+      },
+      "nativeWorld": -9223371827995209986,
+      "originalRequired": false,
+      "pending": "",
+      "pendingDetailFrames": 282,
+      "preparedAreas": 23,
+      "presented": true,
+      "referenceCameraCurrent": false,
+      "referenceWorldVisible": false,
+      "regionCache": {
+        "capacity": 2,
+        "entries": {
+          "central": {
+            "active": false,
+            "localCells": 1,
+            "ownerPending": 0,
+            "pendingAlignments": 0,
+            "producerBusy": false,
+            "sourcePaused": true,
+            "viewId": 545779617760
+          },
+          "south": {
+            "active": true,
+            "localCells": 1,
+            "ownerPending": 1,
+            "pendingAlignments": 0,
+            "producerBusy": true,
+            "sourcePaused": false,
+            "viewId": 628289967421
+          }
+        },
+        "profile": {
+          "coldLoads": 4,
+          "evictions": 2,
+          "parkMs": [
+            695,
+            1904,
+            526
+          ],
+          "peakEntries": 2,
+          "restoreMs": [],
+          "reuses": 0
+        },
+        "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+      },
+      "renderLease": {
+        "acquisitions": 1,
+        "active": true,
+        "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+      },
+      "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+      "sharedVisualAuthority": {
+        "contractVersion": 1,
+        "defaultProvider": "native-campaign-visual-owner-v1",
+        "frame": {
+          "id": "native-campaign-owner@16.000000000000,39.200000000000#7",
+          "originLonLat": [
+            16.0,
+            39.2
+          ],
+          "originRevision": 7,
+          "projectionOriginLonLat": [
+            13.5,
+            41.5
+          ],
+          "units": "metres"
+        },
+        "publicationRevision": 7,
+        "publishedRegions": {},
+        "stagedRegions": {}
+      },
+      "transitions": [
+        {
+          "area": "south",
+          "generation": 1,
+          "loadMs": 7207
+        },
+        {
+          "area": "sicily",
+          "generation": 2,
+          "loadMs": 5912
+        },
+        {
+          "area": "central",
+          "generation": 3,
+          "loadMs": 8106
+        },
+        {
+          "area": "south",
+          "generation": 4,
+          "loadMs": 7490
+        }
+      ],
+      "visualOwner": "native-only"
+    },
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "scope": "Actual campaign pitch/yaw/visible ownership, native mode bindings and core travel. Not full gameplay or all-region fine seams/contact certification.",
+    "viewportTopology": [
+      {
+        "camera": "NativeCampaignCamera",
+        "path": "/root/@Node@424/NativeCampaignPresentation"
+      },
+      {
+        "camera": "MouseCamera",
+        "path": "/root/@Node@424/NativeCampaignPresentation/@Node3D@428/ContinuousNativeGround/MouseViewport"
+      },
+      {
+        "camera": "none",
+        "path": "/root/@Node@424/NativeCampaignPresentation/@Node3D@428/ContinuousNativeGround/DBufferViewport"
+      },
+      {
+        "camera": "MouseCamera",
+        "path": "/root/@Node@424/NativeCampaignPresentation/SharedFineTileStream/SharedNativeFineGround/MouseViewport"
+      },
+      {
+        "camera": "none",
+        "path": "/root/@Node@424/NativeCampaignPresentation/SharedFineTileStream/SharedNativeFineGround/DBufferViewport"
+      },
+      {
+        "camera": "MouseCamera",
+        "path": "/root/@Node@424/NativeCampaignPresentation/SharedCoarseTerrain/SharedNativeCoarseGround/MouseViewport"
+      },
+      {
+        "camera": "none",
+        "path": "/root/@Node@424/NativeCampaignPresentation/SharedCoarseTerrain/SharedNativeCoarseGround/DBufferViewport"
+      }
+    ],
+    "witnesses": [
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 8.0,
+        "referenceCameraCurrent": false,
+        "yaw": 0.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 8.0,
+        "referenceCameraCurrent": false,
+        "yaw": 90.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 8.0,
+        "referenceCameraCurrent": false,
+        "yaw": 180.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 8.0,
+        "referenceCameraCurrent": false,
+        "yaw": 270.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 15.0,
+        "referenceCameraCurrent": false,
+        "yaw": 0.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 15.0,
+        "referenceCameraCurrent": false,
+        "yaw": 90.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 15.0,
+        "referenceCameraCurrent": false,
+        "yaw": 180.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 15.0,
+        "referenceCameraCurrent": false,
+        "yaw": 270.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 25.0,
+        "referenceCameraCurrent": false,
+        "yaw": 0.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 25.0,
+        "referenceCameraCurrent": false,
+        "yaw": 90.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 25.0,
+        "referenceCameraCurrent": false,
+        "yaw": 180.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 25.0,
+        "referenceCameraCurrent": false,
+        "yaw": 270.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 48.0,
+        "referenceCameraCurrent": false,
+        "yaw": 0.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 48.0,
+        "referenceCameraCurrent": false,
+        "yaw": 90.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 48.0,
+        "referenceCameraCurrent": false,
+        "yaw": 180.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 48.0,
+        "referenceCameraCurrent": false,
+        "yaw": 270.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 70.0,
+        "referenceCameraCurrent": false,
+        "yaw": 0.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 70.0,
+        "referenceCameraCurrent": false,
+        "yaw": 90.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 70.0,
+        "referenceCameraCurrent": false,
+        "yaw": 180.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 70.0,
+        "referenceCameraCurrent": false,
+        "yaw": 270.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 89.0,
+        "referenceCameraCurrent": false,
+        "yaw": 0.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 89.0,
+        "referenceCameraCurrent": false,
+        "yaw": 90.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 89.0,
+        "referenceCameraCurrent": false,
+        "yaw": 180.0
+      },
+      {
+        "base": false,
+        "legacyVisible": false,
+        "native": true,
+        "pitch": 89.0,
+        "referenceCameraCurrent": false,
+        "yaw": 270.0
+      }
+    ]
+  },
+  "failures": [],
+  "passed": true
+}

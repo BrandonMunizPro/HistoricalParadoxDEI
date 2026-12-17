@@ -1,0 +1,154 @@
+{
+  "checks": 14,
+  "details": {
+    "controller": {
+      "area": "south",
+      "baseError": "",
+      "basePresented": false,
+      "baseReady": true,
+      "busy": false,
+      "campaignCameraUnchanged": true,
+      "campaignCutover": false,
+      "campaignPublicationUnchanged": true,
+      "coarseStream": {
+        "profile": {
+          "maxResidentTexels": 16777216,
+          "maxResidentTiles": 16,
+          "publicationMs": [
+            271
+          ],
+          "publications": 1,
+          "retiredSourceTerrains": 1,
+          "sourceTexels": 16777216,
+          "workerMs": []
+        },
+        "residentTiles": 16,
+        "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+        "terrainId": 220704280563
+      },
+      "coastCacheDetached": 0,
+      "coastCacheRejected": 0,
+      "detailReady": true,
+      "error": "",
+      "failedAreas": {},
+      "fineStream": {
+        "activeSource": "calabria_strait",
+        "profile": {
+          "maxResidentTexels": 16777216,
+          "maxResidentTiles": 4,
+          "publicationMs": [
+            383
+          ],
+          "publications": 1,
+          "retiredSourceTerrains": 1,
+          "sourceTexels": 25165824,
+          "workerMs": [
+            0
+          ]
+        },
+        "residentTiles": 4,
+        "revision": 2,
+        "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+        "terrainId": 220637171695,
+        "workerPending": false
+      },
+      "nativeCamera": 218623905643,
+      "nativeFeatures": {
+        "actorError": "",
+        "actorJob": {},
+        "approvedLabels": 35,
+        "functionalActorsReady": true,
+        "groundShaders": 5,
+        "researchEnabled": false,
+        "researchLabels": 0,
+        "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+        "waterTime": 10.792824666666665
+      },
+      "nativeWorld": -9223371826619478178,
+      "originalRequired": false,
+      "pending": "",
+      "pendingDetailFrames": 212,
+      "preparedAreas": 23,
+      "presented": true,
+      "referenceCameraCurrent": false,
+      "referenceWorldVisible": false,
+      "regionCache": {
+        "capacity": 2,
+        "entries": {
+          "south": {
+            "active": true,
+            "localCells": 9,
+            "ownerPending": 1,
+            "pendingAlignments": 0,
+            "producerBusy": true,
+            "sourcePaused": false,
+            "viewId": 240249737210
+          }
+        },
+        "profile": {
+          "coldLoads": 1,
+          "evictions": 0,
+          "parkMs": [],
+          "peakEntries": 1,
+          "restoreMs": [],
+          "reuses": 0
+        },
+        "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+      },
+      "renderLease": {
+        "acquisitions": 1,
+        "active": true,
+        "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+      },
+      "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+      "sharedVisualAuthority": {
+        "contractVersion": 1,
+        "defaultProvider": "native-campaign-visual-owner-v1",
+        "frame": {
+          "id": "native-campaign-owner@16.000000000000,39.200000000000#1",
+          "originLonLat": [
+            16.0,
+            39.2
+          ],
+          "originRevision": 1,
+          "projectionOriginLonLat": [
+            13.5,
+            41.5
+          ],
+          "units": "metres"
+        },
+        "publicationRevision": 1,
+        "publishedRegions": {},
+        "stagedRegions": {}
+      },
+      "transitions": [
+        {
+          "area": "south",
+          "generation": 1,
+          "loadMs": 13273
+        }
+      ],
+      "visualOwner": "native-only"
+    },
+    "loading": {
+      "blockedMs": 44266,
+      "releases": [
+        {
+          "distance": 1.2,
+          "focus": [
+            15.644000053405762,
+            38.02399826049805
+          ],
+          "ms": 44266,
+          "owner": "native"
+        }
+      ],
+      "screens": 1,
+      "stageMs": {},
+      "visiblePendingAtRelease": 0
+    },
+    "scope": "Actual continuous launcher, native readiness/startup, original UI/state, F11/Escape/menu and close; no gameplay/contact or all-region fine seam certificate."
+  },
+  "failures": [],
+  "passed": true
+}

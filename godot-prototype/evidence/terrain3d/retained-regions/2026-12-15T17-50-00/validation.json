@@ -1,0 +1,222 @@
+{
+  "checks": 146,
+  "details": {
+    "boundary": {
+      "maximumHeightDifferenceMetres": 239.16326904296875,
+      "samples": 128,
+      "scope": "Native vertices within two source spacings of an actual owned/unowned boundary; source/coarse delta, not a certified seam or rendered crack width.",
+      "worst": {
+        "coarse": 940.1050415039063,
+        "fine": 1179.268310546875,
+        "geo": {
+          "lat": 38.17887964770719,
+          "lon": 15.47192650420392
+        }
+      }
+    },
+    "controller": {
+      "area": "central",
+      "baseError": "",
+      "basePresented": false,
+      "baseReady": true,
+      "busy": false,
+      "campaignCameraUnchanged": true,
+      "campaignCutover": false,
+      "campaignPublicationUnchanged": true,
+      "coarseStream": {
+        "profile": {
+          "maxResidentTexels": 16777216,
+          "maxResidentTiles": 16,
+          "publicationMs": [
+            375,
+            261,
+            359,
+            373,
+            416
+          ],
+          "publications": 5,
+          "retiredSourceTerrains": 3,
+          "sourceTexels": 16777216,
+          "workerMs": []
+        },
+        "residentTiles": 16,
+        "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+        "terrainId": 217701158857
+      },
+      "coastCacheDetached": 2,
+      "coastCacheRejected": 0,
+      "detailReady": false,
+      "error": "",
+      "failedAreas": {},
+      "fineStream": {
+        "activeSource": "",
+        "profile": {
+          "maxResidentTexels": 16777216,
+          "maxResidentTiles": 4,
+          "publicationMs": [
+            628,
+            116,
+            426,
+            464
+          ],
+          "publications": 4,
+          "retiredSourceTerrains": 7,
+          "sourceTexels": 4194304,
+          "workerMs": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "residentTiles": 0,
+        "revision": 10,
+        "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+        "terrainId": 217634049989,
+        "workerPending": false
+      },
+      "nativeCamera": 215620783924,
+      "nativeFeatures": {
+        "actorError": "",
+        "actorJob": {
+          "budgetOverruns": 0,
+          "buildProfile": {},
+          "buildStage": "shaders",
+          "captureProfile": {},
+          "cpuSourceBuffers": 0,
+          "error": "",
+          "materialProfile": {},
+          "maxPhaseUsec": {
+            "build": 94,
+            "validate": 0
+          },
+          "maxReadbackCallbackUsec": 0,
+          "maxStepUsec": 94,
+          "phase": "build",
+          "readbackBatches": 0,
+          "readbackTotalUsec": 0,
+          "shaderPreparation": {},
+          "sourceRevision": 26,
+          "steps": 2,
+          "validationDone": 0,
+          "validationProfile": {},
+          "validationTotal": 0
+        },
+        "approvedLabels": 35,
+        "functionalActorsReady": false,
+        "groundShaders": 15,
+        "researchEnabled": false,
+        "researchLabels": 0,
+        "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+        "waterTime": 37.63498733333342
+      },
+      "nativeWorld": -9223371829924589785,
+      "originalRequired": false,
+      "pending": "",
+      "pendingDetailFrames": 945,
+      "preparedAreas": 23,
+      "presented": true,
+      "referenceCameraCurrent": false,
+      "referenceWorldVisible": false,
+      "regionCache": {
+        "capacity": 2,
+        "entries": {
+          "central": {
+            "active": true,
+            "localCells": 1,
+            "ownerPending": 1,
+            "pendingAlignments": 0,
+            "producerBusy": true,
+            "sourcePaused": false,
+            "viewId": 790542424950
+          },
+          "south": {
+            "active": false,
+            "localCells": 10,
+            "ownerPending": 0,
+            "pendingAlignments": 0,
+            "producerBusy": false,
+            "sourcePaused": true,
+            "viewId": 235786997714
+          }
+        },
+        "profile": {
+          "coldLoads": 3,
+          "evictions": 1,
+          "parkMs": [
+            804,
+            1185,
+            580,
+            6
+          ],
+          "peakEntries": 2,
+          "restoreMs": [
+            639,
+            1146
+          ],
+          "reuses": 2
+        },
+        "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+      },
+      "renderLease": {
+        "acquisitions": 1,
+        "active": true,
+        "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+      },
+      "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+      "sharedVisualAuthority": {
+        "contractVersion": 1,
+        "defaultProvider": "native-campaign-visual-owner-v1",
+        "frame": {
+          "id": "native-campaign-owner@13.500000000000,41.500000000000#8",
+          "originLonLat": [
+            13.5,
+            41.5
+          ],
+          "originRevision": 8,
+          "projectionOriginLonLat": [
+            13.5,
+            41.5
+          ],
+          "units": "metres"
+        },
+        "publicationRevision": 8,
+        "publishedRegions": {},
+        "stagedRegions": {}
+      },
+      "transitions": [
+        {
+          "area": "south",
+          "generation": 1,
+          "loadMs": 35487
+        },
+        {
+          "area": "sicily",
+          "generation": 2,
+          "loadMs": 6392
+        },
+        {
+          "area": "south",
+          "loadMs": 639,
+          "retained": true
+        },
+        {
+          "area": "south",
+          "loadMs": 1146,
+          "retained": true
+        },
+        {
+          "area": "central",
+          "generation": 3,
+          "loadMs": 9611
+        }
+      ],
+      "visualOwner": "native-only"
+    },
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "scope": "Shared coarse ownership, exact native source data, two-entry retained scenery cache, strategic revisit, LRU eviction and close. Cold initialization, seams, performance and gameplay contacts remain.",
+    "southCellsRetained": 9
+  },
+  "failures": [],
+  "passed": true
+}

@@ -1,0 +1,115 @@
+{
+  "checks": 14,
+  "details": {
+    "controller": {
+      "area": "south",
+      "baseError": "",
+      "basePresented": false,
+      "baseReady": true,
+      "busy": false,
+      "campaignCameraUnchanged": true,
+      "campaignCutover": false,
+      "campaignPublicationUnchanged": true,
+      "coastCacheDetached": 0,
+      "coastCacheRejected": 0,
+      "detailReady": true,
+      "error": "",
+      "failedAreas": {},
+      "fineStream": {
+        "activeSource": "calabria_strait",
+        "profile": {
+          "maxResidentTexels": 16777216,
+          "maxResidentTiles": 4,
+          "publicationMs": [
+            491
+          ],
+          "publications": 1,
+          "retiredSourceTerrains": 1,
+          "sourceTexels": 25165824,
+          "workerMs": [
+            0
+          ]
+        },
+        "residentTiles": 4,
+        "revision": 2,
+        "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+        "terrainId": 219680870381,
+        "workerPending": false
+      },
+      "nativeCamera": 217667604330,
+      "nativeFeatures": {
+        "actorError": "",
+        "actorJob": {},
+        "approvedLabels": 35,
+        "functionalActorsReady": true,
+        "groundShaders": 6,
+        "researchEnabled": false,
+        "researchLabels": 0,
+        "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+        "waterTime": 10.877737666666645
+      },
+      "nativeWorld": -9223371827844214959,
+      "originalRequired": false,
+      "pending": "",
+      "pendingDetailFrames": 210,
+      "preparedAreas": 23,
+      "presented": true,
+      "referenceCameraCurrent": false,
+      "referenceWorldVisible": false,
+      "renderLease": {
+        "acquisitions": 1,
+        "active": true,
+        "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+      },
+      "scope": "Persistent native map camera/world and bounded fine tile terrain. Coarse regional/scenery scene loading and gameplay contact certification remain.",
+      "sharedVisualAuthority": {
+        "contractVersion": 1,
+        "defaultProvider": "native-campaign-visual-owner-v1",
+        "frame": {
+          "id": "native-campaign-owner@16.000000000000,39.200000000000#3",
+          "originLonLat": [
+            16.0,
+            39.2
+          ],
+          "originRevision": 3,
+          "projectionOriginLonLat": [
+            13.5,
+            41.5
+          ],
+          "units": "metres"
+        },
+        "publicationRevision": 3,
+        "publishedRegions": {},
+        "stagedRegions": {}
+      },
+      "transitions": [
+        {
+          "area": "south",
+          "generation": 1,
+          "loadMs": 8781
+        }
+      ],
+      "visualOwner": "native-only"
+    },
+    "loading": {
+      "blockedMs": 40087,
+      "releases": [
+        {
+          "distance": 1.2,
+          "focus": [
+            15.644000053405762,
+            38.02399826049805
+          ],
+          "ms": 40087,
+          "owner": "native"
+        }
+      ],
+      "screens": 1,
+      "stageMs": {},
+      "visiblePendingAtRelease": 0
+    },
+    "scope": "Actual continuous launcher, native readiness/startup, original UI/state, F11/Escape/menu and close; no gameplay/contact or all-region fine seam certificate."
+  },
+  "failures": [],
+  "passed": true
+}
