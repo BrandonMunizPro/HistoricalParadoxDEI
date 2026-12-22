@@ -118,7 +118,11 @@ additive catalog update. See [BLACK-SEA-NORTHWEST-NATIVE-COVERAGE.md](BLACK-SEA-
 Initial staged-integrity audit passes 1,259 bindings, 11 active catalogs/31 parent
 entries against the pre-new-route Git index. Final index audit passes **1,284
 bindings, 12 active catalogs, 32 parent entries and three passing reports**.
-Normal commit/push follows under explicit user authorization. Raw source bytes preserved
+Migration bundle committed as `1015312b41441a46551c0b960f86597eb237e02f` under
+explicit user authorization and pushed normally to `origin/main`, exit 0.
+Independent `git ls-remote origin refs/heads/main` confirmed that exact commit
+on GitHub. A documentation-only follow-up records this publication result.
+Raw source bytes preserved
 by Git attributes; only receipt-required ignored evidence logs are force-staged.
 No public live-region, fine-shore/seam/contact/gameplay or performance certificate.
 Prior water anchors, lake authority, South boundary and loading gates remain.

@@ -61,6 +61,10 @@ The initial index audit passed 1,259 bindings across 11 active catalogs and
 31 parent entries. Final index audit passes **1,284 bindings**, **12 active
 catalogs**, **32 parent entries** and **three passing reports**. This verifies
 the actual staged bytes and native parent hashes intended for publication.
+Accumulated coverage/water-LOD bundle committed as
+`1015312b41441a46551c0b960f86597eb237e02f` and pushed normally to `origin/main`,
+exit 0. Independent remote-head query confirms the same commit on GitHub.
+A documentation-only follow-up records the successful publication.
 
 No public live-region, fine shore/seam/contact/gameplay or performance certificate.
 Previous water anchors, lake surface authority, South boundary and loading gates
