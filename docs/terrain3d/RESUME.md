@@ -77,6 +77,59 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+### Crimea/Kerch regional coverage verified — 22 December
+
+Continuing authorized coverage-first work around eleven remaining Crimean/Kerch/
+Taman research records, including Kerkinitis, Tauric Chersonesos, Theodosia and
+Panticapaeum. New `crimea-v1` parent saved/cold verified at [35.2,45.3], 6144 x 4096 samples
+at 100 m, 24 native regions. Same original island/northeast/central/Pontic source
+precedence and masks. Read-only original-adapter census: twelve full frame
+records (including neighboring Olbia), one corrected original lake, zero original
+river features. [32.5,44.3,5.2,2.1] route guarded at 4,515 geographic
+points inside actual projected native sample bounds. Prior sources/IDs/statuses,
+native owners and two launchers retained. Independent source oracle passes
+621,412 checks, max 0.00000000000046 m:
+22,540 central, 10,799 island, 4,572 northeastern and 50,862 Pontic geographic
+probes. Source report `crimea-source/2026-12-22T11-24-54/validation.json` under
+terrain3d evidence. Parent build/cold reload now exit 0: 6,468 checks, maximum
+native import error 0.00005978345871 m. Immutable parent/presentation/catalog
+generated and additive route connected. Routing audit passes 1,946 checks,
+basic-only records 157 -> 146, evidence `coverage-audit/2026-12-22T11-31-07/validation.json`
+under terrain3d evidence. Restricted headless certificate-store error and existing
+source-image export warning remain. Actual RTX 3060 / D3D12 campaign passes
+**2,206 checks**, exit 0, report `crimea-coverage/2026-12-22T11-31-26/validation.json`
+under terrain3d evidence. Includes **2,079 original corrected lake vertex/level/
+topology comparisons**, twelve canonical frame records/statuses, eleven fresh
+routes, 24 resident native regions, source/native agreement within 2 mm, query/
+rendered within 1 mm, interior terrain GPU contribution, near/far water,
+arbitrary pitch/yaw and original-renderer suppression. Crimea -> northwestern
+Black Sea -> cached Panticapaeum -> Pontus -> cached Chersonesos travel retains
+camera/coarse owner and bounded two-entry cache. Final GPU output has no engine/
+script or RID/resource/ObjectDB exit errors; source-image export warnings remain.
+Previous publication is recorded below.
+The one original lake record is wider parent context: vertex bounds north of
+46.6436 N, beyond the active route's 46.4 N northern boundary. Retain full original
+geometry/levels but do not claim that coastal screenshots verify lake visibility
+or contact. North-coast context pose is labeled geographically, not as a lake test.
+See [CRIMEA-NATIVE-COVERAGE.md](CRIMEA-NATIVE-COVERAGE.md).
+Native land at eight new town anchors: Panticapaeum 29.4092 m, Nymphaeum 71.8630 m,
+Tyritake 87.5920 m, Kimmerikon 92.0896 m, Theodosia 43.6816 m, Kerkinitis 13.9980 m,
+Phanagoria 41.4211 m, Gorgippia 22.3059 m. Myrmekion, Tauric Chersonesos and
+Hermonassa remain native water at -80 m; retain all three as fine-shore/contact
+blockers. Coordinates/source land were not changed to force dry placement.
+Inspected Panticapaeum/Chersonesos/Gorgippia captures show native ground/ocean and
+original layouts/scenery where placement permits; coarse shore steps and sparse/
+rejected houses at water anchors remain. Dry points do not certify footprints.
+Fresh `crimea-coverage-v1/receipt.json`: **247 inputs, three passing reports**,
+generation and immediate verification exit 0. Historical receipts/manifests remain
+unchanged after additive catalog update. Final staged-byte audit passes **1,323
+bindings, 13 active catalogs, 33 parent entries and three passing reports**;
+whitespace checks pass. Next: normal commit/push under the user's earlier
+authorization, then Caucasian Black Sea
+coverage around Pityus, Dioscurias and Phasis. No public live-region/fine-shore/
+seam/contact/gameplay or performance certificate. Prior water anchors, lake
+authority, South boundary and loading gates remain open.
+
 ### Northwestern Black Sea regional coverage verified; commit/push authorized — 21 December
 
 User requests continuation plus committing/pushing accumulated changes. Current

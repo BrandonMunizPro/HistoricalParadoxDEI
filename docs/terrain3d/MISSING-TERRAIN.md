@@ -1,15 +1,15 @@
-# Missing regional detail — 18 December 2026
+# Missing regional detail — 22 December 2026
 
 The original map's whole geographic extent already has a continuous basic terrain
 substrate: 12 W–75 E, 12–62 N. Missing regional detail means that only this basic
 layer is available there. It does not mean the map has an empty hole, and routed
 regional terrain does not imply complete fine coast, seam or gameplay parity.
 
-The current runtime connects 34 prepared regional landscapes (Sicily, central and
+The current runtime connects 35 prepared regional landscapes (Sicily, central and
 southern Italy, plus 20 original catalog routes, Sardinia, Corsica, Malta, Crete,
 Macedonia/Thasos, eastern Thrace/Bosporus, western Illyria, northern Adriatic/Istria,
 northern Anatolia/Black Sea, western Black Sea/Lower Danube and northwestern Black
-Sea). Those routes primarily cover Italy,
+Sea, plus Crimea and the Kerch/Taman coast). Those routes primarily cover Italy,
 Greece/Aegean, Anatolia, coastal Maghreb/Libya, Egypt/Nile and Levant/Cyprus.
 They are bounded windows, not complete countries.
 
@@ -22,7 +22,7 @@ They are bounded windows, not complete countries.
 | North Africa | Large inland gaps behind the coastal windows, western/central Sahara and remaining Nile/Nubian coverage. Coastal windows do not cover the whole source sections. |
 | Eastern map | Remaining Anatolian/Caucasus/Black Sea gaps; most Mesopotamia and Arabia; steppe, Iran/Afghanistan and western Indus. |
 
-All **35 approved presentation records** have a detailed regional route. **157
+All **35 approved presentation records** have a detailed regional route. **146
 other original presentation records** are outside those routes. Nesactium, Emona
 and Segestica now have northern-Adriatic/Istrian regional coverage. Nine original Crete, six
 Macedonia/Thasos, ten eastern-Thrace/Bosporus and nine western-Illyrian research
@@ -33,9 +33,9 @@ regional coverage. All keep their original identities and statuses.
 Their identities/coordinates/statuses remain unchanged. This is route membership,
 not confirmation that every routed settlement has migrated buildings/contacts.
 
-The current machine-readable audit contains all 157 IDs/names/coordinates/statuses and
-per-source counts: `godot-prototype/evidence/terrain3d/coverage-audit/2026-12-21T16-06-43/validation.json`.
-Its **1,904 assertions pass**, exit 0. It samples global-mask land at half-degree
+The current machine-readable audit contains all 146 IDs/names/coordinates/statuses and
+per-source counts: `godot-prototype/evidence/terrain3d/coverage-audit/2026-12-22T11-31-07/validation.json`.
+Its **1,946 assertions pass**, exit 0. It samples global-mask land at half-degree
 spacing, with an additional .02-degree original Italy-mask island census. These
 coarse diagnostics cannot certify every island, shore or hole. Original source
 sections overlap, so their counts must not be summed or treated as area coverage.
@@ -96,8 +96,12 @@ corrected lakes and eight full river features; see
 [BLACK-SEA-NORTHWEST-NATIVE-COVERAGE.md](BLACK-SEA-NORTHWEST-NATIVE-COVERAGE.md).
 Tyras and Olbia have regional routes; Tyras remains native water at its unchanged
 anchor and needs fine shoreline/contact work.
-Next geographic work audits remaining Crimea around Kerkinitis, Tauric
-Chersonesos, Theodosia and the Kerch settlements,
+Crimea/Kerch coverage passes 2,206 GPU checks and 621,412 source checks; see
+[CRIMEA-NATIVE-COVERAGE.md](CRIMEA-NATIVE-COVERAGE.md). Eleven original research
+records now have regional routes. Myrmekion, Tauric Chersonesos and Hermonassa
+remain native water at unchanged anchors and need fine shoreline/contact work.
+Next geographic work audits the Caucasian Black Sea coast around Pityus,
+Dioscurias and Phasis,
 using original sources/identities, the
 same native map and the two existing launchers. Each new region still needs a
 versioned runtime manifest, original feature/shore policy and GPU travel proof.
