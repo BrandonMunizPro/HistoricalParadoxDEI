@@ -7,6 +7,8 @@ func _ready():
 	if campaign==null:return
 	if campaign.detail_loading!=null:campaign.detail_loading.set_process(false);campaign.detail_loading.queue_free();campaign.detail_loading=null
 	campaign.startup_preparation_requested=false
+	var review=preload("res://campaign_terrain_review.gd")
+	review.apply(campaign,review.resolve(OS.get_cmdline_user_args()))
 	var terrain=preload("res://campaign_native_owner.gd").new()
 	terrain.name="ContinuousCampaignTerrain"
 	add_child(terrain)

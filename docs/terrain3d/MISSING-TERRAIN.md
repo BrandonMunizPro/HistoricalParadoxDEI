@@ -5,11 +5,12 @@ substrate: 12 W–75 E, 12–62 N. Missing regional detail means that only this 
 layer is available there. It does not mean the map has an empty hole, and routed
 regional terrain does not imply complete fine coast, seam or gameplay parity.
 
-The current runtime connects 36 prepared regional landscapes (Sicily, central and
+The current runtime connects 37 prepared regional landscapes (Sicily, central and
 southern Italy, plus 20 original catalog routes, Sardinia, Corsica, Malta, Crete,
 Macedonia/Thasos, eastern Thrace/Bosporus, western Illyria, northern Adriatic/Istria,
 northern Anatolia/Black Sea, western Black Sea/Lower Danube and northwestern Black
-Sea, Crimea/Kerch/Taman and the Caucasian Black Sea coast). Those routes primarily
+Sea, Crimea/Kerch/Taman, the Caucasian Black Sea coast and the Kerch-to-Pityus join).
+Those routes primarily
 cover Italy,
 Greece/Aegean, Anatolia, coastal Maghreb/Libya, Egypt/Nile and Levant/Cyprus.
 They are bounded windows, not complete countries.
@@ -35,8 +36,8 @@ Their identities/coordinates/statuses remain unchanged. This is route membership
 not confirmation that every routed settlement has migrated buildings/contacts.
 
 The current machine-readable audit contains all 143 IDs/names/coordinates/statuses and
-per-source counts: `godot-prototype/evidence/terrain3d/coverage-audit/2026-12-22T11-50-58/validation.json`.
-Its **1,970 assertions pass**, exit 0. It samples global-mask land at half-degree
+per-source counts: `godot-prototype/evidence/terrain3d/coverage-audit/2026-12-22T12-10-22/validation.json`.
+Its **1,996 assertions pass**, exit 0. It samples global-mask land at half-degree
 spacing, with an additional .02-degree original Italy-mask island census. These
 coarse diagnostics cannot certify every island, shore or hole. Original source
 sections overlap, so their counts must not be summed or treated as area coverage.
@@ -105,12 +106,17 @@ Caucasian Black Sea coast coverage passes 63 GPU checks and 271,166 source check
 see [CAUCASUS-COAST-NATIVE-COVERAGE.md](CAUCASUS-COAST-NATIVE-COVERAGE.md). Pityus,
 Dioscurias and Phasis have regional routes and native land at unchanged anchors.
 Fine shore/footprint contacts and source hydrology completeness remain open.
-Next geographic work fills the regional-detail coastal gap between Kerch and
-Pityus, then connects inland Harmozica. Fresh original global-mask land probes at
-38.2 E/44.65 N, 39.1 E/44.2 N and 39.4 E/43.9 N still select basic terrain; these
-are specific coverage-gap witnesses, not a complete coastline survey. Continue
+Kerch-to-Pityus regional-detail join now passes 1,523 GPU checks, including 1,412
+dense land-route probes and a 13-pose bidirectional coastal traverse. The three
+former gap witnesses select resident regional native terrain. This adds geography
+without adding settlement identities; basic-only records remain 143. See
+[KERCH-PITYUS-NATIVE-COVERAGE.md](KERCH-PITYUS-NATIVE-COVERAGE.md).
+Next geographic work connects inland Harmozica. Continue
 using original sources/identities, the
 same native map and the two existing launchers. Each new region still needs a
 versioned runtime manifest, original feature/shore policy and GPU travel proof.
 The known 239.163 m fine/coarse South boundary witness, picking/building contacts,
 loading stalls and full shared source streaming remain open migration work.
+
+Independent review guide and named locations for 21-22 December (with earlier
+18 December work listed separately): [COVERAGE-REVIEW-2026-12-21-22.md](COVERAGE-REVIEW-2026-12-21-22.md).

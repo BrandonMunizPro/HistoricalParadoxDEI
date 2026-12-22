@@ -77,6 +77,51 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+### Kerch-to-Pityus join verified; dated independent review ready — 22 December
+
+User reiterates whole-map rendering/coverage first, specific regional edits later.
+Complete next area, then provide all work completed over the last two days for
+independent review. New `kerch_pityus-v1` parent saved/cold verified at [38.8,44.1], 4096 square
+at 100 m, 16 native regions, same original island/northeast/central/Pontic source
+precedence. [37.5,43.0,3.0,2.2] route guarded at 2,745 geographic points.
+This fills the three documented global-mask land probes between prior windows;
+it adds geography, not new canonical settlements. Original-adapter census has four
+neighboring records (Phanagoria, Gorgippia, Hermonassa, Pityus), zero lakes/rivers.
+Independent source oracle passes 367,228 checks, max 0.00000000000091 m, with
+52,461 Pontic-domain probes. Build/cold reload exit 0: 4,356 checks, max import
+error 0.00024187564850 m. Immutable parent/presentation/catalog generated; additive
+route connected. Routing audit passes 1,996 checks, basic-only records remain 143.
+Actual GPU passes 1,523 checks, including 1,412 dense land probes and a 13-pose
+bidirectional Crimea/join/Caucasian-coast traverse. Former gap native land samples
+324.4041/538.4447/329.0392 m. Original renderer hidden, persistent camera/coarse
+owner, bounded cache, water and source/query agreement pass. GPU report:
+`kerch_pityus-coverage/2026-12-22T12-10-27/validation.json` under terrain3d evidence.
+Optional --review-area flag added only to existing continuous boot with separate
+camera-only catalog; original production presets/IDs/manifests unchanged. Sixteen
+named locations pass 53 argument/routing checks; actual production boot smoke test
+passes six GPU checks, exit 0, correct pose/native authority/hidden original/UI/
+loading-cover release. Final main/review GPU output has no engine/script/RID/
+resource/ObjectDB exit errors; known headless certificate-store and source-image
+warnings remain. Review reports under terrain3d evidence:
+`review-locations/2026-12-22T12-11-31/validation.json` and
+`review-boot/2026-12-22T12-12-54/validation.json`.
+Inspected west-gap and actual review-start captures show native relief/scenery;
+material tiling and coarse shores remain. Receipt `kerch_pityus-coverage-v1/receipt.json`
+binds 242 inputs/five passing reports, generation/verification exit 0. See
+[KERCH-PITYUS-NATIVE-COVERAGE.md](KERCH-PITYUS-NATIVE-COVERAGE.md).
+Dated user guide [COVERAGE-REVIEW-2026-12-21-22.md](COVERAGE-REVIEW-2026-12-21-22.md)
+lists all nine 21–22 December geography milestones (46 records gained routes,
+basic-only 189 -> 143), older 18 December work separately, sixteen optional named
+review locations, current coverage and open edits. Current total 37 prepared
+regional landscapes; not a geographic completion percentage. Final Git staged-byte
+audit passes **1,370 bindings, 15 active catalogs, 35 parent entries, five passing
+reports**. Actual CRLF review-catalog bytes retained with a file-specific whitespace
+rule; real trailing-space/blank-EOF/space-before-tab checks pass. Next: normal
+publication under prior user authorization. Next
+coverage: inland Harmozica.
+Retain approved source/identity/UI/native-owner contracts, two launchers and all
+prior shore/contact/loading blockers. No regional polish redesign in this pass.
+
 ### Caucasian Black Sea coast regional coverage verified — 22 December
 
 Continuing authorized coverage-first work around Pityus, Dioscurias and Phasis.
