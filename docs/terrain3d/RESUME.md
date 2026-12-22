@@ -124,8 +124,11 @@ Fresh `crimea-coverage-v1/receipt.json`: **247 inputs, three passing reports**,
 generation and immediate verification exit 0. Historical receipts/manifests remain
 unchanged after additive catalog update. Final staged-byte audit passes **1,323
 bindings, 13 active catalogs, 33 parent entries and three passing reports**;
-whitespace checks pass. Next: normal commit/push under the user's earlier
-authorization, then Caucasian Black Sea
+whitespace checks pass. Milestone committed as
+`f0555041659b11367e4d39278f6105aaecde5af1` and normally pushed to `origin/main`,
+exit 0, under the user's earlier authorization. Independent remote-head query
+confirmed the exact same commit on GitHub. Documentation-only follow-up records
+this publication. Next: Caucasian Black Sea
 coverage around Pityus, Dioscurias and Phasis. No public live-region/fine-shore/
 seam/contact/gameplay or performance certificate. Prior water anchors, lake
 authority, South boundary and loading gates remain open.
