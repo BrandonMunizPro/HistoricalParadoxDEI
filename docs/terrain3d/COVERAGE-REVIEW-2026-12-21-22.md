@@ -117,3 +117,7 @@ Named camera locations are separately checked against fresh runtime routing.
 An additional GPU smoke test exercises the actual continuous boot and loading
 cover with `--review-area=coastal-join`; its final result is recorded in the
 current [resume checkpoint](RESUME.md).
+
+The coastal join, optional review startup and this guide were published in commit
+`d80113a891094425a7404c5d7cbecf9c1b81825f` on `origin/main`; an independent remote-head
+query confirmed publication. A documentation-only follow-up records that result.

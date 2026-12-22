@@ -116,8 +116,11 @@ review locations, current coverage and open edits. Current total 37 prepared
 regional landscapes; not a geographic completion percentage. Final Git staged-byte
 audit passes **1,370 bindings, 15 active catalogs, 35 parent entries, five passing
 reports**. Actual CRLF review-catalog bytes retained with a file-specific whitespace
-rule; real trailing-space/blank-EOF/space-before-tab checks pass. Next: normal
-publication under prior user authorization. Next
+rule; real trailing-space/blank-EOF/space-before-tab checks pass. Milestone/review
+bundle committed as `d80113a891094425a7404c5d7cbecf9c1b81825f` and normally pushed
+to `origin/main`, exit 0, under prior user authorization. Independent remote-head
+query confirmed the same commit on GitHub. Documentation-only follow-up records
+publication and the completed user review guide. Next
 coverage: inland Harmozica.
 Retain approved source/identity/UI/native-owner contracts, two launchers and all
 prior shore/contact/loading blockers. No regional polish redesign in this pass.

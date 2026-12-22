@@ -64,6 +64,10 @@ Actual staged-byte audit passes **1,370 bindings**, **15 active catalogs**,
 validation accepts the review catalog's verified CRLF bytes while retaining real
 trailing-space/blank-EOF/space-before-tab checks. Publication follows prior user
 authorization; no historical receipt or raw review-catalog bytes were rewritten.
+Milestone and independent-review guide committed as
+`d80113a891094425a7404c5d7cbecf9c1b81825f` and normally pushed to `origin/main`,
+exit 0. Independent remote-head query confirmed the exact same commit on GitHub.
+A documentation-only follow-up records the successful publication.
 
 No public live-region, fine shore/seam/contact/gameplay or performance certificate.
 Prior water anchors, visible-water authority, South boundary and loading gates
