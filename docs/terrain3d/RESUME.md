@@ -120,6 +120,13 @@ coast refinement, canopy/shadow presentation and nonrepeating rock materials.
 Preserve the approved native ocean/LOD and original frozen sources/manifests.
 Do not resume geographic expansion or claim a visual match from source tests.
 
+Publication: audit/evidence/tools/findings committed and pushed to `origin/main`
+as `cc68ef2d4a2a51cdf47023c5c478cb77e85af8ec`; remote SHA independently confirmed,
+working tree clean and HEAD...origin/main 0/0 before this doc-only checkpoint.
+Staged audit verification passes **81 SHA-256 bindings**, zero failures; staged
+whitespace check passes. All 17 source-camera scalar comparisons (pitch, yaw,
+distance, FOV, near/far) also have zero mismatches at 0.00001 tolerance.
+
 ### Kerch-to-Pityus join verified; dated independent review ready — 22 December
 
 User reiterates whole-map rendering/coverage first, specific regional edits later.

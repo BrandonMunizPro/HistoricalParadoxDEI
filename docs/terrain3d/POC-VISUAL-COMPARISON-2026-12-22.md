@@ -110,3 +110,9 @@ at the four sides before changing authority or blending heights.
 
 No new geographic expansion should be substituted for these findings. Prior
 coverage records remain valid for their stated scope; visual readiness is open.
+
+Published audit/evidence commit: `cc68ef2d4a2a51cdf47023c5c478cb77e85af8ec`, pushed
+to `origin/main` and independently confirmed against the remote SHA. Staged
+verification passes 81 bound source/image/metadata files with zero failures;
+all 17 pairs also match pitch, yaw, distance, FOV and near/far scalars at 0.00001
+tolerance. The following publication checkpoint changes documentation only.

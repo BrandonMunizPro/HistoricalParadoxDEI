@@ -5,8 +5,9 @@ finds material visual mismatches. The coverage checks below remain coverage
 evidence; they do not certify matching appearance. The audit includes a browser
 gallery of 17 matching-camera image pairs and the regional findings.
 
-The current priority is whole-map regional coverage first, then targeted edits.
-The next area, the coastal join between Kerch and Pityus, is implemented and its
+The work below followed the coverage-first priority; the newer visual audit now
+pauses expansion for comparison and identified repairs. The coastal join between
+Kerch and Pityus is implemented and its
 regional GPU checks pass. This guide separates the actual verification dates from
 the dates when batches were committed or pushed.
 
