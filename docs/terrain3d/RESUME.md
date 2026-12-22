@@ -77,6 +77,53 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+### Caucasian Black Sea coast regional coverage verified — 22 December
+
+Continuing authorized coverage-first work around Pityus, Dioscurias and Phasis.
+New `caucasus_coast-v1` parent saved/cold verified at [41.2,42.6], 4096-square samples at
+100 m, 16 native regions, using original island/central/Pontic precedence and
+scoped Anatolian/context fallback. Read-only original adapter census: three full
+frame settlement records, zero original lake records and zero original river
+features. No water geometry invented. [39.7,41.7,3.2,2.3] route guarded
+at 3,055 geographic points inside projected native samples. Original IDs/statuses,
+prior sources/manifests, shared native owners and two launchers retained.
+Independent source oracle passes
+271,166 checks, max 0.00000000000091 m: 39,916 Pontic and 14,317 Anatolian-domain
+geographic probes; island/central/context are inactive in these probes. Unchanged
+original eastern triangle/land and Anatolian placement routines executed. Report:
+`caucasus_coast-source/2026-12-22T11-47-11/validation.json` under terrain3d evidence.
+Build/cold reload exit 0: 4,356 checks, maximum native import error
+0.00023672027328 m. Immutable parent/presentation/catalog generated and additive
+route connected. Routing audit passes 1,970 checks, basic-only records 146 -> 143,
+report `coverage-audit/2026-12-22T11-50-58/validation.json` under terrain3d evidence.
+Restricted headless certificate-store error and source-image export warning remain.
+Actual RTX 3060 / D3D12 campaign passes **63 checks**, exit 0:
+`caucasus_coast-coverage/2026-12-22T11-51-18/validation.json` under terrain3d evidence.
+Three canonical frame records/statuses and fresh routes, 16 resident regions,
+source/native agreement within 2 mm, query/rendered within 1 mm, interior GPU
+terrain contribution, near/far water, arbitrary pitch/yaw and hidden original
+renderer pass. Crimea/Kerch -> cached Dioscurias -> Pontus -> cached Phasis travel
+retains native camera/coarse owner and bounded two-entry cache. Final GPU output
+has no engine/script/RID/resource/ObjectDB exit errors; source-image warnings remain.
+Native land at all three unchanged town anchors: Dioscurias 37.0389 m, Phasis
+4.3697 m, Pityus 5.2540 m. Interior is land 2029.3096 m. Inspected town/interior
+captures show native ground/ocean and original layouts/scenery; coarse shore
+steps and material tiling remain. Low coastal dry points do not certify whole
+footprints, wetlands, river completeness or building contacts.
+Fresh `caucasus_coast-coverage-v1/receipt.json`: **225 inputs, three passing reports**,
+generation and immediate verification exit 0. Earlier manifests/receipts unchanged;
+their runtime hashes remain historical after additive catalog update. See
+[CAUCASUS-COAST-NATIVE-COVERAGE.md](CAUCASUS-COAST-NATIVE-COVERAGE.md).
+Final staged-byte audit passes **1,337 bindings, 14 active catalogs, 34 parent
+entries and three passing reports**; staged whitespace checks pass. Next: normal
+publication under prior commit/push authorization. Next geography: remaining regional-detail coastal join between
+Kerch and Pityus, then inland Harmozica. Read-only fresh-route probes at
+38.2 E/44.65 N, 39.1 E/44.2 N, 39.4 E/43.9 N are global-mask land but still route
+to basic terrain. Do not claim this window completes all Black Sea regional detail.
+Native basic world remains continuous. Existing fine shore/contact, lake authority,
+South boundary and loading/performance gates remain; no public live-region or
+full fine-shore/seam/contact/gameplay certificate.
+
 ### Crimea/Kerch regional coverage verified — 22 December
 
 Continuing authorized coverage-first work around eleven remaining Crimean/Kerch/

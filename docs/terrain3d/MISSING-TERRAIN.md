@@ -5,11 +5,12 @@ substrate: 12 W–75 E, 12–62 N. Missing regional detail means that only this 
 layer is available there. It does not mean the map has an empty hole, and routed
 regional terrain does not imply complete fine coast, seam or gameplay parity.
 
-The current runtime connects 35 prepared regional landscapes (Sicily, central and
+The current runtime connects 36 prepared regional landscapes (Sicily, central and
 southern Italy, plus 20 original catalog routes, Sardinia, Corsica, Malta, Crete,
 Macedonia/Thasos, eastern Thrace/Bosporus, western Illyria, northern Adriatic/Istria,
 northern Anatolia/Black Sea, western Black Sea/Lower Danube and northwestern Black
-Sea, plus Crimea and the Kerch/Taman coast). Those routes primarily cover Italy,
+Sea, Crimea/Kerch/Taman and the Caucasian Black Sea coast). Those routes primarily
+cover Italy,
 Greece/Aegean, Anatolia, coastal Maghreb/Libya, Egypt/Nile and Levant/Cyprus.
 They are bounded windows, not complete countries.
 
@@ -22,7 +23,7 @@ They are bounded windows, not complete countries.
 | North Africa | Large inland gaps behind the coastal windows, western/central Sahara and remaining Nile/Nubian coverage. Coastal windows do not cover the whole source sections. |
 | Eastern map | Remaining Anatolian/Caucasus/Black Sea gaps; most Mesopotamia and Arabia; steppe, Iran/Afghanistan and western Indus. |
 
-All **35 approved presentation records** have a detailed regional route. **146
+All **35 approved presentation records** have a detailed regional route. **143
 other original presentation records** are outside those routes. Nesactium, Emona
 and Segestica now have northern-Adriatic/Istrian regional coverage. Nine original Crete, six
 Macedonia/Thasos, ten eastern-Thrace/Bosporus and nine western-Illyrian research
@@ -33,9 +34,9 @@ regional coverage. All keep their original identities and statuses.
 Their identities/coordinates/statuses remain unchanged. This is route membership,
 not confirmation that every routed settlement has migrated buildings/contacts.
 
-The current machine-readable audit contains all 146 IDs/names/coordinates/statuses and
-per-source counts: `godot-prototype/evidence/terrain3d/coverage-audit/2026-12-22T11-31-07/validation.json`.
-Its **1,946 assertions pass**, exit 0. It samples global-mask land at half-degree
+The current machine-readable audit contains all 143 IDs/names/coordinates/statuses and
+per-source counts: `godot-prototype/evidence/terrain3d/coverage-audit/2026-12-22T11-50-58/validation.json`.
+Its **1,970 assertions pass**, exit 0. It samples global-mask land at half-degree
 spacing, with an additional .02-degree original Italy-mask island census. These
 coarse diagnostics cannot certify every island, shore or hole. Original source
 sections overlap, so their counts must not be summed or treated as area coverage.
@@ -100,8 +101,14 @@ Crimea/Kerch coverage passes 2,206 GPU checks and 621,412 source checks; see
 [CRIMEA-NATIVE-COVERAGE.md](CRIMEA-NATIVE-COVERAGE.md). Eleven original research
 records now have regional routes. Myrmekion, Tauric Chersonesos and Hermonassa
 remain native water at unchanged anchors and need fine shoreline/contact work.
-Next geographic work audits the Caucasian Black Sea coast around Pityus,
-Dioscurias and Phasis,
+Caucasian Black Sea coast coverage passes 63 GPU checks and 271,166 source checks;
+see [CAUCASUS-COAST-NATIVE-COVERAGE.md](CAUCASUS-COAST-NATIVE-COVERAGE.md). Pityus,
+Dioscurias and Phasis have regional routes and native land at unchanged anchors.
+Fine shore/footprint contacts and source hydrology completeness remain open.
+Next geographic work fills the regional-detail coastal gap between Kerch and
+Pityus, then connects inland Harmozica. Fresh original global-mask land probes at
+38.2 E/44.65 N, 39.1 E/44.2 N and 39.4 E/43.9 N still select basic terrain; these
+are specific coverage-gap witnesses, not a complete coastline survey. Continue
 using original sources/identities, the
 same native map and the two existing launchers. Each new region still needs a
 versioned runtime manifest, original feature/shore policy and GPU travel proof.
