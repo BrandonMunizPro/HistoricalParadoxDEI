@@ -77,6 +77,585 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+### Northwestern Black Sea regional coverage verified; commit/push authorized — 21 December
+
+User requests continuation plus committing/pushing accumulated changes. Current
+branch `main`, origin `BrandonMunizPro/HistoricalParadoxDEI`; pending files are the
+documented water-LOD and regional coverage milestones since the shared-owner
+commit. New `blacksea_northwest-v1` parent saved/cold verified at [31,46.5], 4096 square at
+100 m, 16 native regions. Original island/northeast/central/Pontic precedence;
+northeast source retained for the parent's northern margin. Original adapter
+census: Kerkinitis/Olbia/Tyras, two corrected lakes and eight full river features.
+Source oracle passes 375,698 checks, max 0.00000000000046 m; 35,760 central,
+11,802 northeastern and 6,109 Pontic geographic probes, zero island/context.
+Route [29.4,45.5,3.4,2.1] guarded at 2,967 geographic points.
+Build/cold reload exit 0: 4,356
+checks, max 0.00001620501280 m. Immutable feature/catalog generated and route
+connected; routing passes 1,904 checks, basic-only records 159 -> 157, evidence
+`coverage-audit/2026-12-21T16-06-43/validation.json` under terrain3d evidence.
+Actual RTX 3060 / D3D12 campaign passes **2,272 checks**, exit 0, report
+`blacksea_northwest-coverage/2026-12-21T16-07-00/validation.json` under terrain3d
+evidence. Includes **2,217 rendered lake vertex/topology/level comparisons**, two
+original corrected lake records, eight full rivers, all three original frame
+records/statuses, two fresh routes, 16 resident native regions, source/native
+agreement within 2 mm, query/rendered within 1 mm, native terrain GPU contribution,
+near/far water, arbitrary pitch/yaw and hidden original renderer. Western Black
+Sea/cached Tyras/Pontus/cached Olbia travel retains camera/coarse owner and bounded
+two-entry cache. Final GPU output has no engine/script/RID/resource/ObjectDB exit
+errors; source-image export warnings remain. Headless certificate-store error is
+known and separate from passing assertions. Source report:
+`blacksea_northwest-source/2026-12-21T16-03-38/validation.json` under terrain3d evidence.
+
+Olbia native land 38.2383 m; Tyras native water -80 m at its unchanged anchor.
+Keep Tyras on fine-shore/contact blocker list; no town/source was moved or forced
+dry. Interior is land 144.8751 m. Inspected town captures show native relief,
+original scenery/layouts and water, with coarse source shore steps still visible.
+Lake visibility/contact and ground-versus-visible-water authority remain open.
+Fresh `blacksea_northwest-coverage-v1/receipt.json`: **229 inputs, three passing
+reports**, generation/verification exit 0. Historical receipts unchanged after
+additive catalog update. See [BLACK-SEA-NORTHWEST-NATIVE-COVERAGE.md](BLACK-SEA-NORTHWEST-NATIVE-COVERAGE.md).
+
+Initial staged-integrity audit passes 1,259 bindings, 11 active catalogs/31 parent
+entries against the pre-new-route Git index. Final index audit passes **1,284
+bindings, 12 active catalogs, 32 parent entries and three passing reports**.
+Normal commit/push follows under explicit user authorization. Raw source bytes preserved
+by Git attributes; only receipt-required ignored evidence logs are force-staged.
+No public live-region, fine-shore/seam/contact/gameplay or performance certificate.
+Prior water anchors, lake authority, South boundary and loading gates remain.
+Next geography: remaining Crimea around Kerkinitis, Tauric Chersonesos, Theodosia
+and the Kerch settlements, before the Caucasian connection.
+
+### Western Black Sea regional coverage verified — 21 December
+
+Continuing authorized coverage-first work around Kallatis, Tomis and Histria.
+New `blacksea_west-v1` parent is saved/cold verified: frame [28.5,44.5], 4096-square samples
+at 100 m, 16 native regions, original island/central-frontier source precedence.
+Source oracle passes 230,156 checks, max height error 0.00000000000046 m;
+29,161 central-frontier and 16,870 island-domain geographic probes. Executes
+unchanged original eastern triangle/land routines for both source domains.
+Read-only original-adapter census selects four complete frame records (including
+neighboring Odessos), zero lakes and 16 full river features. Original IDs/statuses,
+prior manifests, native owners and two launchers are preserved. A 3,479-point
+geographic grid guards [26.8,43.2,3.5,2.4] route against projected sample edges.
+Build and cold reload exit 0; 4,356 cold checks pass, maximum error
+0.00006461143494 m. Immutable parent/presentation/catalog manifests generated and
+additive route connected. Routing audit passes 1,871 checks, basic-only records
+162 -> 159, evidence `coverage-audit/2026-12-21T15-50-44/validation.json` under
+terrain3d evidence. Headless runs emit known certificate-store warning; source
+image export warning remains. Actual RTX 3060 / D3D12 campaign passes **67 checks**,
+exit 0: `blacksea_west-coverage/2026-12-21T15-56-02/validation.json` under terrain3d
+evidence. All four canonical frame records/statuses retained, three fresh routes,
+16 resident native regions, source/native agreement within 2 mm, query/rendered
+agreement within 1 mm, interior terrain GPU contribution, near/far water,
+arbitrary pitch/yaw and original-renderer suppression. Original river producer
+completes with **7,104 finite rendered ribbon vertices**; all 16 full source river
+records retained. Mesh existence is not complete river visibility/contact proof.
+Travel verifies overlap current-owner retention, crossing south to 43.1 N into
+Thrace, Odessos return through overlap, cached Tomis, Pontus and cached Histria.
+Camera/coarse owner persist and cache stays bounded to two entries. Final GPU
+output has no engine/script or RID/resource/ObjectDB exit errors; existing
+source-image export warnings remain. Source report:
+`blacksea_west-source/2026-12-21T15-48-01/validation.json` under terrain3d evidence.
+First GPU candidate `blacksea_west-coverage/2026-12-21T15-50-59/validation.json`
+is retained and fails one of 65 assertions: its travel fixture stopped at Odessos
+inside the intentional region overlap, so current-owner retention correctly kept
+the western Black Sea loaded. Town/source/water/angles/river tests passed; 7,104
+finite rendered river vertices. Native town samples are land at 1.9025 m Histria,
+64.3218 m Tomis, 22.4042 m Kallatis. Fixture now checks overlap retention and crosses
+south to 43.1 N before expecting Thrace; rerun passed. No source/coordinates/
+production routing changes were made to fix the fixture.
+Inspected town and river-context captures show original layouts/scenery, native
+ground, water and a river ribbon; coarse shore steps remain visible. Histria's
+low coastal/lagoon terrain needs finer geometry/contact verification. Dry point
+samples do not certify whole settlement footprints or shoreline/building contact.
+
+Fresh `blacksea_west-coverage-v1/receipt.json` binds **220 inputs and three passing
+reports**, including sources, native regions, code, captures and all validation
+logs. First failed overlap fixture report/log retained as historical inputs,
+outside passing reports. Generation and immediate verification exit 0. Earlier
+completed manifests/receipts remain unchanged after additive catalog update;
+their runtime code hashes remain historical. See
+[BLACK-SEA-WEST-NATIVE-COVERAGE.md](BLACK-SEA-WEST-NATIVE-COVERAGE.md).
+Only the two approved root launchers remain. No public live-region, fine-shore,
+seam/contact/gameplay or performance certificate. Prior water anchors, lake
+authority, South boundary and loading gates remain open. Next concrete geography:
+Tyras and Olbia on the northwestern Black Sea; audit original source precedence,
+feature census and neighboring travel before remaining Crimea/Caucasus windows.
+
+### Northern Anatolia/Black Sea regional coverage verified — 21 December
+
+Authorized coverage added around Heraclea Pontica, Tios, Amastris, Sinope and
+Amisos. The original-source parent is saved and cold verified in new
+`pontus-v1` directory: frame [34,41.2], 6144 x 4096 samples at 100 m, 24 native
+regions. The wider frame keeps all five towns together. Source precedence is
+original island/central/Pontic frontier before Anatolian placement/context.
+Independent source execution passes 227,256 checks (max 0.00000000000046 m):
+32,810 Anatolian, 7,895 island and 4,746 Pontic-domain points; central/context
+branches are inactive in these geographic probes. Original-adapter census finds
+ten complete frame settlement records, zero lakes and zero rivers. New internal
+scene/generator preserve original coordinates/statuses and all existing sources.
+Projected route bounds are guarded at 3,654 points inside native samples:
+[30.75,40.8,6.25,1.4]; the wider initial geographic envelope crossed the rotated
+campaign projection's native edges and was narrowed before manifest generation.
+Parent build exit 0; cold reload passes 6,468 checks, maximum error
+0.00012192833674 m. Immutable presentation and additive catalog generated; route
+connected in existing continuous campaign. Routing audit passes 1,836 checks,
+basic-only identities 167 -> 162, report `coverage-audit/2026-12-21T15-15-53/validation.json`
+under terrain3d evidence. Restricted headless certificate-store warning remains.
+Actual RTX 3060 / D3D12 campaign passes **79 checks**, exit 0, evidence
+`pontus-coverage/2026-12-21T15-16-11/validation.json` under terrain3d evidence.
+Includes complete frame records, five fresh routes, all 24 resident regions,
+source/native vertex agreement within 2 mm, native/query agreement within 1 mm,
+interior GPU terrain contribution, near/far water, arbitrary pitch/yaw and hidden
+original renderer. Pontus -> central Anatolia -> cached Heraclea -> Thrace ->
+cached Amisos travel preserves camera/coarse owner and bounded two-entry cache.
+Final GPU output has no engine/script or exit RID/resource/ObjectDB errors;
+existing source-image export warnings remain. Source report is
+`pontus-source/2026-12-21T15-12-19/validation.json` under terrain3d evidence.
+
+Unchanged-anchor native samples: Heraclea land 123.5163 m, Amisos land 72.0001 m;
+Sinope/Tios water -80 m, Amastris water -43.8907 m. Keep these three new water
+anchors as unresolved fine-shore/contact work; do not move towns or force dry
+terrain. Inspected Sinope/Heraclea/interior/coast-context/overview captures show
+native relief, original scenery/layouts and near/far water; coarse shore steps
+and source height/material transitions remain visible. This is regional coverage,
+not full visual polish, contact acceptance or original streamed-parent parity.
+
+Fresh `pontus-coverage-v1/receipt.json` binds **233 inputs and three passing
+reports**; generation and immediate verification exit 0. Retained sources, native
+regions, code, captures and all source/cold/manifest/GPU/routing logs. Earlier
+completed manifests/receipts are unchanged; their runtime hashes are historical.
+Two approved root launchers remain. See [PONTUS-NATIVE-COVERAGE.md](PONTUS-NATIVE-COVERAGE.md).
+No live-region/fine-shore/seam/contact/gameplay or performance certificate. Prior
+water anchors, lake authority mismatch, South boundary and loading gates remain
+open. Next concrete geography: western Black Sea around Kallatis, Tomis and
+Histria, preserving original source precedence and neighboring campaign travel.
+
+### Northern Adriatic/Istria regional coverage verified — 21 December
+
+Continuing authorized coverage-first gap around Nesactium, Emona and Segestica.
+Building [14.7,45.5] parent from original northern physical buffers, island/frontier
+precedence, then original Alpine/Balkan arithmetic with supplied source-regridded
+parent. Source names are physical authoring buffers, not historical membership.
+No generic Italy-mask override; actual selected source land mask retained.
+Original corrected lake/river/identity contracts, prior manifests and two launchers
+preserved. Source **63,428 checks pass**, max height error 0.00000000000057 m;
+15,756 sampled points select the northern physical buffer, 72 central-frontier and
+29 fallback. Original Alpine routine also checked independently with supplied
+parent heights, not full original-renderer parent/picking certification. Report:
+`istria-source/2026-12-21T14-48-25/validation.json` under terrain3d evidence.
+Read-only original-adapter census: eight frame records, 12 corrected lake records
+and 34 complete rivers. Cold native reload **4,356 checks pass**, maximum error
+0.00017698055126 m, exit 0. Immutable native/presentation/catalog generated.
+Routing **1,812 checks pass**, basic-only records 170 -> 167, evidence
+`coverage-audit/2026-12-21T14-53-53/validation.json` under terrain3d evidence.
+Headless startup emits known Windows certificate-store error.
+
+Actual RTX 3060 / D3D12 campaign **671 checks passed**, exit 0:
+`godot-prototype/evidence/terrain3d/istria-coverage/2026-12-21T14-54-33/validation.json`.
+Includes **612 rendered lake-vertex/level comparisons**, 12 original corrected lake
+records/topology/counts, 34 full rivers, complete canonical frame records/statuses,
+three new record poses plus interior/lake/overview, source/native/query agreement,
+native ground GPU contribution, near/far water and arbitrary pitch/yaw. Istria ->
+northern Italy -> cached Nesactium -> Adriatic -> cached Emona retains native
+camera/coarse owner and bounded two-entry cache, with original renderer hidden.
+Nesactium, Segestica and Emona sample native land at 191.1280/151.5116/449.3029 m.
+Final GPU output has no engine/script or exit resource errors; source-image export
+warnings remain. Inspected Nesactium/Emona/lake-context captures show native ground,
+original layouts/scenery and original water geometry; coarse shores/steps remain.
+Lake-context ground query is land at 38.4242 m, not a lake-water/contact certificate;
+visible-water/ground authority agreement and lake contacts remain open.
+
+Fresh `istria-coverage-v1/receipt.json`: generation and immediate verification
+exit 0, **227 inputs and three passing reports**, including original correction
+sources, saved native regions, runtime/test code, captures and source/cold/manifest/
+GPU/routing logs. Prior completed manifests/receipts unchanged after additive
+catalog update. Only the two approved root launchers remain; `git diff --check`
+passes. See [ISTRIA-NATIVE-COVERAGE.md](ISTRIA-NATIVE-COVERAGE.md).
+No fine-shore/seam/contact/gameplay/live-region certificate. Earlier water-sampled
+anchors, lake-authority mismatch, South boundary and loading/performance gates
+remain open. Next concrete geography: audit remaining northern-Anatolian/Black Sea
+coverage around Heraclea Pontica, Tios, Amastris, Sinope and Amisos; select bounded
+original Anatolian/frontier/island source windows and verify neighboring travel.
+Do not infer full coastal or gameplay parity from the regional routing census.
+
+### Western Illyria regional coverage verified — 21 December
+
+Continuing next authorized coverage-first geography. Building new [20,41.7]
+regional parent with accepted original Balkan/island source rules. Explicitly
+removed the generic Italy-mask override west of 20 E for this new builder.
+Original sources/prior manifests and two launchers preserved. Original lake
+corrections/holes/levels retained via the actual original read-only JSON adapter,
+not raw lake polygons alone. Source **46,333 checks pass**, max height error
+0.00000000000057 m; 11,583 sampled Balkan-domain points and zero island-domain
+points (original precedence, not forced artificial coverage). Source report:
+`illyria-source/2026-12-21T13-49-25/validation.json` under terrain3d evidence.
+Cold reload **4,356 checks pass**, max error 0.00012206325437 m, exit 0.
+Immutable native/presentation/catalog generated; full frame retains 15 original
+settlement records, six original corrected lake records and 18 complete rivers.
+Original correction path runs without entering a second campaign scene. Routing
+**1,784 checks pass**, basic-only records 179 -> 170, evidence
+`coverage-audit/2026-12-21T13-52-55/validation.json`. Restricted headless runs emit
+known certificate-store startup error.
+
+Actual RTX 3060 / D3D12 campaign **464 checks passed**, exit 0:
+`godot-prototype/evidence/terrain3d/illyria-coverage/2026-12-21T13-53-15/validation.json`.
+Includes **363 actual rendered lake-vertex/level comparisons** against the original
+corrected-ring adapter, six lake triangle-count/topology records, 18 complete
+rivers, full canonical frame records, nine new record poses plus interior/lake/
+overview, source/native/query height agreement (including west of 20 E), native
+ground GPU contribution, near/far water and arbitrary pitch/yaw. Illyria ->
+Adriatic -> cached Illyria -> Greece -> cached Scodra preserves native camera/
+coarse owner and two-entry cache; original renderer stays hidden. Final GPU
+output has no engine/script or exit resource errors; source-image warnings remain.
+Inspected lake-context capture shows original water geometry and native ground;
+coarse shore/source steps and water/ground edges remain. Ground query at that lake
+probe is -80.0000 m, not the rendered lake level: lake surface/contact authority
+is not certified. Rhizon's unchanged town anchor samples water (-9.9969 m); other
+eight newly routed record probes are land. Dry-contact/complete placement is not
+claimed for Rhizon. Earlier shore anchors and South seam witness remain open.
+
+Fresh `illyria-coverage-v1/receipt.json`: generation and immediate verification
+exit 0, **216 inputs and three passing reports**, including original correction
+sources, native regions, source/features, runtime/test code, captures and retained
+source/cold/manifest/GPU/routing logs. Historical manifests/receipts unchanged after
+additive catalog update. Only the two approved root launchers remain; final
+`git diff --check` passes. See [ILLYRIA-NATIVE-COVERAGE.md](ILLYRIA-NATIVE-COVERAGE.md).
+No live/fine-shore/seam/lake visibility/contact/gameplay certificate. Original
+supplied-parent source arithmetic is verified, not full original parent sampling.
+Next concrete geographic milestone: audit/connect remaining northern-Adriatic/
+Istrian and adjacent inland gaps (currently Nesactium, Emona and Segestica in the
+bounded 12–18 E / 44–48 N identity census) using original Alpine/Balkan/frontier
+precedence and corrected water records. Preserve source contracts, existing owners,
+canonical identities, old evidence and two launchers; loading/contact gates remain.
+
+### Eastern Thrace/Bosporus regional coverage verified — 21 December
+
+Continuing the next authorized coverage-first geography. Building new [27.9,41.5]
+regional parent using original Mediterranean-island, central-European frontier,
+Anatolian placement/land rules in original precedence, then source-regridded
+context. No clamped Balkan heights extended past 25 E. Original inputs/prior
+manifests preserved; no new launcher. Source verification **95,981 checks pass**,
+max height difference 0.00000000000046 m. Regional-domain probes select 16,371
+island and 7,524 Anatolian source points; central handoff tested separately at 400
+outside-route points, not new covered geography. Report:
+`thrace-source/2026-12-21T12-15-17/validation.json` under terrain3d evidence.
+Earlier source candidate retained but rejected: it wrongly required a central
+branch within a window where original island coverage takes precedence; production
+source behavior unchanged. Cold reload **4,356 checks pass**, max error
+0.00012183189392 m, exit 0. Immutable parent/presentation/catalog generated;
+25 complete original frame records, ten newly routed research records, zero
+original river/lake features selected. Routing **1,759 checks pass**, basic-only
+records 189 -> 179, evidence `coverage-audit/2026-12-21T12-17-29/validation.json`.
+Restricted headless checks emit known Windows certificate-store error.
+Actual RTX 3060 / D3D12 campaign **108 checks passed**, exit 0:
+`godot-prototype/evidence/terrain3d/thrace-coverage/2026-12-21T12-17-56/validation.json`.
+Complete source IDs/coordinates/statuses, empty source hydrology, ten record poses
+plus interior/strait/overview, source/native/query height agreement, actual native
+ground GPU contribution, near/far water and arbitrary pitch/yaw pass. Thrace ->
+Macedonia -> cached Byzantium -> western Anatolia -> cached Chalcedon preserves
+native camera/coarse owner and bounded two-entry cache. Original renderer stays
+hidden. Final GPU output has no engine/script or exit resource errors; existing
+source-image export warnings remain. Inspected Byzantium/Bosporus captures show
+native land/scenery/sea and a visible coarse channel. This is not open-channel or
+arbitrary-strait-frustum certification. The chosen Bosporus point samples bank
+land (73.8599 m); Byzantium/Chalcedon sample native land at 21.6336/25.6986 m.
+Mesembria's unchanged anchor samples water (-53.7690 m); correct dry contact and
+full settlement placement remain open there. Coarse source shores/seams remain.
+
+Fresh `thrace-coverage-v1/receipt.json`: generation and immediate verification
+exit 0, **220 bound inputs and three passing reports**, including original sources,
+native regions, runtime/test code, captures and retained source/cold/GPU/routing
+logs. Prior manifests/receipts unchanged after additive catalog update. Only the
+two approved root launchers remain; `git diff --check` passes. See
+[THRACE-NATIVE-COVERAGE.md](THRACE-NATIVE-COVERAGE.md).
+No strait/shore/seam/contact/gameplay/live-region certificate. Earlier Thasos,
+Itanos/Hierapytna anchors, South boundary and loading/performance gates remain.
+Next concrete geographic milestone: audit and connect western Illyria around
+Epidamnos/Apollonia/Lissos/Scodra with original Balkan/island sources and original
+lake/river/settlement records. Do not inherit the generic builder's Italy-mask
+override west of 20 E there; select the actual scoped source land policy. Validate
+regional travel and preserve source/identity/feature contracts and two launchers.
+
+### Macedonia/Thasos regional coverage verified — finalized 19 December
+
+Continuing authorized northern-Greece coverage-first milestone. Source audit
+identifies uncovered Macedonia/Thasos records; eastern Thrace/Byzantium remain
+separate. Building new [22.8,41.4] 100 m regional parent with original Balkan
+near triangles and rectangle/corridor blends, preceded by original Mediterranean-
+island coverage/height/land rules where active. Existing regional priorities,
+original sources/IDs, earlier manifests/receipts and two launchers preserved.
+Independent original Balkan weight/elevation execution passes **62,125 checks**,
+maximum height error 0.00000000000057 m, with 11,851 Balkan-domain and 3,680
+island-domain points. Supplied-parent source arithmetic/precedence proof, not full
+original-renderer parent-height or gameplay/contact parity. Source report:
+`macedonia-source/2026-12-18T17-22-02/validation.json` under terrain3d evidence.
+Cold native reload: **4,356 checks pass**, max error 0.00012201151094 m, exit 0.
+Immutable parent/presentation/separate catalog generated. Full frame retains 10
+original records; new route adds Thasos, Beroia, Edessa, Philippi, Stobi and
+Herakleia Sintike. Source frame selects zero lake/river records; none invented.
+Routing **1,724 checks pass**, basic-only records 195 -> 189, evidence
+`coverage-audit/2026-12-18T17-22-50/validation.json`. Headless startup emits known
+certificate-store error.
+
+Actual RTX 3060 / D3D12 campaign **73 checks passed**, exit 0, evidence
+`godot-prototype/evidence/terrain3d/macedonia-coverage/2026-12-18T17-23-34/validation.json`.
+Full source records/statuses, empty original hydrology, six record poses plus
+mountains/overview, source/native/query height agreement, actual native ground GPU
+contribution, near/far water and arbitrary pitch/yaw pass. Macedonia -> Greece ->
+cached Macedonia -> Aegean -> cached Thasos travel retains native camera/coarse
+owner and bounded two-entry cache. Original renderer remains hidden. Final GPU
+output has no engine/script or exit resource errors; source-image export warnings
+remain. Inspected Thasos/Edessa captures show land/scenery and native water; coarse
+shore/source-boundary steps remain visible. Thasos's canonical town anchor remains
+regional source water (-80 m): route coverage is not correct dry contact or complete
+settlement placement. Its identity/coordinate/status is unchanged. Crete's Itanos/
+Hierapytna anchors and the South seam witness remain open too.
+
+Fresh `macedonia-coverage-v1/receipt.json`: generation and immediate verification
+exit 0, **208 inputs and three passing reports**, including original source rules,
+native regions, runtime/test code, captures and retained source/cold/GPU/routing
+logs. Historical manifests/receipts unchanged after additive catalog update.
+Only the two approved root launchers remain; `git diff --check` passes.
+See [MACEDONIA-NATIVE-COVERAGE.md](MACEDONIA-NATIVE-COVERAGE.md).
+No shore/seam/contact/gameplay/live-region certificate. Source proof uses supplied
+parent heights; full original-renderer parent sampling remains uncertified.
+Next concrete geographic milestone: audit/connect eastern Thrace and Byzantium/
+Chalcedon using original Anatolian/frontier/island source precedence; do not extend
+the clamped Balkan source beyond its 25 E input boundary as new relief. Existing
+western Illyrian, contact and loading/performance gaps remain open.
+
+### Crete regional coverage verified — 18 December
+
+Continuing authorized next coverage-first geography. New Crete source adapter
+uses original Mediterranean-islands near/far triangle grids, land/coverage masks,
+1.5 presentation and degree-edge morph from the original eastern/frontier rules;
+not the Italy-only height sampler. Independent execution of unchanged original
+sampling routines passes **17,021 checks**, maximum height difference
+0.00000000000091 m, 5,608 regional land checks; source report at
+`godot-prototype/evidence/terrain3d/crete-source/2026-12-18T16-54-23/validation.json`.
+New versioned [25,35.2] regional parent: 4096-square / 100 m / 16 native regions.
+Cold verification passes **4,356 checks**, maximum error 0.00009942500583 m,
+exit 0. Immutable parent, presentation and separate Crete catalog generated.
+Original rasters, earlier manifests and two launchers preserved. Full parent
+frame contains 11 original records; the Crete-only route adds nine research
+records (Knossos, Gortyn, Kydonia, Itanos, Phaistos, Lyttos, Hierapytna, Praisos,
+Eleutherna). Melos/Knidos remain neighboring context. Zero original river/lake
+records selected in the frame; none invented. Routing **1,689 checks pass**,
+basic-only records 204 -> 195; evidence
+`coverage-audit/2026-12-18T16-55-20/validation.json` under terrain3d evidence.
+Headless checks emit the known Windows certificate-store startup error.
+Actual RTX 3060 / D3D12 campaign **91 checks passed**, exit 0:
+`godot-prototype/evidence/terrain3d/crete-coverage/2026-12-18T16-56-30/validation.json`.
+Complete source records/statuses, empty original hydrology, all nine settlement
+poses plus mountains/overview, source/native/query height agreement, actual native
+ground GPU contribution, close/far water, arbitrary pitch/yaw and Crete -> Aegean
+-> cached Crete travel pass. Native camera/coarse owner persist; original renderer
+stays hidden. Inspected overview/Knossos captures show native ground, original
+scenery/layout and sea. Interior probe height 3056.5425 m includes original 1.5
+presentation. Itanos and Hierapytna canonical anchors sample regional source water
+(-80 m): retained IDs/coordinates are not a dry-contact or settlement-placement
+certificate. Fine coastal source/closure/contact work remains explicitly open.
+Coarse shore/degree-morph steps remain. Final GPU process has no engine/script
+or exit resource errors; existing source-image export warnings remain.
+
+Fresh `crete-coverage-v1/receipt.json`: generation and immediate verification
+exit 0, **204 bound inputs and three passing reports**, including original source
+semantics, native regions, source/features, runtime/test code, captures and retained
+source/cold/GPU/routing logs. Historical receipts/manifests unchanged after additive
+catalog update. Only the two approved root launchers remain. `git diff --check`
+passes. See [CRETE-NATIVE-COVERAGE.md](CRETE-NATIVE-COVERAGE.md).
+No fine coast, seam, contact, gameplay or live-region certificate.
+Next concrete geographic milestone: audit remaining northern Greece/Macedonia/
+Thrace/Thasos source and identity gaps, select the next bounded original Balkan/
+island-source parent and verify its connection to the accepted Greek/Aegean map.
+Known South boundary, picking/building contacts and loading/performance blockers
+remain open. Coverage-first steering continues; source-water anchors stay listed.
+
+### Malta regional coverage verified — 18 December
+
+Continuing next authorized geographic milestone. New Malta parent at [14.35,35.95]
+uses original world/regional heights and Italy land mask, 100 m spacing. A smaller
+1024-square grid with 16 native 256-square regions covers 102.4 km; no need to
+retain the larger island parents' 409.6 km grid for Malta. Original rasters and
+prior manifests unchanged. New internal scene and separate Malta catalog connect
+the archipelago through the existing native owner/camera/cache and two launchers.
+Cold verification passes **4,096 checks**, maximum error 0.00000749538938 m,
+exit 0. Immutable native/presentation/catalog manifests generated. Exactly one
+original settlement record (Melite), zero source rivers and zero lake records
+in the bounded frame; no hydrology invented. Routing audit: **1,675 checks pass**,
+basic-only records 205 -> 204, evidence
+`coverage-audit/2026-12-18T16-40-50/validation.json` under terrain3d evidence.
+Headless startup emits the known certificate-store error.
+
+Actual RTX 3060 / D3D12 campaign **40 checks passed**, exit 0:
+`godot-prototype/evidence/terrain3d/malta-coverage/2026-12-18T16-41-03/validation.json`.
+Melite, Gozo and Comino are actual resident native land; recorded heights are
+234.5975 / 103.8800 / 37.3178 m. Query/render agreement, visible native ground GPU
+contribution, complete original Melite record/research status, empty original
+hydrology, near/far and static-water behavior pass. Malta -> Sicily -> cached Malta
+retains native camera/coarse owner across different native region sizes. Inspected
+overview/Comino captures show native land/ocean; stepped shores and coarse scenery
+placement remain visible. No engine/script or exit resource errors in final GPU
+process output; existing source-image export warnings remain.
+
+Fresh `malta-coverage-v1/receipt.json`: generation and immediate verification
+exit 0, **185 inputs and two passing reports**, including saved native regions,
+original sources/features, runtime/test code, captures and retained cold/GPU/routing
+logs. Historical manifests/receipts unchanged after additive catalog update.
+Only the two approved root launchers remain. `git diff --check` passes.
+See [MALTA-NATIVE-COVERAGE.md](MALTA-NATIVE-COVERAGE.md).
+No live-region, fine shore, seam, picking/building/contact or gameplay certificate.
+Next concrete geographic milestone: inspect Crete's original Mediterranean-islands
+height/coast/identity/feature sources, prepare a versioned native regional parent
+from those sources, then integrate and prove Crete/Aegean travel in this map.
+Do not assume the Italy-only sampler is sufficient for Crete. Known South boundary,
+contacts and loading/performance blockers remain open.
+
+### Corsica regional coverage verified — 18 December
+
+Continuing the next authorized coverage-first geographic milestone. Building a
+new original-source Corsica parent at [9,42.25], using the established regional
+height/Italy land-mask 100 m pipeline. New internal scene/details and separate
+immutable `detail-corsica-v1` catalog preserve Sardinia and older manifests.
+Original route priorities remain: southern Corsica overlaps Sardinia's existing
+route; northern Corsica overlaps the existing northern-Italy parent envelope.
+The new route fills the previously basic-only middle, including Aleria, without
+claiming one uniformly fine Corsica owner or certified joins. Cold verification
+passed: 4,356 checks, maximum error 0.00010745835152 m, exit 0. Immutable native,
+presentation and separate Corsica catalog generated. Parent-frame feature census:
+six original records (Aleria plus mainland context), 11 complete source river
+features and four original lake triangle records in the full parent frame, not
+four claimed Corsican lakes. Routing passes 1,674 checks, basic-only records
+206 -> 205; `coverage-audit/2026-12-18T15-50-45/validation.json` under evidence.
+Headless startup emits the known certificate-store error.
+
+Actual RTX 3060 / D3D12 campaign **103 checks passed**, exit 0:
+`godot-prototype/evidence/terrain3d/corsica-coverage/2026-12-18T15-51-12/validation.json`.
+Complete canonical records/statuses, original lake vertices/levels/topology/counts,
+full river features, six geographic poses, actual native ground GPU contribution,
+query/render height agreement and near/far water policy pass. Aleria remains
+research. Corsica -> Sardinia -> cached Corsica -> northern source/overlap ->
+Corsica passes with the same camera/coarse owner. Inspected Aleria and overview
+captures show native land/scenery/river/ocean together; coasts and interior retain
+coarse source steps. Ajaccio's chosen bay coordinate remains source water (-80 m),
+not a dry-shore certificate. No engine/script or exit resource errors in final GPU
+process output; existing source-image export warnings remain.
+
+Fresh `corsica-coverage-v1/receipt.json`: generation and immediate verification
+exit 0, **187 inputs and two passing reports**, including native regions, original
+sources/features, runtime/test code, captures and retained cold/GPU/routing logs.
+Historical receipts/manifests remain unchanged; the earlier Sardinia snapshot is
+historical after the additive runtime-catalog update. `git diff --check` passes.
+Only `Open-Italy-Sicily.cmd` and `Open-Continuous-Campaign.cmd` remain at root.
+See [CORSICA-NATIVE-COVERAGE.md](CORSICA-NATIVE-COVERAGE.md).
+No live-region, fine shore, seam, lake visibility/contact or gameplay certification.
+Next concrete geographic milestone: Malta's original-source terrain and feature
+census, connect through this same native campaign and verify Sicily/Malta travel.
+Known South fine/coarse boundary, contacts and loading blockers remain open.
+
+### Sardinia regional coverage verified — 18 December
+
+Continuing authorized coverage-first rollout. New versioned Sardinia parent at
+origin [9,40.3], derived from existing original world/regional heights and Italy
+land mask with the established 100 m / 16-region parent pipeline. Cold reload:
+4,356 checks, maximum error 0.00009982586243 m, exit 0. New immutable parent,
+presentation-v2 and detail-additions-v2 manifests generated; previous catalog/data
+untouched. Source census: five records in the parent frame (Caralis, Nora, Sulci,
+Tharros and Aleria), 10 full river features, three original lake triangle records.
+The deliberately Sardinia-only route adds four records; Aleria is still basic-only
+in Corsica. Runtime routing audit passes 1,659 checks, reducing basic-only records
+210 -> 206; final `coverage-audit/2026-12-18T15-12-02/validation.json` under evidence.
+Restricted headless runs emit the known certificate-store startup error.
+
+Actual RTX 3060 / D3D12 campaign: **97 checks passed**, exit 0, evidence
+`godot-prototype/evidence/terrain3d/sardinia-coverage/2026-12-18T15-10-24/validation.json`.
+Canonical records, original lake vertices/levels/triangle counts, complete river
+features, six geographic views, actual native ground pixel contribution, matching
+native queried heights, near/far water policy and Sardinia -> South -> cached
+Sardinia travel pass. Original camera/world stay hidden; native camera/coarse owner
+survive. Inspected Caralis, interior and overview captures show regional ground,
+original scenery and ocean; coasts remain coarse and stepped. Final GPU output
+has no engine/script or exit resource errors; source-image export warnings remain.
+Earlier rejected GPU candidate and v1 manifests retained: fixture assumed missing
+river top-level IDs and accessed report data after source teardown. V2 binds full
+original river features and collects report before shutdown; no source edits.
+
+Fresh `sardinia-coverage-v1/receipt.json`: generation and immediate verification
+exit 0, **183 bound inputs and two passing reports**, including native regions,
+original sources, runtime controllers, captures and retained logs. Earlier receipts
+unchanged. See [SARDINIA-NATIVE-COVERAGE.md](SARDINIA-NATIVE-COVERAGE.md).
+No live-region, fine shore, lakebed/visibility/contact or gameplay certification.
+Next geographic milestone: original-source Corsica parent and feature census,
+then integrate and verify travel in the same native campaign. Known South seam,
+contacts and loading blockers remain open. Only the two approved launchers remain.
+
+### Missing-detail census and Aeolian connection verified — 18 December
+
+User accepts water optimization and authorizes continued missing-terrain work,
+asking where/what remains. Whole-map basic substrate exists; prepared regional
+detail is incomplete. Runtime routing audit: 1,634 checks pass, 210 original
+settlement presentation records outside detailed routes. Evidence:
+`godot-prototype/evidence/terrain3d/coverage-audit/2026-12-18T15-00-54/validation.json`.
+Half-degree land probes are coarse diagnostics, not exact covered area; section
+bounds overlap. A supplementary .02-degree original Italy land-mask census
+detects island land missed by the half-degree grid. Restricted headless run emits
+the existing Windows root-certificate-store error; assertions pass and exit 0.
+
+Implemented lowest-priority southern-parent fallback only in previously unrouted
+geography, constrained to actual interior native sample bounds. Connects Aeolian
+islands north of Sicily without regenerating source rasters/manifests or changing
+existing region priorities. **23 GPU checks pass**, RTX 3060 / D3D12, exit 0:
+`godot-prototype/evidence/terrain3d/aeolian-coverage/2026-12-18T15-02-45/validation.json`.
+Lipari native ground/authority height 184.0224 m and Stromboli 396.3129 m at the
+recorded probes agree exactly. Return to Pellaro retains native data/camera/owner;
+close water policy retained. No engine/script or exit resource errors in final
+process output; existing source-image warnings remain. Earlier GPU candidate is
+retained but rejected: its return assertion incorrectly required the original
+Pellaro geographic bookmark to be dry land (it is water); fixture corrected without
+changing any source height/classification. Island captures inspected. Coarse
+100 m island relief has visibly stepped coasts; no new fine island raster, seam
+or gameplay contact completion claim. `git diff --check` passes.
+
+See [MISSING-TERRAIN.md](MISSING-TERRAIN.md) for remaining geographic detail:
+nearby Sardinia/Corsica/Malta, Crete/remaining Greece; most Iberia, western/northern/
+eastern Europe, Sahara/inland Africa and eastern map. All 35 approved presentation
+records have a route; the 210 basic-only records keep original statuses/identities.
+Next geographic milestone: prepare a versioned original-source Sardinia parent
+and feature census, then connect it to this same campaign with GPU travel proof.
+Known fine/coarse South seam, contacts and loading blockers remain open; this
+coverage-first connection does not certify those. Historical receipts unchanged.
+
+### Distant water rendering optimization verified — 18 December
+
+User reports severe latency and asks for original-style close detailed water /
+flat distant water. Added a native campaign material LOD controller: full accepted
+ocean shader below 8 km; flat opaque native clipmap shader above 10 km, with
+hysteresis between. Distant shader omits procedural waves, screen/depth refraction,
+foam and transparency. Original rasters, terrain ownership and launchers preserved.
+
+RTX 3060 / D3D12 actual campaign A/B: **37 checks passed**, exit 0, evidence
+`godot-prototype/evidence/terrain3d/water-lod/2026-12-18T14-41-59/validation.json`.
+Native viewport GPU medians detailed -> automatic: 12 km 11.239 -> 7.875 ms;
+80 km 12.416 -> 8.746 ms; 600 km 6.922 -> 4.267 ms. About 30-38% lower GPU cost
+at those distant poses. Detailed water restored on return to 2 km; inspected close
+and 80 km captures. Whole-frame improvements are mixed: CPU/state/scenery/loading
+work remains; this is not a sustained FPS claim or a full latency fix.
+
+Native owner regression: **118 checks passed**, exit 0, evidence
+`godot-prototype/evidence/terrain3d/native-visual-owner/2026-12-18T14-43-29/validation.json`.
+24 pitch/yaw views, menu/research/political/static water, regional/strategic travel,
+single camera/world and no legacy renderer switches. Both process runs had no
+engine/script or exit resource errors; existing source-image export warnings remain.
+`git diff --check` passed. See [WATER-LOD.md](WATER-LOD.md) for implementation,
+measurement limits and exact results. Earlier completed receipts are historical
+and were not regenerated after these controller additions.
+
+Next concrete migration task remains consistent rendered/sampled fine/coarse
+boundary correction at the 239.163 m South witness described below. Performance
+follow-up should profile CPU/state/scenery stalls; water optimization alone does
+not resolve those. Gameplay picking/building contacts remain uncertified.
+
 ### Shared coarse terrain and retained scenery verified privately — 15 December
 
 Implemented `campaign_coarse_stream.gd` and `campaign_region_cache.gd`. Same coarse

@@ -9,6 +9,7 @@ const AREAS=[
 	{"id":"central","scene":"res://native_region.tscn","bounds":Rect2(10.8,40.,4.5,3.2)}
 ]
 static var prepared_areas=preload("res://campaign_continuous_catalog.gd").areas()
+static var southern_supplement=preload("res://campaign_continuous_catalog.gd").southern_supplement()
 static var sicily_land:Image
 var world
 var viewport:SubViewport
@@ -124,6 +125,11 @@ static func select_area(geo:Vector2,current=""):
 		if not island:return AREAS[1]
 	for area in AREAS+prepared_areas:
 		if area.bounds.has_point(geo):return area
+	# Fill only previously unrouted geography. Existing overlap priorities stay
+	# intact; the original southern parent already contains these native samples.
+	if not southern_supplement.is_empty() and southern_supplement.bounds.has_point(geo):
+		var point=southern_supplement.frame.geo_to_local(geo.x,geo.y)
+		if southern_supplement.localRect.has_point(Vector2(point.x,point.z)):return southern_supplement
 	return {}
 
 func campaign_requires_original():

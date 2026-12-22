@@ -8,6 +8,7 @@ var research=[]
 var frame_id=""
 var water_time=0.
 var ocean_materials={}
+var water_lod=preload("res://campaign_water_lod.gd").new()
 var ground_shaders=0
 var actor_job
 var actors
@@ -42,6 +43,7 @@ func bind_terrain(terrain):
 	code=code.replace("shader_type spatial;","shader_type spatial;\nuniform float native_water_time=0.;\n")
 	var expression=RegEx.new();expression.compile("\\bTIME\\b");code=expression.sub(code,"native_water_time",true)
 	var shader=Shader.new();shader.code=code;material.shader=shader;ocean_materials[material.get_instance_id()]=weakref(material)
+	water_lod.bind(material)
 func bind_region(view):
 	for terrain in view.find_children("*","Terrain3D",true,false):bind_terrain(terrain)
 func update_research():
@@ -63,6 +65,7 @@ func tick(delta):
 		else:material.set_shader_parameter("native_water_time",water_time)
 	# New close-window terrain can publish while the reference UI stays open.
 	bind_terrain(owner.base_view.terrain)
+	water_lod.update(owner.world.distance)
 	owner.base_view.marker_root.visible=false
 	if is_instance_valid(owner.view):
 		owner.view.marker_root.visible=false

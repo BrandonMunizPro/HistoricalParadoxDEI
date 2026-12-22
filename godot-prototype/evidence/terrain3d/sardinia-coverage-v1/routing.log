@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/terrain3d/sicily-native/sicily-original-land.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] select_area (res://campaign_continuous_terrain.gd:119)
+       [1] run (res://tools/campaign-coverage-audit.gd:34)
+COVERAGE_AUDIT {"basicOnlyIdentities":206,"changedGridProbes":14,"checks":1659,"failures":[],"output":"res://evidence/terrain3d/coverage-audit/2026-12-18T15-12-02/","passed":true}

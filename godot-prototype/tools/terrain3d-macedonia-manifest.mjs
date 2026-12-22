@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const base='godot-prototype/',parent='data/terrain3d/native-regions/macedonia-v1/manifest.json',out='data/terrain3d/native-regions/macedonia-presentation-v1/manifest.json',catalog='data/terrain3d/continuous-base/detail-macedonia-v1.json';
+if(fs.existsSync(base+out)||fs.existsSync(base+catalog))throw Error('Retain completed manifests; use a new revision');
+const read=p=>JSON.parse(fs.readFileSync(base+p)),sha=p=>crypto.createHash('sha256').update(fs.readFileSync(base+p)).digest('hex');
+const m=read(parent);if(m.status!=='cold_verified_native_parent')throw Error('Cold native verification required');
+const rad=Math.PI/180,R=6371.0088,f0=41.5*rad;
+function project(lon,lat){const f=lat*rad,dl=(lon-13.5)*rad,c=Math.acos(Math.max(-1,Math.min(1,Math.sin(f0)*Math.sin(f)+Math.cos(f0)*Math.cos(f)*Math.cos(dl)))),k=c<1e-10?1:c/Math.sin(c);return [R*k*Math.cos(f)*Math.sin(dl),-R*k*(Math.cos(f0)*Math.sin(f)-Math.sin(f0)*Math.cos(f)*Math.cos(dl))];}
+const origin=project(...m.frameOriginLonLat),inside=p=>p[0]-origin[0]>=-204.8&&p[0]-origin[0]<204.8&&p[1]-origin[1]>=-204.8&&p[1]-origin[1]<204.8;
+const settlements=read('data/settlement-presentation.json').records.filter(r=>inside(project(r.lon,r.lat)));
+const levels=read('data/regional/lake-levels.json');
+const lakes=read('data/lakes.json').filter(l=>l.vertices.some(p=>inside([p[0],p[2]]))).map(l=>({...l,vertices:l.vertices.map(p=>[p[0],levels[String(l.id)]??p[1],p[2]])}));
+const rivers=read('data/hydrology.json').rivers.filter(r=>(r.geometry.type==='MultiLineString'?r.geometry.coordinates:[r.geometry.coordinates]).some(line=>line.some(p=>inside(project(...p)))));
+const sources={},bind=p=>{const text=/\.(gd|gdshader|gdshaderinc|json|tres|tscn|mjs)$/.test(p),b=fs.readFileSync(base+p);sources['res://'+p]={sha256:crypto.createHash('sha256').update(text?b.toString('utf8').replace(/\r\n/g,'\n'):b).digest('hex'),encoding:text?'utf8-lf':'raw'};};
+for(const p of Object.keys(read('data/terrain3d/sicily-native/detail-v6/manifest.json').sources))bind(p.replace('res://',''));
+for(const p of [parent,'native_macedonia_map.gd','native_macedonia_details.gd','native_macedonia.tscn','native_south_details.gd','native_region_map.gd','tools/terrain3d-build-macedonia-parent.gd','tools/terrain3d-macedonia-manifest.mjs','data/lakes.json','data/regional/lake-levels.json','data/hydrology.json','data/settlement-presentation.json'])bind(p);
+fs.mkdirSync(base+out.slice(0,out.lastIndexOf('/')),{recursive:true});
+fs.writeFileSync(base+out,JSON.stringify({schemaVersion:1,status:'native_regional_presentation',regionCutover:false,frameOriginLonLat:m.frameOriginLonLat,metresPerRenderUnit:1,settlements,lakes,rivers,sources,scope:'Original-source 100 m regional regrid, original full records and raw lake triangles/levels, original selected full river features and scenery. No fine coast, lakebed, shoreline contact, gameplay or live-region certificate.'},null,2)+'\n');
+const bindings={};for(const p of [parent,out,'native_macedonia_map.gd','native_macedonia_details.gd','native_macedonia.tscn'])bindings['res://'+p]=sha(p);
+fs.writeFileSync(base+catalog,JSON.stringify({schemaVersion:1,regionCutover:false,records:[{id:'macedonia',scene:'res://native_macedonia.tscn',parentManifest:'res://'+parent,originLonLat:m.frameOriginLonLat,bounds:[20.8,40.25,4.15,2.35]}],sources:bindings,scope:'Additional geographic routes in the existing native campaign; prior catalog retained unchanged. Bounds deliberately restrict the new parent to Macedonia and its adjacent islands.'},null,2)+'\n');
+console.log('MACEDONIA_PRESENTATION',JSON.stringify({settlements:settlements.map(r=>r.name),lakes:lakes.map(l=>l.id),rivers:rivers.length}));

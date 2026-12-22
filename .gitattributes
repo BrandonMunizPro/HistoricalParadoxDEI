@@ -224,3 +224,9 @@ Open-Continuous-Campaign.cmd -text
 
 # Non-executable historical launcher records retain their original source bytes.
 docs/terrain3d/archived-launchers/** -text
+
+# Coverage receipts bind these new source bytes across Windows checkouts too.
+godot-prototype/native_*.gd -text
+godot-prototype/native_*.tscn -text
+godot-prototype/*_original_sources.gd -text
+godot-prototype/tools/* -text
