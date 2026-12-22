@@ -1,0 +1,4112 @@
+{
+  "mode": "native",
+  "records": [
+    {
+      "camera": {
+        "distance": 22.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.550000011920929,
+        "pitch": 8.0,
+        "position": [
+          163.53024291992188,
+          4.018067359924316,
+          421.2545166015625
+        ],
+        "yaw": 90.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "sicily",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 12582912,
+            "maxResidentTiles": 12,
+            "publicationMs": [
+              254
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 1,
+            "sourceTexels": 12582912,
+            "workerMs": []
+          },
+          "residentTiles": 12,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 1,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "etna",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 1048576,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 2,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 6,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 14.229784528138573
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 470,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "sicily": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": false,
+              "viewId": 241524805592
+            }
+          },
+          "profile": {
+            "coldLoads": 1,
+            "evictions": 0,
+            "parkMs": [],
+            "peakEntries": 1,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@15.305000000000,37.854000000000#1",
+            "originLonLat": [
+              15.305,
+              37.854
+            ],
+            "originRevision": 1,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 1,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "etna",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/etna.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (-0.0, 0.0, -1.0), Y: (-0.139173, 0.990268, 0.0), Z: (0.990268, 0.139173, -0.0), O: (4960.216, 4018.067, 17452.74)]",
+      "nativeSurface": {
+        "elevation_metres": 866.079833984375,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        15.11,
+        37.7,
+        22.0,
+        8.0,
+        90.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 956.2439794922327,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 42697
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          1297.0274658203125,
+          5.966793537139893,
+          -59.66628646850586
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "thrace",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 16777216,
+            "maxResidentTiles": 16,
+            "publicationMs": [
+              254,
+              382
+            ],
+            "publications": 2,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 2,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 1048576,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 8,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 26.104337666666716
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 796,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "sicily": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 241524805592
+            },
+            "thrace": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 483066385552
+            }
+          },
+          "profile": {
+            "coldLoads": 2,
+            "evictions": 0,
+            "parkMs": [
+              5
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@27.900000000000,41.500000000000#3",
+            "originLonLat": [
+              27.9,
+              41.5
+            ],
+            "originRevision": 3,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 3,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "thrace",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/thrace.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.342017, 0.0, -0.939694), Y: (-0.698326, 0.669134, -0.254167), Z: (0.628781, 0.743142, 0.228855), O: (103357.7, 5966.793, 40253.87)]",
+      "nativeSurface": {
+        "elevation_metres": 21.63357925415039,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        28.98,
+        41.01,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 21.634971186833305,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 17168
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          500.8983154296875,
+          5.968919277191162,
+          -78.64674377441406
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "illyria",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 16777216,
+            "maxResidentTiles": 16,
+            "publicationMs": [
+              254,
+              382,
+              357
+            ],
+            "publications": 3,
+            "retiredSourceTerrains": 3,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 2,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 1048576,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 10,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 41.12019296969707
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 1235,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "illyria": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": false,
+              "viewId": 689157708478
+            },
+            "thrace": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 483066385552
+            }
+          },
+          "profile": {
+            "coldLoads": 3,
+            "evictions": 1,
+            "parkMs": [
+              5,
+              13
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@20.000000000000,41.700000000000#5",
+            "originLonLat": [
+              20.0,
+              41.7
+            ],
+            "originRevision": 5,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 5,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "illyria",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/illyria.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.34202, 0.0, -0.939693), Y: (-0.698328, 0.66913, -0.254171), Z: (0.628777, 0.743145, 0.228856), O: (-38238.33, 5968.919, -36095.33)]",
+      "nativeSurface": {
+        "elevation_metres": 23.761098861694336,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        19.512,
+        42.068,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 23.760928591364063,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 20504
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          41.90440368652344,
+          6.136231422424316,
+          -377.891357421875
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 1.4901161193847656e-08,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "istria",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 16777216,
+            "maxResidentTiles": 16,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379
+            ],
+            "publications": 4,
+            "retiredSourceTerrains": 4,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 2,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 1048576,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 12,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 53.937406619047835
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 1561,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "illyria": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 689157708478
+            },
+            "istria": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 950982941480
+            }
+          },
+          "profile": {
+            "coldLoads": 4,
+            "evictions": 2,
+            "parkMs": [
+              5,
+              13,
+              5
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@14.700000000000,45.500000000000#7",
+            "originLonLat": [
+              14.7,
+              45.5
+            ],
+            "originRevision": 7,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 7,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "istria",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/istria.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.342019, 0.0, -0.939693), Y: (-0.698328, 0.66913, -0.25417), Z: (0.628777, 0.743145, 0.228855), O: (-51693.56, 6136.231, 67555.55)]",
+      "nativeSurface": {
+        "elevation_metres": 191.12799072265625,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        13.968,
+        44.914,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 191.07313034560065,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 18522
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          1491.50537109375,
+          6.068673610687256,
+          -129.9022674560547
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "pontus",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587
+            ],
+            "publications": 5,
+            "retiredSourceTerrains": 5,
+            "sourceTexels": 25165824,
+            "workerMs": []
+          },
+          "residentTiles": 24,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 3,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 1048576,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 14,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 63.45915533333363
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 1806,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "istria": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 950982941480
+            },
+            "pontus": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 1168415657810
+            }
+          },
+          "profile": {
+            "coldLoads": 5,
+            "evictions": 3,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@34.000000000000,41.200000000000#9",
+            "originLonLat": [
+              34.0,
+              41.2
+            ],
+            "originRevision": 9,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 9,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "pontus",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/pontus.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.342018, 0.0, -0.939693), Y: (-0.698325, 0.669134, -0.254168), Z: (0.628781, 0.743141, 0.228856), O: (-207530.8, 6068.674, 39917.23)]",
+      "nativeSurface": {
+        "elevation_metres": 123.51626586914063,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        31.42,
+        41.29,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 123.5151911471039,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 15304
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          1206.250732421875,
+          6.0094804763793945,
+          -403.0197448730469
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 8.56006536764653e-08,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "blacksea_west",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351
+            ],
+            "publications": 6,
+            "retiredSourceTerrains": 6,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 5,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 1048576,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 16,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 75.84256233333348
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 2117,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "blacksea_west": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 1332178064422
+            },
+            "pontus": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 1168415657810
+            }
+          },
+          "profile": {
+            "coldLoads": 6,
+            "evictions": 4,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@28.500000000000,44.500000000000#11",
+            "originLonLat": [
+              28.5,
+              44.5
+            ],
+            "originRevision": 11,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 11,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "blacksea-west",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/blacksea-west.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.342015, 0.0, -0.939694), Y: (-0.698326, 0.669134, -0.254166), Z: (0.628781, 0.743142, 0.228854), O: (22410.91, 6009.48, 35878.61)]",
+      "nativeSurface": {
+        "elevation_metres": 64.32183837890625,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        28.638,
+        44.173,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 64.32207470946014,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 17313
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          1398.977783203125,
+          5.983401775360107,
+          -730.3067626953125
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "blacksea_northwest",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351,
+              409
+            ],
+            "publications": 7,
+            "retiredSourceTerrains": 7,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 5,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 1048576,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 18,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 85.03047619047636
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 2361,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "blacksea_northwest": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 1527565521600
+            },
+            "blacksea_west": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 1332178064422
+            }
+          },
+          "profile": {
+            "coldLoads": 7,
+            "evictions": 5,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513,
+              222
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@31.000000000000,46.500000000000#13",
+            "originLonLat": [
+              31.0,
+              46.5
+            ],
+            "originRevision": 13,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 13,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          },
+          {
+            "area": "blacksea_northwest",
+            "generation": 7,
+            "loadMs": 4741
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "blacksea-northwest",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/blacksea-northwest.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.34202, 0.0, -0.939692), Y: (-0.698324, 0.669135, -0.254169), Z: (0.628781, 0.743141, 0.228858), O: (67930.69, 5983.402, -34109.16)]",
+      "nativeSurface": {
+        "elevation_metres": 38.23829650878906,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        31.905857,
+        46.692386,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 38.2431605597958,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 14368
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          1778.4053955078125,
+          5.974573135375977,
+          -671.0844116210938
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "crimea",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351,
+              409,
+              585
+            ],
+            "publications": 8,
+            "retiredSourceTerrains": 8,
+            "sourceTexels": 25165824,
+            "workerMs": []
+          },
+          "residentTiles": 24,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 6,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 1048576,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 20,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 95.9352396666671
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 2622,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "blacksea_northwest": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 1527565521600
+            },
+            "crimea": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 1683543298515
+            }
+          },
+          "profile": {
+            "coldLoads": 8,
+            "evictions": 6,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513,
+              222,
+              222
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@35.200000000000,45.300000000000#15",
+            "originLonLat": [
+              35.2,
+              45.3
+            ],
+            "originRevision": 15,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 15,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          },
+          {
+            "area": "blacksea_northwest",
+            "generation": 7,
+            "loadMs": 4741
+          },
+          {
+            "area": "crimea",
+            "generation": 8,
+            "loadMs": 5665
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "crimea",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/crimea.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.34202, 0.0, -0.939692), Y: (-0.698324, 0.669135, -0.254169), Z: (0.628781, 0.743141, 0.228858), O: (99261.05, 5974.573, -29946.5)]",
+      "nativeSurface": {
+        "elevation_metres": 29.409194946289063,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        36.47,
+        45.35,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 29.414564450271428,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 17169
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          2203.842529296875,
+          5.982043743133545,
+          -525.2854614257813
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "caucasus_coast",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351,
+              409,
+              585,
+              337
+            ],
+            "publications": 9,
+            "retiredSourceTerrains": 9,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 8,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 1048576,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 22,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 108.55439333333388
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 2937,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "caucasus_coast": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 1863327947177
+            },
+            "crimea": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 1683543298515
+            }
+          },
+          "profile": {
+            "coldLoads": 9,
+            "evictions": 7,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513,
+              222,
+              222,
+              231
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@41.200000000000,42.600000000000#17",
+            "originLonLat": [
+              41.2,
+              42.6
+            ],
+            "originRevision": 17,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 17,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          },
+          {
+            "area": "blacksea_northwest",
+            "generation": 7,
+            "loadMs": 4741
+          },
+          {
+            "area": "crimea",
+            "generation": 8,
+            "loadMs": 5665
+          },
+          {
+            "area": "caucasus_coast",
+            "generation": 9,
+            "loadMs": 4386
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "caucasus",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/caucasus.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.34202, 0.0, -0.939692), Y: (-0.698324, 0.669135, -0.254169), Z: (0.628781, 0.743141, 0.228858), O: (-23364.18, 5982.044, -36472.55)]",
+      "nativeSurface": {
+        "elevation_metres": 37.03894805908203,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        41.02,
+        43.0,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 36.88549499156579,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 17532
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          2014.7425537109375,
+          6.483584403991699,
+          -606.3367919921875
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "kerch_pityus",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351,
+              409,
+              585,
+              337,
+              334
+            ],
+            "publications": 10,
+            "retiredSourceTerrains": 10,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 9,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 1048576,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 24,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 122.16674933333378
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 3312,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "caucasus_coast": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 1863327947177
+            },
+            "kerch_pityus": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 2057390003415
+            }
+          },
+          "profile": {
+            "coldLoads": 10,
+            "evictions": 8,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513,
+              222,
+              222,
+              231,
+              186
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@38.800000000000,44.100000000000#19",
+            "originLonLat": [
+              38.8,
+              44.1
+            ],
+            "originRevision": 19,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 19,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          },
+          {
+            "area": "blacksea_northwest",
+            "generation": 7,
+            "loadMs": 4741
+          },
+          {
+            "area": "crimea",
+            "generation": 8,
+            "loadMs": 5665
+          },
+          {
+            "area": "caucasus_coast",
+            "generation": 9,
+            "loadMs": 4386
+          },
+          {
+            "area": "kerch_pityus",
+            "generation": 10,
+            "loadMs": 4320
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "coastal-join",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/coastal-join.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.34202, 0.0, -0.939692), Y: (-0.698324, 0.669135, -0.254169), Z: (0.628781, 0.743141, 0.228858), O: (24467.37, 6483.584, -16156.13)]",
+      "nativeSurface": {
+        "elevation_metres": 538.4447021484375,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        39.1,
+        44.2,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 538.4259200692179,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 18466
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          131.31817626953125,
+          6.074515342712402,
+          337.7139892578125
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "south",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351,
+              409,
+              585,
+              337,
+              334,
+              321
+            ],
+            "publications": 11,
+            "retiredSourceTerrains": 11,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 10,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 3,
+            "sourceTexels": 25165824,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 3,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 27,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 134.5524493809529
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 3630,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "kerch_pityus": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 2057390003415
+            },
+            "south": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 2270611641826
+            }
+          },
+          "profile": {
+            "coldLoads": 11,
+            "evictions": 9,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513,
+              222,
+              222,
+              231,
+              186,
+              72
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@16.000000000000,39.200000000000#21",
+            "originLonLat": [
+              16.0,
+              39.2
+            ],
+            "originRevision": 21,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 21,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          },
+          {
+            "area": "blacksea_northwest",
+            "generation": 7,
+            "loadMs": 4741
+          },
+          {
+            "area": "crimea",
+            "generation": 8,
+            "loadMs": 5665
+          },
+          {
+            "area": "caucasus_coast",
+            "generation": 9,
+            "loadMs": 4386
+          },
+          {
+            "area": "kerch_pityus",
+            "generation": 10,
+            "loadMs": 4320
+          },
+          {
+            "area": "south",
+            "generation": 11,
+            "loadMs": 7744
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "aeolian",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/aeolian.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.342019, 0.0, -0.939693), Y: (-0.698328, 0.669131, -0.254169), Z: (0.628778, 0.743145, 0.228855), O: (-84136.05, 6074.515, 85033.31)]",
+      "nativeSurface": {
+        "elevation_metres": 184.00997924804688,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        14.95,
+        38.47,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 129.33599945067485,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 20624
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          -372.2322998046875,
+          6.027851104736328,
+          245.93922424316406
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "sardinia",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351,
+              409,
+              585,
+              337,
+              334,
+              321,
+              374
+            ],
+            "publications": 12,
+            "retiredSourceTerrains": 12,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 10,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 3,
+            "sourceTexels": 25165824,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 3,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 29,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 143.32420634920715
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 3900,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "sardinia": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": false,
+              "viewId": 2486651853415
+            },
+            "south": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 2270611641826
+            }
+          },
+          "profile": {
+            "coldLoads": 12,
+            "evictions": 10,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513,
+              222,
+              222,
+              231,
+              186,
+              72,
+              147
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@9.000000000000,40.300000000000#23",
+            "originLonLat": [
+              9.0,
+              40.3
+            ],
+            "originRevision": 23,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 23,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          },
+          {
+            "area": "blacksea_northwest",
+            "generation": 7,
+            "loadMs": 4741
+          },
+          {
+            "area": "crimea",
+            "generation": 8,
+            "loadMs": 5665
+          },
+          {
+            "area": "caucasus_coast",
+            "generation": 9,
+            "loadMs": 4386
+          },
+          {
+            "area": "kerch_pityus",
+            "generation": 10,
+            "loadMs": 4320
+          },
+          {
+            "area": "south",
+            "generation": 11,
+            "loadMs": 7744
+          },
+          {
+            "area": "sardinia",
+            "generation": 12,
+            "loadMs": 4538
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "sardinia",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/sardinia.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.342022, 0.0, -0.939692), Y: (-0.698327, 0.669131, -0.254172), Z: (0.628777, 0.743145, 0.228857), O: (9249.659, 6027.851, 122358.4)]",
+      "nativeSurface": {
+        "elevation_metres": 55.123291015625,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        9.12,
+        39.22,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 82.69284646818414,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 13904
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          -324.04876708984375,
+          5.964808940887451,
+          -72.5115737915039
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "corsica",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351,
+              409,
+              585,
+              337,
+              334,
+              321,
+              374,
+              344
+            ],
+            "publications": 13,
+            "retiredSourceTerrains": 13,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 11,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 3,
+            "sourceTexels": 25165824,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 3,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 31,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 152.3685925555562
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 4161,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "corsica": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 2639072860133
+            },
+            "sardinia": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 2486651853415
+            }
+          },
+          "profile": {
+            "coldLoads": 13,
+            "evictions": 11,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513,
+              222,
+              222,
+              231,
+              186,
+              72,
+              147,
+              4
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@9.000000000000,42.250000000000#25",
+            "originLonLat": [
+              9.0,
+              42.25
+            ],
+            "originRevision": 25,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 25,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          },
+          {
+            "area": "blacksea_northwest",
+            "generation": 7,
+            "loadMs": 4741
+          },
+          {
+            "area": "crimea",
+            "generation": 8,
+            "loadMs": 5665
+          },
+          {
+            "area": "caucasus_coast",
+            "generation": 9,
+            "loadMs": 4386
+          },
+          {
+            "area": "kerch_pityus",
+            "generation": 10,
+            "loadMs": 4320
+          },
+          {
+            "area": "south",
+            "generation": 11,
+            "loadMs": 7744
+          },
+          {
+            "area": "sardinia",
+            "generation": 12,
+            "loadMs": 4538
+          },
+          {
+            "area": "corsica",
+            "generation": 13,
+            "loadMs": 4123
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "corsica",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/corsica.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.34202, 0.0, -0.939693), Y: (-0.698328, 0.66913, -0.254171), Z: (0.628777, 0.743145, 0.228856), O: (46180.83, 5964.809, 20570.99)]",
+      "nativeSurface": {
+        "elevation_metres": 13.396393775939941,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        9.51,
+        42.1,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 19.650589254917577,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 13977
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          86.24490356445313,
+          6.225550651550293,
+          626.340087890625
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "malta",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351,
+              409,
+              585,
+              337,
+              334,
+              321,
+              374,
+              344,
+              17
+            ],
+            "publications": 14,
+            "retiredSourceTerrains": 14,
+            "sourceTexels": 1048576,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 12,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 3,
+            "sourceTexels": 25165824,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 3,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 33,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 161.3627678888896
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 4413,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "corsica": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 2639072860133
+            },
+            "malta": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": false,
+              "viewId": 2796074046152
+            }
+          },
+          "profile": {
+            "coldLoads": 14,
+            "evictions": 12,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513,
+              222,
+              222,
+              231,
+              186,
+              72,
+              147,
+              4,
+              398
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@14.350000000000,35.950000000000#27",
+            "originLonLat": [
+              14.35,
+              35.95
+            ],
+            "originRevision": 27,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 27,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          },
+          {
+            "area": "blacksea_northwest",
+            "generation": 7,
+            "loadMs": 4741
+          },
+          {
+            "area": "crimea",
+            "generation": 8,
+            "loadMs": 5665
+          },
+          {
+            "area": "caucasus_coast",
+            "generation": 9,
+            "loadMs": 4386
+          },
+          {
+            "area": "kerch_pityus",
+            "generation": 10,
+            "loadMs": 4320
+          },
+          {
+            "area": "south",
+            "generation": 11,
+            "loadMs": 7744
+          },
+          {
+            "area": "sardinia",
+            "generation": 12,
+            "loadMs": 4538
+          },
+          {
+            "area": "corsica",
+            "generation": 13,
+            "loadMs": 4123
+          },
+          {
+            "area": "malta",
+            "generation": 14,
+            "loadMs": 3008
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "malta",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/malta.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.342024, 0.0, -0.939691), Y: (-0.698326, 0.669131, -0.254173), Z: (0.628777, 0.743144, 0.228859), O: (9612.866, 6225.551, 9570.297)]",
+      "nativeSurface": {
+        "elevation_metres": 234.5975341796875,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        14.4,
+        35.88,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 280.3919558990747,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 12642
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          1062.4075927734375,
+          6.1178879737854,
+          622.622802734375
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "crete",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351,
+              409,
+              585,
+              337,
+              334,
+              321,
+              374,
+              344,
+              17,
+              362
+            ],
+            "publications": 15,
+            "retiredSourceTerrains": 15,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 13,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 3,
+            "sourceTexels": 25165824,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 3,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 35,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 173.80000000000126
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 4736,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "crete": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 2942438480387
+            },
+            "malta": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 2796074046152
+            }
+          },
+          "profile": {
+            "coldLoads": 15,
+            "evictions": 13,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513,
+              222,
+              222,
+              231,
+              186,
+              72,
+              147,
+              4,
+              398,
+              4
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@25.000000000000,35.200000000000#29",
+            "originLonLat": [
+              25.0,
+              35.2
+            ],
+            "originRevision": 29,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 29,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          },
+          {
+            "area": "blacksea_northwest",
+            "generation": 7,
+            "loadMs": 4741
+          },
+          {
+            "area": "crimea",
+            "generation": 8,
+            "loadMs": 5665
+          },
+          {
+            "area": "caucasus_coast",
+            "generation": 9,
+            "loadMs": 4386
+          },
+          {
+            "area": "kerch_pityus",
+            "generation": 10,
+            "loadMs": 4320
+          },
+          {
+            "area": "south",
+            "generation": 11,
+            "loadMs": 7744
+          },
+          {
+            "area": "sardinia",
+            "generation": 12,
+            "loadMs": 4538
+          },
+          {
+            "area": "corsica",
+            "generation": 13,
+            "loadMs": 4123
+          },
+          {
+            "area": "malta",
+            "generation": 14,
+            "loadMs": 3008
+          },
+          {
+            "area": "crete",
+            "generation": 15,
+            "loadMs": 4141
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "crete",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/crete.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.34202, 0.0, -0.939692), Y: (-0.698324, 0.669135, -0.254169), Z: (0.628781, 0.743141, 0.228858), O: (18103.82, 6117.888, -11119.13)]",
+      "nativeSurface": {
+        "elevation_metres": 172.3815155029297,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        25.16,
+        35.3,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 172.7293551452458,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 17322
+    },
+    {
+      "camera": {
+        "distance": 8.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.20000000298023224,
+        "pitch": 48.0,
+        "position": [
+          907.6939086914063,
+          6.093182563781738,
+          -0.3017987012863159
+        ],
+        "yaw": 70.0
+      },
+      "cameraMatch": {
+        "basisError": 1.4901161193847656e-08,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "macedonia",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351,
+              409,
+              585,
+              337,
+              334,
+              321,
+              374,
+              344,
+              17,
+              362,
+              329
+            ],
+            "publications": 16,
+            "retiredSourceTerrains": 16,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 15,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 524288,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              10
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 3,
+            "sourceTexels": 25165824,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 3,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 37,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 186.96290822222358
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 5114,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "crete": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 2942438480387
+            },
+            "macedonia": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 3144587156149
+            }
+          },
+          "profile": {
+            "coldLoads": 16,
+            "evictions": 14,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513,
+              222,
+              222,
+              231,
+              186,
+              72,
+              147,
+              4,
+              398,
+              4,
+              14
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@22.800000000000,41.400000000000#31",
+            "originLonLat": [
+              22.8,
+              41.4
+            ],
+            "originRevision": 31,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 31,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          },
+          {
+            "area": "blacksea_northwest",
+            "generation": 7,
+            "loadMs": 4741
+          },
+          {
+            "area": "crimea",
+            "generation": 8,
+            "loadMs": 5665
+          },
+          {
+            "area": "caucasus_coast",
+            "generation": 9,
+            "loadMs": 4386
+          },
+          {
+            "area": "kerch_pityus",
+            "generation": 10,
+            "loadMs": 4320
+          },
+          {
+            "area": "south",
+            "generation": 11,
+            "loadMs": 7744
+          },
+          {
+            "area": "sardinia",
+            "generation": 12,
+            "loadMs": 4538
+          },
+          {
+            "area": "corsica",
+            "generation": 13,
+            "loadMs": 4123
+          },
+          {
+            "area": "malta",
+            "generation": 14,
+            "loadMs": 3008
+          },
+          {
+            "area": "crete",
+            "generation": 15,
+            "loadMs": 4141
+          },
+          {
+            "area": "macedonia",
+            "generation": 16,
+            "loadMs": 4429
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "macedonia",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/macedonia.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (0.34202, 0.0, -0.939693), Y: (-0.698328, 0.66913, -0.254171), Z: (0.628777, 0.743145, 0.228856), O: (133488.0, 6093.183, 30277.2)]",
+      "nativeSurface": {
+        "elevation_metres": 147.36737060546875,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        24.286,
+        41.013,
+        8.0,
+        48.0,
+        70.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 148.02426015213132,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 18240
+    },
+    {
+      "camera": {
+        "distance": 2.0,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.05000000074505806,
+        "pitch": 38.0,
+        "position": [
+          189.4693603515625,
+          1.2340160608291626,
+          384.1004333496094
+        ],
+        "yaw": 95.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "south",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 25165824,
+            "maxResidentTiles": 24,
+            "publicationMs": [
+              254,
+              382,
+              357,
+              379,
+              587,
+              351,
+              409,
+              585,
+              337,
+              334,
+              321,
+              374,
+              344,
+              17,
+              362,
+              329,
+              395
+            ],
+            "publications": 17,
+            "retiredSourceTerrains": 17,
+            "sourceTexels": 16777216,
+            "workerMs": []
+          },
+          "residentTiles": 16,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 225854885839
+        },
+        "coastCacheDetached": 15,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "calabria_strait",
+          "profile": {
+            "maxResidentTexels": 16777216,
+            "maxResidentTiles": 4,
+            "publicationMs": [
+              10,
+              350
+            ],
+            "publications": 2,
+            "retiredSourceTerrains": 4,
+            "sourceTexels": 25165824,
+            "workerMs": [
+              0,
+              0
+            ]
+          },
+          "residentTiles": 4,
+          "revision": 5,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 225787776971,
+          "workerPending": false
+        },
+        "nativeCamera": 223707402053,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 40,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 203.0848484848499
+        },
+        "nativeWorld": -9223371821837971704,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 5422,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "macedonia": {
+              "active": false,
+              "localCells": 9,
+              "ownerPending": 0,
+              "pendingAlignments": 0,
+              "producerBusy": false,
+              "sourcePaused": true,
+              "viewId": 3144587156149
+            },
+            "south": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 3353144727761
+            }
+          },
+          "profile": {
+            "coldLoads": 17,
+            "evictions": 15,
+            "parkMs": [
+              5,
+              13,
+              5,
+              491,
+              513,
+              222,
+              222,
+              231,
+              186,
+              72,
+              147,
+              4,
+              398,
+              4,
+              14,
+              362
+            ],
+            "peakEntries": 2,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@16.000000000000,39.200000000000#33",
+            "originLonLat": [
+              16.0,
+              39.2
+            ],
+            "originRevision": 33,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 33,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 7073
+          },
+          {
+            "area": "thrace",
+            "generation": 2,
+            "loadMs": 4863
+          },
+          {
+            "area": "illyria",
+            "generation": 3,
+            "loadMs": 4853
+          },
+          {
+            "area": "istria",
+            "generation": 4,
+            "loadMs": 4906
+          },
+          {
+            "area": "pontus",
+            "generation": 5,
+            "loadMs": 5254
+          },
+          {
+            "area": "blacksea_west",
+            "generation": 6,
+            "loadMs": 4377
+          },
+          {
+            "area": "blacksea_northwest",
+            "generation": 7,
+            "loadMs": 4741
+          },
+          {
+            "area": "crimea",
+            "generation": 8,
+            "loadMs": 5665
+          },
+          {
+            "area": "caucasus_coast",
+            "generation": 9,
+            "loadMs": 4386
+          },
+          {
+            "area": "kerch_pityus",
+            "generation": 10,
+            "loadMs": 4320
+          },
+          {
+            "area": "south",
+            "generation": 11,
+            "loadMs": 7744
+          },
+          {
+            "area": "sardinia",
+            "generation": 12,
+            "loadMs": 4538
+          },
+          {
+            "area": "corsica",
+            "generation": 13,
+            "loadMs": 4123
+          },
+          {
+            "area": "malta",
+            "generation": 14,
+            "loadMs": 3008
+          },
+          {
+            "area": "crete",
+            "generation": 15,
+            "loadMs": 4141
+          },
+          {
+            "area": "macedonia",
+            "generation": 16,
+            "loadMs": 4429
+          },
+          {
+            "area": "south",
+            "generation": 17,
+            "loadMs": 8218
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "water",
+      "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/water.png",
+      "mode": "native",
+      "nativeCameraTransform": "[X: (-0.087156, 0.0, -0.996195), Y: (-0.613319, 0.78801, 0.053659), Z: (0.785012, 0.615662, -0.06868), O: (-25984.87, 1234.016, 131419.8)]",
+      "nativeSurface": {
+        "elevation_metres": -8.72039794921875,
+        "land_or_water": "water",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        15.644,
+        38.024,
+        2.0,
+        38.0,
+        95.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 2.691999974250323,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 26294
+    }
+  ],
+  "scope": "Matched camera visual evidence; readiness and source consistency do not assert visual parity."
+}

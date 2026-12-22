@@ -77,6 +77,49 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+### Original POC visual audit completed; visual parity fails — 22 December
+
+Latest user steering pauses independent review/expansion to compare the new map
+against the first POC (`godot-prototype/run.ps1 -View etna`). Completed the exact
+original launch/capture (Vulkan, RTX 3060, 1920x1080) and inspected **17 matching
+camera pairs** covering Etna plus all 16 named review locations. Both paired GPU
+passes use D3D12/RTX 3060/1600x900, original worldwide coast and settlement baselines
+prepared before reference images, exact absolute original camera reused by native.
+Both completed processes exit 0; all 34 captures reach readiness; 17/17 capture
+checks pass, zero source/native position error, zero FOV error, max basis error
+0.0000000856006536764653. Original renderer/camera hidden in all native captures.
+No engine/script/shader/resource/RID/leak errors in either completed log; existing
+source-image export warnings remain. These checks do **not** certify visual parity.
+
+**Actual image findings:** rectangular open seam around the Etna detail patch;
+stepped coarse regional coasts and missing graded shore/surf transitions; woodland
+loses the POC's dark canopy/shadow mass; conspicuous repeating pale rock rows in
+Macedonia and the Kerch-Pityus join; hard ground-appearance boundary in Corsica.
+Pellaro's 2 km native beach/trees are recognizable and retain the accepted ocean;
+do not copy POC cyan/blue water cuts or offshore land overlays. The Etna seam's
+precise cause is not established: shared ownership already disables old cutouts.
+Native lighting's fixed 6000 m shadow range differs from the POC's 12.8 km at an
+8 km camera; test this before attributing all woodland differences to tree density.
+
+Read [POC-VISUAL-COMPARISON-2026-12-22.md](POC-VISUAL-COMPARISON-2026-12-22.md)
+for all 17 regional findings, source inspection and a side-by-side browser gallery.
+Evidence: `evidence/terrain3d/visual-parity-2026-12-22/matched-v2/`, including
+`capture-audit.json`, image/metadata hashes and `comparison.html`; the exact user
+command is in `user-command-v1/`. Initial partial v1 captures were discarded after
+discovering missing reference coast startup; its aborted log is labelled separately.
+Tools `campaign-visual-parity-capture.gd` and `campaign-visual-parity-gallery.mjs`
+refuse to overwrite completed output. No production render/terrain/manifest/ID/save
+changes made in this audit. Prior coverage milestones retain their narrower scope;
+none is upgraded to visual acceptance. Updated independent review guide links audit.
+
+**Next concrete action:** reproduce/close Etna's open perimeter seam using actual
+resident fine-mask coverage, fine/coarse heights and rendered edge witnesses;
+preserve shared ground/query authority and take the same 22 km before/after pose
+plus close side views under a new evidence revision. Then restore native regional
+coast refinement, canopy/shadow presentation and nonrepeating rock materials.
+Preserve the approved native ocean/LOD and original frozen sources/manifests.
+Do not resume geographic expansion or claim a visual match from source tests.
+
 ### Kerch-to-Pityus join verified; dated independent review ready — 22 December
 
 User reiterates whole-map rendering/coverage first, specific regional edits later.

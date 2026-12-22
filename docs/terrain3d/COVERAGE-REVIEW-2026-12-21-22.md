@@ -1,5 +1,10 @@
 # Independent terrain review: 21–22 December 2026
 
+**22 December visual audit:** [comparison with the original POC](POC-VISUAL-COMPARISON-2026-12-22.md)
+finds material visual mismatches. The coverage checks below remain coverage
+evidence; they do not certify matching appearance. The audit includes a browser
+gallery of 17 matching-camera image pairs and the regional findings.
+
 The current priority is whole-map regional coverage first, then targeted edits.
 The next area, the coastal join between Kerch and Pityus, is implemented and its
 regional GPU checks pass. This guide separates the actual verification dates from

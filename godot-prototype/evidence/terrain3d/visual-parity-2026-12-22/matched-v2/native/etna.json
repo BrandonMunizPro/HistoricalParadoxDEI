@@ -1,0 +1,176 @@
+{
+  "camera": {
+    "distance": 22.0,
+    "far": 500.0,
+    "fov": 42.0,
+    "near": 0.550000011920929,
+    "pitch": 8.0,
+    "position": [
+      163.53024291992188,
+      4.018067359924316,
+      421.2545166015625
+    ],
+    "yaw": 90.0
+  },
+  "cameraMatch": {
+    "basisError": 0.0,
+    "fovError": 0.0,
+    "positionErrorMetres": 0.0,
+    "viewport": "(1600, 900)"
+  },
+  "coastBaselineReady": false,
+  "controller": {
+    "area": "sicily",
+    "baseError": "",
+    "basePresented": false,
+    "baseReady": true,
+    "busy": false,
+    "campaignCameraUnchanged": true,
+    "campaignCutover": false,
+    "campaignPublicationUnchanged": true,
+    "coarseStream": {
+      "profile": {
+        "maxResidentTexels": 12582912,
+        "maxResidentTiles": 12,
+        "publicationMs": [
+          254
+        ],
+        "publications": 1,
+        "retiredSourceTerrains": 1,
+        "sourceTexels": 12582912,
+        "workerMs": []
+      },
+      "residentTiles": 12,
+      "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+      "terrainId": 225854885839
+    },
+    "coastCacheDetached": 1,
+    "coastCacheRejected": 0,
+    "detailReady": true,
+    "error": "",
+    "failedAreas": {},
+    "fineStream": {
+      "activeSource": "etna",
+      "profile": {
+        "maxResidentTexels": 524288,
+        "maxResidentTiles": 2,
+        "publicationMs": [
+          10
+        ],
+        "publications": 1,
+        "retiredSourceTerrains": 2,
+        "sourceTexels": 1048576,
+        "workerMs": [
+          0
+        ]
+      },
+      "residentTiles": 2,
+      "revision": 2,
+      "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+      "terrainId": 225787776971,
+      "workerPending": false
+    },
+    "nativeCamera": 223707402053,
+    "nativeFeatures": {
+      "actorError": "",
+      "actorJob": {},
+      "approvedLabels": 35,
+      "functionalActorsReady": true,
+      "groundShaders": 6,
+      "researchEnabled": false,
+      "researchLabels": 0,
+      "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+      "waterTime": 14.229784528138573
+    },
+    "nativeWorld": -9223371821837971704,
+    "originalRequired": false,
+    "pending": "",
+    "pendingDetailFrames": 470,
+    "preparedAreas": 37,
+    "presented": true,
+    "referenceCameraCurrent": false,
+    "referenceWorldVisible": false,
+    "regionCache": {
+      "capacity": 2,
+      "entries": {
+        "sicily": {
+          "active": true,
+          "localCells": 9,
+          "ownerPending": 0,
+          "pendingAlignments": 0,
+          "producerBusy": false,
+          "sourcePaused": false,
+          "viewId": 241524805592
+        }
+      },
+      "profile": {
+        "coldLoads": 1,
+        "evictions": 0,
+        "parkMs": [],
+        "peakEntries": 1,
+        "restoreMs": [],
+        "reuses": 0
+      },
+      "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+    },
+    "renderLease": {
+      "acquisitions": 1,
+      "active": true,
+      "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+    },
+    "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+    "sharedVisualAuthority": {
+      "contractVersion": 1,
+      "defaultProvider": "native-campaign-visual-owner-v1",
+      "frame": {
+        "id": "native-campaign-owner@15.305000000000,37.854000000000#1",
+        "originLonLat": [
+          15.305,
+          37.854
+        ],
+        "originRevision": 1,
+        "projectionOriginLonLat": [
+          13.5,
+          41.5
+        ],
+        "units": "metres"
+      },
+      "publicationRevision": 1,
+      "publishedRegions": {},
+      "stagedRegions": {}
+    },
+    "transitions": [
+      {
+        "area": "sicily",
+        "generation": 1,
+        "loadMs": 7073
+      }
+    ],
+    "visualOwner": "native-only"
+  },
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "id": "etna",
+  "image": "res://evidence/terrain3d/visual-parity-2026-12-22/matched-v2/native/etna.png",
+  "mode": "native",
+  "nativeCameraTransform": "[X: (-0.0, 0.0, -1.0), Y: (-0.139173, 0.990268, 0.0), Z: (0.990268, 0.139173, -0.0), O: (4960.216, 4018.067, 17452.74)]",
+  "nativeSurface": {
+    "elevation_metres": 866.079833984375,
+    "land_or_water": "land",
+    "normal_local": null,
+    "status": "ready"
+  },
+  "pose": [
+    15.11,
+    37.7,
+    22.0,
+    8.0,
+    90.0
+  ],
+  "settled": true,
+  "sourceElevationMetres": 956.2439794922327,
+  "viewport": [
+    1600,
+    900
+  ],
+  "waitMs": 42697
+}

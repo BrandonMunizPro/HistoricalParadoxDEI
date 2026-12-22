@@ -1,0 +1,934 @@
+{
+  "camera": {
+    "distance": 22.0,
+    "focus": [
+      15.1099996566772,
+      37.7000007629395
+    ],
+    "fov": 42,
+    "pitch": 8.0,
+    "position": [
+      163.530242919922,
+      4.01806735992432,
+      421.254516601563
+    ],
+    "yaw": 90.0
+  },
+  "cameraPath": "production",
+  "diagnosticFlags": [],
+  "drawCalls": 656.0,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "environmentAtFocus": {
+    "familyWeights": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "order": [
+      "Mediterranean",
+      "Temperate",
+      "Arid/steppe",
+      "River alluvium"
+    ],
+    "sourceClimate": [
+      0.0983511656522751,
+      0.944440424442291,
+      0.104345001280308,
+      0.0
+    ]
+  },
+  "evidence": {
+    "baseCommit": "",
+    "recordedAtUtc": "2026-12-22T18:06:14Z",
+    "sourceRevision": "diagnostic-unversioned"
+  },
+  "frameStages": {
+    "bootMs": {
+      "base_meshes": 223.574,
+      "canopy_meshes": 390.103,
+      "environment": 16.872,
+      "materials": 1951.103,
+      "water_ui_hydrology": 2362.536
+    },
+    "maximumCpuStageMs": {
+      "base_meshes": 223.574,
+      "camera_materials": 13.477,
+      "canopy_meshes": 390.103,
+      "city": 166.499,
+      "environment": 16.872,
+      "markers": 11.933,
+      "materials": 1951.103,
+      "rivers": 2.12,
+      "scenery": 682.833,
+      "tile_upload": 221.02,
+      "ui": 0.903,
+      "water_ui_hydrology": 2362.536
+    },
+    "slowFrames": [
+      {
+        "frame": 1,
+        "previousCpuStagesMs": {
+          "camera_materials": 1.072,
+          "city": 0.01,
+          "markers": 5.55,
+          "rivers": 0.003,
+          "scenery": 682.833,
+          "tile_upload": 44.917,
+          "ui": 0.308
+        },
+        "renderCpuMs": 0.0,
+        "renderGpuMs": 0.0,
+        "wallMs": 37024.292
+      },
+      {
+        "frame": 160,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.266,
+          "city": 0.048,
+          "markers": 2.858,
+          "rivers": 0.059,
+          "scenery": 3.071,
+          "tile_upload": 0.455,
+          "ui": 0.016
+        },
+        "renderCpuMs": 0.852999985218048,
+        "renderGpuMs": 11.2170000076294,
+        "wallMs": 22567.668
+      },
+      {
+        "frame": 12,
+        "previousCpuStagesMs": {
+          "camera_materials": 1.444,
+          "city": 166.499,
+          "markers": 6.252,
+          "rivers": 0.354,
+          "scenery": 0.34,
+          "tile_upload": 100.249,
+          "ui": 0.061
+        },
+        "renderCpuMs": 1.57099997997284,
+        "renderGpuMs": 13.8879995346069,
+        "wallMs": 20507.438
+      },
+      {
+        "frame": 14,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.34,
+          "city": 0.045,
+          "markers": 3.192,
+          "rivers": 0.001,
+          "scenery": 6.583,
+          "tile_upload": 0.007,
+          "ui": 0.011
+        },
+        "renderCpuMs": 0.574999988079071,
+        "renderGpuMs": 112.640998840332,
+        "wallMs": 1972.258
+      },
+      {
+        "frame": 13,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.22,
+          "city": 0.204,
+          "markers": 3.157,
+          "rivers": 2.12,
+          "scenery": 12.006,
+          "tile_upload": 0.007,
+          "ui": 0.013
+        },
+        "renderCpuMs": 1.64499998092651,
+        "renderGpuMs": 13.9119997024536,
+        "wallMs": 480.881
+      },
+      {
+        "frame": 153,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.363,
+          "city": 0.09,
+          "markers": 5.178,
+          "rivers": 0.115,
+          "scenery": 2.687,
+          "tile_upload": 0.009,
+          "ui": 0.018
+        },
+        "renderCpuMs": 0.949000000953674,
+        "renderGpuMs": 12.2810001373291,
+        "wallMs": 376.584
+      },
+      {
+        "frame": 11,
+        "previousCpuStagesMs": {
+          "camera_materials": 1.044,
+          "city": 0.357,
+          "markers": 5.102,
+          "rivers": 0.007,
+          "scenery": 0.25,
+          "tile_upload": 221.02,
+          "ui": 0.09
+        },
+        "renderCpuMs": 1.37100005149841,
+        "renderGpuMs": 13.8819999694824,
+        "wallMs": 351.782
+      },
+      {
+        "frame": 56,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.253,
+          "city": 0.044,
+          "markers": 2.841,
+          "rivers": 0.001,
+          "scenery": 1.289,
+          "tile_upload": 0.007,
+          "ui": 0.012
+        },
+        "renderCpuMs": 0.922999978065491,
+        "renderGpuMs": 15.2360000610352,
+        "wallMs": 331.468
+      },
+      {
+        "frame": 26,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.323,
+          "city": 0.043,
+          "markers": 2.989,
+          "rivers": 0.002,
+          "scenery": 7.826,
+          "tile_upload": 0.008,
+          "ui": 0.013
+        },
+        "renderCpuMs": 1.12300002574921,
+        "renderGpuMs": 12.3999996185303,
+        "wallMs": 324.284
+      },
+      {
+        "frame": 59,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.485,
+          "city": 0.078,
+          "markers": 3.269,
+          "rivers": 0.001,
+          "scenery": 1.438,
+          "tile_upload": 0.019,
+          "ui": 0.021
+        },
+        "renderCpuMs": 0.802999973297119,
+        "renderGpuMs": 22.8299999237061,
+        "wallMs": 298.639
+      },
+      {
+        "frame": 10,
+        "previousCpuStagesMs": {
+          "camera_materials": 1.151,
+          "city": 0.425,
+          "markers": 6.147,
+          "rivers": 0.006,
+          "scenery": 0.286,
+          "tile_upload": 156.127,
+          "ui": 0.065
+        },
+        "renderCpuMs": 1.43099999427795,
+        "renderGpuMs": 14.0270004272461,
+        "wallMs": 271.917
+      },
+      {
+        "frame": 20,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.69,
+          "city": 0.124,
+          "markers": 3.141,
+          "rivers": 0.003,
+          "scenery": 6.882,
+          "tile_upload": 0.014,
+          "ui": 0.01
+        },
+        "renderCpuMs": 0.739000022411346,
+        "renderGpuMs": 12.0480003356934,
+        "wallMs": 271.346
+      },
+      {
+        "frame": 65,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.246,
+          "city": 0.042,
+          "markers": 2.835,
+          "rivers": 0.001,
+          "scenery": 1.126,
+          "tile_upload": 0.007,
+          "ui": 0.018
+        },
+        "renderCpuMs": 0.834999978542328,
+        "renderGpuMs": 41.7879981994629,
+        "wallMs": 254.68
+      },
+      {
+        "frame": 72,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.254,
+          "city": 0.045,
+          "markers": 2.889,
+          "rivers": 0.002,
+          "scenery": 1.211,
+          "tile_upload": 0.007,
+          "ui": 0.011
+        },
+        "renderCpuMs": 0.896000027656555,
+        "renderGpuMs": 12.9139995574951,
+        "wallMs": 252.171
+      },
+      {
+        "frame": 2,
+        "previousCpuStagesMs": {
+          "camera_materials": 13.477,
+          "city": 0.137,
+          "markers": 11.933,
+          "rivers": 0.011,
+          "scenery": 1.692,
+          "tile_upload": 148.897,
+          "ui": 0.903
+        },
+        "renderCpuMs": 0.0,
+        "renderGpuMs": 0.0,
+        "wallMs": 246.833
+      },
+      {
+        "frame": 161,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.369,
+          "city": 0.046,
+          "markers": 2.972,
+          "rivers": 0.066,
+          "scenery": 1.331,
+          "tile_upload": 0.008,
+          "ui": 0.015
+        },
+        "renderCpuMs": 22542.427734375,
+        "renderGpuMs": 227.156997680664,
+        "wallMs": 237.295
+      },
+      {
+        "frame": 15,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.521,
+          "city": 0.07,
+          "markers": 4.715,
+          "rivers": 0.002,
+          "scenery": 9.288,
+          "tile_upload": 0.008,
+          "ui": 0.052
+        },
+        "renderCpuMs": 1599.7099609375,
+        "renderGpuMs": 117.583999633789,
+        "wallMs": 225.755
+      },
+      {
+        "frame": 3,
+        "previousCpuStagesMs": {
+          "camera_materials": 1.53,
+          "city": 0.051,
+          "markers": 6.16,
+          "rivers": 0.006,
+          "scenery": 0.338,
+          "tile_upload": 152.712,
+          "ui": 0.074
+        },
+        "renderCpuMs": 2.92400002479553,
+        "renderGpuMs": 59.0540008544922,
+        "wallMs": 224.042
+      },
+      {
+        "frame": 62,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.257,
+          "city": 0.044,
+          "markers": 2.702,
+          "rivers": 0.002,
+          "scenery": 1.419,
+          "tile_upload": 0.006,
+          "ui": 0.01
+        },
+        "renderCpuMs": 0.827000021934509,
+        "renderGpuMs": 25.9629993438721,
+        "wallMs": 217.713
+      },
+      {
+        "frame": 4,
+        "previousCpuStagesMs": {
+          "camera_materials": 1.167,
+          "city": 0.055,
+          "markers": 5.46,
+          "rivers": 0.007,
+          "scenery": 0.333,
+          "tile_upload": 134.698,
+          "ui": 0.075
+        },
+        "renderCpuMs": 1.48199999332428,
+        "renderGpuMs": 59.5810012817383,
+        "wallMs": 212.122
+      },
+      {
+        "frame": 28,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.329,
+          "city": 0.047,
+          "markers": 2.764,
+          "rivers": 0.002,
+          "scenery": 132.712,
+          "tile_upload": 0.44,
+          "ui": 0.02
+        },
+        "renderCpuMs": 0.851000010967255,
+        "renderGpuMs": 12.4359998703003,
+        "wallMs": 207.587
+      },
+      {
+        "frame": 5,
+        "previousCpuStagesMs": {
+          "camera_materials": 1.12,
+          "city": 0.123,
+          "markers": 5.88,
+          "rivers": 0.005,
+          "scenery": 0.276,
+          "tile_upload": 138.798,
+          "ui": 0.058
+        },
+        "renderCpuMs": 1.30400002002716,
+        "renderGpuMs": 41.7890014648438,
+        "wallMs": 204.851
+      },
+      {
+        "frame": 9,
+        "previousCpuStagesMs": {
+          "camera_materials": 1.17,
+          "city": 0.286,
+          "markers": 6.701,
+          "rivers": 0.006,
+          "scenery": 0.313,
+          "tile_upload": 114.12,
+          "ui": 0.08
+        },
+        "renderCpuMs": 0.989000022411346,
+        "renderGpuMs": 14.1909999847412,
+        "wallMs": 188.313
+      },
+      {
+        "frame": 6,
+        "previousCpuStagesMs": {
+          "camera_materials": 1.123,
+          "city": 0.086,
+          "markers": 5.371,
+          "rivers": 0.007,
+          "scenery": 0.338,
+          "tile_upload": 120.688,
+          "ui": 0.08
+        },
+        "renderCpuMs": 1.33299994468689,
+        "renderGpuMs": 15.673999786377,
+        "wallMs": 184.222
+      },
+      {
+        "frame": 24,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.388,
+          "city": 0.043,
+          "markers": 3.265,
+          "rivers": 0.002,
+          "scenery": 98.758,
+          "tile_upload": 0.007,
+          "ui": 0.012
+        },
+        "renderCpuMs": 0.917999982833862,
+        "renderGpuMs": 12.3079996109009,
+        "wallMs": 181.552
+      },
+      {
+        "frame": 93,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.253,
+          "city": 0.045,
+          "markers": 3.203,
+          "rivers": 0.058,
+          "scenery": 1.176,
+          "tile_upload": 0.006,
+          "ui": 0.012
+        },
+        "renderCpuMs": 0.816999971866608,
+        "renderGpuMs": 19.1539993286133,
+        "wallMs": 175.946
+      },
+      {
+        "frame": 8,
+        "previousCpuStagesMs": {
+          "camera_materials": 1.572,
+          "city": 0.277,
+          "markers": 6.765,
+          "rivers": 0.008,
+          "scenery": 0.321,
+          "tile_upload": 115.563,
+          "ui": 0.076
+        },
+        "renderCpuMs": 1.60699999332428,
+        "renderGpuMs": 14.081000328064,
+        "wallMs": 174.732
+      },
+      {
+        "frame": 7,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.972,
+          "city": 0.163,
+          "markers": 6.007,
+          "rivers": 0.005,
+          "scenery": 0.279,
+          "tile_upload": 117.38,
+          "ui": 0.057
+        },
+        "renderCpuMs": 1.62300002574921,
+        "renderGpuMs": 15.6529998779297,
+        "wallMs": 170.723
+      },
+      {
+        "frame": 122,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.28,
+          "city": 0.045,
+          "markers": 3.033,
+          "rivers": 0.059,
+          "scenery": 1.179,
+          "tile_upload": 0.006,
+          "ui": 0.012
+        },
+        "renderCpuMs": 0.822000026702881,
+        "renderGpuMs": 24.1700000762939,
+        "wallMs": 165.876
+      },
+      {
+        "frame": 27,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.429,
+          "city": 0.044,
+          "markers": 2.867,
+          "rivers": 0.002,
+          "scenery": 8.359,
+          "tile_upload": 0.007,
+          "ui": 0.011
+        },
+        "renderCpuMs": 1.10500001907349,
+        "renderGpuMs": 12.503999710083,
+        "wallMs": 157.2
+      },
+      {
+        "frame": 16,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.348,
+          "city": 0.047,
+          "markers": 5.403,
+          "rivers": 0.002,
+          "scenery": 7.222,
+          "tile_upload": 0.007,
+          "ui": 0.025
+        },
+        "renderCpuMs": 1.00800001621246,
+        "renderGpuMs": 41.3170013427734,
+        "wallMs": 149.172
+      },
+      {
+        "frame": 23,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.478,
+          "city": 0.049,
+          "markers": 2.808,
+          "rivers": 0.002,
+          "scenery": 6.867,
+          "tile_upload": 0.024,
+          "ui": 0.011
+        },
+        "renderCpuMs": 0.972000002861023,
+        "renderGpuMs": 12.2379999160767,
+        "wallMs": 149.063
+      },
+      {
+        "frame": 99,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.264,
+          "city": 0.045,
+          "markers": 2.741,
+          "rivers": 0.057,
+          "scenery": 1.126,
+          "tile_upload": 0.007,
+          "ui": 0.011
+        },
+        "renderCpuMs": 0.814999997615814,
+        "renderGpuMs": 20.5219993591309,
+        "wallMs": 136.349
+      },
+      {
+        "frame": 17,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.39,
+          "city": 0.05,
+          "markers": 3.191,
+          "rivers": 0.001,
+          "scenery": 9.008,
+          "tile_upload": 0.008,
+          "ui": 0.011
+        },
+        "renderCpuMs": 0.658999979496002,
+        "renderGpuMs": 34.9620018005371,
+        "wallMs": 127.881
+      },
+      {
+        "frame": 61,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.253,
+          "city": 0.044,
+          "markers": 2.757,
+          "rivers": 0.002,
+          "scenery": 1.383,
+          "tile_upload": 0.007,
+          "ui": 0.01
+        },
+        "renderCpuMs": 0.790000021457672,
+        "renderGpuMs": 24.6760005950928,
+        "wallMs": 125.236
+      },
+      {
+        "frame": 18,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.307,
+          "city": 0.044,
+          "markers": 3.162,
+          "rivers": 0.002,
+          "scenery": 7.554,
+          "tile_upload": 0.007,
+          "ui": 0.012
+        },
+        "renderCpuMs": 0.677999973297119,
+        "renderGpuMs": 12.0769996643066,
+        "wallMs": 120.623
+      },
+      {
+        "frame": 22,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.325,
+          "city": 0.044,
+          "markers": 3.678,
+          "rivers": 0.001,
+          "scenery": 6.431,
+          "tile_upload": 0.007,
+          "ui": 0.016
+        },
+        "renderCpuMs": 0.86599999666214,
+        "renderGpuMs": 12.1510000228882,
+        "wallMs": 116.007
+      },
+      {
+        "frame": 77,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.271,
+          "city": 0.041,
+          "markers": 2.688,
+          "rivers": 0.001,
+          "scenery": 1.115,
+          "tile_upload": 0.006,
+          "ui": 0.011
+        },
+        "renderCpuMs": 0.816999971866608,
+        "renderGpuMs": 12.8559999465942,
+        "wallMs": 111.78
+      },
+      {
+        "frame": 64,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.277,
+          "city": 0.05,
+          "markers": 2.86,
+          "rivers": 0.001,
+          "scenery": 1.129,
+          "tile_upload": 0.423,
+          "ui": 0.011
+        },
+        "renderCpuMs": 0.773000001907349,
+        "renderGpuMs": 26.2950000762939,
+        "wallMs": 109.451
+      },
+      {
+        "frame": 103,
+        "previousCpuStagesMs": {
+          "camera_materials": 0.265,
+          "city": 0.045,
+          "markers": 2.903,
+          "rivers": 0.061,
+          "scenery": 1.129,
+          "tile_upload": 0.007,
+          "ui": 0.018
+        },
+        "renderCpuMs": 0.848999977111816,
+        "renderGpuMs": 21.8770008087158,
+        "wallMs": 108.648
+      }
+    ]
+  },
+  "frameTimeSource": "Wall-clock process-frame intervals; first 90 frames excluded from steady-state sample.",
+  "historicalScenery": false,
+  "materialLoads": [
+    {
+      "cpuMs": 138.143,
+      "resource": "regional/land"
+    },
+    {
+      "cpuMs": 162.203,
+      "resource": "regional/ocean"
+    },
+    {
+      "cpuMs": 186.177,
+      "resource": "regional/shore"
+    },
+    {
+      "cpuMs": 6.439,
+      "resource": "regional/ecology"
+    },
+    {
+      "cpuMs": 234.483,
+      "resource": "global/land"
+    },
+    {
+      "cpuMs": 243.367,
+      "resource": "global/ocean"
+    },
+    {
+      "cpuMs": 23.587,
+      "resource": "global/shore"
+    },
+    {
+      "cpuMs": 22.776,
+      "resource": "global/ecology"
+    },
+    {
+      "cpuMs": 37.785,
+      "resource": "slice/limestone-scree"
+    },
+    {
+      "cpuMs": 42.083,
+      "resource": "slice/mediterranean-ground"
+    },
+    {
+      "cpuMs": 36.721,
+      "resource": "slice/mediterranean-mosaic"
+    },
+    {
+      "cpuMs": 43.706,
+      "resource": "environment/temperate-ground"
+    },
+    {
+      "cpuMs": 83.07,
+      "resource": "environment/arid-ground"
+    },
+    {
+      "cpuMs": 38.973,
+      "resource": "environment/alluvial-ground"
+    }
+  ],
+  "maxFrameMs": 22567.668,
+  "meanFrameMs": 74.5303776908024,
+  "navigationTrace": {},
+  "p95FrameMs": 75.93,
+  "presentationMode": {
+    "frameCap": 120,
+    "refreshHz": 143.912002563477,
+    "reportedVsyncMode": 3
+  },
+  "primitives": 7737874.0,
+  "regionalTerrain": {
+    "active": true,
+    "backdropGrid": 448.0,
+    "localVegetationCells": 9,
+    "materialDetail": 1.0,
+    "parentHeightChannel": "float UV2.x",
+    "renderFrames": 601,
+    "vegetationInstancesResident": 25523,
+    "vegetationTiles": 12
+  },
+  "renderVideoMemoryBytes": 5831170784.0,
+  "renderer": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "research": 687,
+  "residentTiles": [
+    "context",
+    "N37E15",
+    "N37E14",
+    "N38E15",
+    "N38E14",
+    "N36E15",
+    "N36E14",
+    "N37E16",
+    "N38E16",
+    "N37E13",
+    "N38E13",
+    "N39E15",
+    "N39E16"
+  ],
+  "resolution": "(1920.0, 1080.0)",
+  "resolvedCameraDistanceKm": 22.0,
+  "resolvedProductionView": "etna",
+  "riverWork": {
+    "cancelled": 0,
+    "completed": 1,
+    "maxChunkMs": 2.163,
+    "maxUploadMs": 1.393
+  },
+  "samples": 511,
+  "sceneryComposition": {
+    "paletteVariants": 28,
+    "plants": 19743,
+    "rocks": 5780
+  },
+  "sceneryReadiness": {
+    "instances": 25523,
+    "pending": [],
+    "ready": true
+  },
+  "sceneryWork": {
+    "cancelled": 0,
+    "candidates": 0,
+    "cellsBuilt": 21,
+    "generationCpuMs": 0.0,
+    "generationYieldFrames": 0,
+    "hiddenTicks": 0,
+    "maxChunkMs": 0.0,
+    "maxUploadMs": 189.862,
+    "skippedHidden": 0,
+    "uploadCpuMs": 372.625
+  },
+  "settledFrameStats": {
+    "maxMs": 20.116,
+    "meanMs": 15.13271,
+    "method": "Consecutive frames after terrain reveal and queued scenery work finish; up to 300 samples. Separate from the legacy first-90-excluded sample used for baseline comparison.",
+    "p95Ms": 17.548,
+    "samples": 300
+  },
+  "settledGpuStats": {
+    "meanMs": 13.9503966554006,
+    "p95Ms": 14.6599998474121,
+    "samples": 300
+  },
+  "settledRenderCpuStats": {
+    "meanMs": 1.52187000314395,
+    "p95Ms": 2.26699995994568,
+    "samples": 300
+  },
+  "settlementPresentation": {
+    "approved": 35,
+    "buildCpuMs": 0.047,
+    "completed": 3,
+    "distinctInstantiated": 0,
+    "eligible": 581,
+    "enabled": true,
+    "hiddenTicks": 0,
+    "houses": 0,
+    "landAccepted": 539,
+    "maxChunkMs": 0.034,
+    "maxSelectionCpuMs": 3.272,
+    "resident": 0,
+    "romaPrototypeEnabled": true,
+    "skippedHidden": 0,
+    "waterRejected": [
+      "research:r16-ita-sipontum",
+      "research:r16-ita-hydruntum",
+      "research:r16-gre-elis",
+      "research:r16-gre-naupactus",
+      "research:r16-gre-thasos",
+      "research:r16-gre-itanos",
+      "research:r16-ana-cyme",
+      "research:r16-ana-sinope",
+      "research:r16-gre-eleusis",
+      "research:r16-gre-rhamnous",
+      "research:r16-gre-hermione",
+      "research:r16-gre-pylos",
+      "research:r16-gre-hierapytna",
+      "research:r16-gre-tenos",
+      "research:r16-ana-myrina",
+      "research:r16-ana-dardanos",
+      "research:r16-ana-prokonnesos",
+      "research:r16-ana-iasos",
+      "research:r16-ana-knidos",
+      "research:r16-ana-tios",
+      "research:r16-bal-epetion",
+      "research:r16-bal-torone",
+      "research:r16-bal-apollonia-pontica",
+      "research:r16-ibe-sexi",
+      "research:r16-ibe-carteia",
+      "research:r16-ibe-rhode",
+      "research:r16-gal-antipolis",
+      "research:r16-lev-aradus",
+      "research:r16-lev-sidon",
+      "research:r16-lev-sarepta",
+      "research:r16-lev-achzib",
+      "research:r16-lev-akko",
+      "research:r16-cyr-apollonia",
+      "research:r16-egy-canopus",
+      "research:r16-egy-herakleion",
+      "research:r16-nub-qasr-ibrim",
+      "research:r16-cau-myrmekion",
+      "research:r16-cau-chersonesos-taurica",
+      "research:r16-cau-hermonassa",
+      "research:r16-bri-hengistbury-head",
+      "research:r16-lev-salamis-cyprus",
+      "research:r16-afr-tingis"
+    ]
+  },
+  "sites": 35,
+  "startupAndStreamingMaxFrameMs": 37024.292,
+  "startupMs": 5026,
+  "staticMemoryBytes": 2645443054,
+  "tileLoadMs": [
+    130.23,
+    44.17,
+    144.738,
+    151.716,
+    133.594,
+    137.662,
+    119.552,
+    116.255,
+    114.192,
+    112.784,
+    152.031,
+    219.891,
+    99.247
+  ],
+  "view": "etna-user-poc",
+  "water": {
+    "animated": true,
+    "settings": {
+      "animation_speed": 1.0,
+      "coastal_band_km": 1.8,
+      "coastal_color": [
+        0.045,
+        0.2,
+        0.21
+      ],
+      "coastal_color_strength": 0.65,
+      "deep_color": [
+        0.012,
+        0.062,
+        0.125
+      ],
+      "foam_strength": 0.065,
+      "fresnel_strength": 0.16,
+      "ripple_large_km": 3.5,
+      "ripple_small_km": 0.42,
+      "roughness": 0.23,
+      "specular_strength": 0.55,
+      "wave_strength": 0.26
+    },
+    "time": 24.176064666667
+  }
+}
