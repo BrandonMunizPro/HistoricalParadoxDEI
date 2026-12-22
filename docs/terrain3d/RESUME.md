@@ -115,8 +115,11 @@ generation and immediate verification exit 0. Earlier manifests/receipts unchang
 their runtime hashes remain historical after additive catalog update. See
 [CAUCASUS-COAST-NATIVE-COVERAGE.md](CAUCASUS-COAST-NATIVE-COVERAGE.md).
 Final staged-byte audit passes **1,337 bindings, 14 active catalogs, 34 parent
-entries and three passing reports**; staged whitespace checks pass. Next: normal
-publication under prior commit/push authorization. Next geography: remaining regional-detail coastal join between
+entries and three passing reports**; staged whitespace checks pass. Milestone
+committed as `b8201034483243b282cdbd9db66e556b4d21cb56` and normally pushed to
+`origin/main`, exit 0, under prior user authorization. Independent remote-head
+query confirms that exact commit on GitHub. Documentation-only follow-up records
+the publication. Next geography: remaining regional-detail coastal join between
 Kerch and Pityus, then inland Harmozica. Read-only fresh-route probes at
 38.2 E/44.65 N, 39.1 E/44.2 N, 39.4 E/43.9 N are global-mask land but still route
 to basic terrain. Do not claim this window completes all Black Sea regional detail.

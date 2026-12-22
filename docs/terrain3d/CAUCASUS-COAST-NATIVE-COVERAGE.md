@@ -61,6 +61,9 @@ user authorization. Actual staged-byte audit passes **1,337 bindings**, **14 act
 catalogs**, **34 parent entries** and **three passing reports**; staged whitespace
 checks pass. Source/native artifact bytes and receipt-required ignored logs are
 verified against actual Git index blobs.
+Milestone committed as `b8201034483243b282cdbd9db66e556b4d21cb56` and normally
+pushed to `origin/main`, exit 0. Independent remote-head query confirms that
+exact commit on GitHub; a documentation-only follow-up records publication.
 
 Next geographic work: the remaining regional-detail coastal join between Kerch
 and Pityus, then inland Harmozica. Read-only fresh-route probes at 38.2 E/44.65 N,
