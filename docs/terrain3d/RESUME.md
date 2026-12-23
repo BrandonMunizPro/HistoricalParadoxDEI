@@ -114,6 +114,11 @@ Publication checks: staged receipt/catalog/native integrity passes **1,318 bindi
 check passes; exact GPU-generated shader dumps retain compiler whitespace under
 a narrowly scoped evidence attribute. No staged changes under terrain data/assets.
 
+Publication: repair/evidence/gallery/docs pushed to `origin/main` as
+`0c81a05aed6ddffc050c95d03b7342823d82bded`. Independent remote SHA confirmed;
+working tree clean and HEAD...origin/main 0/0 before this doc-only publication
+checkpoint. Next work remains the regional coastal refinement described below.
+
 Read [ETNA-PERIMETER-REPAIR.md](ETNA-PERIMETER-REPAIR.md) and its before/after gallery.
 Original audit images and failed diagnostic records remain intact. Failed pixel
 test revisions missed thin holes / misclassified yellow MSAA coverage; corrected

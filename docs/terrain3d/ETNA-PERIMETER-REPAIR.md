@@ -77,3 +77,7 @@ headland pose, preserve native ocean and shared height/query ownership, and keep
 its current before image. Follow with canopy/shadow readability and repeating
 rock materials. Do not resume unrelated geographic expansion or treat this
 single repair as whole-map visual completion.
+
+Published repair/evidence commit: `0c81a05aed6ddffc050c95d03b7342823d82bded`, pushed
+to `origin/main` and independently confirmed against the remote SHA. Workspace
+clean and HEAD...origin/main 0/0 before this doc-only publication checkpoint.
