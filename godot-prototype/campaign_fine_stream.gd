@@ -18,12 +18,14 @@ var grid=Vector4.ZERO
 var closing=false
 var cancelled=false
 var mutex=Mutex.new()
+var support_binding=[]
 var profile={"publications":0,"maxResidentTiles":0,"sourceTexels":0,"maxResidentTexels":0,"workerMs":[],"publicationMs":[],"retiredSourceTerrains":0}
 func configure(owner):
 	renderer=owner;terrain=Terrain3D.new();terrain.name="SharedNativeFineGround";terrain.region_size=tile_size;terrain.collision_mode=0;terrain.free_editor_textures=false;terrain.visible=false;terrain.ocean_enabled=false
 func install_mask(material,discard_owned):
 	var code=material.shader_override.code
 	if "bool shared_fine_owns" in code:return
+	if not discard_owned:code=preload("res://campaign_fine_support.gd").decorate(code)
 	var function="\nuniform sampler2D shared_fine_mask:filter_nearest,repeat_disable;uniform vec4 shared_fine_grid;uniform vec4 shared_fine_rect;uniform float shared_fine_span=2048.;bool shared_fine_owns(vec2 p){if(any(lessThan(p,shared_fine_rect.xy))||any(greaterThanEqual(p,shared_fine_rect.xy+shared_fine_rect.zw)))return false;vec2 q=(floor(p/shared_fine_span)-shared_fine_grid.xy+.5)/shared_fine_grid.zw;return all(greaterThanEqual(q,vec2(0.)))&&all(lessThan(q,vec2(1.)))&&texture(shared_fine_mask,q).r>.5;}\n"
 	code=code.replace("shader_type spatial;","shader_type spatial;"+function)
 	var pattern=RegEx.new();pattern.compile("void fragment\\(\\)\\s*\\{")
@@ -90,7 +92,7 @@ func retire_region(region):
 	# travelling does not retain a second CPU copy of every retired tile.
 	region.clear();region.set_deleted(true)
 func select_dataset(index):
-	clear_tiles();active=index;revision+=1
+	clear_tiles();active=index;revision+=1;support_binding=[]
 	if index<0:return
 	terrain.ocean_enabled=false
 	var d=datasets[index];tile_size=d.size;terrain.region_size=tile_size;terrain.vertex_spacing=d.spacing
@@ -121,11 +123,21 @@ func tick():
 		var selected=pick_dataset(view.focus,view.distance)
 		if selected!=active:select_dataset(selected)
 		if active>=0:
-			var span=tile_size*datasets[active].spacing;var center=Vector2i(floori(view.focus.x/span-.5),floori(view.focus.z/span-.5))
+			var center=window_origin(datasets[active],view.focus)
 			if center!=requested_center:
 				requested_center=center;worker=Thread.new();cancelled=false
 				if worker.start(build_window.bind(datasets[active],center))!=OK:worker=null
 	apply_ownership()
+func window_origin(dataset,point):
+	var span=dataset.size*dataset.spacing
+	var wanted=Vector2i(floori(point.x/span-.5),floori(point.z/span-.5))
+	var low=Vector2i(100000,100000);var high=-low
+	for location in dataset.maps:low=low.min(location);high=high.max(location)
+	if dataset.maps.is_empty():return wanted
+	# Keep the bounded window inside the available raster. In particular Etna's
+	# entire 2x2 source fits: dropping its outer column cuts through unblended
+	# interior relief instead of using the source's authored parent transition.
+	return Vector2i(clampi(wanted.x,low.x,maxi(low.x,high.x-WINDOW+1)),clampi(wanted.y,low.y,maxi(low.y,high.y-WINDOW+1)))
 func is_cancelled():mutex.lock();var value=cancelled;mutex.unlock();return value
 func build_window(dataset,center):
 	var began=Time.get_ticks_msec();var tiles=[]
@@ -159,6 +171,11 @@ func poll_worker():
 	if view.detail_world.scenery.has_method("realign_existing"):view.detail_world.scenery.realign_existing()
 func apply_ownership():
 	var view=view_ref.get_ref();var valid=active>=0 and mask!=null
+	if valid:
+		var parent=view.parent_terrain
+		var binding=[terrain.material.get_shader_rid(),parent.data.get_height_maps_rid(),renderer.coarse_stream.profile.publications]
+		if binding!=support_binding:
+			preload("res://campaign_fine_support.gd").bind(terrain,parent);support_binding=binding
 	terrain.visible=valid;terrain.ocean_enabled=valid and datasets[active].ocean!=null and owns(view.focus);view.parent_terrain.ocean_enabled=not terrain.ocean_enabled
 	# Disable the old whole-patch cutouts; only published shared tiles own detail.
 	view.parent_terrain.material.set_shader_param("native_patch_rects",PackedVector4Array([Vector4.ZERO,Vector4.ZERO,Vector4.ZERO,Vector4.ZERO]))
@@ -184,7 +201,8 @@ func prepare_close():
 	closing=true;terrain.visible=false;terrain.ocean_enabled=false;mutex.lock();cancelled=true;mutex.unlock()
 	while worker!=null and worker.is_alive():await get_tree().process_frame
 	if worker!=null:worker.wait_to_finish();worker=null
-	clear_tiles();datasets.clear();facade=null;active=-1;view_ref=null
+	if terrain.is_inside_tree():RenderingServer.material_set_param(terrain.material.get_material_rid(),"shared_parent_heights",RID())
+	clear_tiles();datasets.clear();facade=null;active=-1;view_ref=null;support_binding=[]
 func snapshot():return {"terrainId":terrain.get_instance_id(),"residentTiles":terrain.data.get_region_count() if terrain.is_inside_tree() else 0,"activeSource":datasets[active].manifest.id if active>=0 else "","revision":revision,"workerPending":worker!=null,"profile":profile.duplicate(true),"scope":"Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains."}
 func _exit_tree():
 	if is_instance_valid(terrain) and terrain.get_parent()==null:terrain.free()

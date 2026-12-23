@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Etna native perimeter repair</title>
+<style>body{font:16px system-ui;background:#171b1e;color:#e6e9e9;margin:24px}a{color:#9cd9ff}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0 0 24px}img{width:100%;height:auto}figcaption{padding:8px 0;font-weight:bold}p{max-width:1100px}@media(max-width:900px){.pair{grid-template-columns:1fr}}</style>
+<h1>Etna: native terrain perimeter repair</h1>
+<p>The same original POC camera position, 22 km distance, 8 degree pitch, 90 degree yaw, 42 degree field of view, RTX 3060 / D3D12 / 1600 × 900. The repair retains all four preblended Etna tiles and supports boundary-straddling fine triangles with the resident native parent height array. No source raster or ocean changes. Regional coast and material polish remain open.</p>
+<p><a href="../etna-perimeter/2026-12-23T01-20-13/validation.json">206-check GPU acceptance report</a> · <a href="receipt.json">Source and evidence bindings</a></p>
+<div class="pair">
+<figure><figcaption>Before: rectangular exposed gap</figcaption><a href="../visual-parity-2026-12-22/matched-v2/native/etna.png"><img src="../visual-parity-2026-12-22/matched-v2/native/etna.png" alt="Native Etna before repair"></a></figure>
+<figure><figcaption>After: continuous native terrain</figcaption><a href="../etna-perimeter/2026-12-23T01-20-13/etna-normal.png"><img src="../etna-perimeter/2026-12-23T01-20-13/etna-normal.png" alt="Native Etna after repair"></a></figure>
+</div>
+<h2>Independent GPU coverage check</h2>
+<p>Red is native parent ground; green is native fine ground; yellow is their anti-aliased boundary. The old boundary-culling shader exposes gaps. The corrected shader fills 6,791 exposed pixels and introduces zero new exposed pixels. All 286 projected perimeter probes have native ground coverage.</p>
+<div class="pair">
+<figure><figcaption>Old shader negative control</figcaption><img loading="lazy" src="../etna-perimeter/2026-12-23T01-20-13/gpu-negative-control.png" alt="Red and green native terrain with exposed gap"></figure>
+<figure><figcaption>Corrected finite boundary support</figcaption><img loading="lazy" src="../etna-perimeter/2026-12-23T01-20-13/gpu-supported.png" alt="Continuous red and green native terrain coverage"></figure>
+</div>
+<h2>Four closer perimeter views, 14 km</h2>
+<div class="pair">
+<figure><figcaption>North side</figcaption><img loading="lazy" src="../etna-perimeter/2026-12-23T01-20-13/edge-0.png" alt="Etna north perimeter"></figure>
+<figure><figcaption>South side</figcaption><img loading="lazy" src="../etna-perimeter/2026-12-23T01-20-13/edge-1.png" alt="Etna south perimeter"></figure>
+<figure><figcaption>West side</figcaption><img loading="lazy" src="../etna-perimeter/2026-12-23T01-20-13/edge-2.png" alt="Etna west perimeter"></figure>
+<figure><figcaption>East side</figcaption><img loading="lazy" src="../etna-perimeter/2026-12-23T01-20-13/edge-3.png" alt="Etna east perimeter"></figure>
+</div>
+<h2>Other camera angles, same native owners</h2>
+<div class="pair">
+<figure><figcaption>35 degree pitch / 0 degree yaw</figcaption><img loading="lazy" src="../etna-perimeter/2026-12-23T01-20-13/orbit-35-0.png" alt="Etna orbit from south"></figure>
+<figure><figcaption>48 degree pitch / 90 degree yaw</figcaption><img loading="lazy" src="../etna-perimeter/2026-12-23T01-20-13/orbit-48-90.png" alt="Etna orbit from east"></figure>
+<figure><figcaption>70 degree pitch / 180 degree yaw</figcaption><img loading="lazy" src="../etna-perimeter/2026-12-23T01-20-13/orbit-70-180.png" alt="Etna high-angle orbit"></figure>
+<figure><figcaption>25 degree pitch / 270 degree yaw</figcaption><img loading="lazy" src="../etna-perimeter/2026-12-23T01-20-13/orbit-25-270.png" alt="Etna orbit from west"></figure>
+</div></html>

@@ -1,5 +1,8 @@
 # Independent terrain review: 21–22 December 2026
 
+23 December: [Etna perimeter repair](ETNA-PERIMETER-REPAIR.md) closes the exposed
+rectangle found by the comparison. Other regional appearance issues remain open.
+
 **22 December visual audit:** [comparison with the original POC](POC-VISUAL-COMPARISON-2026-12-22.md)
 finds material visual mismatches. The coverage checks below remain coverage
 evidence; they do not certify matching appearance. The audit includes a browser

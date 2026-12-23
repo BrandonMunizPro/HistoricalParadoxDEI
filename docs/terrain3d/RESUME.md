@@ -77,6 +77,58 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+### Etna exposed perimeter repaired and verified — 23 December
+
+User says go after the POC visual audit. Fixed the rectangular Etna hole in the
+existing continuous native owner; no geographic expansion or original rendering
+fallback. Two causes: centred window dropped half the 2x2 Etna source and cut
+unblended interior relief (588.1494 m sampled difference); clipmap vertices adjacent
+to absent fine data became invalid, removing boundary-straddling triangles even
+after all four tiles loaded. Window origins now clamp to available source bounds.
+`campaign_fine_support.gd` supplies outside boundary vertices from the actual
+resident coarse height-array RID/region map, limited to a clipmap-sized support
+band. Fragment ownership mask, source height/control bytes, shared surface queries,
+native ocean/LOD, frozen assets/manifests, identities and saves are preserved.
+No extra height textures; sampler bindings refresh and clear during source changes.
+
+Final verification, all exit 0:
+
+- Window selection: **31 checks** pass, `fine-window/2026-12-23T01-20-47/validation.json`.
+- Etna GPU: **206 checks** pass, `etna-perimeter/2026-12-23T01-20-13/validation.json`.
+  All four source tiles; exact height/control bytes; zero sampled authority error;
+  maximum sampled outer parent difference 1.0931396484375 m. Old shader negative
+  control reproduces the gap: corrected shader fills **6,791 exposed pixels**,
+  introduces **zero** new exposed pixels; all **286** projected witnesses covered.
+  Four 14 km perimeter side poses and five 22 km orbit poses keep native owners.
+- Existing full shared-fine GPU travel regression: **58 checks**, zero source error,
+  zero renderer switches, >=7,156 visible instances, four-tile max, six publications,
+  same fine owner through Strait/Sicily/Etna/detail changes. Report:
+  `shared-fine-stream/2026-12-23T01-22-24/validation.json`.
+- New immutable receipt: `etna-perimeter-repair-v1/receipt.json`, **138 bindings**,
+  three passing reports. Both final GPU logs have no engine/script/shader/resource/
+  RID-leak errors; source-image export warnings remain. Headless test has the known
+  sandbox root-certificate startup error, separately from passing functional checks.
+
+Publication checks: staged receipt/catalog/native integrity passes **1,318 bindings**,
+15 active catalogs, 35 parent entries and three passing reports. Staged whitespace
+check passes; exact GPU-generated shader dumps retain compiler whitespace under
+a narrowly scoped evidence attribute. No staged changes under terrain data/assets.
+
+Read [ETNA-PERIMETER-REPAIR.md](ETNA-PERIMETER-REPAIR.md) and its before/after gallery.
+Original audit images and failed diagnostic records remain intact. Failed pixel
+test revisions missed thin holes / misclassified yellow MSAA coverage; corrected
+acceptance recognizes red/green mixtures, uses exact GPU pixels and an old-shader
+negative control. They were not overwritten or counted as passing acceptance.
+Screenshots are not performance benchmarks; loading stalls and generic materials
+remain. Other fine/coarse seams and full gameplay/contact certification are open.
+
+**Next concrete action:** restore native regional coast refinement using the
+matched Thrace/Byzantium headland as the first witness. Preserve the existing
+source coast, native ocean and shared height/query ownership; keep prior before
+images, make a new derivative revision for any changed frozen terrain, and compare
+shape plus sandy/rocky transitions on the actual GPU. Then canopy/shadow readability
+and repeated rock rows. Whole-map visual parity remains open; no new expansion.
+
 ### Original POC visual audit completed; visual parity fails — 22 December
 
 Latest user steering pauses independent review/expansion to compare the new map

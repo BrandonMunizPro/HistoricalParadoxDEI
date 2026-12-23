@@ -234,3 +234,6 @@ godot-prototype/tools/* -text
 # This camera-only review catalog retains its verified Windows line endings.
 # Still check real trailing spaces, blank EOF lines and spaces before tabs.
 godot-prototype/data/terrain3d/review/*.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Raw GPU-generated shader dumps retain compiler whitespace for reproducibility.
+godot-prototype/evidence/terrain3d/etna-perimeter/*/*-shader.txt -whitespace

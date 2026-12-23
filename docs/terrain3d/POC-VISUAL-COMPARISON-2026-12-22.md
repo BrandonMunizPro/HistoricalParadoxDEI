@@ -1,5 +1,9 @@
 # Original POC versus continuous native map: 22 December 2026
 
+23 December follow-up: [Etna's exposed perimeter gap is repaired](ETNA-PERIMETER-REPAIR.md),
+with new before/after and GPU evidence. The audit below remains the recorded
+pre-repair state; the other visual findings remain open.
+
 **Result: the current native map is not yet a visual match for the original POC.**
 The coverage milestones remain implemented, but their passing source/routing
 checks did not establish visual equivalence. This audit found visible differences
