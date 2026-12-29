@@ -2,7 +2,9 @@ extends Node3D
 ## Plugin land/ocean inside the ORIGINAL POC world and viewport. No donor world,
 ## substitute settlement layouts, sibling viewport or hidden reference scene.
 const BASE="res://data/terrain3d/sicily-native/island-coast-v2/"
-const RUNTIME="res://data/terrain3d/poc-sicily/v26/runtime.json"
+const RUNTIME="res://data/terrain3d/poc-sicily/v30/runtime.json"
+const DETAIL_POLICY=preload("res://poc_sicily_detail_policy.gd")
+const SCENERY_CONTACTS=preload("res://poc_sicily_scenery_contacts.gd")
 var runtime_manifest={}
 var water_lod=preload("res://campaign_water_lod.gd").new()
 var world
@@ -10,6 +12,7 @@ var frame
 var coarse:Terrain3D
 var fine:Terrain3D
 var proxy_camera:Camera3D
+var clipmap_focus:Node3D
 var factory
 var render_space
 var vegetation
@@ -27,6 +30,10 @@ var island_texture:Texture2D
 var land_texture:Texture2D
 var errors=[]
 var publications=0
+var retained_regions=0
+var uploaded_regions=0
+var scenery_contact_count=0
+var scenery_contact_nodes=0
 var max_resident=0
 var source_nodes=[]
 var neutral_revision=-1
@@ -46,6 +53,7 @@ func configure(owner):
 	land_texture=world.base_material.get_shader_parameter("regional_land")
 	factory=preload("res://sicily_native_map.gd").new();factory.frame=frame
 	proxy_camera=Camera3D.new();proxy_camera.name="TerrainClipmapTracker";proxy_camera.top_level=true;add_child(proxy_camera)
+	clipmap_focus=Node3D.new();clipmap_focus.name="SicilyTerrainFocus";clipmap_focus.top_level=true;add_child(clipmap_focus)
 	coarse=make_ground("parent",false);fine=make_ground("",true)
 	for group in ["taormina","etna","coast"]:
 		var manifest=read(group+"/manifest.json");var maps={}
@@ -75,11 +83,11 @@ func commit_candidate():
 func make_ground(group,is_fine):
 	var t=Terrain3D.new();t.name="SicilyPluginFine" if is_fine else "SicilyPluginParent";t.top_level=true
 	t.collision_mode=0;t.free_editor_textures=false;t.region_size=1024;t.vertex_spacing=8. if is_fine else 100.
-	t.mesh_size=96 if is_fine else 64;t.mesh_lods=10;t.tessellation_level=1 if is_fine else 0
+	t.mesh_size=96 if is_fine else 256;t.mesh_lods=10;t.tessellation_level=1 if is_fine else 0
 	t.material=load("res://demo/data/M_terrain.tres").duplicate(true);t.material.world_background=0;t.material.displacement_scale=0.
 	t.assets=factory.make_assets();t.visible=false
 	if not group.is_empty():t.data_directory=read(group+"/manifest.json").nativeDirectory
-	add_child(t);t.set_camera(proxy_camera)
+	add_child(t);t.set_camera(proxy_camera);t.clipmap_target=clipmap_focus
 	factory.configure_ground(t,false)
 	var code=t.material.shader_override.code.replace("if((sicily_fine_active&&in_fine)||(sicily_etna_active&&etna_core))discard;","")
 	var shared="""
@@ -213,21 +221,14 @@ func sample_surface(lon,lat,include_normal=false):
 func sync_camera():
 	var pose=world.camera.global_transform;pose.origin=frame.legacy_to_local(pose.origin);proxy_camera.global_transform=pose
 	proxy_camera.fov=world.camera.fov;proxy_camera.near=world.camera.near*1000.;proxy_camera.far=world.camera.far*1000.
+	# The real camera remains the render/light camera. Keep terrain clipmaps on
+	# the viewed geography instead of kilometres behind it at strategy zoom.
+	var bounds=runtime_manifest.bounds
+	clipmap_focus.global_position=frame.geo_to_local(clampf(world.focus.x,bounds.west,bounds.east),clampf(world.focus.y,bounds.south,bounds.north))
 func select_dataset(point):
-	for index in datasets.size():
-		var d=datasets[index]
-		var limit=120. if d.id=="etna" else (40. if d.id=="coast" else 12.)
-		if world.distance>=limit or not d.rect.has_point(Vector2(point.x,point.z)):continue
-		var origin=window_origin(d,point)
-		for y in 2:
-			for x in 2:
-				if d.maps.has(origin+Vector2i(x,y)):return index
-	return -1
+	return DETAIL_POLICY.choose(datasets,point,active,window).index
 func window_origin(d,p):
-	var span=d.size*d.spacing;var low=Vector2i(99999,99999);var high=-low
-	for loc in d.maps:low=low.min(loc);high=high.max(loc)
-	var wanted=Vector2i(floori(p.x/span-.5),floori(p.z/span-.5))
-	return Vector2i(clampi(wanted.x,low.x,maxi(low.x,high.x-1)),clampi(wanted.y,low.y,maxi(low.y,high.y-1)))
+	return DETAIL_POLICY.window_origin(d,p,window if active>=0 and datasets[active]==d else DETAIL_POLICY.EMPTY)
 func clear_fine():
 	for region in fine.data.get_regions_active():
 		for mesh_id in fine.assets.get_mesh_count():fine.instancer.clear_by_region(region,mesh_id)
@@ -235,24 +236,35 @@ func clear_fine():
 	fine.data.update_maps()
 func update_fine():
 	if datasets.is_empty():return
-	var p=frame.geo_to_local(world.focus.x,world.focus.y);var selected=select_dataset(p)
-	var next=window_origin(datasets[selected],p) if selected>=0 else Vector2i(99999,99999)
+	var p=frame.geo_to_local(world.focus.x,world.focus.y);var choice=DETAIL_POLICY.choose(datasets,p,active,window);var selected=choice.index
+	var next=choice.window
 	if selected==active and next==window:return
-	clear_fine();active=selected;window=next
+	var same_dataset=active==selected and active>=0
+	var wanted=DETAIL_POLICY.cells(datasets[selected],next) if selected>=0 else []
+	# Retire only outgoing cells. Upload once after the complete CPU transaction;
+	# never publish an empty intermediate fine atlas to the renderer.
+	for region in fine.data.get_regions_active():
+		if same_dataset and wanted.has(region.location):retained_regions+=1;continue
+		for mesh_id in fine.assets.get_mesh_count():fine.instancer.clear_by_region(region,mesh_id)
+		fine.data.remove_regionl(region.location,false);region.clear();region.set_deleted(true)
+	active=selected;window=next
 	var image=Image.create(2,2,false,Image.FORMAT_R8);fine_rect=Rect2()
 	if active>=0:
-		var d=datasets[active];fine.region_size=d.size;fine.vertex_spacing=d.spacing
-		fine.change_region_size(d.size)
+		var d=datasets[active]
+		if fine.region_size!=d.size:fine.change_region_size(d.size)
+		fine.vertex_spacing=d.spacing
 		fine_rect=d.rect
 		for y in 2:
 			for x in 2:
 				var loc=window+Vector2i(x,y)
 				if not d.maps.has(loc):continue
+				if same_dataset and fine.data.has_region(loc):image.set_pixel(x,y,Color.WHITE);continue
 				var source=d.maps[loc];var color=source.color
 				if color==null or color.is_empty():color=Image.create(d.size,d.size,false,Image.FORMAT_RGBA8);color.fill(Color(1,1,1,.5))
 				var region=Terrain3DRegion.new();region.region_size=d.size;region.location=loc
-				var maps:Array[Image]=[source.height,source.control,color];region.set_maps(maps);fine.data.add_region(region,false);image.set_pixel(x,y,Color.WHITE)
-		fine.data.update_maps();grid=Vector4(window.x,window.y,2,2)
+				var maps:Array[Image]=[source.height,source.control,color];region.set_maps(maps);fine.data.add_region(region,false);image.set_pixel(x,y,Color.WHITE);uploaded_regions+=1
+		grid=Vector4(window.x,window.y,2,2)
+	fine.data.update_maps()
 	mask=ImageTexture.create_from_image(image);publications+=1;max_resident=maxi(max_resident,fine.data.get_region_count())
 	for t in [coarse,fine]:
 		t.material.set_shader_param("shared_fine_mask",mask);t.material.set_shader_param("shared_fine_grid",grid)
@@ -262,7 +274,11 @@ func update_fine():
 	if active>=0:preload("res://campaign_fine_support.gd").bind(fine,coarse)
 	if native_ready:
 		world.terrain_surface_authority.publication_revision+=1;world.terrain_surface_authority.notify({"west":12.,"south":36.4,"east":15.8,"north":38.35},"candidate_detail",publications)
-		if world.scenery.has_method("realign_existing"):world.scenery.realign_existing()
+		var contact=SCENERY_CONTACTS.recontact(world,Callable(self,"owns"))
+		if contact.ok:
+			scenery_contact_count+=contact.contacts;scenery_contact_nodes+=contact.changed.size()
+			if vegetation!=null:vegetation.recontact_cached(contact.changed)
+		else:errors.append(contact.error);push_error(contact.error)
 		# The original neutral producer caches by resident tile names. A native
 		# detail publication can change heights without changing those names.
 		for node in world.settlements.nodes.values():
@@ -291,8 +307,8 @@ func _process(_delta):
 	var was_distant=water_lod.distant;water_lod.update(world.distance)
 	if was_distant!=water_lod.distant:far_water_stamps.clear()
 	sync_far_water()
-	var ground_size=256 if world.distance>300. else 64
-	if coarse.mesh_size!=ground_size:coarse.mesh_size=ground_size
+	# Focus-centred geometry has no zoom-dependent mesh rebuild or terrain LOD
+	# origin jump at 300 km. The parent remains resident over the whole island.
 	var landmark=active>=0 and datasets[active].id=="etna"
 	for t in [coarse,fine]:
 		var protect=landmark or (t==fine and active>=0 and datasets[active].id=="taormina")

@@ -2,6 +2,16 @@
 
 ## Active objective
 
+Latest user steering: **stay on Sicily until zoom pop-ins and disappearing
+landmass are resolved before moving to another region**. This takes priority
+over the proposed FPS optimization pass. Reopen Sicily continuity acceptance;
+older settled-view reports remain scoped history, not proof of continuous zoom.
+Work in the actual original `run.ps1 -View etna` boot. Candidate v30 now passes
+70,212 full-scene continuity checks and 509 rendered-land checks, each with a
+sealed 221-input receipt. Zero sampled land points are missing in the final
+64-frame / 32-pose sweep. The repair is ready for user review; keep Sicily active
+until accepted. Preserve the shared terrain authority and original game.
+
 29 December vegetation refinement is implemented and ready for review. The user reviewed Sicily as
 "not bad" and requested replacement of its low-quality vegetation with plugin
 vegetation. Keep the original POC command and existing Sicily terrain/water.
@@ -123,6 +133,69 @@ visuals. Blender reference and deferred scope: [DEFERRED-ROMAN-ART.md](DEFERRED-
 Do not start that art redesign during the active migration.
 
 ## Current checkpoint
+
+### Sicily land visibility / zoom continuity reopened - 29 December 2026
+
+User reports ongoing pop-ins and missing land depending on zoom. Work began
+clean at c277c512/v26. The calibrated actual-boot comparison at
+`poc-sicily-land-visibility/2026-12-29T13-15-49/` reproduces all 1,600 interior
+samples missing in the 30,000 km low-angle Etna view with camera tracking, versus
+zero with the installed plugin's separate clipmap-focus target. Its 379 diagnostic
+assertions pass and its 251-input receipt seals; this is comparative diagnostic
+evidence with original actor producers held, not product completion.
+
+Zoom-driven fine switches at 12 / 40 / 120 km also publish a new authority revision
+and cause the original scenery producer to discard every cell. The repair keeps
+geographic fine data resident across zoom. Candidate v27 fixed the total loss but
+failed two far-view checks (25 southern coastal samples); retain its failed report
+at `2026-12-29T16-03-49/` without a passing seal. The first `13-05-26` probe used a
+logical viewport coordinates against physical screenshot pixels without applying
+the stretch scale; its numeric coverage is not valid proof.
+
+Active candidate **v28**, 183 immutable bindings: native clipmaps use the viewed
+geography focus, parent resolution stays 256 rather than rebuilding at 300 km,
+fine selection is geographic, overlapping native cells survive one batched map
+upload, and window hysteresis avoids thrashing. Native vegetation now retains
+already-prepared data while its original source cell is cached, using visibility
+domains rather than destroying data on zoom-out. Policy and vegetation-cache
+headless regressions pass, with only the known certificate warning.
+
+`poc-land-product-v28` passes **508/508**, 64 sampled frames over 32 zoom poses,
+with **zero missing sampled land points** (up to 1,600 per view). Clean exit/log
+beyond known certificate/source-image warnings. Its **220-input receipt seals**
+at `poc-sicily-land-visibility/2026-12-29T16-14-29/receipt-v2/receipt.json`.
+The full original-scene continuous zoom/pan/orbit run `poc-zoom-continuity-v28`
+passed 31,250 functional assertions, including 111 zoom poses and real retained
+native coast overlap, but its console caught detached geometry transform flushes.
+It remains unsealed diagnostic evidence. Active candidate is now **v29** (183
+bindings), adding scene-tree/retirement guards in the original draw adapter.
+`poc-zoom-continuity-v29` passes **31,346/31,346**, including the actual cursor-
+anchored `zoom_at` wheel path (32 steps), 111 fixed-focus zoom poses, orbit and
+four overlap checks. Clean console/exit; its **220-input receipt seals** at
+`poc-sicily-zoom-continuity/2026-12-29T16-39-02/receipt-v2/receipt.json`.
+
+Active candidate is now **v30**, 184 immutable bindings. Geographic publications
+now use `poc_sicily_scenery_contacts.gd` to stage height recontact of ready original
+uploads, preserve cell identity/reveal and anchors, leave outside-region updates
+intact, cancel only unfinished cells and support reversible water hiding. Native
+cached batches refresh together for changed uploads rather than emptying/rebuilding
+the forest over subsequent frames. The source-contact headless regression passes.
+`poc-zoom-continuity-v30` passes **70,212/70,212** with clean console/exit beyond
+the known certificate/source-image warnings: 111 zoom poses, 32 actual wheel
+steps, four native overlap checks, 234 retained scenery identity checks and
+118,171 scenery contacts. Its **221-input receipt seals and re-verifies** at
+`poc-sicily-zoom-continuity/2026-12-29T16-52-18/receipt-v2/receipt.json`.
+Etna, Taormina, west-coast return and final wheel captures have been inspected.
+Final v30 rendered-land replay `poc-land-product-v30` passes **509/509**, with
+zero missing sampled points across 64 sampled frames / 32 poses, up to 1,600
+points per view. Clean exit/log beyond known warnings; its **221-input receipt**
+seals at `poc-sicily-land-visibility/2026-12-29T17-03-11/receipt-v2/receipt.json`.
+All three targeted headless regressions pass on the final source; their logs are
+preserved beside the v30 full-scene evidence. Next: user review using the original
+POC command, testing zoom/pan around Sicily before any next region.
+No older evidence is overwritten.
+Previous settled-view reports do not certify these repairs. Sicily implementation/
+approval remains reopened; no next-region work and no 30-60 FPS claim yet.
 
 ### Sicily vegetation implemented; user review pending - 29 December 2026
 

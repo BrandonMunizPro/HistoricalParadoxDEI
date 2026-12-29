@@ -161,11 +161,15 @@ func scan():
 		var stand=key.ends_with("-stand");var index=int(key.split("-")[0])
 		if index<32:indices[world.scenery.quality.sprite_cache[key].get_instance_id()]={"index":index,"stand":stand}
 	for root in world.scenery.local_roots.values()+world.scenery.roots.values():
-		if not is_instance_valid(root) or not root.is_inside_tree() or root.is_queued_for_deletion() or not root.visible or not root.get_meta("ready",false) or root.get_meta("reveal",0.)<.999:continue
+		if not is_instance_valid(root) or not root.is_inside_tree() or root.is_queued_for_deletion() or not root.get_meta("ready",false) or root.get_meta("reveal",0.)<.999:continue
 		for node in root.get_children():
 			if not node is MultiMeshInstance3D:continue
 			var mesh=plugin.render_space.original_mesh(node.multimesh.mesh);var kind=indices.get(mesh.get_instance_id(),{})
 			if kind.is_empty():continue # Rocks and other original scenery stay original.
+			# Zoom visibility is not residency. Keep already-prepared native data
+			# while its original source cell remains cached; promote new batches
+			# only when their source is visible.
+			if not root.visible and not entries.has(node.get_instance_id()):continue
 			wanted[node.get_instance_id()]={"node":weakref(node),"kind":kind}
 	var dirty={}
 	for id in entries.keys():
@@ -176,12 +180,13 @@ func scan():
 		if not entries.has(id):pending.append(wanted[id])
 	publication=plugin.publications
 	if not dirty.is_empty():publish(dirty)
-func build(item):
+func build(item,publish_now=true,allow_hidden=false):
 	var node=item.node.get_ref()
-	if not is_instance_valid(node) or not node.is_inside_tree() or node.is_queued_for_deletion() or not node.is_visible_in_tree():return
+	if not is_instance_valid(node) or not node.is_inside_tree() or node.is_queued_for_deletion():return
+	if not allow_hidden and not node.is_visible_in_tree():return
 	var snapshot=InstanceSource.snapshot(node.multimesh)
 	if snapshot.is_empty():errors.append("Missing immutable source upload");return
-	var entry={"node":weakref(node),"slot":-1,"poses":[],"colors":[],"hidden":[]}
+	var entry={"node":weakref(node),"kind":item.kind,"slot":-1,"poses":[],"colors":[],"hidden":[]}
 	var data=snapshot.data;var stride=20
 	for i in node.multimesh.instance_count:
 		var k=i*stride
@@ -199,16 +204,35 @@ func build(item):
 		entry.colors.append(Color(data[k+12],data[k+13],data[k+14],data[k+15]));entry.hidden.append({"index":i,"pose":pose})
 	if entry.poses.is_empty():entries[node.get_instance_id()]=entry;return
 	entry.slot=asset_for(item.kind.index,item.kind.stand)
-	entries[node.get_instance_id()]=entry;publish({entry.slot:true})
+	entries[node.get_instance_id()]=entry
+	if publish_now:publish({entry.slot:true})
 	world.scenery.actor_revision.begin()
 	for hidden in entry.hidden:node.multimesh.set_instance_transform(hidden.index,Transform3D(Basis.IDENTITY.scaled(Vector3.ZERO),hidden.pose.origin))
 	world.scenery.actor_revision.end()
+func recontact_cached(changed):
+	# Original CPU uploads already contain the new heights. Rebuild affected
+	# cached batches together, including hidden resident cells, before drawing.
+	var dirty={};var rebuild=[]
+	for id in entries.keys():
+		var entry=entries[id];var node=entry.node.get_ref()
+		if node==null or not node.is_inside_tree() or node.is_queued_for_deletion():
+			dirty[entry.slot]=true;entries.erase(id)
+		elif changed.has(id):
+			dirty[entry.slot]=true;rebuild.append({"node":weakref(node),"kind":entry.kind});entries.erase(id)
+	for item in rebuild:
+		build(item,false,true)
+		var node=item.node.get_ref()
+		if node!=null and entries.has(node.get_instance_id()):dirty[entries[node.get_instance_id()].slot]=true
+	publication=plugin.publications;pending.clear();next_scan=0
+	if not dirty.is_empty():publish(dirty)
 func tick():
 	var start=Time.get_ticks_usec()
 	for material in materials:
 		material.set_shader_parameter("camera_distance",world.distance);material.set_shader_parameter("foliage_time",world.water_time)
 	for asset in assets.values():
-		var enabled=world.political_map.blend<.45
+		var stand=asset.get_meta("stand",false)
+		var domain=world.distance>8. and world.distance<190. if stand else world.distance<37.
+		var enabled=domain and world.political_map.blend<.45 and world.vegetation_root.is_visible_in_tree()
 		if asset.enabled!=enabled:asset.enabled=enabled
 	if publication!=plugin.publications or Time.get_ticks_msec()>=next_scan:
 		next_scan=Time.get_ticks_msec()+500;scan()

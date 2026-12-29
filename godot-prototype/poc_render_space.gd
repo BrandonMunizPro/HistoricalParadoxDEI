@@ -70,10 +70,13 @@ var draw_contract={}
 func flush_transforms():
 	# frame_pre_draw runs AFTER SceneTree's ordinary transform notification
 	# flush. Explicitly submit these same live nodes before this frame is drawn.
-	world.force_update_transform();world.camera.force_update_transform();world.sun.force_update_transform()
+	if not is_instance_valid(world) or not world.is_inside_tree():return
+	world.force_update_transform()
+	if is_instance_valid(world.camera) and world.camera.is_inside_tree():world.camera.force_update_transform()
+	if is_instance_valid(world.sun) and world.sun.is_inside_tree():world.sun.force_update_transform()
 	for reference in geometry:
 		var node=reference.get_ref()
-		if node!=null:node.force_update_transform()
+		if node!=null and node.is_inside_tree() and not node.is_queued_for_deletion():node.force_update_transform()
 func cached_shader(code):
 	var key=code.sha256_text()
 	if not local_shaders.has(key):
@@ -225,7 +228,7 @@ func shader_clip(material):
 	else:code=code.replace(marker,declarations+marker+"if(poc_sicily_owns("+expression+"))discard;")
 	material.shader=cached_shader(code);clipped_shaders[key]=material.shader
 func before_draw():
-	if drawn or not plugin.native_ready:return
+	if drawn or not plugin.native_ready or plugin.closing or not world.is_inside_tree():return
 	var began=Time.get_ticks_usec();restored=[];frame_materials.clear();frame_meshes.clear();frame_clipped.clear()
 	timings={}
 	# The coast baseline derives shaders from original source materials during
@@ -238,7 +241,7 @@ func before_draw():
 	var planes=world.camera.get_frustum()
 	for i in range(geometry.size()-1,-1,-1):
 		var node=geometry[i].get_ref()
-		if node==null:geometry.remove_at(i);continue
+		if node==null or not node.is_inside_tree() or node.is_queued_for_deletion():geometry.remove_at(i);continue
 		if not node.is_visible_in_tree():continue
 		# These exact source coast strips never cast shadows. Avoid converting
 		# worldwide batches outside the original camera's kilometre frustum.
