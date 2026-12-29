@@ -31,17 +31,17 @@ measurement. Acceptance requires user review of continuous movement with no
 distracting vegetation bursts, while preserving source anchors and scene detail.
 Treat the RTX 3060 as the current target; no hardware purchase is prescribed.
 
-User-requested follow-up: investigate **TreeGenStudio** (user spelling:
-"treegeenstudio") for later vegetation updates. Verify the intended tool,
-Godot-compatible exports, licensing, visual quality and LOD/performance suitability
-before adopting it. This is a research reminder, not a verified recommendation
-or a change to the current regional migration priority.
+User-requested **TreeGen Studio** research (earlier spelling "treegeenstudio")
+has now been completed as the first task under the latest steering. See
+[the assessment](TREEGEN-STUDIO-RESEARCH.md). It is a candidate asset source;
+Godot compatibility, campaign performance and smooth transitions remain untested
+locally. No add-on was installed or adopted.
 
 ## Next authorized region
 
-Continue **Tiber corridor / Roma / Ostia / Aricia**, then remaining Latium, in
-the original POC. Capture its original baseline and audit existing donor resources
-before integrating native land, water and cliffs. The first witness is the
+Continue **mainland Italy as one landmass block** in the original POC. Tiber /
+Roma / Ostia / Aricia is its first internal section, with its baseline and donor
+audit completed. See [the Italy block](POC-ITALY-MIGRATION.md). The first native witness is the
 source-aligned Ostia shore/estuary, preserving Roma, Ostia and Aricia identities,
 original features and the shared terrain authority. Donor resource availability
 alone does not mark any of those regions implemented or approved.

@@ -2,12 +2,27 @@
 
 ## Active objective
 
+Latest user steering, 29 December: **mainland Italy is one migration/approval
+block, separated by landmass**, and **research TreeGen Studio first**. This
+supersedes separate Latium/Campania/etc. acceptance stops. Their source coverage
+and witness requirements remain internal Italy checks; Sicily, Sardinia, Corsica
+and other islands remain separate. See [the Italy block](POC-ITALY-MIGRATION.md).
+
+The initial [TreeGen Studio research](TREEGEN-STUDIO-RESEARCH.md) is complete.
+Pinned v2.31.0 official docs/source and a Godot render were inspected. It is a
+promising asset source, but stock Godot LOD switches toggle visibility without
+cross-fade; importer output is individual scenes rather than Terrain3D batches.
+The documented engine test used Godot 4.8, versus our 4.7.2. No local compatibility
+or performance trial was run, and nothing was installed/adopted. Keep our terrain,
+source ecology and native instancing. Pop-in remains unresolved; do not prescribe
+a new GPU. Next implementation remains the initial Ostia witness within Italy.
+
 Latest user decision, 29 December: **Sicily approved for now so work can proceed
 to the other regions.** This supersedes the Sicily-only hold below. Approval is
 provisional: the user still reports severe vegetation pop-in on an RTX 3060.
 Do not treat that as resolved, blame the GPU or require a hardware upgrade.
-Continue the original-POC migration with **Tiber corridor / Roma / Ostia / Aricia**,
-then remaining Latium, preserving the approved Sicily baseline.
+Continue the original-POC migration with **mainland Italy as one block**,
+starting in the Tiber / Roma / Ostia / Aricia section and preserving Sicily.
 See [the approval and deferred vegetation issue](POC-SICILY-APPROVAL.md).
 
 Latest visual requirement: vegetation must suit each region's terrain and look
@@ -15,9 +30,9 @@ visually appealing, not merely render through a plugin. User supplied a YouTube
 reference starting at 0:38; the web tool could not access it, so no claim of video
 inspection or visual matching is valid. A clip/screenshot would allow comparison
 without blocking the regional migration. Keep RTX 3060 as the working target.
-User also requested a later vegetation research reminder: check **TreeGenStudio**
-("treegeenstudio" in their message); verify the tool and its suitability before
-adoption. Keep this deferred while continuing the Latium migration.
+The earlier TreeGenStudio reminder ("treegeenstudio" in the user's message)
+has now been actioned as research first, per the latest steering above. Adoption
+and a local asset trial remain pending; continue Italy after this research.
 
 Latium baseline milestone is complete. `poc-latium-baseline-v1` passes **228/228**
 in the actual original boot with unchanged Sicily v30: Roma, Ostia, Aricia,

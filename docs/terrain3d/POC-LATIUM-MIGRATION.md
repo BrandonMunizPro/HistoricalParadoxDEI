@@ -1,8 +1,10 @@
 # Original-POC Latium migration
 
-Sicily is provisionally approved to proceed. Next work area is Tiber corridor /
-Roma / Ostia / Aricia, followed by remaining Latium. Continue editing the actual
-original POC; keep its camera, live settlements, gameplay and shared authority.
+Sicily is provisionally approved to proceed. Latest user steering groups
+**mainland Italy as one block**. This record is its initial Tiber corridor /
+Roma / Ostia / Aricia subsection, not a separate regional approval stop. See
+[the Italy block](POC-ITALY-MIGRATION.md). Continue editing the actual original
+POC; keep its camera, live settlements, gameplay and shared authority.
 
 ## Current milestone: baseline and donor qualification
 
@@ -52,9 +54,9 @@ tool could not access the selected video, so it was not visually inspected.
 A user-provided clip or screenshot would allow a precise comparison; work proceeds
 without inventing observations about the reference.
 
-Later research reminder requested by the user: investigate **TreeGenStudio**
-(user spelling "treegeenstudio") for vegetation assets. Verify the intended tool,
-exports, licensing and LOD/performance suitability before adopting it.
+The requested **TreeGen Studio** research is now complete for the initial
+assessment. See [findings and adoption limits](TREEGEN-STUDIO-RESEARCH.md).
+Asset adoption and a local compatibility/performance trial remain pending.
 
 The unresolved Sicily vegetation bursts remain a separate follow-up in
 [the approval record](POC-SICILY-APPROVAL.md). No hardware upgrade, vegetation

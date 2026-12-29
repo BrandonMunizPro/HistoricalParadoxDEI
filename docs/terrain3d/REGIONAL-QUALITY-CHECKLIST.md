@@ -1,6 +1,9 @@
 # Regional POC quality and plugin migration checklist
 
-28 December 2026 latest user steering. **Sicily first, then Italy / Latium.**
+29 December 2026 latest user steering: **mainland Italy as one block, separated
+by landmass**, after provisional Sicily approval. Research TreeGen Studio first;
+the [initial assessment](TREEGEN-STUDIO-RESEARCH.md) is now complete. Preserve all
+former Italian subregion coverage as internal witnesses, not approval stops.
 **Target correction: edit the original POC launched by
 `.\godot-prototype\run.ps1 -View etna` in place.** Bring the working plugins from
 the other builds into that game, region by region. Separate-build completion
@@ -24,8 +27,9 @@ severe vegetation pop-in as unfinished work. That exception is recorded below.
 
 This is the main status table. The detailed inventories later in this file are
 supporting coverage lists. Names are geographic work areas, not political borders;
-settlement identity and source geography remain authoritative. Listed regions can
-be split further when necessary, retaining the parent region's completion scope.
+settlement identity and source geography remain authoritative. Italy has one
+top-level implementation/approval row, with its internal sections retained in
+[the Italy block](POC-ITALY-MIGRATION.md). Grouping does not change runtime residency.
 
 | Region | Implemented | Approved | Progress / evidence |
 | --- | --- | --- | --- |
@@ -33,17 +37,7 @@ be split further when necessary, retaining the parent region's completion scope.
 | Sicily zoom and land visibility repair | [x] | [x] Provisional | Included in current-build approval. v30: 70,212 active-scene checks, 509 rendered-land checks, zero missing sampled land points, clean exits and two sealed 221-input receipts. [Scope and limitations](POC-SICILY-ZOOM-CONTINUITY.md). |
 | Sicily vegetation refinement | [x] | [ ] | Higher-detail trees/shrubs and regional groves render through Terrain3D in the original POC. v26: 184,253 passing assertions, six views, clean console/exit and re-verified 193-input receipt. [Scope, captures and limitations](POC-SICILY-VEGETATION.md). User review remains open. |
 | Vegetation transition quality follow-up | [ ] | [ ] | User still reports severe pop-in on RTX 3060. Audit loading, visibility cutoffs and LOD transitions; measure on this hardware. Deferred with permission to continue regions, not accepted as solved. [Issue and acceptance](POC-SICILY-APPROVAL.md). |
-| Tiber corridor / Roma / Ostia / Aricia | [ ] | [ ] | Baseline milestone complete: 228 original-POC checks, five inspected views and sealed 196-input receipt; seven donor groups pass payload audit. Native integration remains pending; qualify/regrid the Ostia shore/estuary witness first. [Work record](POC-LATIUM-MIGRATION.md). Retain the 3 anchor checks below. |
-| Remaining Latium | [ ] | [ ] | Retain the 15 anchor checks below. |
-| Campania | [ ] | [ ] | Regional quality implementation/review pending. |
-| Etruria | [ ] | [ ] | Regional quality implementation/review pending. |
-| Central Apennines | [ ] | [ ] | Regional quality implementation/review pending. |
-| Central Adriatic Italy | [ ] | [ ] | Regional quality implementation/review pending. |
-| Apulia | [ ] | [ ] | Regional quality implementation/review pending. |
-| Lucania | [ ] | [ ] | Regional quality implementation/review pending. |
-| Calabria / Italian Messina shore | [ ] | [ ] | Preserve accepted native water; regional completion pending. |
-| Northern Italy / Po plain | [ ] | [ ] | Regional quality implementation/review pending. |
-| Alpine interfaces | [ ] | [ ] | Regional quality implementation/review pending. |
+| **Mainland Italy — ONE BLOCK** | [ ] | [ ] | Covers Tiber/Latium, Campania, Etruria, central Apennines/Adriatic, Apulia, Lucania, Calabria, northern Italy/Po and Alpine interfaces. First section has 228 baseline checks, five inspected views, sealed 196-input receipt and seven audited donor groups; native integration remains pending. [Italy coverage and next action](POC-ITALY-MIGRATION.md). All original anchor requirements below remain in scope. |
 | Aeolian Islands | [ ] | [ ] | Existing paired witness; regional quality remains open. |
 | Sardinia | [ ] | [ ] | Existing paired witness; regional quality remains open. |
 | Corsica | [ ] | [ ] | Existing audit includes a hard material boundary; remains open. |
@@ -179,7 +173,11 @@ any actual rivers/lakes instead of manufacturing a coastline. Frozen terrain
 changes require a new derivative revision; never overwrite completed evidence.
 No row is live or accepted merely because its checkbox exists.
 
-## Next work package after Sicily: Italy / Latium
+## Next landmass block after Sicily: mainland Italy
+
+One implementation/approval block. The initial Tiber / Ostia work below is an
+internal witness; all remaining Italian sections stay in scope. See
+[the complete coverage list](POC-ITALY-MIGRATION.md).
 
 - [ ] Capture Roma -> Tiber corridor -> Ostia estuary/coast -> Aricia/Alban Hills
   in both references before implementation, using new evidence paths.
@@ -188,8 +186,8 @@ No row is live or accepted merely because its checkbox exists.
   geography warrants one. Preserve low sandy shores rather than adding cliffs.
 - [ ] Match the POC's inland detail, woodland and lighting in the same work area.
 - [ ] Prove shared contacts, port access, camera orbit and adjacent terrain seams.
-- [ ] Review this small section at POC detail and Sicily coast/water/cliff quality
-  before widening the pass to the remaining Latium and Italian regions.
+- [ ] Inspect this initial section at POC detail and Sicily coast/water/cliff
+  quality, then continue the rest of mainland Italy within the same block.
 
 Approved-anchor checklist (other presentation/research records still require census):
 
@@ -216,9 +214,9 @@ Approved-anchor checklist (other presentation/research records still require cen
 
 ## All geographic work areas from the approved plan
 
-Sicily is first, followed by Italy/Latium. Rows below preserve original wave IDs,
-not the new execution order. Each
-compound area must be split into local witnesses before it can pass.
+Sicily is provisionally approved; mainland Italy is the next single block.
+Rows below preserve original wave IDs and detailed coverage, not independent
+Italian approval regions. Local witnesses remain necessary within the Italy block.
 
 | Accepted | Wave | Area and subregions | Required scope |
 | --- | --- | --- | --- |
