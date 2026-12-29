@@ -5,6 +5,13 @@ Sicily's regional implementation is complete; user approval remains open in the
 [regional checklist](REGIONAL-QUALITY-CHECKLIST.md). These records describe
 scoped technical progress, not whole-island acceptance.
 
+29 December follow-up: higher-detail Sicily vegetation is implemented in the
+original POC through Terrain3D's instancer. Candidate v26 passes 184,253 assertions
+across six views, has a clean console/exit and a re-verified 193-input portable
+receipt. [Vegetation review, captures and performance limits](POC-SICILY-VEGETATION.md).
+The v21 terrain/water milestone below remains intact and its 236-input receipt
+also re-verifies. Explicit visual approval remains open.
+
 
 ## Current review-ready result — 29 December
 

@@ -28,6 +28,7 @@ be split further when necessary, retaining the parent region's completion scope.
 | Region | Implemented | Approved | Progress / evidence |
 | --- | --- | --- | --- |
 | **Sicily - FIRST** | [x] | [ ] | Original POC integration ready for review: v21 binds regional 1052, water 430, UI 101, matched reference 27 and final smoke 76 passing checks. [Review evidence](POC-SICILY-REVIEW.md), [current checkpoint](RESUME.md). User approval remains open. |
+| Sicily vegetation refinement | [x] | [ ] | Higher-detail trees/shrubs and regional groves render through Terrain3D in the original POC. v26: 184,253 passing assertions, six views, clean console/exit and re-verified 193-input receipt. [Scope, captures and limitations](POC-SICILY-VEGETATION.md). User review remains open. |
 | Tiber corridor / Roma / Ostia / Aricia | [ ] | [ ] | Next after Sicily; retain the 3 anchor checks below. |
 | Remaining Latium | [ ] | [ ] | Retain the 15 anchor checks below. |
 | Campania | [ ] | [ ] | Regional quality implementation/review pending. |

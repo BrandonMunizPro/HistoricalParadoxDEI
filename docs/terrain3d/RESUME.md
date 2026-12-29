@@ -2,6 +2,18 @@
 
 ## Active objective
 
+29 December vegetation refinement is implemented and ready for review. The user reviewed Sicily as
+"not bad" and requested replacement of its low-quality vegetation with plugin
+vegetation. Keep the original POC command and existing Sicily terrain/water.
+Terrain3D supplies the native instancer; this checkout's plugin demo does not
+bundle tree models. The project's detailed regional tree assets now render through
+that instancer, retaining original scatter anchors, species and exclusions,
+with distance LODs and a Sicily-only ownership mask. The v21 terrain/water
+evidence remains intact. Candidate v26 passed 184,253 assertions in six actual
+original-boot views and has a re-verified 193-input portable receipt.
+Next: user review of the actual original POC; vegetation Approved remains open.
+See [the vegetation milestone](POC-SICILY-VEGETATION.md) for evidence and limits.
+
 **Latest user correction: upgrade the original POC in place, region by region.**
 The destination is `.\godot-prototype\run.ps1 -View etna`, not the separate
 continuous build. Keep the POC's actual game/detail/features and bring in the
@@ -111,6 +123,48 @@ visuals. Blender reference and deferred scope: [DEFERRED-ROMAN-ART.md](DEFERRED-
 Do not start that art redesign during the active migration.
 
 ## Current checkpoint
+
+### Sicily vegetation implemented; user review pending - 29 December 2026
+
+Active development candidate is **v26**, 182 immutable bindings. The original
+POC now constructs `poc_sicily_vegetation.gd` beside the native terrain adapter.
+It transfers the original ready/visible tree batches to the persistent parent
+Terrain3D instancer, keeps original X/Z and shared-authority root heights, hides
+only replaced Sicily cards, and restores them during retirement/shutdown.
+Detailed regional meshes are used near. Regional groves now also use actual 3D
+geometry within 35 km, retaining their 24 original tree offsets; reduced woody
+triangles and complete sampled leaf cards bound cost. Farther views use native
+directional atlas LODs with metre-scaled custom bounds. Olive submeshes are merged
+by material. Original coarse tangent-plane shear is retained in native bases.
+Vegetation implementation is complete for this refinement; user approval remains open. The test harness lookup and sparse
+native mesh-slot registration were fixed. The v23 run then exposed the native
+cell count exhausting the old per-instance reveal shader buffer. Native materials
+now use a regular reveal uniform, because they promote fully revealed source
+batches. Candidate v25's six views passed **184,253 functional assertions** and
+were visually inspected, but its portable seal correctly refused 764 scene-tree
+errors: a retired source can still report visible before deferred deletion.
+This is unsealed diagnostic evidence, not a clean passing milestone. Candidate
+v26 explicitly rejects detached/queued sources and scans immediately on a shared
+fine publication. Its isolated detached/queued/freed lifecycle regression passes
+with only the known certificate warning. Actual-boot D3D12 test
+`poc-vegetation-v26` passed **184,253/184,253** assertions across Etna, Taormina,
+close woodland, orbit, 80 km zoom and return. Shutdown exits 0. Console has only
+the known certificate/source-image warnings, with no additional script, shader,
+scene-tree or cleanup errors. The **193-input receipt seals and re-verifies** at
+`poc-sicily-vegetation/2026-12-29T12-39-56/receipt-v2/receipt.json`.
+Older v21 terrain/water proof and the commits below remain unchanged milestones.
+Final captures are at `poc-sicily-vegetation/2026-12-29T12-39-56/`; the final close
+view and the matching six-view visual sequence were inspected. Etna transfers
+16,598 original anchors; close woodland 11,731. All source cards replaced by
+native instances are hidden exactly once; ownership, source X/Z, native root
+contacts, native LODs, original state/inventories, outside Roma/Calabria providers,
+four fine tiles, static clock and political visibility pass. Measured 16-27 FPS
+at 1600x900 RTX3060/D3D12; native vegetation cold-work peak 360.114 ms. Performance
+parity is not claimed. v21's 236-input terrain/water receipt also re-verifies.
+v26 remains a scoped development candidate with regional completion/approval
+publication flags false; this refinement does not republish the approved-region
+registry or regenerate older regional evidence. Next is user visual review with
+`.\godot-prototype\run.ps1 -View etna`, then record explicit acceptance separately.
 
 ### Commit and remote publication continuity — 29 December 2026
 

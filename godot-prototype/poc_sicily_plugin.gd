@@ -2,7 +2,7 @@ extends Node3D
 ## Plugin land/ocean inside the ORIGINAL POC world and viewport. No donor world,
 ## substitute settlement layouts, sibling viewport or hidden reference scene.
 const BASE="res://data/terrain3d/sicily-native/island-coast-v2/"
-const RUNTIME="res://data/terrain3d/poc-sicily/v21/runtime.json"
+const RUNTIME="res://data/terrain3d/poc-sicily/v26/runtime.json"
 var runtime_manifest={}
 var water_lod=preload("res://campaign_water_lod.gd").new()
 var world
@@ -12,6 +12,7 @@ var fine:Terrain3D
 var proxy_camera:Camera3D
 var factory
 var render_space
+var vegetation
 var native_ready=false
 var staged=false
 var closing=false
@@ -60,6 +61,7 @@ func configure(owner):
 	var probe=frame.geo_to_local(world.focus.x,world.focus.y)
 	print("POC_SURFACE_PROBE ",str(probe)," parent=",coarse.data.get_surface_height(probe)," fine=",fine.data.get_surface_height(probe)," coarse_count=",coarse.data.get_region_count()," fine_count=",fine.data.get_region_count()," spacing=",fine.vertex_spacing," region=",fine.region_size)
 	render_space=preload("res://poc_render_space.gd").new(self)
+	vegetation=preload("res://poc_sicily_vegetation.gd").new(self)
 	var service=world.terrain_surface_authority
 	if not service.register_provider("poc-sicily-candidate-v1",self):errors.append(service.last_error);return
 	if not service.set_candidate(runtime_manifest.id,runtime_manifest.bounds,runtime_manifest.providerId,FileAccess.get_sha256(RUNTIME),commit_candidate):errors.append(service.last_error);return
@@ -272,6 +274,7 @@ func _process(_delta):
 	if not native_ready or closing:return
 	sync_camera();update_fine()
 	recontact_neutral()
+	if vegetation!=null:vegetation.tick()
 	# The camera can move outside Sicily while its coast remains in view. Keep
 	# the native ocean over the whole ownership envelope, including overview.
 	# Quantized spacing avoids rebuilding the clipmap for tiny camera changes;
@@ -329,10 +332,12 @@ func recontact_neutral():
 func snapshot():return {"native_ready":native_ready,"entry":"original campaign_boot/world.tscn","originalWorld":world.get_instance_id(),"originalCamera":world.camera.get_instance_id(),"sameViewport":coarse.get_viewport()==world.get_viewport(),"worldVisible":world.visible,"sourceCameraCurrent":world.camera.current,"actorNodesCloned":0,"fineSource":datasets[active].id if active>=0 else "","fineResident":fine.data.get_region_count(),"maximumFineResident":max_resident,"publications":publications,"errors":errors,"renderSpace":render_space.snapshot() if render_space!=null else {},"authority":world.terrain_surface_authority.snapshot(),"regionComplete":runtime_manifest.regionalImplementationComplete,"userApproved":false}
 func shutdown():
 	closing=true;set_process(false)
+	if vegetation!=null:vegetation.shutdown();vegetation=null
 	if render_space!=null:render_space.close();render_space=null
 	coarse.ocean_enabled=false;fine.ocean_enabled=false;clear_fine()
 	coarse.assets.mesh_list=[];fine.assets.mesh_list=[]
 	await get_tree().process_frame;await get_tree().process_frame
 func _exit_tree():
+	if vegetation!=null:vegetation.shutdown();vegetation=null
 	if render_space!=null:render_space.close();render_space=null
 	if factory!=null:factory.free();factory=null
