@@ -1,5 +1,9 @@
 # Sicily zoom and land visibility repair
 
+Subsequent user decision: Sicily is **provisionally approved to proceed** as of
+29 December, with severe vegetation pop-in explicitly deferred. This supersedes
+the review hold recorded below. See [approval and remaining issue](POC-SICILY-APPROVAL.md).
+
 The user reports pop-ins and missing land depending on zoom and requires Sicily
 to be resolved before another region. Work remains in the actual original POC:
 `.\godot-prototype\run.ps1 -View etna`. Sicily acceptance is reopened.

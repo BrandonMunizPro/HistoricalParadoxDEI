@@ -18,8 +18,9 @@ actual original POC and verified against gates A-E below, with evidence linked.
 An unchecked implementation box can mean partial implementation; it does not erase
 existing native terrain coverage. Prior acceptance of Sicily water is retained as
 component acceptance in the donor build, not approval or implementation of the
-requested in-place POC migration. Sicily's base integration is implemented;
-continuity acceptance has been reopened and explicit user approval remains open.
+requested in-place POC migration. On 29 December the user provisionally approved
+the current Sicily POC to proceed to other regions, while explicitly retaining
+severe vegetation pop-in as unfinished work. That exception is recorded below.
 
 This is the main status table. The detailed inventories later in this file are
 supporting coverage lists. Names are geographic work areas, not political borders;
@@ -28,10 +29,11 @@ be split further when necessary, retaining the parent region's completion scope.
 
 | Region | Implemented | Approved | Progress / evidence |
 | --- | --- | --- | --- |
-| **Sicily - FIRST** | [ ] | [ ] | Base integration and scoped zoom repair are implemented; overall continuity acceptance remains open for user review. Preserve v21 terrain/water and v26 vegetation evidence. [Zoom repair and final evidence](POC-SICILY-ZOOM-CONTINUITY.md), [current checkpoint](RESUME.md). Resolve Sicily before another region. |
-| Sicily zoom and land visibility repair | [x] | [ ] | v30: 70,212 active-scene checks, 509 rendered-land checks, zero missing sampled land points, clean exits and two sealed 221-input receipts. Keeps original POC camera/world, bounded native residency and retained scenery. [Scope and limitations](POC-SICILY-ZOOM-CONTINUITY.md). |
+| **Sicily - FIRST** | [x] | [x] Provisional | User approved the current build for now to proceed on 29 December. Vegetation pop-in remains explicitly unresolved. Preserve v21/v26/v30 evidence. [Approval and exception](POC-SICILY-APPROVAL.md), [current checkpoint](RESUME.md). |
+| Sicily zoom and land visibility repair | [x] | [x] Provisional | Included in current-build approval. v30: 70,212 active-scene checks, 509 rendered-land checks, zero missing sampled land points, clean exits and two sealed 221-input receipts. [Scope and limitations](POC-SICILY-ZOOM-CONTINUITY.md). |
 | Sicily vegetation refinement | [x] | [ ] | Higher-detail trees/shrubs and regional groves render through Terrain3D in the original POC. v26: 184,253 passing assertions, six views, clean console/exit and re-verified 193-input receipt. [Scope, captures and limitations](POC-SICILY-VEGETATION.md). User review remains open. |
-| Tiber corridor / Roma / Ostia / Aricia | [ ] | [ ] | Next after Sicily; retain the 3 anchor checks below. |
+| Vegetation transition quality follow-up | [ ] | [ ] | User still reports severe pop-in on RTX 3060. Audit loading, visibility cutoffs and LOD transitions; measure on this hardware. Deferred with permission to continue regions, not accepted as solved. [Issue and acceptance](POC-SICILY-APPROVAL.md). |
+| Tiber corridor / Roma / Ostia / Aricia | [ ] | [ ] | Active next region after provisional Sicily approval; capture original baseline and integrate a source-aligned Ostia shore/estuary witness first. Retain the 3 anchor checks below. |
 | Remaining Latium | [ ] | [ ] | Retain the 15 anchor checks below. |
 | Campania | [ ] | [ ] | Regional quality implementation/review pending. |
 | Etruria | [ ] | [ ] | Regional quality implementation/review pending. |

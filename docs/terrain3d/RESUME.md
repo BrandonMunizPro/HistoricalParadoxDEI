@@ -2,6 +2,21 @@
 
 ## Active objective
 
+Latest user decision, 29 December: **Sicily approved for now so work can proceed
+to the other regions.** This supersedes the Sicily-only hold below. Approval is
+provisional: the user still reports severe vegetation pop-in on an RTX 3060.
+Do not treat that as resolved, blame the GPU or require a hardware upgrade.
+Continue the original-POC migration with **Tiber corridor / Roma / Ostia / Aricia**,
+then remaining Latium, preserving the approved Sicily baseline.
+See [the approval and deferred vegetation issue](POC-SICILY-APPROVAL.md).
+
+Next concrete action: capture the original Roma -> Ostia -> Aricia baseline and
+audit donor native ground/coast/water resources against original source geography,
+then integrate the first source-aligned Ostia shore/estuary witness in the same
+original camera/world. Existing donor manifests are resources, not live POC
+regional implementation. Retain all settlement identities and shared authority.
+
+Previous steering, superseded by the provisional approval above:
 Latest user steering: **stay on Sicily until zoom pop-ins and disappearing
 landmass are resolved before moving to another region**. This takes priority
 over the proposed FPS optimization pass. Reopen Sicily continuity acceptance;
