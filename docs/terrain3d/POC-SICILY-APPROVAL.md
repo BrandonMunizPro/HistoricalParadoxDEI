@@ -31,6 +31,12 @@ measurement. Acceptance requires user review of continuous movement with no
 distracting vegetation bursts, while preserving source anchors and scene detail.
 Treat the RTX 3060 as the current target; no hardware purchase is prescribed.
 
+User-requested follow-up: investigate **TreeGenStudio** (user spelling:
+"treegeenstudio") for later vegetation updates. Verify the intended tool,
+Godot-compatible exports, licensing, visual quality and LOD/performance suitability
+before adopting it. This is a research reminder, not a verified recommendation
+or a change to the current regional migration priority.
+
 ## Next authorized region
 
 Continue **Tiber corridor / Roma / Ostia / Aricia**, then remaining Latium, in

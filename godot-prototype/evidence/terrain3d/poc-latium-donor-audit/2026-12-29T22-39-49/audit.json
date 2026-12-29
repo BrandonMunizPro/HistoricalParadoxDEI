@@ -1,0 +1,759 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "failures": [],
+  "scope": "Existing donor payload integrity, historical source drift and frame/unit compatibility audit only. No rendered quality, current source parity, POC integration or regional approval claimed.",
+  "sharedRuntime": "res://data/terrain3d/poc-sicily/v30/runtime.json",
+  "sharedFrameOriginLonLat": [
+    15.305,
+    37.854
+  ],
+  "records": [
+    {
+      "group": "native-regions/italy_central-v1",
+      "manifest": "res://data/terrain3d/native-regions/italy_central-v1/manifest.json",
+      "manifestSha256": "225a3f72bc58906b9392c3f1898c57e078edad3e57c346e7cbe882722b598a13",
+      "status": "cold_verified_native_parent",
+      "scope": "Actual metre-native 100 m parent grid interpolating existing original source relief, not measured 100 m detail. Original land masks retained. Fine local terrain and original actors are separate bound layers. No gameplay publication or visual-quality claim from this manifest.",
+      "frameOriginLonLat": [
+        13.5,
+        41.5
+      ],
+      "metresPerRenderUnit": 1,
+      "spacingMetres": 100,
+      "sharedFrameOffsetMetres": [
+        -158570.0264443251,
+        -403801.77399866603
+      ],
+      "spacingAligned": false,
+      "resources": [
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01-01.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "905ca7d691c041bcc29fb7ffc71c76d8dd2f20c082ab7602c7ee9b7d0a05a6fc",
+          "actualSha256": "905ca7d691c041bcc29fb7ffc71c76d8dd2f20c082ab7602c7ee9b7d0a05a6fc",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01-02.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "52a17f0d19db1d8e8ab2797ce79ae38f698aba23645b34899d1cc350af9832fb",
+          "actualSha256": "52a17f0d19db1d8e8ab2797ce79ae38f698aba23645b34899d1cc350af9832fb",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01_00.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "d411df9154555cef2ed1a65330f18f052ed80001936df222d79f37f670b089e9",
+          "actualSha256": "d411df9154555cef2ed1a65330f18f052ed80001936df222d79f37f670b089e9",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01_01.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "90206aeb3da3ccdacb13ccb255a53bb45bae63df60832fbf6de07fb4edcf870f",
+          "actualSha256": "90206aeb3da3ccdacb13ccb255a53bb45bae63df60832fbf6de07fb4edcf870f",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02-01.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "bfda5938b06afd3f834ff53ef0ad2402a531282468eedbe7f5181376a18f071f",
+          "actualSha256": "bfda5938b06afd3f834ff53ef0ad2402a531282468eedbe7f5181376a18f071f",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02-02.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "580fbdf4dafa2f7a2d57d0c32acc5e9ec6a666ead54a37cedbc2083317f54fd7",
+          "actualSha256": "580fbdf4dafa2f7a2d57d0c32acc5e9ec6a666ead54a37cedbc2083317f54fd7",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02_00.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "1363a35c5c013a7e8af779cf3aefb916c6ad46f9d97822e42cf9a91f55993846",
+          "actualSha256": "1363a35c5c013a7e8af779cf3aefb916c6ad46f9d97822e42cf9a91f55993846",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02_01.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "ba3a5f9a221188e71bbe47bfae3ffaf6719bafae158398d315e4a469b8daef3f",
+          "actualSha256": "ba3a5f9a221188e71bbe47bfae3ffaf6719bafae158398d315e4a469b8daef3f",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00-01.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "145f3a4f71afaba6bbe3084f59a67dd1a602b82d985de108b988347d44316035",
+          "actualSha256": "145f3a4f71afaba6bbe3084f59a67dd1a602b82d985de108b988347d44316035",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00-02.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "8dc34acc3a566b84a675f5868a21fcf67099bbe1a32f621bc539b702486c811c",
+          "actualSha256": "8dc34acc3a566b84a675f5868a21fcf67099bbe1a32f621bc539b702486c811c",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00_00.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "c1b15b9766e2dd7298e89fc4c13690d88f8649432f1f26e79cb806720f82f442",
+          "actualSha256": "c1b15b9766e2dd7298e89fc4c13690d88f8649432f1f26e79cb806720f82f442",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00_01.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "2e0fc76a079428255793dcc49095b169337f4dcfff202599e70cc8a3761ac2b5",
+          "actualSha256": "2e0fc76a079428255793dcc49095b169337f4dcfff202599e70cc8a3761ac2b5",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01-01.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "51cc6009e5664515910546c1697cf46976faf9ddc359edb4eeff534dd221eb5e",
+          "actualSha256": "51cc6009e5664515910546c1697cf46976faf9ddc359edb4eeff534dd221eb5e",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01-02.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "c4863e0c545cb1411547da9d4ae07eb85a1ee40ec602491c35447fc328db40a8",
+          "actualSha256": "c4863e0c545cb1411547da9d4ae07eb85a1ee40ec602491c35447fc328db40a8",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01_00.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "f7869bc221a4c0806dd20fc6cff17091e4cf24e6aff4036ac0775d1657bfc816",
+          "actualSha256": "f7869bc221a4c0806dd20fc6cff17091e4cf24e6aff4036ac0775d1657bfc816",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01_01.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "337beb5de3d846ed15e215940e5dbbc046744938bb2e156e0216831a8a29751a",
+          "actualSha256": "337beb5de3d846ed15e215940e5dbbc046744938bb2e156e0216831a8a29751a",
+          "matches": true
+        }
+      ],
+      "historicalSourceDrift": [],
+      "historicalSourceChecks": 5,
+      "settlementId": null,
+      "instances": null,
+      "regionCutover": false
+    },
+    {
+      "group": "native-regions/ostia-native-coast-v2",
+      "manifest": "res://data/terrain3d/native-regions/ostia-native-coast-v2/manifest.json",
+      "manifestSha256": "2686d7d88e36406b8a9bed0f48fb6685bdc2ca249f69d2116ff51041489fe161",
+      "status": "cold_verified_native_coast",
+      "scope": "Actual native 8 m interpolation of existing original Ostia 25 m relief/coast field. Original signed shoreline/shore type retained within 220 m, original land mask beyond. Authored beach/cliff and submerged grading match the Sicily native method; not measured 8 m terrain or bathymetry. Parent blend at edges. No campaign publication.",
+      "frameOriginLonLat": [
+        13.5,
+        41.5
+      ],
+      "metresPerRenderUnit": 1,
+      "spacingMetres": 8,
+      "sharedFrameOffsetMetres": [
+        -158570.0264443251,
+        -403801.77399866603
+      ],
+      "spacingAligned": false,
+      "resources": [
+        {
+          "file": "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-04.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "57ece447c77161de1ac7de5c40bf65a38cdb07db468e3b5bcb85e26ac999d81b",
+          "actualSha256": "57ece447c77161de1ac7de5c40bf65a38cdb07db468e3b5bcb85e26ac999d81b",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-05.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "720fd17ee168d8b349454f77a4c36ccbb6571e76cb0ced99cb2c7ed410988f7a",
+          "actualSha256": "720fd17ee168d8b349454f77a4c36ccbb6571e76cb0ced99cb2c7ed410988f7a",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-04.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "5cb12c65c77dff5310b0338b5ebe3d89d960663c803c0ee351674d4096c0d5dd",
+          "actualSha256": "5cb12c65c77dff5310b0338b5ebe3d89d960663c803c0ee351674d4096c0d5dd",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-05.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "e273732ac7f64be1c0bdbc65dc6dadec6e5221cee18a89806a49a0a9f6c54836",
+          "actualSha256": "e273732ac7f64be1c0bdbc65dc6dadec6e5221cee18a89806a49a0a9f6c54836",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/native-regions/ostia-native-coast-v2/shore-type.res",
+          "kind": "shore-type",
+          "exists": true,
+          "expectedSha256": "ecb2a30c4bafcd9136eed88cabe13e8b01c4771b0a6a681d0a58e511e28e9105",
+          "actualSha256": "ecb2a30c4bafcd9136eed88cabe13e8b01c4771b0a6a681d0a58e511e28e9105",
+          "matches": true
+        }
+      ],
+      "historicalSourceDrift": [],
+      "historicalSourceChecks": 10,
+      "settlementId": null,
+      "instances": null,
+      "regionCutover": false
+    },
+    {
+      "group": "italy-details/roma-v3",
+      "manifest": "res://data/terrain3d/italy-details/roma-v3/manifest.json",
+      "manifestSha256": "0824946788daf1d5d90879086fcc4911a8d86748cdf470ab534bc05d2b3381d4",
+      "status": "original_roma_visual_derivative",
+      "scope": "Frozen original Roma visible actor layout with reviewed local/foliage materials and 25 m source-sampled native terrain. 500 m perimeter blend. Visual derivative only, no live contact or campaign publication acceptance.",
+      "frameOriginLonLat": [
+        13,
+        42
+      ],
+      "metresPerRenderUnit": 100,
+      "spacingMetres": 25,
+      "sharedFrameOffsetMetres": [
+        -199887.34257569624,
+        -459519.1653157871
+      ],
+      "spacingAligned": false,
+      "resources": [
+        {
+          "file": "res://data/terrain3d/italy-details/roma-v3/regions/terrain3d-07_01.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "c2659fb9324f1a4f07cd0d3d4f75fb4fc2276c5ae7001b96bb7ffa514f316781",
+          "actualSha256": "c2659fb9324f1a4f07cd0d3d4f75fb4fc2276c5ae7001b96bb7ffa514f316781",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/roma-v3/regions/terrain3d-07_02.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "8cbe24625aee153d6a2d0ea8c5f5ed8f9dbff341156ad68c205567278fb03569",
+          "actualSha256": "8cbe24625aee153d6a2d0ea8c5f5ed8f9dbff341156ad68c205567278fb03569",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/roma-v3/actors.scn",
+          "kind": "frozen-actors",
+          "exists": true,
+          "expectedSha256": "1f8597f4c90de7c3c26dfc1ef2e4fefabb48cc5766394c70345fcb5567c60075",
+          "actualSha256": "1f8597f4c90de7c3c26dfc1ef2e4fefabb48cc5766394c70345fcb5567c60075",
+          "matches": true
+        }
+      ],
+      "historicalSourceDrift": [],
+      "historicalSourceChecks": 6,
+      "settlementId": "0f50d3f1-9507-5ef2-b87d-3fd2b88d3bda",
+      "instances": 600,
+      "regionCutover": false
+    },
+    {
+      "group": "italy-details/ostia-v1",
+      "manifest": "res://data/terrain3d/italy-details/ostia-v1/manifest.json",
+      "manifestSha256": "7d6264563e220aba755fd2eb773235745fabc9295be3ae040998980ca600a577",
+      "status": "original_ostia_visual_derivative",
+      "scope": "Frozen original ostia visible actor layout and 25 m source-sampled native terrain; 500 m perimeter blend. Visual derivative only, no harbor, live contact or campaign publication acceptance.",
+      "frameOriginLonLat": [
+        13,
+        42
+      ],
+      "metresPerRenderUnit": 100,
+      "spacingMetres": 25,
+      "sharedFrameOffsetMetres": [
+        -199887.34257569624,
+        -459519.1653157871
+      ],
+      "spacingAligned": false,
+      "resources": [
+        {
+          "file": "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-09_03.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "c325ff876bfb3f09de9a78876dad2d6deaab30b9ae53adf96d31d943e8b9e9f2",
+          "actualSha256": "c325ff876bfb3f09de9a78876dad2d6deaab30b9ae53adf96d31d943e8b9e9f2",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-09_04.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "6226d86f45cabee53b6cd40bc75ead2e356ef37e6afa806deacac6435fcf51f6",
+          "actualSha256": "6226d86f45cabee53b6cd40bc75ead2e356ef37e6afa806deacac6435fcf51f6",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-10_03.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "255c577a6be3678342b99c47d97283fe695d48a176b6921e426319085b4a540e",
+          "actualSha256": "255c577a6be3678342b99c47d97283fe695d48a176b6921e426319085b4a540e",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-10_04.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "461cb278043ae91341b51c8f901ac00c6d4df15d541152127b0ea8e61845e712",
+          "actualSha256": "461cb278043ae91341b51c8f901ac00c6d4df15d541152127b0ea8e61845e712",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/ostia-v1/actors.scn",
+          "kind": "frozen-actors",
+          "exists": true,
+          "expectedSha256": "3f5770f2cbc9c3a945320cc10c31120161466a6000e279c8a2b50856487ddb15",
+          "actualSha256": "3f5770f2cbc9c3a945320cc10c31120161466a6000e279c8a2b50856487ddb15",
+          "matches": true
+        }
+      ],
+      "historicalSourceDrift": [],
+      "historicalSourceChecks": 6,
+      "settlementId": "2b6511b3-a6b3-50d2-b158-ceeee25cdbde",
+      "instances": 45,
+      "regionCutover": false
+    },
+    {
+      "group": "italy-details/aricia-v1",
+      "manifest": "res://data/terrain3d/italy-details/aricia-v1/manifest.json",
+      "manifestSha256": "74678f8b6c4625e51406ba163207ab30451873e061fe6c466bdf34b419a0d288",
+      "status": "original_aricia_visual_derivative",
+      "scope": "Frozen original aricia visible actor layout and 25 m source-sampled native terrain; 500 m perimeter blend. Visual derivative only, no harbor, live contact or campaign publication acceptance.",
+      "frameOriginLonLat": [
+        13,
+        42
+      ],
+      "metresPerRenderUnit": 100,
+      "spacingMetres": 25,
+      "sharedFrameOffsetMetres": [
+        -199887.34257569624,
+        -459519.1653157871
+      ],
+      "spacingAligned": false,
+      "resources": [
+        {
+          "file": "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-04_04.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "8a296b571c9947cde96bf40884f52bcafcd093cefe401d1a85b452123b30abb1",
+          "actualSha256": "8a296b571c9947cde96bf40884f52bcafcd093cefe401d1a85b452123b30abb1",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-04_05.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "c75c1ca4edb11d061a9c2096bf21cccd5edf55f8ffb87d380dc342eaa8ff839d",
+          "actualSha256": "c75c1ca4edb11d061a9c2096bf21cccd5edf55f8ffb87d380dc342eaa8ff839d",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-05_04.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "6fee2ffea9cd96155ed23236bd33b04ff1bf649808534269b38a91e02b7f4a88",
+          "actualSha256": "6fee2ffea9cd96155ed23236bd33b04ff1bf649808534269b38a91e02b7f4a88",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-05_05.res",
+          "kind": "native-region",
+          "exists": true,
+          "expectedSha256": "3b229df3fb62deab07c1bcdbe3961a5ea79842b32edbaa0d7af339fa23cb8746",
+          "actualSha256": "3b229df3fb62deab07c1bcdbe3961a5ea79842b32edbaa0d7af339fa23cb8746",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/aricia-v1/actors.scn",
+          "kind": "frozen-actors",
+          "exists": true,
+          "expectedSha256": "a6ee8b3aea24bee9e4df66155fdd405d6bdf59a75dcdc360029afcf6fb95eef5",
+          "actualSha256": "a6ee8b3aea24bee9e4df66155fdd405d6bdf59a75dcdc360029afcf6fb95eef5",
+          "matches": true
+        }
+      ],
+      "historicalSourceDrift": [],
+      "historicalSourceChecks": 6,
+      "settlementId": "828bcd83-58e1-591b-932f-61a8c972f2c4",
+      "instances": 45,
+      "regionCutover": false
+    },
+    {
+      "group": "italy-environment/ostia-v1",
+      "manifest": "res://data/terrain3d/italy-environment/ostia-v1/manifest.json",
+      "manifestSha256": "b4bc34acfc23ddb024fc6a8c709e27271370521d18d2cf5a567b7eefa7c4ce3a",
+      "status": "frozen-environment",
+      "scope": "Frozen original visible regional scenery subset and original river ribbons inside the existing native city patch. Original XZ/bases/colors/UVs retained, Y adapted by shared view authority. Authored water ripple shader retained, live FFT unavailable. No coast, harbor, streaming or raster-contact acceptance.",
+      "frameOriginLonLat": [
+        13,
+        42
+      ],
+      "metresPerRenderUnit": 100,
+      "spacingMetres": null,
+      "sharedFrameOffsetMetres": [
+        -199887.34257569624,
+        -459519.1653157871
+      ],
+      "spacingAligned": false,
+      "resources": [
+        {
+          "file": "res://data/terrain3d/italy-environment/ostia-v1/actors.scn",
+          "kind": "frozen-actors",
+          "exists": true,
+          "expectedSha256": "cab8807b1fec6ba8add644779e165d8878b8cc8b7e4efffacb1e0d3275f319c4",
+          "actualSha256": "cab8807b1fec6ba8add644779e165d8878b8cc8b7e4efffacb1e0d3275f319c4",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/ostia-v1/manifest.json",
+          "kind": "detail-manifest",
+          "exists": true,
+          "expectedSha256": "7d6264563e220aba755fd2eb773235745fabc9295be3ae040998980ca600a577",
+          "actualSha256": "7d6264563e220aba755fd2eb773235745fabc9295be3ae040998980ca600a577",
+          "matches": true
+        }
+      ],
+      "historicalSourceDrift": [
+        {
+          "file": "res://northern_italy_world.gd",
+          "kind": "historical-source",
+          "exists": true,
+          "expectedSha256": "31ed73e8125930fdf12a1f914f1d13a1a9bbd81f5e62d99b489eb407babf24d1",
+          "actualSha256": "580a7a5c7d73318534bd70e6414aac866b94163c2c7ed4b6b4de6360f15d1ede",
+          "matches": false
+        }
+      ],
+      "historicalSourceChecks": 7,
+      "settlementId": "2b6511b3-a6b3-50d2-b158-ceeee25cdbde",
+      "instances": 7777,
+      "regionCutover": false
+    },
+    {
+      "group": "italy-environment/aricia-v1",
+      "manifest": "res://data/terrain3d/italy-environment/aricia-v1/manifest.json",
+      "manifestSha256": "01323be845917b50eeec3d60ee6ce438ad6a1a3da560280f7b5857f8b09217be",
+      "status": "frozen-environment",
+      "scope": "Frozen original visible regional scenery subset and original river ribbons inside the existing native city patch. Original XZ/bases/colors/UVs retained, Y adapted by shared view authority. Authored water ripple shader retained, live FFT unavailable. No coast, harbor, streaming or raster-contact acceptance.",
+      "frameOriginLonLat": [
+        13,
+        42
+      ],
+      "metresPerRenderUnit": 100,
+      "spacingMetres": null,
+      "sharedFrameOffsetMetres": [
+        -199887.34257569624,
+        -459519.1653157871
+      ],
+      "spacingAligned": false,
+      "resources": [
+        {
+          "file": "res://data/terrain3d/italy-environment/aricia-v1/actors.scn",
+          "kind": "frozen-actors",
+          "exists": true,
+          "expectedSha256": "a3c55dd87fdeecfce69f8d4f08603408b62fbc05cd1657722d5fef6e2128cdf7",
+          "actualSha256": "a3c55dd87fdeecfce69f8d4f08603408b62fbc05cd1657722d5fef6e2128cdf7",
+          "matches": true
+        },
+        {
+          "file": "res://data/terrain3d/italy-details/aricia-v1/manifest.json",
+          "kind": "detail-manifest",
+          "exists": true,
+          "expectedSha256": "74678f8b6c4625e51406ba163207ab30451873e061fe6c466bdf34b419a0d288",
+          "actualSha256": "74678f8b6c4625e51406ba163207ab30451873e061fe6c466bdf34b419a0d288",
+          "matches": true
+        }
+      ],
+      "historicalSourceDrift": [
+        {
+          "file": "res://northern_italy_world.gd",
+          "kind": "historical-source",
+          "exists": true,
+          "expectedSha256": "31ed73e8125930fdf12a1f914f1d13a1a9bbd81f5e62d99b489eb407babf24d1",
+          "actualSha256": "580a7a5c7d73318534bd70e6414aac866b94163c2c7ed4b6b4de6360f15d1ede",
+          "matches": false
+        }
+      ],
+      "historicalSourceChecks": 7,
+      "settlementId": "828bcd83-58e1-591b-932f-61a8c972f2c4",
+      "instances": 10904,
+      "regionCutover": false
+    }
+  ],
+  "inputs": [
+    {
+      "file": "res://data/terrain3d/poc-sicily/v30/runtime.json",
+      "sha256": "e5648db3a394061eb26bdf3c753af10d6f75ffa049311ab6d74c689e7b5daa62"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/manifest.json",
+      "sha256": "225a3f72bc58906b9392c3f1898c57e078edad3e57c346e7cbe882722b598a13"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01-01.res",
+      "sha256": "905ca7d691c041bcc29fb7ffc71c76d8dd2f20c082ab7602c7ee9b7d0a05a6fc"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01-02.res",
+      "sha256": "52a17f0d19db1d8e8ab2797ce79ae38f698aba23645b34899d1cc350af9832fb"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01_00.res",
+      "sha256": "d411df9154555cef2ed1a65330f18f052ed80001936df222d79f37f670b089e9"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-01_01.res",
+      "sha256": "90206aeb3da3ccdacb13ccb255a53bb45bae63df60832fbf6de07fb4edcf870f"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02-01.res",
+      "sha256": "bfda5938b06afd3f834ff53ef0ad2402a531282468eedbe7f5181376a18f071f"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02-02.res",
+      "sha256": "580fbdf4dafa2f7a2d57d0c32acc5e9ec6a666ead54a37cedbc2083317f54fd7"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02_00.res",
+      "sha256": "1363a35c5c013a7e8af779cf3aefb916c6ad46f9d97822e42cf9a91f55993846"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d-02_01.res",
+      "sha256": "ba3a5f9a221188e71bbe47bfae3ffaf6719bafae158398d315e4a469b8daef3f"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00-01.res",
+      "sha256": "145f3a4f71afaba6bbe3084f59a67dd1a602b82d985de108b988347d44316035"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00-02.res",
+      "sha256": "8dc34acc3a566b84a675f5868a21fcf67099bbe1a32f621bc539b702486c811c"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00_00.res",
+      "sha256": "c1b15b9766e2dd7298e89fc4c13690d88f8649432f1f26e79cb806720f82f442"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_00_01.res",
+      "sha256": "2e0fc76a079428255793dcc49095b169337f4dcfff202599e70cc8a3761ac2b5"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01-01.res",
+      "sha256": "51cc6009e5664515910546c1697cf46976faf9ddc359edb4eeff534dd221eb5e"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01-02.res",
+      "sha256": "c4863e0c545cb1411547da9d4ae07eb85a1ee40ec602491c35447fc328db40a8"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01_00.res",
+      "sha256": "f7869bc221a4c0806dd20fc6cff17091e4cf24e6aff4036ac0775d1657bfc816"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/italy_central-v1/regions/terrain3d_01_01.res",
+      "sha256": "337beb5de3d846ed15e215940e5dbbc046744938bb2e156e0216831a8a29751a"
+    },
+    {
+      "file": "res://data/global/ecology.png",
+      "sha256": "b98ef95d7ae36552f7e0f959e3621ef06757664f79adbacb02cd656da8d35cad"
+    },
+    {
+      "file": "res://data/global/land.png",
+      "sha256": "a832160a766a8026e2d1dd2757614ed7961a04ab202dabde3e942cb4bdb27f5b"
+    },
+    {
+      "file": "res://data/regional/backdrop.height",
+      "sha256": "843edf567d893dbdcd54b626c9a0ad09ae9de120388f95f831a851e436838f19"
+    },
+    {
+      "file": "res://data/regional/land.png",
+      "sha256": "72a9e89c05470c47f5e6f5924644b2289875a98c1b22272bbe8898990491be87"
+    },
+    {
+      "file": "res://data/tiles/context.height",
+      "sha256": "16f36b91ac3ff1c86171714f80c99dc0cae550c7f4a1b51a4984b86353896bba"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/ostia-native-coast-v2/manifest.json",
+      "sha256": "2686d7d88e36406b8a9bed0f48fb6685bdc2ca249f69d2116ff51041489fe161"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-04.res",
+      "sha256": "57ece447c77161de1ac7de5c40bf65a38cdb07db468e3b5bcb85e26ac999d81b"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-05.res",
+      "sha256": "720fd17ee168d8b349454f77a4c36ccbb6571e76cb0ced99cb2c7ed410988f7a"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-04.res",
+      "sha256": "5cb12c65c77dff5310b0338b5ebe3d89d960663c803c0ee351674d4096c0d5dd"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-05.res",
+      "sha256": "e273732ac7f64be1c0bdbc65dc6dadec6e5221cee18a89806a49a0a9f6c54836"
+    },
+    {
+      "file": "res://data/terrain3d/native-regions/ostia-native-coast-v2/shore-type.res",
+      "sha256": "ecb2a30c4bafcd9136eed88cabe13e8b01c4771b0a6a681d0a58e511e28e9105"
+    },
+    {
+      "file": "res://data/terrain3d/italy-coast/ostia-v3/field.res",
+      "sha256": "322a027d657c09704ad6988048f649f90500c9de35fe58c4f39c7556ba32151c"
+    },
+    {
+      "file": "res://data/terrain3d/italy-coast/ostia-v3/manifest.json",
+      "sha256": "9d0437d534669b3a811dbabc41ff6532a0b6d3948bc53dc2aba5f1778ddda9b1"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/ostia-v1/manifest.json",
+      "sha256": "7d6264563e220aba755fd2eb773235745fabc9295be3ae040998980ca600a577"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-09_03.res",
+      "sha256": "c325ff876bfb3f09de9a78876dad2d6deaab30b9ae53adf96d31d943e8b9e9f2"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-09_04.res",
+      "sha256": "6226d86f45cabee53b6cd40bc75ead2e356ef37e6afa806deacac6435fcf51f6"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-10_03.res",
+      "sha256": "255c577a6be3678342b99c47d97283fe695d48a176b6921e426319085b4a540e"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-10_04.res",
+      "sha256": "461cb278043ae91341b51c8f901ac00c6d4df15d541152127b0ea8e61845e712"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/roma-v3/manifest.json",
+      "sha256": "0824946788daf1d5d90879086fcc4911a8d86748cdf470ab534bc05d2b3381d4"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/roma-v3/regions/terrain3d-07_01.res",
+      "sha256": "c2659fb9324f1a4f07cd0d3d4f75fb4fc2276c5ae7001b96bb7ffa514f316781"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/roma-v3/regions/terrain3d-07_02.res",
+      "sha256": "8cbe24625aee153d6a2d0ea8c5f5ed8f9dbff341156ad68c205567278fb03569"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/roma-v3/actors.scn",
+      "sha256": "1f8597f4c90de7c3c26dfc1ef2e4fefabb48cc5766394c70345fcb5567c60075"
+    },
+    {
+      "file": "res://data/settlement-presentation.json",
+      "sha256": "a1e47c480dc64aceba859d60dc34eeab7591df07f5679c1a203cf7efcd0bde24"
+    },
+    {
+      "file": "res://data/sites.json",
+      "sha256": "0917ea2a9974523d2cbf8a9c30974c969c103c2c7d48b2d4e872eb6065c561bb"
+    },
+    {
+      "file": "res://data/terrain3d/actor-material-review.json",
+      "sha256": "4fdadc6c8f21a556296b6bfc5d8839a9f40d458792b638e44aea8cec317837a5"
+    },
+    {
+      "file": "res://roma_landscape.gd",
+      "sha256": "f9d39aeafdf2491427aaa540cd278ff28c8e32d8d40a01e6aaf9db948406fb9a"
+    },
+    {
+      "file": "res://roma_settlement.gd",
+      "sha256": "766c27920521839e4225fb636f59f4cf2d09941e6c2294bc1d4d8db9d9dcfefc"
+    },
+    {
+      "file": "res://terrain_campaign_materials.gd",
+      "sha256": "486717e0f9eb8284df521373973f5c762b693e209168de85301926d4fd628924"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/ostia-v1/actors.scn",
+      "sha256": "3f5770f2cbc9c3a945320cc10c31120161466a6000e279c8a2b50856487ddb15"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/aricia-v1/manifest.json",
+      "sha256": "74678f8b6c4625e51406ba163207ab30451873e061fe6c466bdf34b419a0d288"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-04_04.res",
+      "sha256": "8a296b571c9947cde96bf40884f52bcafcd093cefe401d1a85b452123b30abb1"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-04_05.res",
+      "sha256": "c75c1ca4edb11d061a9c2096bf21cccd5edf55f8ffb87d380dc342eaa8ff839d"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-05_04.res",
+      "sha256": "6fee2ffea9cd96155ed23236bd33b04ff1bf649808534269b38a91e02b7f4a88"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/aricia-v1/regions/terrain3d-05_05.res",
+      "sha256": "3b229df3fb62deab07c1bcdbe3961a5ea79842b32edbaa0d7af339fa23cb8746"
+    },
+    {
+      "file": "res://data/terrain3d/italy-details/aricia-v1/actors.scn",
+      "sha256": "a6ee8b3aea24bee9e4df66155fdd405d6bdf59a75dcdc360029afcf6fb95eef5"
+    },
+    {
+      "file": "res://data/terrain3d/italy-environment/ostia-v1/manifest.json",
+      "sha256": "b4bc34acfc23ddb024fc6a8c709e27271370521d18d2cf5a567b7eefa7c4ce3a"
+    },
+    {
+      "file": "res://data/terrain3d/italy-environment/ostia-v1/actors.scn",
+      "sha256": "cab8807b1fec6ba8add644779e165d8878b8cc8b7e4efffacb1e0d3275f319c4"
+    },
+    {
+      "file": "res://northern_italy_world.gd",
+      "sha256": "580a7a5c7d73318534bd70e6414aac866b94163c2c7ed4b6b4de6360f15d1ede"
+    },
+    {
+      "file": "res://regional_scenery.gd",
+      "sha256": "bd92d2608014b9c23011fe7193caf89646c8efa03ab0abb06013798756b99300"
+    },
+    {
+      "file": "res://world.gd",
+      "sha256": "57506f28fd11a8bf83ebb303c32d883a94f45d53beda812c14a2411f5bf07b44"
+    },
+    {
+      "file": "res://data/terrain3d/italy-environment/aricia-v1/manifest.json",
+      "sha256": "01323be845917b50eeec3d60ee6ce438ad6a1a3da560280f7b5857f8b09217be"
+    },
+    {
+      "file": "res://data/terrain3d/italy-environment/aricia-v1/actors.scn",
+      "sha256": "a3c55dd87fdeecfce69f8d4f08603408b62fbc05cd1657722d5fef6e2128cdf7"
+    },
+    {
+      "file": "res://tools/poc-latium-donor-audit.mjs",
+      "sha256": "be5a69bfb3c442c72f93a58a6a36143ef63cfd79b4317709f83fbb63e4b9438e"
+    }
+  ],
+  "implementationComplete": false,
+  "userApproved": false,
+  "nextAction": "Use the original-POC baseline to validate source relief/coast. Regrid qualified donor ground into the shared metre frame under a new immutable derivative; do not translate Terrain3D nodes or copy frozen actors over original live settlements."
+}

@@ -10,11 +10,37 @@ Continue the original-POC migration with **Tiber corridor / Roma / Ostia / Arici
 then remaining Latium, preserving the approved Sicily baseline.
 See [the approval and deferred vegetation issue](POC-SICILY-APPROVAL.md).
 
-Next concrete action: capture the original Roma -> Ostia -> Aricia baseline and
-audit donor native ground/coast/water resources against original source geography,
-then integrate the first source-aligned Ostia shore/estuary witness in the same
-original camera/world. Existing donor manifests are resources, not live POC
-regional implementation. Retain all settlement identities and shared authority.
+Latest visual requirement: vegetation must suit each region's terrain and look
+visually appealing, not merely render through a plugin. User supplied a YouTube
+reference starting at 0:38; the web tool could not access it, so no claim of video
+inspection or visual matching is valid. A clip/screenshot would allow comparison
+without blocking the regional migration. Keep RTX 3060 as the working target.
+User also requested a later vegetation research reminder: check **TreeGenStudio**
+("treegeenstudio" in their message); verify the tool and its suitability before
+adoption. Keep this deferred while continuing the Latium migration.
+
+Latium baseline milestone is complete. `poc-latium-baseline-v1` passes **228/228**
+in the actual original boot with unchanged Sicily v30: Roma, Ostia, Aricia,
+estuary and corridor captures, unchanged state and original providers. Clean exit
+and console beyond known certificate/source-image warnings. Its **196-input
+portable receipt seals and re-verifies** at
+`poc-latium-baseline/2026-12-29T17-38-45/receipt-v2/receipt.json`.
+All five captures were inspected; the estuary includes flat cyan water areas and
+a straight river ribbon that must be explicitly checked during native integration.
+Sampled capture FPS is 24-29 on the RTX 3060, not a performance acceptance test.
+The read-only donor audit passes payload integrity for seven donor
+groups / 61 inputs at `poc-latium-donor-audit/2026-12-29T22-39-49/audit.json`.
+Two historical environment source bindings differ (`northern_italy_world.gd`);
+they do not invalidate the frozen payload hashes or certify current live parity.
+Donor parent/coast origins differ from the shared Sicily origin by non-grid-aligned
+metre offsets, and older detail resources use 100 metres per render unit. A new
+qualified, regridded derivative is required; translating Terrain3D nodes or copying
+frozen actors over live settlements is not an acceptable integration.
+Next: qualify/regrid the Ostia coastal ground into the shared frame under a new
+immutable derivative, then integrate a source-aligned shore/estuary witness in the
+same original camera/world. Existing donor manifests
+are resources, not live POC regional implementation. Retain all identities and
+shared authority. See [the Latium work record](POC-LATIUM-MIGRATION.md).
 
 Previous steering, superseded by the provisional approval above:
 Latest user steering: **stay on Sicily until zoom pop-ins and disappearing
