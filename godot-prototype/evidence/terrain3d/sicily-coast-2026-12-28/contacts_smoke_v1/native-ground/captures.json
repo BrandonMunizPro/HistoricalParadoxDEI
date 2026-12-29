@@ -1,0 +1,236 @@
+{
+  "mode": "native-ground",
+  "records": [
+    {
+      "camera": {
+        "distance": 2.2,
+        "far": 500.0,
+        "fov": 42.0,
+        "near": 0.054999999701976776,
+        "pitch": 47.0,
+        "position": [
+          140.8361053466797,
+          1.6547614336013794,
+          444.5572509765625
+        ],
+        "yaw": 25.0
+      },
+      "cameraMatch": {
+        "basisError": 0.0,
+        "fovError": 0.0,
+        "positionErrorMetres": 0.0,
+        "viewport": "(1600, 900)"
+      },
+      "coastBaselineReady": false,
+      "controller": {
+        "area": "sicily",
+        "baseError": "",
+        "basePresented": false,
+        "baseReady": true,
+        "busy": false,
+        "campaignCameraUnchanged": true,
+        "campaignCutover": false,
+        "campaignPublicationUnchanged": true,
+        "coarseStream": {
+          "profile": {
+            "maxResidentTexels": 12582912,
+            "maxResidentTiles": 12,
+            "publicationMs": [
+              226
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 1,
+            "sourceTexels": 12582912,
+            "workerMs": []
+          },
+          "residentTiles": 12,
+          "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+          "terrainId": 227733934037
+        },
+        "coastCacheDetached": 1,
+        "coastCacheRejected": 0,
+        "detailReady": true,
+        "error": "",
+        "failedAreas": {},
+        "fineStream": {
+          "activeSource": "sicily_coast",
+          "profile": {
+            "maxResidentTexels": 2097152,
+            "maxResidentTiles": 2,
+            "publicationMs": [
+              49
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 51380224,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 2,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 227666825169,
+          "workerPending": false
+        },
+        "nativeCamera": 225586450180,
+        "nativeFeatures": {
+          "actorError": "",
+          "actorJob": {},
+          "approvedLabels": 35,
+          "functionalActorsReady": true,
+          "groundShaders": 6,
+          "researchEnabled": false,
+          "researchLabels": 0,
+          "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+          "waterTime": 13.12803030303032
+        },
+        "nativeWorld": -9223371819640156408,
+        "originalRequired": false,
+        "pending": "",
+        "pendingDetailFrames": 319,
+        "preparedAreas": 37,
+        "presented": true,
+        "referenceCameraCurrent": false,
+        "referenceWorldVisible": false,
+        "regionCache": {
+          "capacity": 2,
+          "entries": {
+            "sicily": {
+              "active": true,
+              "localCells": 9,
+              "ownerPending": 1,
+              "pendingAlignments": 0,
+              "producerBusy": true,
+              "sourcePaused": false,
+              "viewId": 244209160157
+            }
+          },
+          "profile": {
+            "coldLoads": 1,
+            "evictions": 0,
+            "parkMs": [],
+            "peakEntries": 1,
+            "restoreMs": [],
+            "reuses": 0
+          },
+          "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+        },
+        "renderLease": {
+          "acquisitions": 1,
+          "active": true,
+          "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+        },
+        "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+        "sharedVisualAuthority": {
+          "contractVersion": 1,
+          "defaultProvider": "native-campaign-visual-owner-v1",
+          "frame": {
+            "id": "native-campaign-owner@15.305000000000,37.854000000000#1",
+            "originLonLat": [
+              15.305,
+              37.854
+            ],
+            "originRevision": 1,
+            "projectionOriginLonLat": [
+              13.5,
+              41.5
+            ],
+            "units": "metres"
+          },
+          "publicationRevision": 1,
+          "publishedRegions": {},
+          "stagedRegions": {}
+        },
+        "sicilyContacts": {
+          "error": "",
+          "houseFoundations": 364,
+          "maxRefreshMs": 304.16200000000003,
+          "originalStreetSegments": 156,
+          "refreshes": 1,
+          "scope": "Existing Sicily town footprints, paired Catana house/roof supports and original street routes on the resident shared surface; no new settlement IDs or gameplay capabilities.",
+          "sourceCatanaParts": 747
+        },
+        "sicilyGround": {
+          "active": true,
+          "autoHeightReduction": 0.0,
+          "autoSlope": 1.6666666666666667,
+          "error": "",
+          "protectedEtnaLandmark": false,
+          "scope": "Sicily coarse inland grass/cliff blend; original Etna/parent blend retained while its landmark is active. Fine coast, textures, height/control bytes and queries retained."
+        },
+        "sicilyLighting": {
+          "active": true,
+          "error": "",
+          "scope": "Sicily POC sun direction and shadow range/bias only; accepted energy, color, environment, ocean and all terrain data retained.",
+          "shadowMaxMetres": 3520.0
+        },
+        "transitions": [
+          {
+            "area": "sicily",
+            "generation": 1,
+            "loadMs": 33032
+          }
+        ],
+        "visualOwner": "native-only"
+      },
+      "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+      "id": "catana",
+      "image": "res://evidence/terrain3d/sicily-coast-2026-12-28/contacts_smoke_v1/native-ground/catana.png",
+      "mode": "native-ground",
+      "name": "Catana - original city",
+      "nativeCameraTransform": "[X: (0.906309, 0.0, -0.422615), Y: (-0.30908, 0.682001, -0.662831), Z: (0.288224, 0.731351, 0.618104), O: (-17733.92, 1654.761, 40755.48)]",
+      "nativeLights": [
+        {
+          "energy": 1.149999976158142,
+          "rotation": "(-28.0, -48.0, 0.0)",
+          "shadowMaxMetres": 3520.0,
+          "shadows": true
+        }
+      ],
+      "nativeMaterialParameters": {
+        "fineAutoHeightReduction": 0.0,
+        "fineAutoSlope": 1.6666666666666667,
+        "parentAutoHeightReduction": 0.0,
+        "parentAutoSlope": 1.6666666666666667
+      },
+      "nativeSurface": {
+        "elevation_metres": 43.587249755859375,
+        "land_or_water": "land",
+        "normal_local": null,
+        "status": "ready"
+      },
+      "pose": [
+        15.088142,
+        37.502959,
+        2.2,
+        47.0,
+        25.0
+      ],
+      "settled": true,
+      "sourceElevationMetres": 45.782611259580364,
+      "viewport": [
+        1600,
+        900
+      ],
+      "waitMs": 71743
+    }
+  ],
+  "scope": "Matched camera visual evidence; readiness and source consistency do not assert visual parity.",
+  "sourceHashes": {
+    "campaign_coarse_stream.gd": "e4d6edb2ec3dd530647dad2be9c77431e302ba0aa0fed9c7ac24bfd8166167a5",
+    "campaign_fine_stream.gd": "30def5d80a7d9a8ae57fa0f61e870f0061bff3108ac2a5693d617b7c04d425b2",
+    "campaign_native_owner.gd": "4e158c56dad62aa7ddbfe1d27b79fc01c43b6175d993572b8d5de8cde6b555a1",
+    "campaign_sicily_ground.gd": "f81d01923e73ad6d9a2748725d7603e5193bebc4ca09386e9a6c4bf1b5d50a7a",
+    "campaign_sicily_lighting.gd": "29b249c5a6d1d05d646731d8c18340a0b54cf80eb8ea60878bc3f7cd656ab7d2",
+    "campaign_water_lod.gd": "bfb65b21e8e89e6cfd50a7f6ee4f5d401163c1526e335d1450a4131e2d27e374",
+    "data/terrain3d/review/sicily-quality-2026-12-28-v1.json": "2e8c9fd5fe3f1d42ddbdbe07dde3da8fe594948e69b811e7bfe43981536645f4",
+    "data/terrain3d/sicily-native/island-coast-v2/manifest.json": "db14cf2841362dc66573d912e241fd9f2a83da609994f382f44ef37e349ae442",
+    "sicily_coastal_map.gd": "dc5ee83889ed650eff0d5ff9d25d4d9a0469d943896d10794adc47df6be57c14",
+    "sicily_native_ground_detail.gdshaderinc": "ee68c7f4bca47e50bc6ca62fda3447841f2fa147ba6f299cfcb4ca8e353c88fd",
+    "sicily_native_map.gd": "2f74d960922979eeaf325e2b3eda42899228adb674ae4999ba5a7d13d2fbc074",
+    "terrain.gdshader": "4cf5d28f7bba7a49f13957cc011323ae0077a75358b181853137458969369273",
+    "tools/campaign-sicily-coast-capture.gd": "f21f2777f6d86ad0187f4d2b5275035e3c2903315b1d92e9a3f822c1b9f315a3",
+    "world.gd": "57506f28fd11a8bf83ebb303c32d883a94f45d53beda812c14a2411f5bf07b44"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "checksSoFar": 61,
+  "completedStops": 1,
+  "failuresSoFar": [],
+  "plannedStops": 6,
+  "record": {
+    "cameraScreen": "(960.0, 540.0)",
+    "fps": 22.0,
+    "id": "near-coast",
+    "logicalViewport": "(1920.0, 1080.0)",
+    "neutralContacts": {
+      "maximumErrorMetres": 0.0000140666961669922,
+      "maximumErrorWitness": {
+        "geo": "(15.28773, 37.85188)",
+        "id": "research:r16-ita-tauromenium",
+        "instance": 13,
+        "positionKm": "(157.058, 0.294381, 404.0683)",
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 294.380859375,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 2,
+          "region_id": "sicily-poc-in-place-v20",
+          "source_revision": "38cc6ac405b1bea0df75b6c01c089e050a843423851f19de15bc0e23188c3633",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      "sampledInstances": 44
+    },
+    "plugin": {
+      "actorNodesCloned": 0,
+      "authority": {
+        "contractVersion": 1,
+        "defaultProvider": "campaign-legacy-v1",
+        "developmentCandidate": {
+          "bounds": {
+            "east": 15.8,
+            "north": 38.35,
+            "south": 36.4,
+            "west": 12.0
+          },
+          "development_candidate": true,
+          "id": "sicily-poc-in-place-v20",
+          "priority": 0,
+          "provider_id": "poc-sicily-candidate-v1",
+          "source_revision": "38cc6ac405b1bea0df75b6c01c089e050a843423851f19de15bc0e23188c3633",
+          "terrain_revision": 1
+        },
+        "frame": {
+          "id": "campaign-local@15.305000000000,37.854000000000#0",
+          "originLonLat": [
+            15.305,
+            37.854
+          ],
+          "originRevision": 0,
+          "projectionOriginLonLat": [
+            13.5,
+            41.5
+          ],
+          "units": "metres"
+        },
+        "publicationRevision": 2,
+        "publishedRegions": {},
+        "regionalImplementationApproved": false,
+        "stagedRegions": {}
+      },
+      "entry": "original campaign_boot/world.tscn",
+      "errors": [],
+      "fineResident": 4,
+      "fineSource": "taormina",
+      "maximumFineResident": 4,
+      "native_ready": true,
+      "originalCamera": 95428806293,
+      "originalWorld": 94287955581,
+      "publications": 2,
+      "regionComplete": false,
+      "renderSpace": {
+        "actorNodesCloned": 0,
+        "drawContract": {
+          "cameraMetres": "(542.6875, 928.7742, 735.9688)",
+          "expectedCameraMetres": "(542.6902, 928.7742, 735.9763)",
+          "fineIdentity": true,
+          "parentIdentity": true
+        },
+        "errors": [],
+        "frames": 2384,
+        "lastFrameTimings": {
+          "adaptedNodes": 122,
+          "coastRows": 2,
+          "drawTransformsMs": 2.077,
+          "geometryMs": 12.57,
+          "meshRestoreMs": 0.0870000000000001,
+          "overrideRestoreMs": 0.206,
+          "restoreMs": 0.839,
+          "restoreTransformsMs": 1.855,
+          "uniformReadMs": 3.681,
+          "uniformWriteMs": 1.813
+        },
+        "maximumBridgeMs": 2757.18,
+        "originalCameraCurrent": true,
+        "originalWorldVisible": true,
+        "recentBridgeMeanMs": 15.3374,
+        "sameViewport": true,
+        "sourceGeometryNodes": 1594,
+        "sourceTransformRestored": true
+      },
+      "sameViewport": true,
+      "sourceCameraCurrent": true,
+      "userApproved": false,
+      "worldVisible": true
+    },
+    "research": 687,
+    "sites": 35,
+    "sourceCatanaNodes": 7
+  },
+  "runtimeManifest": "res://data/terrain3d/poc-sicily/v20/runtime.json",
+  "status": "in_progress",
+  "userApproved": false,
+  "wholeRegionImplemented": false
+}

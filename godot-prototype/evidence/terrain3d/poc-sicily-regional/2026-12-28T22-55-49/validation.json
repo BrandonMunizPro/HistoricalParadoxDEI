@@ -1,0 +1,1321 @@
+{
+  "checks": 441,
+  "details": {
+    "originalNodeIds": {
+      "camera": 95361697429,
+      "city": 95412029067,
+      "model": -9223371923692451990,
+      "settlements": 112726116190,
+      "vegetation": 95395251868,
+      "world": 94220846717
+    },
+    "plugin": {
+      "actorNodesCloned": 0,
+      "authority": {
+        "contractVersion": 1,
+        "defaultProvider": "campaign-legacy-v1",
+        "developmentCandidate": {
+          "bounds": {
+            "east": 15.8,
+            "north": 38.35,
+            "south": 36.4,
+            "west": 12.0
+          },
+          "development_candidate": true,
+          "id": "sicily-poc-in-place-v19",
+          "priority": 0,
+          "provider_id": "poc-sicily-candidate-v1",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "terrain_revision": 1
+        },
+        "frame": {
+          "id": "campaign-local@15.305000000000,37.854000000000#0",
+          "originLonLat": [
+            15.305,
+            37.854
+          ],
+          "originRevision": 0,
+          "projectionOriginLonLat": [
+            13.5,
+            41.5
+          ],
+          "units": "metres"
+        },
+        "publicationRevision": 5,
+        "publishedRegions": {},
+        "regionalImplementationApproved": false,
+        "stagedRegions": {}
+      },
+      "entry": "original campaign_boot/world.tscn",
+      "errors": [],
+      "fineResident": 4,
+      "fineSource": "taormina",
+      "maximumFineResident": 4,
+      "native_ready": true,
+      "originalCamera": 95361697429,
+      "originalWorld": 94220846717,
+      "publications": 5,
+      "regionComplete": false,
+      "renderSpace": {
+        "actorNodesCloned": 0,
+        "drawContract": {
+          "cameraMetres": "(542.6875, 928.7742, 735.9688)",
+          "expectedCameraMetres": "(542.6902, 928.7742, 735.9763)",
+          "fineIdentity": true,
+          "parentIdentity": true
+        },
+        "errors": [],
+        "frames": 6371,
+        "lastFrameTimings": {
+          "adaptedNodes": 122,
+          "coastRows": 2,
+          "drawTransformsMs": 1.870000000000001,
+          "geometryMs": 14.224,
+          "meshRestoreMs": 0.053000000000000026,
+          "overrideRestoreMs": 0.1440000000000001,
+          "restoreMs": 0.644,
+          "restoreTransformsMs": 1.5629999999999997,
+          "uniformReadMs": 8.089999999999998,
+          "uniformWriteMs": 3.938999999999999
+        },
+        "maximumBridgeMs": 2469.476,
+        "originalCameraCurrent": true,
+        "originalWorldVisible": true,
+        "recentBridgeMeanMs": 16.14999166666668,
+        "sameViewport": true,
+        "sourceGeometryNodes": 1594,
+        "sourceTransformRestored": true
+      },
+      "sameViewport": true,
+      "sourceCameraCurrent": true,
+      "userApproved": false,
+      "worldVisible": true
+    },
+    "records": [
+      {
+        "cameraScreen": "(960.0, 540.0)",
+        "fps": 21.0,
+        "id": "near-coast",
+        "logicalViewport": "(1920.0, 1080.0)",
+        "neutralContacts": {
+          "maximumErrorMetres": 1.4066696166992188e-05,
+          "maximumErrorWitness": {
+            "geo": "(15.28773, 37.85188)",
+            "id": "research:r16-ita-tauromenium",
+            "instance": 13,
+            "positionKm": "(157.058, 0.294381, 404.0683)",
+            "surface": {
+              "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+              "elevation_metres": 294.380859375,
+              "land_or_water": "land",
+              "normal_local": null,
+              "origin_revision": 0,
+              "provider": "poc-sicily-candidate-v1",
+              "publication_revision": 2,
+              "region_id": "sicily-poc-in-place-v19",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "status": "ready",
+              "terrain_revision": 1
+            }
+          },
+          "sampledInstances": 44
+        },
+        "plugin": {
+          "actorNodesCloned": 0,
+          "authority": {
+            "contractVersion": 1,
+            "defaultProvider": "campaign-legacy-v1",
+            "developmentCandidate": {
+              "bounds": {
+                "east": 15.8,
+                "north": 38.35,
+                "south": 36.4,
+                "west": 12.0
+              },
+              "development_candidate": true,
+              "id": "sicily-poc-in-place-v19",
+              "priority": 0,
+              "provider_id": "poc-sicily-candidate-v1",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "terrain_revision": 1
+            },
+            "frame": {
+              "id": "campaign-local@15.305000000000,37.854000000000#0",
+              "originLonLat": [
+                15.305,
+                37.854
+              ],
+              "originRevision": 0,
+              "projectionOriginLonLat": [
+                13.5,
+                41.5
+              ],
+              "units": "metres"
+            },
+            "publicationRevision": 2,
+            "publishedRegions": {},
+            "regionalImplementationApproved": false,
+            "stagedRegions": {}
+          },
+          "entry": "original campaign_boot/world.tscn",
+          "errors": [],
+          "fineResident": 4,
+          "fineSource": "taormina",
+          "maximumFineResident": 4,
+          "native_ready": true,
+          "originalCamera": 95361697429,
+          "originalWorld": 94220846717,
+          "publications": 2,
+          "regionComplete": false,
+          "renderSpace": {
+            "actorNodesCloned": 0,
+            "drawContract": {
+              "cameraMetres": "(542.6875, 928.7742, 735.9688)",
+              "expectedCameraMetres": "(542.6902, 928.7742, 735.9763)",
+              "fineIdentity": true,
+              "parentIdentity": true
+            },
+            "errors": [],
+            "frames": 2403,
+            "lastFrameTimings": {
+              "adaptedNodes": 122,
+              "coastRows": 2,
+              "drawTransformsMs": 2.4349999999999987,
+              "geometryMs": 17.253,
+              "meshRestoreMs": 0.09000000000000007,
+              "overrideRestoreMs": 0.19000000000000014,
+              "restoreMs": 0.777,
+              "restoreTransformsMs": 1.629,
+              "uniformReadMs": 5.651999999999999,
+              "uniformWriteMs": 2.637
+            },
+            "maximumBridgeMs": 2469.476,
+            "originalCameraCurrent": true,
+            "originalWorldVisible": true,
+            "recentBridgeMeanMs": 16.01231666666667,
+            "sameViewport": true,
+            "sourceGeometryNodes": 1594,
+            "sourceTransformRestored": true
+          },
+          "sameViewport": true,
+          "sourceCameraCurrent": true,
+          "userApproved": false,
+          "worldVisible": true
+        },
+        "research": 687,
+        "sites": 35,
+        "sourceCatanaNodes": 7
+      },
+      {
+        "cameraScreen": "(960.0001, 540.0001)",
+        "fps": 25.0,
+        "id": "strait-sicily",
+        "logicalViewport": "(1920.0, 1080.0)",
+        "neutralContacts": {
+          "maximumErrorMetres": 1.2516975402832031e-06,
+          "maximumErrorWitness": {
+            "geo": "(15.55341, 38.19333)",
+            "id": "research:r16-ita-messana",
+            "instance": 22,
+            "positionKm": "(179.5343, 0.033587, 365.5997)",
+            "surface": {
+              "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+              "elevation_metres": 33.58740234375,
+              "land_or_water": "land",
+              "normal_local": null,
+              "origin_revision": 0,
+              "provider": "poc-sicily-candidate-v1",
+              "publication_revision": 3,
+              "region_id": "sicily-poc-in-place-v19",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "status": "ready",
+              "terrain_revision": 1
+            }
+          },
+          "sampledInstances": 40
+        },
+        "plugin": {
+          "actorNodesCloned": 0,
+          "authority": {
+            "contractVersion": 1,
+            "defaultProvider": "campaign-legacy-v1",
+            "developmentCandidate": {
+              "bounds": {
+                "east": 15.8,
+                "north": 38.35,
+                "south": 36.4,
+                "west": 12.0
+              },
+              "development_candidate": true,
+              "id": "sicily-poc-in-place-v19",
+              "priority": 0,
+              "provider_id": "poc-sicily-candidate-v1",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "terrain_revision": 1
+            },
+            "frame": {
+              "id": "campaign-local@15.305000000000,37.854000000000#0",
+              "originLonLat": [
+                15.305,
+                37.854
+              ],
+              "originRevision": 0,
+              "projectionOriginLonLat": [
+                13.5,
+                41.5
+              ],
+              "units": "metres"
+            },
+            "publicationRevision": 3,
+            "publishedRegions": {},
+            "regionalImplementationApproved": false,
+            "stagedRegions": {}
+          },
+          "entry": "original campaign_boot/world.tscn",
+          "errors": [],
+          "fineResident": 3,
+          "fineSource": "coast",
+          "maximumFineResident": 4,
+          "native_ready": true,
+          "originalCamera": 95361697429,
+          "originalWorld": 94220846717,
+          "publications": 3,
+          "regionComplete": false,
+          "renderSpace": {
+            "actorNodesCloned": 0,
+            "drawContract": {
+              "cameraMetres": "(30650.95, 5273.515, -38916.47)",
+              "expectedCameraMetres": "(30650.95, 5273.515, -38916.46)",
+              "fineIdentity": true,
+              "parentIdentity": true
+            },
+            "errors": [],
+            "frames": 3668,
+            "lastFrameTimings": {
+              "adaptedNodes": 330,
+              "coastRows": 3,
+              "drawTransformsMs": 1.4570000000000007,
+              "geometryMs": 13.866,
+              "meshRestoreMs": 0.16500000000000012,
+              "overrideRestoreMs": 0.47600000000000037,
+              "restoreMs": 1.325,
+              "restoreTransformsMs": 1.341,
+              "uniformReadMs": 3.7369999999999988,
+              "uniformWriteMs": 1.8319999999999985
+            },
+            "maximumBridgeMs": 2469.476,
+            "originalCameraCurrent": true,
+            "originalWorldVisible": true,
+            "recentBridgeMeanMs": 19.232341666666674,
+            "sameViewport": true,
+            "sourceGeometryNodes": 1629,
+            "sourceTransformRestored": true
+          },
+          "sameViewport": true,
+          "sourceCameraCurrent": true,
+          "userApproved": false,
+          "worldVisible": true
+        },
+        "research": 687,
+        "sites": 35,
+        "sourceCatanaNodes": 7
+      },
+      {
+        "cameraScreen": "(960.0001, 539.9999)",
+        "fps": 30.0,
+        "id": "strait-regional",
+        "logicalViewport": "(1920.0, 1080.0)",
+        "neutralContacts": {
+          "maximumErrorMetres": 3.4570693969726563e-06,
+          "maximumErrorWitness": {
+            "geo": "(15.04928, 38.13864)",
+            "id": "research:r16-ita-tyndaris",
+            "instance": 3,
+            "positionKm": "(135.5667, 0.070964, 372.5786)",
+            "surface": {
+              "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+              "elevation_metres": 70.96432495117188,
+              "land_or_water": "land",
+              "normal_local": null,
+              "origin_revision": 0,
+              "provider": "poc-sicily-candidate-v1",
+              "publication_revision": 3,
+              "region_id": "sicily-poc-in-place-v19",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "status": "ready",
+              "terrain_revision": 1
+            }
+          },
+          "sampledInstances": 30
+        },
+        "plugin": {
+          "actorNodesCloned": 0,
+          "authority": {
+            "contractVersion": 1,
+            "defaultProvider": "campaign-legacy-v1",
+            "developmentCandidate": {
+              "bounds": {
+                "east": 15.8,
+                "north": 38.35,
+                "south": 36.4,
+                "west": 12.0
+              },
+              "development_candidate": true,
+              "id": "sicily-poc-in-place-v19",
+              "priority": 0,
+              "provider_id": "poc-sicily-candidate-v1",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "terrain_revision": 1
+            },
+            "frame": {
+              "id": "campaign-local@15.305000000000,37.854000000000#0",
+              "originLonLat": [
+                15.305,
+                37.854
+              ],
+              "originRevision": 0,
+              "projectionOriginLonLat": [
+                13.5,
+                41.5
+              ],
+              "units": "metres"
+            },
+            "publicationRevision": 3,
+            "publishedRegions": {},
+            "regionalImplementationApproved": false,
+            "stagedRegions": {}
+          },
+          "entry": "original campaign_boot/world.tscn",
+          "errors": [],
+          "fineResident": 3,
+          "fineSource": "coast",
+          "maximumFineResident": 4,
+          "native_ready": true,
+          "originalCamera": 95361697429,
+          "originalWorld": 94220846717,
+          "publications": 3,
+          "regionComplete": false,
+          "renderSpace": {
+            "actorNodesCloned": 0,
+            "drawContract": {
+              "cameraMetres": "(48445.56, 20277.27, -38916.47)",
+              "expectedCameraMetres": "(48445.57, 20277.27, -38916.46)",
+              "fineIdentity": true,
+              "parentIdentity": true
+            },
+            "errors": [],
+            "frames": 3859,
+            "lastFrameTimings": {
+              "adaptedNodes": 326,
+              "coastRows": 5,
+              "drawTransformsMs": 1.4370000000000012,
+              "geometryMs": 13.392,
+              "meshRestoreMs": 0.11300000000000009,
+              "overrideRestoreMs": 0.4100000000000003,
+              "restoreMs": 1.043,
+              "restoreTransformsMs": 1.114,
+              "uniformReadMs": 4.135,
+              "uniformWriteMs": 2.0179999999999993
+            },
+            "maximumBridgeMs": 2469.476,
+            "originalCameraCurrent": true,
+            "originalWorldVisible": true,
+            "recentBridgeMeanMs": 18.875666666666678,
+            "sameViewport": true,
+            "sourceGeometryNodes": 1631,
+            "sourceTransformRestored": true
+          },
+          "sameViewport": true,
+          "sourceCameraCurrent": true,
+          "userApproved": false,
+          "worldVisible": true
+        },
+        "research": 687,
+        "sites": 35,
+        "sourceCatanaNodes": 7
+      },
+      {
+        "cameraScreen": "(960.0001, 539.9999)",
+        "fps": 19.0,
+        "id": "island-regional",
+        "logicalViewport": "(1920.0, 1080.0)",
+        "neutralContacts": {
+          "maximumErrorMetres": 7.152557373046875e-06,
+          "maximumErrorWitness": {
+            "geo": "(13.58237, 37.29306)",
+            "id": "5c5f9130-5076-5a71-b63a-4a51353c70d9",
+            "instance": 10,
+            "positionKm": "(7.292696, 0.148037, 467.787)",
+            "surface": {
+              "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+              "elevation_metres": 148.03726196289063,
+              "land_or_water": "land",
+              "normal_local": null,
+              "origin_revision": 0,
+              "provider": "poc-sicily-candidate-v1",
+              "publication_revision": 4,
+              "region_id": "sicily-poc-in-place-v19",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "status": "ready",
+              "terrain_revision": 1
+            }
+          },
+          "sampledInstances": 45
+        },
+        "plugin": {
+          "actorNodesCloned": 0,
+          "authority": {
+            "contractVersion": 1,
+            "defaultProvider": "campaign-legacy-v1",
+            "developmentCandidate": {
+              "bounds": {
+                "east": 15.8,
+                "north": 38.35,
+                "south": 36.4,
+                "west": 12.0
+              },
+              "development_candidate": true,
+              "id": "sicily-poc-in-place-v19",
+              "priority": 0,
+              "provider_id": "poc-sicily-candidate-v1",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "terrain_revision": 1
+            },
+            "frame": {
+              "id": "campaign-local@15.305000000000,37.854000000000#0",
+              "originLonLat": [
+                15.305,
+                37.854
+              ],
+              "originRevision": 0,
+              "projectionOriginLonLat": [
+                13.5,
+                41.5
+              ],
+              "units": "metres"
+            },
+            "publicationRevision": 4,
+            "publishedRegions": {},
+            "regionalImplementationApproved": false,
+            "stagedRegions": {}
+          },
+          "entry": "original campaign_boot/world.tscn",
+          "errors": [],
+          "fineResident": 0,
+          "fineSource": "",
+          "maximumFineResident": 4,
+          "native_ready": true,
+          "originalCamera": 95361697429,
+          "originalWorld": 94220846717,
+          "publications": 4,
+          "regionComplete": false,
+          "renderSpace": {
+            "actorNodesCloned": 0,
+            "drawContract": {
+              "cameraMetres": "(-52139.87, 60250.62, 29680.38)",
+              "expectedCameraMetres": "(-52139.87, 60250.62, 29680.37)",
+              "fineIdentity": true,
+              "parentIdentity": true
+            },
+            "errors": [],
+            "frames": 4984,
+            "lastFrameTimings": {
+              "adaptedNodes": 212,
+              "coastRows": 6,
+              "drawTransformsMs": 1.4290000000000003,
+              "geometryMs": 12.765,
+              "meshRestoreMs": 0.12000000000000009,
+              "overrideRestoreMs": 0.2860000000000002,
+              "restoreMs": 0.803,
+              "restoreTransformsMs": 0.9680000000000001,
+              "uniformReadMs": 4.385000000000002,
+              "uniformWriteMs": 2.2269999999999985
+            },
+            "maximumBridgeMs": 2469.476,
+            "originalCameraCurrent": true,
+            "originalWorldVisible": true,
+            "recentBridgeMeanMs": 18.293091666666665,
+            "sameViewport": true,
+            "sourceGeometryNodes": 1655,
+            "sourceTransformRestored": true
+          },
+          "sameViewport": true,
+          "sourceCameraCurrent": true,
+          "userApproved": false,
+          "worldVisible": true
+        },
+        "research": 687,
+        "sites": 35,
+        "sourceCatanaNodes": 7
+      },
+      {
+        "cameraScreen": "(960.0, 540.0)",
+        "fps": 33.0,
+        "id": "island-overview",
+        "logicalViewport": "(1920.0, 1080.0)",
+        "neutralContacts": {
+          "maximumErrorMetres": 7.152557373046875e-06,
+          "maximumErrorWitness": {
+            "geo": "(13.58237, 37.29306)",
+            "id": "5c5f9130-5076-5a71-b63a-4a51353c70d9",
+            "instance": 10,
+            "positionKm": "(7.292696, 0.148037, 467.787)",
+            "surface": {
+              "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+              "elevation_metres": 148.03726196289063,
+              "land_or_water": "land",
+              "normal_local": null,
+              "origin_revision": 0,
+              "provider": "poc-sicily-candidate-v1",
+              "publication_revision": 4,
+              "region_id": "sicily-poc-in-place-v19",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "status": "ready",
+              "terrain_revision": 1
+            }
+          },
+          "sampledInstances": 45
+        },
+        "plugin": {
+          "actorNodesCloned": 0,
+          "authority": {
+            "contractVersion": 1,
+            "defaultProvider": "campaign-legacy-v1",
+            "developmentCandidate": {
+              "bounds": {
+                "east": 15.8,
+                "north": 38.35,
+                "south": 36.4,
+                "west": 12.0
+              },
+              "development_candidate": true,
+              "id": "sicily-poc-in-place-v19",
+              "priority": 0,
+              "provider_id": "poc-sicily-candidate-v1",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "terrain_revision": 1
+            },
+            "frame": {
+              "id": "campaign-local@15.305000000000,37.854000000000#0",
+              "originLonLat": [
+                15.305,
+                37.854
+              ],
+              "originRevision": 0,
+              "projectionOriginLonLat": [
+                13.5,
+                41.5
+              ],
+              "units": "metres"
+            },
+            "publicationRevision": 4,
+            "publishedRegions": {},
+            "regionalImplementationApproved": false,
+            "stagedRegions": {}
+          },
+          "entry": "original campaign_boot/world.tscn",
+          "errors": [],
+          "fineResident": 0,
+          "fineSource": "",
+          "maximumFineResident": 4,
+          "native_ready": true,
+          "originalCamera": 95361697429,
+          "originalWorld": 94220846717,
+          "publications": 4,
+          "regionComplete": false,
+          "renderSpace": {
+            "actorNodesCloned": 0,
+            "drawContract": {
+              "cameraMetres": "(1767896, 2081605, 29680.28)",
+              "expectedCameraMetres": "(1767895, 2081605, 29680.28)",
+              "fineIdentity": true,
+              "parentIdentity": true
+            },
+            "errors": [],
+            "frames": 5150,
+            "lastFrameTimings": {
+              "adaptedNodes": 42,
+              "drawTransformsMs": 1.1850000000000005,
+              "geometryMs": 7.125,
+              "meshRestoreMs": 0.012000000000000004,
+              "overrideRestoreMs": 0.033000000000000015,
+              "restoreMs": 0.298,
+              "restoreTransformsMs": 0.806,
+              "uniformReadMs": 3.248,
+              "uniformWriteMs": 1.449
+            },
+            "maximumBridgeMs": 2469.476,
+            "originalCameraCurrent": true,
+            "originalWorldVisible": true,
+            "recentBridgeMeanMs": 10.135041666666664,
+            "sameViewport": true,
+            "sourceGeometryNodes": 1356,
+            "sourceTransformRestored": true
+          },
+          "sameViewport": true,
+          "sourceCameraCurrent": true,
+          "userApproved": false,
+          "worldVisible": true
+        },
+        "research": 687,
+        "sites": 35,
+        "sourceCatanaNodes": 7
+      },
+      {
+        "cameraScreen": "(960.0, 540.0)",
+        "fps": 21.0,
+        "id": "taormina-return",
+        "logicalViewport": "(1920.0, 1080.0)",
+        "neutralContacts": {
+          "maximumErrorMetres": 1.4066696166992188e-05,
+          "maximumErrorWitness": {
+            "geo": "(15.28773, 37.85188)",
+            "id": "research:r16-ita-tauromenium",
+            "instance": 13,
+            "positionKm": "(157.058, 0.294381, 404.0683)",
+            "surface": {
+              "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+              "elevation_metres": 294.380859375,
+              "land_or_water": "land",
+              "normal_local": null,
+              "origin_revision": 0,
+              "provider": "poc-sicily-candidate-v1",
+              "publication_revision": 5,
+              "region_id": "sicily-poc-in-place-v19",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "status": "ready",
+              "terrain_revision": 1
+            }
+          },
+          "sampledInstances": 44
+        },
+        "plugin": {
+          "actorNodesCloned": 0,
+          "authority": {
+            "contractVersion": 1,
+            "defaultProvider": "campaign-legacy-v1",
+            "developmentCandidate": {
+              "bounds": {
+                "east": 15.8,
+                "north": 38.35,
+                "south": 36.4,
+                "west": 12.0
+              },
+              "development_candidate": true,
+              "id": "sicily-poc-in-place-v19",
+              "priority": 0,
+              "provider_id": "poc-sicily-candidate-v1",
+              "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+              "terrain_revision": 1
+            },
+            "frame": {
+              "id": "campaign-local@15.305000000000,37.854000000000#0",
+              "originLonLat": [
+                15.305,
+                37.854
+              ],
+              "originRevision": 0,
+              "projectionOriginLonLat": [
+                13.5,
+                41.5
+              ],
+              "units": "metres"
+            },
+            "publicationRevision": 5,
+            "publishedRegions": {},
+            "regionalImplementationApproved": false,
+            "stagedRegions": {}
+          },
+          "entry": "original campaign_boot/world.tscn",
+          "errors": [],
+          "fineResident": 4,
+          "fineSource": "taormina",
+          "maximumFineResident": 4,
+          "native_ready": true,
+          "originalCamera": 95361697429,
+          "originalWorld": 94220846717,
+          "publications": 5,
+          "regionComplete": false,
+          "renderSpace": {
+            "actorNodesCloned": 0,
+            "drawContract": {
+              "cameraMetres": "(542.6875, 928.7742, 735.9688)",
+              "expectedCameraMetres": "(542.6902, 928.7742, 735.9763)",
+              "fineIdentity": true,
+              "parentIdentity": true
+            },
+            "errors": [],
+            "frames": 6368,
+            "lastFrameTimings": {
+              "adaptedNodes": 122,
+              "coastRows": 2,
+              "drawTransformsMs": 1.4529999999999994,
+              "geometryMs": 10.72,
+              "meshRestoreMs": 0.06500000000000004,
+              "overrideRestoreMs": 0.1520000000000001,
+              "restoreMs": 0.6970000000000001,
+              "restoreTransformsMs": 1.488,
+              "uniformReadMs": 3.5219999999999994,
+              "uniformWriteMs": 1.7849999999999997
+            },
+            "maximumBridgeMs": 2469.476,
+            "originalCameraCurrent": true,
+            "originalWorldVisible": true,
+            "recentBridgeMeanMs": 16.090700000000012,
+            "sameViewport": true,
+            "sourceGeometryNodes": 1594,
+            "sourceTransformRestored": true
+          },
+          "sameViewport": true,
+          "sourceCameraCurrent": true,
+          "userApproved": false,
+          "worldVisible": true
+        },
+        "research": 687,
+        "sites": 35,
+        "sourceCatanaNodes": 7
+      }
+    ],
+    "runtimeManifest": "res://data/terrain3d/poc-sicily/v19/runtime.json",
+    "scope": "Actual original POC, same live world/camera/feature nodes and viewport, native regional land/water candidate. Island settlement/coast travel and selected orbit witnesses. Whole-region visual approval remains open.",
+    "settlementCensus": [
+      {
+        "source": {
+          "approved": true,
+          "id": "5c5f9130-5076-5a71-b63a-4a51353c70d9",
+          "key": "akragas",
+          "lat": 37.290594,
+          "lon": 13.585475,
+          "name": "Akragas",
+          "notice": "Approved geographical anchor; architecture remains interpretive",
+          "referenceIds": []
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 138.05316162109375,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "approved": true,
+          "id": "6b4ee85f-28a3-53fb-8ee3-198c1f39af25",
+          "key": "catana",
+          "lat": 37.502959,
+          "lon": 15.088142,
+          "name": "Catana",
+          "notice": "Approved geographical anchor; architecture remains interpretive",
+          "referenceIds": []
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 43.581459045410156,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Gela (Greek)"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-gela",
+          "lat": 37.07,
+          "lon": 14.25,
+          "name": "Gela",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point",
+          "referenceIds": [
+            "r16-ita-gela"
+          ],
+          "sources": [
+            "Diodorus Siculus",
+            "Herodotus",
+            "Pleiades gazetteer (record id to be confirmed)",
+            "Barrington Atlas, map 47"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 12.48587417602539,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Marsala"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-lilybaeum",
+          "lat": 37.8,
+          "lon": 12.43,
+          "name": "Lilybaeum",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point",
+          "referenceIds": [
+            "r16-ita-lilybaeum"
+          ],
+          "sources": [
+            "Polybius, Histories 1",
+            "Diodorus Siculus",
+            "Pleiades gazetteer (record id to be confirmed)",
+            "Barrington Atlas, map 47"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 5.5,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Panormos (Greek)",
+            "Palermo"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-panormus",
+          "lat": 38.11,
+          "lon": 13.36,
+          "name": "Panormus",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point",
+          "referenceIds": [
+            "r16-ita-panormus"
+          ],
+          "sources": [
+            "Polybius, Histories 1",
+            "Diodorus Siculus",
+            "Pleiades gazetteer (record id to be confirmed)",
+            "Barrington Atlas, map 47"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 77.26405334472656,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Egesta (Greek)",
+            "Segesta"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-segesta",
+          "lat": 37.94,
+          "lon": 12.84,
+          "name": "Segesta",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point",
+          "referenceIds": [
+            "r16-ita-segesta"
+          ],
+          "sources": [
+            "Diodorus Siculus",
+            "Thucydides (background)",
+            "Pleiades gazetteer (record id to be confirmed)",
+            "Barrington Atlas, map 47"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 339.8163757324219,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Erice",
+            "Eryx (mountain sanctuary)"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-eryx",
+          "lat": 38.04,
+          "lon": 12.59,
+          "name": "Eryx",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point",
+          "referenceIds": [
+            "r16-ita-eryx"
+          ],
+          "sources": [
+            "Polybius, Histories 1",
+            "Diodorus Siculus",
+            "Pleiades gazetteer (record id to be confirmed)",
+            "Barrington Atlas, map 47"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 273.8394470214844,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Termini Imerese",
+            "Thermae"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-thermae-himeraeae",
+          "lat": 37.98,
+          "lon": 13.7,
+          "name": "Thermae Himeraeae",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point",
+          "referenceIds": [
+            "r16-ita-thermae-himeraeae"
+          ],
+          "sources": [
+            "Diodorus Siculus",
+            "Pleiades gazetteer (record id to be confirmed)",
+            "Barrington Atlas, map 47"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 65.818603515625,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Tindari"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-tyndaris",
+          "lat": 38.14,
+          "lon": 15.05,
+          "name": "Tyndaris",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point",
+          "referenceIds": [
+            "r16-ita-tyndaris"
+          ],
+          "sources": [
+            "Diodorus Siculus",
+            "Pleiades gazetteer (record id to be confirmed)",
+            "Barrington Atlas, map 47"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 52.76500701904297,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Taormina"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-tauromenium",
+          "lat": 37.85,
+          "lon": 15.29,
+          "name": "Tauromenium",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point",
+          "referenceIds": [
+            "r16-ita-tauromenium"
+          ],
+          "sources": [
+            "Diodorus Siculus",
+            "Pleiades gazetteer (record id to be confirmed)",
+            "Barrington Atlas, map 47"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 221.73147583007813,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Syrakousai (Greek)",
+            "Syracusae (Latin)",
+            "Siracusa"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-syracuse",
+          "lat": 37.070079,
+          "lon": 15.283336,
+          "name": "Syracuse",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point (Pleiades reprPoint)",
+          "referenceIds": [
+            "r16-ita-syracuse"
+          ],
+          "sources": [
+            "Pleiades gazetteer 462503 — https://pleiades.stoa.org/places/462503 (CC BY 3.0)",
+            "Polybius, Histories 1",
+            "Diodorus Siculus, Bibliotheca historica 22–23",
+            "Strabo, Geographia 6.2"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 24.491098403930664,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Zancle (earlier Greek name)",
+            "Messene (Greek)",
+            "Messina"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-messana",
+          "lat": 38.192251,
+          "lon": 15.556634,
+          "name": "Messana",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point (Pleiades reprPoint)",
+          "referenceIds": [
+            "r16-ita-messana"
+          ],
+          "sources": [
+            "Pleiades gazetteer 462538 — https://pleiades.stoa.org/places/462538 (CC BY 3.0)",
+            "Polybius, Histories 1.6–12",
+            "Strabo, Geographia 6.2"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 5.499999523162842,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Leontinoi (Greek)",
+            "Lentini"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-leontini",
+          "lat": 37.285478,
+          "lon": 14.998115,
+          "name": "Leontini",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point (Pleiades reprPoint)",
+          "referenceIds": [
+            "r16-ita-leontini"
+          ],
+          "sources": [
+            "Pleiades gazetteer 462279 — https://pleiades.stoa.org/places/462279 (CC BY 3.0)",
+            "Diodorus Siculus, Bibliotheca historica 13–14",
+            "Polybius, Histories 1"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 150.92941284179688,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Selinus (Latin)",
+            "Selinunte"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-selinous",
+          "lat": 37.588282,
+          "lon": 12.824893,
+          "name": "Selinous",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point (Pleiades reprPoint)",
+          "referenceIds": [
+            "r16-ita-selinous"
+          ],
+          "sources": [
+            "Pleiades gazetteer 462489 — https://pleiades.stoa.org/places/462489 (CC BY 3.0)",
+            "Diodorus Siculus, Bibliotheca historica 13",
+            "Thucydides, History of the Peloponnesian War 6"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 31.28631591796875,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      {
+        "source": {
+          "alternateNames": [
+            "Kamarina (Greek)"
+          ],
+          "approved": false,
+          "id": "research:r16-ita-camarina",
+          "lat": 36.871878,
+          "lon": 14.448323,
+          "name": "Camarina",
+          "note": "Unapproved research reference; not verified for 278 BCE. approximate representative point (Pleiades reprPoint)",
+          "referenceIds": [
+            "r16-ita-camarina"
+          ],
+          "sources": [
+            "Pleiades gazetteer 462126 — https://pleiades.stoa.org/places/462126 (CC BY 3.0)",
+            "Diodorus Siculus, Bibliotheca historica 13–16"
+          ],
+          "uncertainty": "approximate"
+        },
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 40.128395080566406,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 5,
+          "region_id": "sicily-poc-in-place-v19",
+          "source_revision": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      }
+    ],
+    "sourceHashes": {
+      "data/terrain3d/poc-sicily/v19/runtime.json": "c361233ea81afa41cb639ecdf8e291e3c0f08ba13be024535b2078556bde5d14",
+      "poc_render_space.gd": "8bce22727d4ced4a507ee5c72f736b2ed7f59134aaa01181e8624c2e488869be",
+      "poc_sicily_ownership.gdshaderinc": "5a19f0a65df6412ce279c6d52efd9c6adef8dc1e4c1cac3e1682449711cb7c81",
+      "poc_sicily_plugin.gd": "80d0927670ae26f94871801029d3c7a4caab4fa5aa7655489f096dae864406ae",
+      "poc_surface_authority.gd": "ffb43ac0bbb353aca6c12a4f7d72b668ecb9d29d247c32c06a34a0d0ea62cc64",
+      "poc_world.gd": "efafcdaf071514ee897851b6d7bff176d318d7287046f5f0cd4b88bfd379a579",
+      "run.ps1": "39d81462b83e17eec43880bf8f4dbd9e1551aa8c3316d8fa7c16f5de2f19bb46",
+      "tools/poc-sicily-regional-validate.gd": "a02f2e894ac5462b13df8a803286116240959eeb9e772f0f0bcb49153331d025",
+      "world.tscn": "4993be5dc5de38491ad21d9bb8554c34ec59669c8946c6b3ed9c1360eba6c648"
+    }
+  },
+  "failures": [
+    "Original neutral producer refreshed its terrain cache: research:r16-ita-thermae-himeraeae",
+    "Original neutral producer refreshed its terrain cache: 5c5f9130-5076-5a71-b63a-4a51353c70d9",
+    "Original neutral producer refreshed its terrain cache: research:r16-ita-panormus"
+  ],
+  "passed": false
+}

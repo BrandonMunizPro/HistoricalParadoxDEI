@@ -1,0 +1,205 @@
+{
+  "camera": {
+    "distance": 2.2,
+    "far": 500.0,
+    "fov": 42.0,
+    "near": 0.054999999701976776,
+    "pitch": 47.0,
+    "position": [
+      140.8361053466797,
+      1.6547614336013794,
+      444.5572509765625
+    ],
+    "yaw": 25.0
+  },
+  "cameraMatch": {
+    "basisError": 0.0,
+    "fovError": 0.0,
+    "positionErrorMetres": 0.0,
+    "viewport": "(1600, 900)"
+  },
+  "coastBaselineReady": false,
+  "controller": {
+    "area": "sicily",
+    "baseError": "",
+    "basePresented": false,
+    "baseReady": true,
+    "busy": false,
+    "campaignCameraUnchanged": true,
+    "campaignCutover": false,
+    "campaignPublicationUnchanged": true,
+    "coarseStream": {
+      "profile": {
+        "maxResidentTexels": 12582912,
+        "maxResidentTiles": 12,
+        "publicationMs": [
+          344
+        ],
+        "publications": 1,
+        "retiredSourceTerrains": 1,
+        "sourceTexels": 12582912,
+        "workerMs": []
+      },
+      "residentTiles": 12,
+      "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+      "terrainId": 227566161876
+    },
+    "coastCacheDetached": 1,
+    "coastCacheRejected": 0,
+    "detailReady": true,
+    "error": "",
+    "failedAreas": {},
+    "fineStream": {
+      "activeSource": "sicily_coast",
+      "profile": {
+        "maxResidentTexels": 2097152,
+        "maxResidentTiles": 2,
+        "publicationMs": [
+          55
+        ],
+        "publications": 1,
+        "retiredSourceTerrains": 2,
+        "sourceTexels": 51380224,
+        "workerMs": [
+          0
+        ]
+      },
+      "residentTiles": 2,
+      "revision": 2,
+      "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+      "terrainId": 227499053008,
+      "workerPending": false
+    },
+    "nativeCamera": 225418678094,
+    "nativeFeatures": {
+      "actorError": "",
+      "actorJob": {},
+      "approvedLabels": 35,
+      "functionalActorsReady": true,
+      "groundShaders": 6,
+      "researchEnabled": false,
+      "researchLabels": 0,
+      "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+      "waterTime": 16.997696999999977
+    },
+    "nativeWorld": -9223371820277690602,
+    "originalRequired": false,
+    "pending": "",
+    "pendingDetailFrames": 372,
+    "preparedAreas": 37,
+    "presented": true,
+    "referenceCameraCurrent": false,
+    "referenceWorldVisible": false,
+    "regionCache": {
+      "capacity": 2,
+      "entries": {
+        "sicily": {
+          "active": true,
+          "localCells": 9,
+          "ownerPending": 1,
+          "pendingAlignments": 0,
+          "producerBusy": true,
+          "sourcePaused": false,
+          "viewId": 244779585501
+        }
+      },
+      "profile": {
+        "coldLoads": 1,
+        "evictions": 0,
+        "parkMs": [],
+        "peakEntries": 1,
+        "restoreMs": [],
+        "reuses": 0
+      },
+      "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+    },
+    "renderLease": {
+      "acquisitions": 1,
+      "active": true,
+      "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+    },
+    "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+    "sharedVisualAuthority": {
+      "contractVersion": 1,
+      "defaultProvider": "native-campaign-visual-owner-v1",
+      "frame": {
+        "id": "native-campaign-owner@15.305000000000,37.854000000000#1",
+        "originLonLat": [
+          15.305,
+          37.854
+        ],
+        "originRevision": 1,
+        "projectionOriginLonLat": [
+          13.5,
+          41.5
+        ],
+        "units": "metres"
+      },
+      "publicationRevision": 1,
+      "publishedRegions": {},
+      "stagedRegions": {}
+    },
+    "sicilyGround": {
+      "active": true,
+      "autoHeightReduction": 0.0,
+      "autoSlope": 1.6666666666666667,
+      "error": "",
+      "protectedEtnaLandmark": false,
+      "scope": "Sicily coarse inland grass/cliff blend; original Etna/parent blend retained while its landmark is active. Fine coast, textures, height/control bytes and queries retained."
+    },
+    "sicilyLighting": {
+      "active": true,
+      "error": "",
+      "scope": "Sicily POC sun direction and shadow range/bias only; accepted energy, color, environment, ocean and all terrain data retained.",
+      "shadowMaxMetres": 3520.0
+    },
+    "transitions": [
+      {
+        "area": "sicily",
+        "generation": 1,
+        "loadMs": 37070
+      }
+    ],
+    "visualOwner": "native-only"
+  },
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "id": "catana",
+  "image": "res://evidence/terrain3d/sicily-coast-2026-12-28/smoke_catana/native-ground/catana.png",
+  "mode": "native-ground",
+  "name": "Catana - original city",
+  "nativeCameraTransform": "[X: (0.906309, 0.0, -0.422615), Y: (-0.30908, 0.682001, -0.662831), Z: (0.288224, 0.731351, 0.618104), O: (-17733.92, 1654.761, 40755.48)]",
+  "nativeLights": [
+    {
+      "energy": 1.149999976158142,
+      "rotation": "(-28.0, -48.0, 0.0)",
+      "shadowMaxMetres": 3520.0,
+      "shadows": true
+    }
+  ],
+  "nativeMaterialParameters": {
+    "fineAutoHeightReduction": 0.0,
+    "fineAutoSlope": 1.6666666666666667,
+    "parentAutoHeightReduction": 0.0,
+    "parentAutoSlope": 1.6666666666666667
+  },
+  "nativeSurface": {
+    "elevation_metres": 43.587249755859375,
+    "land_or_water": "land",
+    "normal_local": null,
+    "status": "ready"
+  },
+  "pose": [
+    15.088142,
+    37.502959,
+    2.2,
+    47.0,
+    25.0
+  ],
+  "settled": true,
+  "sourceElevationMetres": 45.782611259580364,
+  "viewport": [
+    1600,
+    900
+  ],
+  "waitMs": 83142
+}

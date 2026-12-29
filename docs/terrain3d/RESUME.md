@@ -112,6 +112,20 @@ Do not start that art redesign during the active migration.
 
 ## Current checkpoint
 
+### Commit and remote publication continuity — 29 December 2026
+
+Original-POC Sicily implementation was committed as **8c4b7cab**. The user then
+explicitly requested committing and pushing all remaining work. The companion
+commit preserves the earlier continuous-build changes, supporting tools, licensed
+terrain derivatives and historical evidence, including failed diagnostics without
+changing their recorded outcomes. Those donor records do not replace the actual
+POC completion evidence below or imply user visual approval.
+
+Additional verification: all 29 remaining GDScripts parse, and source-island
+Sicily/mainland routing passes 25 checks. Original-POC runtime v21 and its 236-input
+portable receipt remain unchanged. Publication destination is **origin/main**;
+use git log/status and the remote branch to verify the two commits are synced.
+
 ### Sicily implementation complete; user review pending — 29 December 2026
 
 **Use the original command: `.\godot-prototype\run.ps1 -View etna`.**

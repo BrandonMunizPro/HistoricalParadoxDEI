@@ -1,0 +1,126 @@
+{
+  "checksSoFar": 61,
+  "completedStops": 1,
+  "failuresSoFar": [
+    "town-5c5f9130-5076-5a71-b63a-4a51353c70d9: steady draw adapter below 30 ms"
+  ],
+  "plannedStops": 19,
+  "record": {
+    "cameraScreen": "(959.9999, 540.0)",
+    "fps": 21.0,
+    "id": "town-5c5f9130-5076-5a71-b63a-4a51353c70d9",
+    "logicalViewport": "(1920.0, 1080.0)",
+    "neutralContacts": {
+      "maximumErrorMetres": 0.00000739097595214844,
+      "maximumErrorWitness": {
+        "geo": "(13.5857, 37.2928)",
+        "id": "5c5f9130-5076-5a71-b63a-4a51353c70d9",
+        "instance": 19,
+        "positionKm": "(7.58812, 0.150478, 467.8159)",
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 150.478042602539,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 2,
+          "region_id": "sicily-poc-in-place-v17",
+          "source_revision": "b03d72a17e1f85bd7774c5eb0c126c910fc061dfdf87e120f43b53144d6067c0",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      "sampledInstances": 45
+    },
+    "plugin": {
+      "actorNodesCloned": 0,
+      "authority": {
+        "contractVersion": 1,
+        "defaultProvider": "campaign-legacy-v1",
+        "developmentCandidate": {
+          "bounds": {
+            "east": 15.8,
+            "north": 38.35,
+            "south": 36.4,
+            "west": 12.0
+          },
+          "development_candidate": true,
+          "id": "sicily-poc-in-place-v17",
+          "priority": 0,
+          "provider_id": "poc-sicily-candidate-v1",
+          "source_revision": "b03d72a17e1f85bd7774c5eb0c126c910fc061dfdf87e120f43b53144d6067c0",
+          "terrain_revision": 1
+        },
+        "frame": {
+          "id": "campaign-local@15.305000000000,37.854000000000#0",
+          "originLonLat": [
+            15.305,
+            37.854
+          ],
+          "originRevision": 0,
+          "projectionOriginLonLat": [
+            13.5,
+            41.5
+          ],
+          "units": "metres"
+        },
+        "publicationRevision": 2,
+        "publishedRegions": {},
+        "regionalImplementationApproved": false,
+        "stagedRegions": {}
+      },
+      "entry": "original campaign_boot/world.tscn",
+      "errors": [],
+      "fineResident": 3,
+      "fineSource": "coast",
+      "maximumFineResident": 4,
+      "native_ready": true,
+      "originalCamera": 95395251861,
+      "originalWorld": 94254401149,
+      "publications": 2,
+      "regionComplete": false,
+      "renderSpace": {
+        "actorNodesCloned": 0,
+        "drawContract": {
+          "cameraMetres": "(-149115.5, 2367.478, 64946.56)",
+          "expectedCameraMetres": "(-149115.5, 2367.478, 64946.58)",
+          "fineIdentity": true,
+          "parentIdentity": true
+        },
+        "errors": [],
+        "frames": 2051,
+        "lastFrameTimings": {
+          "adaptedNodes": 139,
+          "coastRows": 1,
+          "drawTransformsMs": 1.591,
+          "geometryMs": 27.031,
+          "meshRestoreMs": 0.057,
+          "overrideRestoreMs": 0.172,
+          "restoreMs": 0.712,
+          "restoreTransformsMs": 1.447,
+          "uniformReadMs": 4.918,
+          "uniformWriteMs": 5.798
+        },
+        "maximumBridgeMs": 2140.784,
+        "originalCameraCurrent": true,
+        "originalWorldVisible": true,
+        "recentBridgeMeanMs": 32.1452916666667,
+        "sameViewport": true,
+        "sourceGeometryNodes": 1580,
+        "sourceTransformRestored": true
+      },
+      "sameViewport": true,
+      "sourceCameraCurrent": true,
+      "userApproved": false,
+      "worldVisible": true
+    },
+    "research": 687,
+    "sites": 35,
+    "sourceCatanaNodes": 7
+  },
+  "runtimeManifest": "res://data/terrain3d/poc-sicily/v17/runtime.json",
+  "status": "in_progress",
+  "userApproved": false,
+  "wholeRegionImplemented": false
+}

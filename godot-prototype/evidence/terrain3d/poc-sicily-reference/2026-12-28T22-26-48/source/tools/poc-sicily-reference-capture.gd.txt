@@ -1,0 +1,47 @@
+extends "res://tools/campaign-native-owner-validate.gd"
+var render_drained=false
+func render_fence():call_deferred("mark_render_drained")
+func mark_render_drained():render_drained=true
+func run():
+	if not "--poc-plugin-baseline" in OS.get_cmdline_user_args():
+		push_error("Reference capture requires explicit --poc-plugin-baseline; never changes the default launcher.");quit(1);return
+	out="res://evidence/terrain3d/poc-sicily-reference/"+Time.get_datetime_string_from_system().replace(":","-")+"/"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
+	root.size=Vector2i(1600,900);root.gui_disable_input=true
+	var source_hashes={}
+	for file in ["world.tscn","campaign_boot.gd","campaign_boot.tscn","world.gd","northern_italy_world.gd","poc_world.gd","tools/poc-sicily-reference-capture.gd"]:
+		source_hashes[file]=FileAccess.get_sha256("res://"+file)
+	var boot=load("res://campaign_boot.tscn").instantiate();root.add_child(boot)
+	var world;var deadline=Time.get_ticks_msec()+360000
+	while Time.get_ticks_msec()<deadline:
+		await process_frame;world=boot.get_node_or_null("CampaignWorld")
+		if world==null:continue
+		world.automation_input_locked=true;world.settlements.building_system.autosave=false
+		if world.detail_loading==null or not world.detail_loading.covering:break
+	check(world!=null and (world.detail_loading==null or not world.detail_loading.covering),"Actual original reference startup completes")
+	if world==null:finish({"scope":"Original POC visual baseline; initialization failed"});return
+	check(not world.poc_in_place and world.poc_sicily==null,"Explicit reference flag retains original renderer inside original boot")
+	var camera_id=world.camera.get_instance_id();var model_before=world.settlements.building_system.model.encode();var records=[]
+	for record in [{"id":"etna","pose":[15.11,37.7,22.,8.,90.]},{"id":"taormina","pose":[15.3005,37.8505,1.4,45.,70.]},{"id":"catana","pose":[15.088142,37.502959,2.2,47.,-122.]},{"id":"akragas","pose":[13.585475,37.290594,3.,48.,70.]},{"id":"tauromenium","pose":[15.29,37.85,3.,48.,70.]}]:
+		preload("res://campaign_terrain_review.gd").apply(world,record)
+		var stable=0;deadline=Time.get_ticks_msec()+180000
+		while Time.get_ticks_msec()<deadline:
+			await process_frame;stable=stable+1 if world.is_settled() else 0
+			if stable>=20:break
+		check(stable>=20,record.id+": original reference detail settles")
+		for i in 120:await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(out+record.id+".png")
+		check(world.visible and world.camera.current and world.camera.get_instance_id()==camera_id,record.id+": original live world/camera retained")
+		records.append({"id":record.id,"pose":record.pose,"fps":Engine.get_frames_per_second(),"fov":world.camera.fov,"logicalViewport":root.get_visible_rect().size,"physicalViewport":root.size,"cameraKm":world.camera.global_transform,"surface":world.terrain_surface_authority.sample_surface(world.focus.x,world.focus.y)})
+		print("POC_REFERENCE_CAPTURE ",record.id," fps=",Engine.get_frames_per_second())
+	check(world.settlements.building_system.model.encode()==model_before,"Reference captures preserve original development state")
+	for file in source_hashes:check(source_hashes[file]==FileAccess.get_sha256("res://"+file),"Reference source unchanged: "+file)
+	var report={"mode":"explicit_original_renderer_baseline","entry":"res://campaign_boot.tscn","records":records,"sourceHashes":source_hashes,"scope":"Matched original-POC visual/performance reference only. Diagnostic flag disables the new plugin within the same original boot; the default user launcher remains the native in-place integration."}
+	world.set_process(false);world.distance=9999.;world.queue.clear()
+	while world.scenery.busy or world.river_building or world.settlements.busy or world.settlements.building_system.preparing or world.settlements.visual_pipeline.busy or world.settlements.visual_pipeline.preparing:await process_frame
+	boot.free();await process_frame;await process_frame
+	RenderingServer.call_on_render_thread(render_fence)
+	while not render_drained:await process_frame
+	for i in 30:await process_frame
+	finish(report)

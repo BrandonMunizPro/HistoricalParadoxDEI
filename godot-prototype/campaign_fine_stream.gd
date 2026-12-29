@@ -65,6 +65,8 @@ func bind_view(view):
 		if view.terrain!=view.parent_terrain:view.terrain=terrain
 		if is_instance_valid(view.etna_terrain):view.etna_terrain=terrain
 	for node in nodes:node.free();profile.retiredSourceTerrains+=1
+	var coast=view.get("campaign_coastal_dataset")
+	if coast is Dictionary and not coast.is_empty():datasets.append(coast)
 	install_mask(view.parent_terrain.material,true)
 	view.detail_world.native_trees.shutdown()
 	view.detail_world.sicily_view_ref=weakref(make_facade(view))
@@ -79,7 +81,14 @@ func make_facade(view):facade=preload("res://campaign_fine_view.gd").new(view,se
 func pick_dataset(point,distance):
 	for i in datasets.size():
 		var limit=120000. if "etna" in str(datasets[i].manifest.id) else 12000.
-		if distance<limit and datasets[i].rect.has_point(Vector2(point.x,point.z)):return i
+		if distance>=limit or not datasets[i].rect.has_point(Vector2(point.x,point.z)):continue
+		if datasets[i].get("sparseCoast",false):
+			var origin=window_origin(datasets[i],point);var found=false
+			for y in WINDOW:
+				for x in WINDOW:
+					if datasets[i].maps.has(origin+Vector2i(x,y)):found=true
+			if not found:continue
+		return i
 	return -1
 func clear_tiles():
 	if terrain.is_inside_tree():
@@ -87,6 +96,9 @@ func clear_tiles():
 		terrain.data.update_maps()
 	mask=null;grid=Vector4.ZERO;published_center=Vector2i(100000,100000);requested_center=published_center
 func retire_region(region):
+	# Retire native instance batches while their region and mesh assets still
+	# exist. Removing the raster first leaves clipmap instance RIDs stranded.
+	for mesh_id in terrain.assets.get_mesh_count():terrain.instancer.clear_by_region(region,mesh_id)
 	terrain.data.remove_regionl(region.location,false)
 	# Terrain3D keeps deleted region records. Release their maps/instances so
 	# travelling does not retain a second CPU copy of every retired tile.
@@ -114,6 +126,10 @@ func select_dataset(index):
 	# changed with the plugin API before adding native source regions.
 	if terrain.region_size!=tile_size:terrain.change_region_size(tile_size)
 	terrain.set_meta("native_modes_bound",true);install_mask(terrain.material,false);profile.sourceTexels=d.texels
+	if renderer.features!=null:
+		if not "native_mode_adapter" in terrain.material.shader_override.code:
+			var shader=Shader.new();shader.code=renderer.features.shader_code(terrain.material.shader_override.code,"v_vertex");terrain.material.shader_override=shader
+		renderer.features.bind_terrain(terrain)
 	for key in d.parameters:terrain.material.set_shader_param(key,d.parameters[key])
 func tick():
 	var view=view_ref.get_ref() if view_ref!=null else null

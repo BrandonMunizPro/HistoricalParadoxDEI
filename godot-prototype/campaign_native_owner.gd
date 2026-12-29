@@ -17,7 +17,16 @@ var features
 var fine_stream
 var coarse_stream
 var region_cache
+var sicily_lighting=preload("res://campaign_sicily_lighting.gd").new()
+var sicily_ground=preload("res://campaign_sicily_ground.gd").new()
+var sicily_contacts
 var reference_close={"waitMs":0,"settlementWasBusy":false}
+static func select_area(geo:Vector2,current=""):
+	# A retained Sicily envelope also covers the opposite Strait coast. Resolve
+	# that overlap from the original island mask on travel as well as cold start;
+	# otherwise Sicily can retain the mainland focus indefinitely after crossing.
+	if AREAS[0].bounds.has_point(geo) and AREAS[1].bounds.has_point(geo):current=""
+	return preload("res://campaign_continuous_terrain.gd").select_area(geo,current)
 func configure(owner):
 	super.configure(owner)
 	# Collapse the former two native worlds into one viewport and persistent camera.
@@ -39,6 +48,7 @@ func configure(owner):
 	fine_stream=preload("res://campaign_fine_stream.gd").new();fine_stream.name="SharedFineTileStream";viewport.add_child(fine_stream);fine_stream.configure(self)
 	coarse_stream=preload("res://campaign_coarse_stream.gd").new();coarse_stream.name="SharedCoarseTerrain";viewport.add_child(coarse_stream);coarse_stream.configure(self)
 	region_cache=preload("res://campaign_region_cache.gd").new(self)
+	sicily_contacts=preload("res://campaign_sicily_contacts.gd").new(self)
 	show_base()
 func campaign_requires_original():return false
 func is_ready():return base_view!=null and base_view.base_ready and not closing
@@ -55,6 +65,9 @@ func sample_surface(lon,lat,include_normal=false):
 		var ground=fine_stream.terrain if fine_stream.owns(point) else view.parent_terrain
 		if ground.data.has_regionp(point):
 			var height=ground.data.get_surface_height(point)
+			if not is_finite(height) and ground!=view.parent_terrain:
+				# Sparse coastal tile guard vertices are stitched to this same parent.
+				ground=view.parent_terrain;height=ground.data.get_surface_height(point)
 			if is_finite(height):return {"status":"ready","elevation_metres":height,"land_or_water":"land" if height>=0. else "water","normal_local":ground.data.get_normal(point) if include_normal else null}
 	var point=Frame.project_precise(lon,lat);var height=base_view.overview_height(point[0]*1000.,point[1]*1000.)
 	if not is_finite(height):return {"status":"out_of_coverage"}
@@ -76,7 +89,26 @@ func synchronize_camera():
 	publish_owner_frame(view.frame,"regional")
 	bridge=CameraBridge.new(private_authority)
 	view.detail_world.terrain_surface_authority=private_authority
-	var result=super.synchronize_camera();fine_stream.tick();return result
+	var result=super.synchronize_camera();fine_stream.tick()
+	if not sicily_lighting.sync(area_id,world,view):last_error=sicily_lighting.last_error
+	var etna=fine_stream.active>=0 and fine_stream.datasets[fine_stream.active].manifest.id=="etna"
+	if not sicily_ground.sync(area_id,view.parent_terrain,fine_stream.terrain,etna):last_error=sicily_ground.last_error
+	if sicily_contacts!=null:sicily_contacts.tick()
+	if area_id=="sicily" and world.comparison_camera.is_empty():
+		var surface=sample_surface(world.focus.x,world.focus.y)
+		if surface.status=="ready":
+			var target_height=maxf(0.,surface.elevation_metres)*.001
+			var delta=target_height-world.target.y
+			world.target.y=target_height;world.camera.position.y+=delta;view.focus.y=target_height*1000.
+			if not bridge.sync(world.camera,native_camera):last_error=bridge.last_error;return false
+	return result
+func _unhandled_input(event):
+	if closing or world==null or world.automation_input_locked or world.capture_name!="":return
+	if world.detail_loading!=null and world.detail_loading.covering:return
+	if world.campaign_ui!=null and is_instance_valid(world.campaign_ui.modal):return
+	if area_id=="sicily" and event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:
+		features.pick_site_at(event.position)
+		get_viewport().set_input_as_handled()
 func camera_coverage_ready():
 	# Upward screen rays are sky, not a failed map. Distant geography shares the
 	# same world/camera and fills outside actual resident regional tiles.
@@ -127,6 +159,8 @@ func update_presentation():
 	show_native()
 	if not view.detail_world.visible_detail_ready():pending_detail_frames+=1
 func load_area(area):
+	if area.id=="sicily":
+		area=area.duplicate();area.scene="res://sicily_coastal.tscn"
 	busy=true;pending_id=area.id
 	await region_cache.park_active()
 	if closing:busy=false;return
@@ -145,7 +179,8 @@ func release_area():
 	else:await region_cache.park_active()
 	viewport.find_world_3d().environment=null
 func snapshot():
-	var result=super.snapshot();result.merge({"visualOwner":"native-only","nativeCamera":native_camera.get_instance_id(),"nativeWorld":viewport.find_world_3d().get_instance_id(),"referenceCameraCurrent":world.camera.current,"referenceWorldVisible":world.visible,"sharedVisualAuthority":private_authority.snapshot(),"fineStream":fine_stream.snapshot(),"coarseStream":coarse_stream.snapshot(),"regionCache":region_cache.snapshot(),"nativeFeatures":features.snapshot() if features!=null else {},"scope":"Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain."});return result
+	var quality={"sicilyGround":sicily_ground.snapshot(),"sicilyContacts":sicily_contacts.snapshot() if sicily_contacts!=null else {}}
+	var result=super.snapshot();result.merge({"visualOwner":"native-only","nativeCamera":native_camera.get_instance_id(),"nativeWorld":viewport.find_world_3d().get_instance_id(),"referenceCameraCurrent":world.camera.current,"referenceWorldVisible":world.visible,"sharedVisualAuthority":private_authority.snapshot(),"fineStream":fine_stream.snapshot(),"coarseStream":coarse_stream.snapshot(),"regionCache":region_cache.snapshot(),"sicilyLighting":sicily_lighting.snapshot(),"nativeFeatures":features.snapshot() if features!=null else {},"scope":"Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain."});result.merge(quality);return result
 func shutdown():
 	world.set_process(false)
 	if features!=null:features.close()

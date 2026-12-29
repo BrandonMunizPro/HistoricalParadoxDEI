@@ -1,0 +1,127 @@
+{
+  "checksSoFar": 310,
+  "completedStops": 6,
+  "failuresSoFar": [
+    "town-5c5f9130-5076-5a71-b63a-4a51353c70d9: steady draw adapter below 30 ms",
+    "town-6b4ee85f-28a3-53fb-8ee3-198c1f39af25: steady draw adapter below 30 ms"
+  ],
+  "plannedStops": 19,
+  "record": {
+    "cameraScreen": "(960.0001, 539.9998)",
+    "fps": 24.0,
+    "id": "town-research-r16-ita-segesta",
+    "logicalViewport": "(1920.0, 1080.0)",
+    "neutralContacts": {
+      "maximumErrorMetres": 0.0000147819519042969,
+      "maximumErrorWitness": {
+        "geo": "(12.84315, 37.94116)",
+        "id": "research:r16-ita-segesta",
+        "instance": 42,
+        "positionKm": "(-57.63807, 0.334899, 395.5114)",
+        "surface": {
+          "coordinate_frame_id": "campaign-local@15.305000000000,37.854000000000#0",
+          "elevation_metres": 334.899261474609,
+          "land_or_water": "land",
+          "normal_local": null,
+          "origin_revision": 0,
+          "provider": "poc-sicily-candidate-v1",
+          "publication_revision": 7,
+          "region_id": "sicily-poc-in-place-v17",
+          "source_revision": "b03d72a17e1f85bd7774c5eb0c126c910fc061dfdf87e120f43b53144d6067c0",
+          "status": "ready",
+          "terrain_revision": 1
+        }
+      },
+      "sampledInstances": 45
+    },
+    "plugin": {
+      "actorNodesCloned": 0,
+      "authority": {
+        "contractVersion": 1,
+        "defaultProvider": "campaign-legacy-v1",
+        "developmentCandidate": {
+          "bounds": {
+            "east": 15.8,
+            "north": 38.35,
+            "south": 36.4,
+            "west": 12.0
+          },
+          "development_candidate": true,
+          "id": "sicily-poc-in-place-v17",
+          "priority": 0,
+          "provider_id": "poc-sicily-candidate-v1",
+          "source_revision": "b03d72a17e1f85bd7774c5eb0c126c910fc061dfdf87e120f43b53144d6067c0",
+          "terrain_revision": 1
+        },
+        "frame": {
+          "id": "campaign-local@15.305000000000,37.854000000000#0",
+          "originLonLat": [
+            15.305,
+            37.854
+          ],
+          "originRevision": 0,
+          "projectionOriginLonLat": [
+            13.5,
+            41.5
+          ],
+          "units": "metres"
+        },
+        "publicationRevision": 7,
+        "publishedRegions": {},
+        "regionalImplementationApproved": false,
+        "stagedRegions": {}
+      },
+      "entry": "original campaign_boot/world.tscn",
+      "errors": [],
+      "fineResident": 2,
+      "fineSource": "coast",
+      "maximumFineResident": 4,
+      "native_ready": true,
+      "originalCamera": 95395251861,
+      "originalWorld": 94254401149,
+      "publications": 7,
+      "regionComplete": false,
+      "renderSpace": {
+        "actorNodesCloned": 0,
+        "drawContract": {
+          "cameraMetres": "(-214598.8, 2569.241, -7476.438)",
+          "expectedCameraMetres": "(-214598.8, 2569.241, -7476.426)",
+          "fineIdentity": true,
+          "parentIdentity": true
+        },
+        "errors": [],
+        "frames": 7118,
+        "lastFrameTimings": {
+          "adaptedNodes": 162,
+          "coastRows": 2,
+          "drawTransformsMs": 1.517,
+          "geometryMs": 21.281,
+          "meshRestoreMs": 0.044,
+          "overrideRestoreMs": 0.164,
+          "restoreMs": 0.635,
+          "restoreTransformsMs": 1.077,
+          "uniformReadMs": 3.756,
+          "uniformWriteMs": 4.446
+        },
+        "maximumBridgeMs": 2140.784,
+        "originalCameraCurrent": true,
+        "originalWorldVisible": true,
+        "recentBridgeMeanMs": 27.0102666666667,
+        "sameViewport": true,
+        "sourceGeometryNodes": 1597,
+        "sourceTransformRestored": true
+      },
+      "sameViewport": true,
+      "sourceCameraCurrent": true,
+      "userApproved": false,
+      "worldVisible": true
+    },
+    "research": 687,
+    "sites": 35,
+    "sourceCatanaNodes": 7
+  },
+  "runtimeManifest": "res://data/terrain3d/poc-sicily/v17/runtime.json",
+  "status": "in_progress",
+  "userApproved": false,
+  "wholeRegionImplemented": false
+}

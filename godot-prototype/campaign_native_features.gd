@@ -15,11 +15,13 @@ var actors
 var actor_frame=""
 var actor_revision=-2
 var actor_error=""
+var sicily_labels
 func _init(renderer):
 	owner=renderer;labels=Node3D.new();labels.name="NativeCampaignLabels";owner.viewport.add_child(labels)
 	for item in owner.world.markers:
 		var label=Label3D.new();label.text=item.label.text;label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.no_depth_test=true;label.fixed_size=true;label.pixel_size=.001;label.font_size=22;label.outline_size=5;label.set_meta("sourceId",item.site.id);labels.add_child(label)
 		approved.append({"node":label,"source":item})
+	sicily_labels=preload("res://campaign_sicily_labels.gd").new(owner)
 func shader_code(code,position):
 	if "native_mode_adapter" in code:return code
 	var declarations="\n// native_mode_adapter\n"+FileAccess.get_file_as_string("res://political_map.gdshaderinc")+"\n"
@@ -56,6 +58,16 @@ func update_research():
 			research.append({"node":label,"geo":Vector2(c.lon,c.lat)})
 		frame_id=""
 	for item in research:item.node.visible=owner.world.research_enabled
+func pick_site_at(screen):
+	if not owner.presented or owner.area_id!="sicily":return false
+	var best="";var nearest=26.
+	for item in approved:
+		var label=item.node
+		if not label.visible or owner.native_camera.is_position_behind(label.position):continue
+		var distance=owner.native_camera.unproject_position(label.position).distance_to(screen)
+		if distance<nearest:nearest=distance;best=item.source.site.key
+	if best.is_empty():return false
+	owner.world.select_site(best);return true
 func tick(delta):
 	if owner.closing:return
 	if owner.world.water_animation_enabled:water_time+=delta
@@ -82,6 +94,7 @@ func tick(delta):
 			var sample=owner.private_authority.sample_surface(item.geo.x,item.geo.y)
 			if sample.status=="ready":item.node.position=owner.owner_frame.geo_to_local(item.geo.x,item.geo.y,sample.elevation_metres+20.)
 		frame_id=owner.owner_frame.frame_id()
+	sicily_labels.tick()
 	update_buildings()
 func update_buildings():
 	var system=owner.world.settlements.building_system

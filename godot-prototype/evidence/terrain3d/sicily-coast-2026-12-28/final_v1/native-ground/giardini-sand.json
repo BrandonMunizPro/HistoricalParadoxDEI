@@ -1,0 +1,216 @@
+{
+  "camera": {
+    "distance": 1.1999999999999997,
+    "far": 500.0,
+    "fov": 42.0,
+    "near": 0.029999999329447746,
+    "pitch": 38.0,
+    "position": [
+      156.68421936035156,
+      0.75816810131073,
+      407.3067932128906
+    ],
+    "yaw": 90.0
+  },
+  "cameraMatch": {
+    "basisError": 1.7763568394002505e-15,
+    "fovError": 0.0,
+    "positionErrorMetres": 0.0,
+    "viewport": "(1600, 900)"
+  },
+  "coastBaselineReady": false,
+  "controller": {
+    "area": "sicily",
+    "baseError": "",
+    "basePresented": false,
+    "baseReady": true,
+    "busy": false,
+    "campaignCameraUnchanged": true,
+    "campaignCutover": false,
+    "campaignPublicationUnchanged": true,
+    "coarseStream": {
+      "profile": {
+        "maxResidentTexels": 12582912,
+        "maxResidentTiles": 12,
+        "publicationMs": [
+          220
+        ],
+        "publications": 1,
+        "retiredSourceTerrains": 1,
+        "sourceTexels": 12582912,
+        "workerMs": []
+      },
+      "residentTiles": 12,
+      "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+      "terrainId": 228254027735
+    },
+    "coastCacheDetached": 3,
+    "coastCacheRejected": 0,
+    "detailReady": true,
+    "error": "",
+    "failedAreas": {},
+    "fineStream": {
+      "activeSource": "taormina",
+      "profile": {
+        "maxResidentTexels": 4194304,
+        "maxResidentTiles": 4,
+        "publicationMs": [
+          18,
+          91
+        ],
+        "publications": 2,
+        "retiredSourceTerrains": 2,
+        "sourceTexels": 4194304,
+        "workerMs": [
+          0,
+          0
+        ]
+      },
+      "residentTiles": 4,
+      "revision": 4,
+      "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+      "terrainId": 228186918867,
+      "workerPending": false
+    },
+    "nativeCamera": 226089766724,
+    "nativeFeatures": {
+      "actorError": "",
+      "actorJob": {},
+      "approvedLabels": 35,
+      "functionalActorsReady": true,
+      "groundShaders": 6,
+      "researchEnabled": false,
+      "researchLabels": 0,
+      "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+      "waterTime": 34.29874200000013
+    },
+    "nativeWorld": -9223371819354943765,
+    "originalRequired": false,
+    "pending": "",
+    "pendingDetailFrames": 940,
+    "preparedAreas": 37,
+    "presented": true,
+    "referenceCameraCurrent": false,
+    "referenceWorldVisible": false,
+    "regionCache": {
+      "capacity": 2,
+      "entries": {
+        "sicily": {
+          "active": true,
+          "localCells": 14,
+          "ownerPending": 0,
+          "pendingAlignments": 0,
+          "producerBusy": false,
+          "sourcePaused": false,
+          "viewId": 244712476639
+        }
+      },
+      "profile": {
+        "coldLoads": 1,
+        "evictions": 0,
+        "parkMs": [],
+        "peakEntries": 1,
+        "restoreMs": [],
+        "reuses": 0
+      },
+      "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+    },
+    "renderLease": {
+      "acquisitions": 1,
+      "active": true,
+      "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+    },
+    "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+    "sharedVisualAuthority": {
+      "contractVersion": 1,
+      "defaultProvider": "native-campaign-visual-owner-v1",
+      "frame": {
+        "id": "native-campaign-owner@15.305000000000,37.854000000000#1",
+        "originLonLat": [
+          15.305,
+          37.854
+        ],
+        "originRevision": 1,
+        "projectionOriginLonLat": [
+          13.5,
+          41.5
+        ],
+        "units": "metres"
+      },
+      "publicationRevision": 1,
+      "publishedRegions": {},
+      "stagedRegions": {}
+    },
+    "sicilyContacts": {
+      "error": "",
+      "houseFoundations": 364,
+      "maxRefreshMs": 263.574,
+      "originalStreetSegments": 156,
+      "refreshes": 2,
+      "scope": "Existing Sicily town footprints, paired Catana house/roof supports and original street routes on the resident shared surface; no new settlement IDs or gameplay capabilities.",
+      "sourceCatanaParts": 747
+    },
+    "sicilyGround": {
+      "active": true,
+      "autoHeightReduction": 0.0,
+      "autoSlope": 1.6666666666666667,
+      "error": "",
+      "protectedEtnaLandmark": false,
+      "scope": "Sicily coarse inland grass/cliff blend; original Etna/parent blend retained while its landmark is active. Fine coast, textures, height/control bytes and queries retained."
+    },
+    "sicilyLighting": {
+      "active": true,
+      "error": "",
+      "scope": "Sicily POC sun direction and shadow range/bias only; accepted energy, color, environment, ocean and all terrain data retained.",
+      "shadowMaxMetres": 3000.0
+    },
+    "transitions": [
+      {
+        "area": "sicily",
+        "generation": 1,
+        "loadMs": 32566
+      }
+    ],
+    "visualOwner": "native-only"
+  },
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "id": "giardini-sand",
+  "image": "res://evidence/terrain3d/sicily-coast-2026-12-28/final_v1/native-ground/giardini-sand.png",
+  "mode": "native-ground",
+  "name": "Giardini Naxos - sandy shore",
+  "nativeCameraTransform": "[X: (-0.0, 0.0, -1.0), Y: (-0.61566, 0.788012, 0.0), Z: (0.788012, 0.61566, -0.0), O: (-1885.807, 758.1681, 3505.019)]",
+  "nativeLights": [
+    {
+      "energy": 1.149999976158142,
+      "rotation": "(-28.0, -48.0, 0.0)",
+      "shadowMaxMetres": 3000.0,
+      "shadows": true
+    }
+  ],
+  "nativeMaterialParameters": {
+    "fineAutoHeightReduction": 0.05,
+    "fineAutoSlope": 0.45,
+    "parentAutoHeightReduction": 0.0,
+    "parentAutoSlope": 1.6666666666666667
+  },
+  "nativeSurface": {
+    "elevation_metres": 6.937023162841797,
+    "land_or_water": "land",
+    "normal_local": null,
+    "status": "ready"
+  },
+  "pose": [
+    15.272,
+    37.823,
+    0.55,
+    38.0,
+    90.0
+  ],
+  "settled": true,
+  "sourceElevationMetres": 19.373999691009054,
+  "viewport": [
+    1600,
+    900
+  ],
+  "waitMs": 9207
+}

@@ -1,0 +1,500 @@
+{
+  "checks": 40,
+  "details": {
+    "changedGroundBytes": 2681349,
+    "controller": {
+      "area": "sicily",
+      "baseError": "",
+      "basePresented": false,
+      "baseReady": true,
+      "busy": false,
+      "campaignCameraUnchanged": true,
+      "campaignCutover": false,
+      "campaignPublicationUnchanged": true,
+      "coarseStream": {
+        "profile": {
+          "maxResidentTexels": 12582912,
+          "maxResidentTiles": 12,
+          "publicationMs": [
+            235,
+            281
+          ],
+          "publications": 2,
+          "retiredSourceTerrains": 1,
+          "sourceTexels": 12582912,
+          "workerMs": []
+        },
+        "residentTiles": 12,
+        "scope": "Persistent coarse terrain with one active native source. CPU source images are retained only by the bounded regional cache; cold scene loading remains.",
+        "terrainId": 226609860568
+      },
+      "coastCacheDetached": 7,
+      "coastCacheRejected": 0,
+      "detailReady": true,
+      "error": "",
+      "failedAreas": {},
+      "fineStream": {
+        "activeSource": "sicily_coast",
+        "profile": {
+          "maxResidentTexels": 3145728,
+          "maxResidentTiles": 3,
+          "publicationMs": [
+            62,
+            26,
+            49,
+            49,
+            99,
+            93,
+            43
+          ],
+          "publications": 7,
+          "retiredSourceTerrains": 2,
+          "sourceTexels": 51380224,
+          "workerMs": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "residentTiles": 2,
+        "revision": 10,
+        "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+        "terrainId": 226542751700,
+        "workerPending": false
+      },
+      "nativeCamera": 224445599546,
+      "nativeFeatures": {
+        "actorError": "",
+        "actorJob": {},
+        "approvedLabels": 35,
+        "functionalActorsReady": true,
+        "groundShaders": 7,
+        "researchEnabled": false,
+        "researchLabels": 0,
+        "scope": "Native presentation of original mode/model data. Building contact/picking parity is not certified.",
+        "waterTime": 76.09166666666647
+      },
+      "nativeWorld": -9223371820797784257,
+      "originalRequired": false,
+      "pending": "",
+      "pendingDetailFrames": 2104,
+      "preparedAreas": 37,
+      "presented": true,
+      "referenceCameraCurrent": false,
+      "referenceWorldVisible": false,
+      "regionCache": {
+        "capacity": 2,
+        "entries": {
+          "sicily": {
+            "active": true,
+            "localCells": 9,
+            "ownerPending": 1,
+            "pendingAlignments": 0,
+            "producerBusy": true,
+            "sourcePaused": false,
+            "viewId": 243101863904
+          }
+        },
+        "profile": {
+          "coldLoads": 1,
+          "evictions": 0,
+          "parkMs": [
+            4
+          ],
+          "peakEntries": 1,
+          "restoreMs": [
+            548
+          ],
+          "reuses": 1
+        },
+        "scope": "Two retained native regional scenery/source entries. Cold scene initialization remains; inactive entries are hidden and drained before shared terrain changes."
+      },
+      "renderLease": {
+        "acquisitions": 1,
+        "active": true,
+        "scope": "Original 3D visibility and new scenery scheduling only; camera/UI/simulation are never paused"
+      },
+      "scope": "Persistent native camera/world, coarse terrain and bounded fine tiles; two retained regional scenery sources. Cold initialization, seams and gameplay contact certification remain.",
+      "sharedVisualAuthority": {
+        "contractVersion": 1,
+        "defaultProvider": "native-campaign-visual-owner-v1",
+        "frame": {
+          "id": "native-campaign-owner@15.305000000000,37.854000000000#3",
+          "originLonLat": [
+            15.305,
+            37.854
+          ],
+          "originRevision": 3,
+          "projectionOriginLonLat": [
+            13.5,
+            41.5
+          ],
+          "units": "metres"
+        },
+        "publicationRevision": 3,
+        "publishedRegions": {},
+        "stagedRegions": {}
+      },
+      "sicilyContacts": {
+        "error": "",
+        "houseFoundations": 364,
+        "maxRefreshMs": 271.848,
+        "originalStreetSegments": 156,
+        "refreshes": 9,
+        "scope": "Existing Sicily town footprints, paired Catana house/roof supports and original street routes on the resident shared surface; no new settlement IDs or gameplay capabilities.",
+        "sourceCatanaParts": 747
+      },
+      "sicilyGround": {
+        "active": true,
+        "autoHeightReduction": 0.0,
+        "autoSlope": 1.6666666666666667,
+        "error": "",
+        "protectedEtnaLandmark": false,
+        "scope": "Sicily coarse inland grass/cliff blend; original Etna/parent blend retained while its landmark is active. Fine coast, textures, height/control bytes and queries retained."
+      },
+      "sicilyLighting": {
+        "active": true,
+        "error": "",
+        "scope": "Sicily POC sun direction and shadow range/bias only; accepted energy, color, environment, ocean and all terrain data retained.",
+        "shadowMaxMetres": 3520.0
+      },
+      "transitions": [
+        {
+          "area": "sicily",
+          "generation": 1,
+          "loadMs": 33744
+        },
+        {
+          "area": "sicily",
+          "loadMs": 548,
+          "retained": true
+        }
+      ],
+      "visualOwner": "native-only"
+    },
+    "records": [
+      {
+        "id": "favignana",
+        "pose": [
+          "favignana",
+          12.32,
+          37.93,
+          8.0,
+          45.0,
+          70.0
+        ],
+        "stream": {
+          "activeSource": "sicily_coast",
+          "profile": {
+            "maxResidentTexels": 3145728,
+            "maxResidentTiles": 3,
+            "publicationMs": [
+              62
+            ],
+            "publications": 1,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 51380224,
+            "workerMs": [
+              0
+            ]
+          },
+          "residentTiles": 3,
+          "revision": 2,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 226542751700,
+          "workerPending": false
+        },
+        "surface": {
+          "elevation_metres": 5.5,
+          "land_or_water": "land",
+          "normal_local": null,
+          "status": "ready"
+        }
+      },
+      {
+        "id": "marettimo",
+        "pose": [
+          "marettimo",
+          12.06,
+          37.97,
+          8.0,
+          45.0,
+          70.0
+        ],
+        "stream": {
+          "activeSource": "sicily_coast",
+          "profile": {
+            "maxResidentTexels": 3145728,
+            "maxResidentTiles": 3,
+            "publicationMs": [
+              62,
+              26
+            ],
+            "publications": 2,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 51380224,
+            "workerMs": [
+              0,
+              0
+            ]
+          },
+          "residentTiles": 2,
+          "revision": 3,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 226542751700,
+          "workerPending": false
+        },
+        "surface": {
+          "elevation_metres": 112.3321762084961,
+          "land_or_water": "land",
+          "normal_local": null,
+          "status": "ready"
+        }
+      },
+      {
+        "id": "levanzo",
+        "pose": [
+          "levanzo",
+          12.335,
+          38.0,
+          4.0,
+          45.0,
+          70.0
+        ],
+        "stream": {
+          "activeSource": "sicily_coast",
+          "profile": {
+            "maxResidentTexels": 3145728,
+            "maxResidentTiles": 3,
+            "publicationMs": [
+              62,
+              26,
+              49
+            ],
+            "publications": 3,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 51380224,
+            "workerMs": [
+              0,
+              0,
+              0
+            ]
+          },
+          "residentTiles": 3,
+          "revision": 4,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 226542751700,
+          "workerPending": false
+        },
+        "surface": {
+          "elevation_metres": 5.05119514465332,
+          "land_or_water": "land",
+          "normal_local": null,
+          "status": "ready"
+        }
+      },
+      {
+        "id": "capo-passero",
+        "pose": [
+          "capo-passero",
+          15.15,
+          36.686,
+          3.0,
+          38.0,
+          90.0
+        ],
+        "stream": {
+          "activeSource": "sicily_coast",
+          "profile": {
+            "maxResidentTexels": 3145728,
+            "maxResidentTiles": 3,
+            "publicationMs": [
+              62,
+              26,
+              49,
+              49
+            ],
+            "publications": 4,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 51380224,
+            "workerMs": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "residentTiles": 2,
+          "revision": 5,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 226542751700,
+          "workerPending": false
+        },
+        "surface": {
+          "elevation_metres": 2.4165544509887695,
+          "land_or_water": "land",
+          "normal_local": null,
+          "status": "ready"
+        }
+      },
+      {
+        "id": "south-sandy-shore",
+        "pose": [
+          "south-sandy-shore",
+          14.24,
+          37.055,
+          2.0,
+          38.0,
+          90.0
+        ],
+        "stream": {
+          "activeSource": "sicily_coast",
+          "profile": {
+            "maxResidentTexels": 3145728,
+            "maxResidentTiles": 3,
+            "publicationMs": [
+              62,
+              26,
+              49,
+              49,
+              99
+            ],
+            "publications": 5,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 51380224,
+            "workerMs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "residentTiles": 3,
+          "revision": 6,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 226542751700,
+          "workerPending": false
+        },
+        "surface": {
+          "elevation_metres": -77.73456573486328,
+          "land_or_water": "water",
+          "normal_local": null,
+          "status": "ready"
+        }
+      },
+      {
+        "id": "north-rocky-shore",
+        "pose": [
+          "north-rocky-shore",
+          15.05,
+          38.14,
+          3.0,
+          38.0,
+          0.0
+        ],
+        "stream": {
+          "activeSource": "sicily_coast",
+          "profile": {
+            "maxResidentTexels": 3145728,
+            "maxResidentTiles": 3,
+            "publicationMs": [
+              62,
+              26,
+              49,
+              49,
+              99,
+              93
+            ],
+            "publications": 6,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 51380224,
+            "workerMs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "residentTiles": 3,
+          "revision": 7,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 226542751700,
+          "workerPending": false
+        },
+        "surface": {
+          "elevation_metres": 53.13762664794922,
+          "land_or_water": "land",
+          "normal_local": null,
+          "status": "ready"
+        }
+      },
+      {
+        "id": "whole-sicily",
+        "pose": [
+          "whole-sicily",
+          14.0,
+          37.55,
+          110.0,
+          65.0,
+          70.0
+        ],
+        "stream": {
+          "activeSource": "",
+          "profile": {
+            "maxResidentTexels": 3145728,
+            "maxResidentTiles": 3,
+            "publicationMs": [
+              62,
+              26,
+              49,
+              49,
+              99,
+              93
+            ],
+            "publications": 6,
+            "retiredSourceTerrains": 2,
+            "sourceTexels": 51380224,
+            "workerMs": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "residentTiles": 0,
+          "revision": 8,
+          "scope": "Bounded fine raster tiles in the persistent native terrain; coarse regional/scenery scene loading remains.",
+          "terrainId": 226542751700,
+          "workerPending": false
+        },
+        "surface": {
+          "elevation_metres": 594.32421875,
+          "land_or_water": "land",
+          "normal_local": null,
+          "status": "ready"
+        }
+      }
+    ],
+    "scope": "Actual continuous native Egadi/capes/north/south/whole-island witnesses and actual coastal GPU ground contribution. Matched POC images and all 15 town contacts have separate reports; user approval remains open.",
+    "sourceHashes": {
+      "campaign_fine_stream.gd": "30def5d80a7d9a8ae57fa0f61e870f0061bff3108ac2a5693d617b7c04d425b2",
+      "campaign_native_features.gd": "9dd46bca3de683941eaa61c53bdea5681c0c4ac6cdd0ec9493441ab41e7e72a3",
+      "campaign_native_owner.gd": "a3fad6239c7b92510371fef680333420bb5bb3333fa55f513437938d93e48410",
+      "campaign_sicily_contacts.gd": "9de9a83264403595438b28cc419221ac6f7ceb882e431462125239b53c44d05e",
+      "campaign_sicily_labels.gd": "8023a85b025c016bf23ecb1c805853b009fc5fd4bb0c488ac120d103a030709b",
+      "sicily_coastal_map.gd": "3bdc209607760546f671bea708e1b78bc46cfc6e18feaaf6715afccfff6ef0e7",
+      "tools/campaign-sicily-perimeter-validate.gd": "89ffa8b78b0d4cddd81756fe5d48715ce0b2c11a1a9d5d93138471708b408bb0"
+    }
+  },
+  "failures": [],
+  "passed": true
+}
