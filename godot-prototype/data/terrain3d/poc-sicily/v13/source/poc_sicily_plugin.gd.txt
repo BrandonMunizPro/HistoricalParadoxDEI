@@ -1,0 +1,235 @@
+extends Node3D
+## Plugin land/ocean inside the ORIGINAL POC world and viewport. No donor world,
+## substitute settlement layouts, sibling viewport or hidden reference scene.
+const BASE="res://data/terrain3d/sicily-native/island-coast-v2/"
+const RUNTIME="res://data/terrain3d/poc-sicily/v13/runtime.json"
+var runtime_manifest={}
+var water_lod=preload("res://campaign_water_lod.gd").new()
+var world
+var frame
+var coarse:Terrain3D
+var fine:Terrain3D
+var proxy_camera:Camera3D
+var factory
+var render_space
+var native_ready=false
+var staged=false
+var closing=false
+var datasets=[]
+var active=-1
+var window=Vector2i(99999,99999)
+var mask:ImageTexture
+var grid=Vector4(0,0,1,1)
+var fine_rect=Rect2()
+var island:Image
+var island_texture:Texture2D
+var land_texture:Texture2D
+var errors=[]
+var publications=0
+var max_resident=0
+var source_nodes=[]
+func configure(owner):
+	world=owner;frame=world.terrain_surface_authority.frame;process_priority=90
+	runtime_manifest=JSON.parse_string(FileAccess.get_file_as_string(RUNTIME))
+	if not runtime_manifest is Dictionary or runtime_manifest.get("mode")!="development_candidate":push_error("Missing/invalid POC Sicily development manifest");return
+	for path in runtime_manifest.bindings:
+		if FileAccess.get_sha256(path)!=runtime_manifest.bindings[path]:push_error("POC Sicily candidate binding changed: "+path);return
+	island=Image.load_from_file("res://data/terrain3d/sicily-native/sicily-original-land.png");island_texture=ImageTexture.create_from_image(island)
+	land_texture=world.base_material.get_shader_parameter("regional_land")
+	factory=preload("res://sicily_native_map.gd").new();factory.frame=frame
+	proxy_camera=Camera3D.new();proxy_camera.name="TerrainClipmapTracker";proxy_camera.top_level=true;add_child(proxy_camera)
+	coarse=make_ground("parent",false);fine=make_ground("",true)
+	for group in ["taormina","etna","coast"]:
+		var manifest=read(group+"/manifest.json");var maps={}
+		for name in manifest.nativeHashes:
+			var region=load(manifest.nativeDirectory+"/"+name)
+			var color=region.get_color_map()
+			if color!=null and color.is_compressed():color=color.duplicate();color.decompress()
+			maps[region.location]={"height":region.get_height_map(),"control":region.get_control_map(),"color":color}
+		var start=manifest.startMetres;var dimensions=manifest.imageSize;var spacing=float(manifest.spacingMetres)
+		datasets.append({"id":group,"maps":maps,"size":int(manifest.nativeRegionSize),"spacing":spacing,"rect":Rect2(start[0]+spacing*2.,start[1]+spacing*2.,(dimensions[0]-4)*spacing,(dimensions[1]-4)*spacing)})
+	mask=ImageTexture.create_from_image(Image.create(1,1,false,Image.FORMAT_R8))
+	update_fine();sync_camera();staged=true
+	var probe=frame.geo_to_local(world.focus.x,world.focus.y)
+	print("POC_SURFACE_PROBE ",str(probe)," parent=",coarse.data.get_surface_height(probe)," fine=",fine.data.get_surface_height(probe)," coarse_count=",coarse.data.get_region_count()," fine_count=",fine.data.get_region_count()," spacing=",fine.vertex_spacing," region=",fine.region_size)
+	render_space=preload("res://poc_render_space.gd").new(self)
+	var service=world.terrain_surface_authority
+	if not service.register_provider("poc-sicily-candidate-v1",self):errors.append(service.last_error);return
+	if not service.set_candidate(runtime_manifest.id,runtime_manifest.bounds,runtime_manifest.providerId,FileAccess.get_sha256(RUNTIME),commit_candidate):errors.append(service.last_error);return
+	print("POC_SICILY_PLUGIN_READY original_world=",world.name," original_camera=",world.camera.get_instance_id()," viewport=",world.get_viewport().get_instance_id()," source_nodes_cloned=0")
+func read(path):return JSON.parse_string(FileAccess.get_file_as_string(BASE+path))
+func commit_candidate():
+	native_ready=true;coarse.visible=true;fine.visible=active>=0
+	if world.scenery.has_method("realign_existing"):world.scenery.realign_existing()
+	world.settlements.signature=""
+	return true
+func make_ground(group,is_fine):
+	var t=Terrain3D.new();t.name="SicilyPluginFine" if is_fine else "SicilyPluginParent";t.top_level=true
+	t.collision_mode=0;t.free_editor_textures=false;t.region_size=1024;t.vertex_spacing=8. if is_fine else 100.
+	t.mesh_size=96 if is_fine else 64;t.mesh_lods=10;t.tessellation_level=1 if is_fine else 0
+	t.material=load("res://demo/data/M_terrain.tres").duplicate(true);t.material.world_background=0;t.material.displacement_scale=0.
+	t.assets=factory.make_assets();t.visible=false
+	if not group.is_empty():t.data_directory=read(group+"/manifest.json").nativeDirectory
+	add_child(t);t.set_camera(proxy_camera)
+	factory.configure_ground(t,false)
+	var code=t.material.shader_override.code.replace("if((sicily_fine_active&&in_fine)||(sicily_etna_active&&etna_core))discard;","")
+	var shared="""
+uniform sampler2D shared_fine_mask:filter_nearest,repeat_disable;
+uniform vec4 shared_fine_grid=vec4(0.,0.,1.,1.);
+uniform vec4 shared_fine_rect=vec4(0.);
+uniform float shared_fine_span=8192.;
+bool shared_fine_owns(vec2 p){
+ if(any(lessThan(p,shared_fine_rect.xy))||any(greaterThanEqual(p,shared_fine_rect.xy+shared_fine_rect.zw)))return false;
+ vec2 q=(floor(p/shared_fine_span)-shared_fine_grid.xy+.5)/shared_fine_grid.zw;
+ return all(greaterThanEqual(q,vec2(0.)))&&all(lessThan(q,vec2(1.)))&&texture(shared_fine_mask,q).r>.5;
+}
+"""
+	code=code.replace("shader_type spatial;","shader_type spatial;\n"+shared+FileAccess.get_file_as_string("res://poc_sicily_ownership.gdshaderinc"))
+	# Use the actual POC's decorated identity/border functions and textures.
+	var political=preload("res://terrain_campaign_ground_shader.gd").decorate('#include "res://political_map.gdshaderinc"',world.cartographic_rollout,false)
+	code=code.replace("shader_type spatial;","shader_type spatial;\n"+political)
+	var albedo="ALBEDO=sicily_campaign_ground(ALBEDO,v_vertex,w_normal);"
+	assert(code.count(albedo)==1,"Native Sicily ground contract changed")
+	code=code.replace(albedo,albedo+"vec2 poc_legacy=v_vertex.xz*.001+poc_origin_km;ALBEDO=mix(ALBEDO,political_land_color(poc_geo(poc_legacy),poc_legacy),political_blend*"+str(world.cartographic_rollout.settings.politicalReplacement)+");")
+	code=code.replace("void fragment() {","void fragment() {if(!poc_sicily_owns(v_vertex.xz*.001+poc_origin_km))discard;if("+("!" if is_fine else "")+"shared_fine_owns(v_vertex.xz))discard;")
+	if is_fine:code=preload("res://campaign_fine_support.gd").decorate(code)
+	var shader=Shader.new();shader.code=code;t.material.shader_override=shader
+	for name in ["reference_local_ids","reference_sicily_ids","reference_balkans_ids","reference_controller_ids"]:
+		var value=world.base_material.get_shader_parameter(name)
+		if value!=null:t.material.set_shader_param(name,value)
+	t.material.set_shader_param("sicily_fine_active",false);t.material.set_shader_param("sicily_etna_active",false)
+	t.ocean_material=make_water();t.ocean_vertex_spacing=4.;t.ocean_mesh_size=64;t.ocean_mesh_lods=10;t.ocean_enabled=false
+	return t
+func make_water():
+	var m=load("res://addons/terrain_3d/extras/shaders/M_ocean.tres").duplicate(true)
+	var code=m.shader.code
+	var declarations="uniform sampler2D sicily_shore_type:filter_linear,repeat_disable;uniform vec4 sicily_shore_rect;uniform float poc_water_time;float sicily_sand(vec2 p){vec2 q=(p-sicily_shore_rect.xy)/sicily_shore_rect.zw;if(any(lessThan(q,vec2(0.)))||any(greaterThan(q,vec2(1.))))return 0.;return clamp(texture(sicily_shore_type,q).r,0.,1.);}\n"
+	code=code.replace("float hash(vec2 p) {",declarations+"float hash(vec2 p) {")
+	code=code.replace("return h * 0.1 * height_scale;","return h * 0.1 * height_scale * mix(1.0, 0.15, sicily_sand(pos));")
+	code=code.replace("max(20., sea_level + v_vertex.y - terrain_position.y)","max(0.1, sea_level + v_vertex.y - terrain_position.y)")
+	code=code.replace("shore_mask * foam_shore_intensity","shore_mask * mix(foam_shore_intensity, 2.6, sicily_sand(UV))")
+	var expression=RegEx.new();expression.compile("\\bTIME\\b");code=expression.sub(code,"poc_water_time",true)
+	code=code.replace("shader_type spatial;","shader_type spatial;\n"+FileAccess.get_file_as_string("res://poc_sicily_ownership.gdshaderinc"))
+	code=code.replace("shader_type spatial;","shader_type spatial;\n"+FileAccess.get_file_as_string("res://political_map.gdshaderinc"))
+	var albedo="ALBEDO = mix(ALBEDO, vec3(0.8), foam_mask);"
+	assert(code.count(albedo)==1,"Native ocean albedo contract changed")
+	code=code.replace(albedo,albedo+"ALBEDO=mix(ALBEDO,political_water_color(0.),political_blend);")
+	code=code.replace("void fragment() {","void fragment() {if(!poc_sicily_owns(v_vertex.xz*.001+poc_origin_km))discard;")
+	var shader=Shader.new();shader.code=code;m.shader=shader
+	m.set_shader_parameter("sea_level",0.);m.set_shader_parameter("visible_depth",18.);m.set_shader_parameter("depth_curve",.5)
+	m.set_shader_parameter("sicily_shore_type",load(BASE+"water-shore-type.res"));m.set_shader_parameter("sicily_shore_rect",Vector4(-307200,-102400,409600,307200));bind_ownership(m)
+	# Reuse the accepted donor's far-water policy, retaining Sicily ownership.
+	water_lod.bind(m)
+	var flat=water_lod.entries[m.get_instance_id()].flat
+	flat.code=flat.code.replace("shader_type spatial;","shader_type spatial;\nuniform float poc_water_time=0.;\n"+FileAccess.get_file_as_string("res://poc_sicily_ownership.gdshaderinc"))
+	flat.code=flat.code.replace("void fragment(){","void fragment(){if(!poc_sicily_owns(v_vertex.xz*.001+poc_origin_km))discard;")
+	return m
+func bind_ownership(material):
+	if material is ShaderMaterial:
+		if not "poc_sicily_island" in material.shader.code:return
+		material.set_shader_parameter("poc_sicily_island",island_texture);material.set_shader_parameter("poc_legacy_land",land_texture);material.set_shader_parameter("poc_origin_km",Vector2(frame.origin_projected_km[0],frame.origin_projected_km[1]))
+	else:
+		material.set_shader_param("poc_sicily_island",island_texture);material.set_shader_param("poc_legacy_land",land_texture);material.set_shader_param("poc_origin_km",Vector2(frame.origin_projected_km[0],frame.origin_projected_km[1]))
+func owns(lon,lat):
+	if not native_ready or closing or lon<12. or lon>=15.8 or lat<36.4 or lat>=38.35:return false
+	if lon<15.3 or lat<37.9:return true
+	# Match nearest/clamped GPU texture sampling, including endpoint dimensions.
+	var x=floori((lon-11.8)/4.*island.get_width());var y=floori((38.6-lat)/2.2*island.get_height())
+	for dy in range(-2,3):
+		for dx in range(-2,3):
+			var point=Vector2i(x+dx,y+dy)
+			if Rect2i(Vector2i.ZERO,island.get_size()).has_point(point) and island.get_pixelv(point).r>.5:return true
+	var land=world.regional_land
+	return not land.get_pixel(clampi(floori((lon-6.)/14.*land.get_width()),0,land.get_width()-1),clampi(floori((49.-lat)/14.*land.get_height()),0,land.get_height()-1)).r>.5
+func is_ready():return staged and not closing and is_instance_valid(coarse) and coarse.data.get_region_count()>0
+func can_use_frame(candidate):return candidate==frame
+func sample_surface(lon,lat,include_normal=false):
+	if not is_ready():return {"status":"unavailable"}
+	var p=frame.geo_to_local(lon,lat);var t=fine if active>=0 and fine_rect.has_point(Vector2(p.x,p.z)) and fine.data.has_regionp(p) else coarse
+	var h=t.data.get_surface_height(p)
+	if not is_finite(h) and t==fine:t=coarse;h=t.data.get_surface_height(p)
+	if not is_finite(h):return {"status":"out_of_coverage"}
+	return {"status":"ready","elevation_metres":h,"land_or_water":"land" if h>=0. else "water","normal_local":t.data.get_normal(p) if include_normal else null}
+func sync_camera():
+	var pose=world.camera.global_transform;pose.origin=frame.legacy_to_local(pose.origin);proxy_camera.global_transform=pose
+	proxy_camera.fov=world.camera.fov;proxy_camera.near=world.camera.near*1000.;proxy_camera.far=world.camera.far*1000.
+func select_dataset(point):
+	for index in datasets.size():
+		var d=datasets[index]
+		if world.distance>=(120. if d.id=="etna" else 12.) or not d.rect.has_point(Vector2(point.x,point.z)):continue
+		var origin=window_origin(d,point)
+		for y in 2:
+			for x in 2:
+				if d.maps.has(origin+Vector2i(x,y)):return index
+	return -1
+func window_origin(d,p):
+	var span=d.size*d.spacing;var low=Vector2i(99999,99999);var high=-low
+	for loc in d.maps:low=low.min(loc);high=high.max(loc)
+	var wanted=Vector2i(floori(p.x/span-.5),floori(p.z/span-.5))
+	return Vector2i(clampi(wanted.x,low.x,maxi(low.x,high.x-1)),clampi(wanted.y,low.y,maxi(low.y,high.y-1)))
+func clear_fine():
+	for region in fine.data.get_regions_active():
+		for mesh_id in fine.assets.get_mesh_count():fine.instancer.clear_by_region(region,mesh_id)
+		fine.data.remove_regionl(region.location,false);region.clear();region.set_deleted(true)
+	fine.data.update_maps()
+func update_fine():
+	if datasets.is_empty():return
+	var p=frame.geo_to_local(world.focus.x,world.focus.y);var selected=select_dataset(p)
+	var next=window_origin(datasets[selected],p) if selected>=0 else Vector2i(99999,99999)
+	if selected==active and next==window:return
+	clear_fine();active=selected;window=next
+	var image=Image.create(2,2,false,Image.FORMAT_R8);fine_rect=Rect2()
+	if active>=0:
+		var d=datasets[active];fine.region_size=d.size;fine.vertex_spacing=d.spacing
+		fine.change_region_size(d.size)
+		fine_rect=d.rect
+		for y in 2:
+			for x in 2:
+				var loc=window+Vector2i(x,y)
+				if not d.maps.has(loc):continue
+				var source=d.maps[loc];var color=source.color
+				if color==null or color.is_empty():color=Image.create(d.size,d.size,false,Image.FORMAT_RGBA8);color.fill(Color(1,1,1,.5))
+				var region=Terrain3DRegion.new();region.region_size=d.size;region.location=loc
+				var maps:Array[Image]=[source.height,source.control,color];region.set_maps(maps);fine.data.add_region(region,false);image.set_pixel(x,y,Color.WHITE)
+		fine.data.update_maps();grid=Vector4(window.x,window.y,2,2)
+	mask=ImageTexture.create_from_image(image);publications+=1;max_resident=maxi(max_resident,fine.data.get_region_count())
+	for t in [coarse,fine]:
+		t.material.set_shader_param("shared_fine_mask",mask);t.material.set_shader_param("shared_fine_grid",grid)
+		t.material.set_shader_param("shared_fine_rect",Vector4(fine_rect.position.x,fine_rect.position.y,fine_rect.size.x,fine_rect.size.y))
+		t.material.set_shader_param("shared_fine_span",datasets[active].size*datasets[active].spacing if active>=0 else 8192.)
+		bind_ownership(t.material)
+	if active>=0:preload("res://campaign_fine_support.gd").bind(fine,coarse)
+	if native_ready:
+		world.terrain_surface_authority.publication_revision+=1;world.terrain_surface_authority.notify({"west":12.,"south":36.4,"east":15.8,"north":38.35},"candidate_detail",publications)
+		if world.scenery.has_method("realign_existing"):world.scenery.realign_existing()
+		world.settlements.signature=""
+		world.recontact_catana()
+func _process(_delta):
+	if not native_ready or closing:return
+	sync_camera();update_fine()
+	# The camera can move outside Sicily while its coast remains in view. Keep
+	# the native ocean over the whole ownership envelope, including overview.
+	# Quantized spacing avoids rebuilding the clipmap for tiny camera changes;
+	# the demo's fragment wave normals retain their world-space detail.
+	var p=proxy_camera.global_position;var needed=(Vector2(p.x,p.z).length()+450000.)/16384.;var spacing=4.
+	while spacing<needed:spacing*=2.
+	if coarse.ocean_vertex_spacing!=spacing:coarse.ocean_vertex_spacing=spacing
+	water_lod.update(world.distance)
+	var landmark=active>=0 and datasets[active].id=="etna"
+	for t in [coarse,fine]:
+		var protect=landmark or (t==fine and active>=0 and datasets[active].id=="taormina")
+		t.material.set_shader_param("auto_height_reduction",.05 if protect else 0.);t.material.set_shader_param("auto_slope",.45 if protect else 1./.6)
+		t.ocean_material.set_shader_parameter("poc_water_time",world.water_time)
+	fine.visible=active>=0
+	var fine_ocean=active>=0 and not landmark and fine.data.has_regionp(frame.geo_to_local(world.focus.x,world.focus.y))
+	fine.ocean_enabled=fine_ocean;coarse.ocean_enabled=not fine_ocean
+func snapshot():return {"native_ready":native_ready,"entry":"original campaign_boot/world.tscn","originalWorld":world.get_instance_id(),"originalCamera":world.camera.get_instance_id(),"sameViewport":coarse.get_viewport()==world.get_viewport(),"worldVisible":world.visible,"sourceCameraCurrent":world.camera.current,"actorNodesCloned":0,"fineSource":datasets[active].id if active>=0 else "","fineResident":fine.data.get_region_count(),"maximumFineResident":max_resident,"publications":publications,"errors":errors,"renderSpace":render_space.snapshot() if render_space!=null else {},"authority":world.terrain_surface_authority.snapshot(),"regionComplete":false,"userApproved":false}
+func shutdown():
+	closing=true;set_process(false)
+	if render_space!=null:render_space.close();render_space=null
+	coarse.ocean_enabled=false;fine.ocean_enabled=false;clear_fine()
+	coarse.assets.mesh_list=[];fine.assets.mesh_list=[]
+	await get_tree().process_frame;await get_tree().process_frame
+func _exit_tree():
+	if render_space!=null:render_space.close();render_space=null
+	if factory!=null:factory.free();factory=null

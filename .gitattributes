@@ -231,6 +231,20 @@ godot-prototype/native_*.tscn -text
 godot-prototype/*_original_sources.gd -text
 godot-prototype/tools/* -text
 
+# Original POC integration manifests bind these exact runtime source bytes.
+godot-prototype/poc_* -text
+godot-prototype/world.gd -text
+godot-prototype/world_coast.gd -text
+godot-prototype/world.tscn -text
+godot-prototype/run.ps1 -text
+godot-prototype/ocean/strategic_water.gdshaderinc -text
+godot-prototype/addons/terrain_3d/extras/shaders/M_ocean.tres -text
+godot-prototype/addons/terrain_3d/extras/shaders/ocean_shader.gdshader -text
+# Immutable source snapshots retain upstream whitespace as hash evidence.
+godot-prototype/data/terrain3d/poc-sicily/**/source/** -whitespace
+# Portable Windows console evidence keeps its original CRLF bytes.
+godot-prototype/evidence/terrain3d/**/receipt-v2/console.txt whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
 # This camera-only review catalog retains its verified Windows line endings.
 # Still check real trailing spaces, blank EOF lines and spaces before tabs.
 godot-prototype/data/terrain3d/review/*.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

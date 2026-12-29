@@ -2,6 +2,41 @@
 
 ## Active objective
 
+**Latest user correction: upgrade the original POC in place, region by region.**
+The destination is `.\godot-prototype\run.ps1 -View etna`, not the separate
+continuous build. Keep the POC's actual game/detail/features and bring in the
+working plugin systems from the other builds. Sicily first, then Italy/Latium.
+Read [POC-IN-PLACE-MIGRATION.md](POC-IN-PLACE-MIGRATION.md) before implementation.
+Sicily's POC implementation is complete and ready for review; Approved stays open. The earlier completion
+claim applied to the wrong build and is withdrawn for the requested migration.
+Do not redirect the POC command to the separate renderer as a substitute.
+
+28 December latest correction: **Sicily first, then Italy / Latium.** The main
+[regional tracker](REGIONAL-QUALITY-CHECKLIST.md) now lists each geographic region
+with independent **Implemented** and **Approved** columns plus progress/evidence.
+Implemented means complete regional integration and technical quality verification;
+Approved means the user's explicit acceptance of that region's reviewed result.
+Existing native coverage is partial progress, not whole-region completion. Keep
+Sicily's previously accepted native ground/ocean/coast baseline and the verified
+Etna repair; restore remaining POC detail in Sicily before proceeding to Latium.
+The tracker separates those completed components from unfinished whole-island
+work. This correction supersedes the Italy-first order in the paragraph below.
+
+28 December earlier user steering supersedes Thrace-first coastal refinement and the older
+coverage-first priority: use `.\godot-prototype\run.ps1 -View etna` as the original
+POC detail/game reference. Work region by region, **Italy / Latium first**, starting
+Roma -> Ostia -> Aricia. Water, coastline and cliffs must use the existing native
+plugin pipeline and attain the accepted Sicily appearance in
+`.\Open-Continuous-Campaign.cmd`, while preserving each area's source geography
+and the POC's overall detail. Sicily is the coast/water/cliff rendering reference,
+not a replacement geography for Latium. Reuse the working native infrastructure;
+no restart, extra launcher or automatic original-renderer fallback is authorized
+by this steering. Preserve one visible ground owner and shared query authority.
+Read [REGIONAL-QUALITY-CHECKLIST.md](REGIONAL-QUALITY-CHECKLIST.md) for the complete
+work-area/source/presentation checklist and per-region completion gates. Existing
+coverage records do not check off visual quality. Capture and accept a small
+Latium section before widening the quality pass.
+
 15 December launcher steering: keep only the original reference/POC launcher and
 one launcher for the new native map. Do not create further regional/fullscreen/
 preview entry points. Root `Open-Italy-Sicily.cmd` remains the reference and
@@ -76,6 +111,853 @@ visuals. Blender reference and deferred scope: [DEFERRED-ROMAN-ART.md](DEFERRED-
 Do not start that art redesign during the active migration.
 
 ## Current checkpoint
+
+### Sicily implementation complete; user review pending — 29 December 2026
+
+**Use the original command: `.\godot-prototype\run.ps1 -View etna`.**
+The actual original boot, live world/camera, settlement layouts, scenery, UI and
+development state remain. Sicily now uses native Terrain3D ground/cliffs and
+ocean. Other regions retain their source terrain. Do not redirect to Continuous.
+
+Active immutable runtime: **v21**, 115 source/resource/evidence bindings,
+`regionalImplementationComplete=true`, `userApproved=false`, approved registry
+publication false. This is review-ready integration in the actual POC; public
+approval is never inferred from the passing technical checks.
+
+Completed evidence (all original boot, D3D12/RTX3060):
+
+- Regional circuit: **1,052/1,052**, all 15 original towns, 628 town building
+  contacts, Strait/capes/orbits and return travel. Native adapter 16.49–19.57 ms;
+  observed application 22–34 FPS at 1600?900; FPS parity is not claimed.
+- Latest coast/water zoom/overview/return: **430/430**, full ocean extent,
+  fine coast through 40 km, opposite Calabria stays legacy, same live camera.
+- Original UI/inspection/art preview/state/overview: **101/101**.
+- Absolute-camera original-renderer comparison: **27/27**, five captures,
+  recorded native camera positions replayed within 1 cm, source FOV/window.
+  The reference-only process retains its two pre-existing ObjectDB exit warnings;
+  it is not represented as pristine cleanup evidence for the integrated build.
+- Original shoreline cache release/restore regression: **7/7**.
+- Final v21 original-boot/default Etna smoke: **76/76**, implementation true,
+  approval false, original nodes/state and bounded fine terrain retained.
+
+Final portable receipt, **236 verified input hashes**:
+`godot-prototype/evidence/terrain3d/poc-sicily-regional/2026-12-29T11-10-35/receipt-v2/receipt.json`.
+It binds the regional/water/UI proof receipts and their archived inputs. Portable
+receipts keep console.txt inside evidence; no .runtime logs/databases are needed
+from a checkout. The original v1 local receipts and failed diagnostics are
+preserved on disk; do not rewrite them. Current integrated-build logs have only
+the known certificate startup error and source-image export warnings, with no
+other engine/script/shader/RID/leak errors. Graphics tests used Dummy audio;
+audio behavior is not certified by those tests.
+
+Fixes include in-place km/metre rendering of the same original nodes, shared
+surface queries, preserved Catana offsets and neutral layouts, native fine
+streaming (maximum four GPU tiles), original physical/chart water continuity,
+coast detail range, and independent cached shoreline mesh lists for zoom return.
+Raw-byte Git attributes preserve the manifest hashes across Windows checkouts.
+
+The user explicitly requested a commit on 29 December. Commit title:
+**Integrate Sicily terrain and water plugins into original POC**. Verify staged
+runtime bytes before committing; use git log to locate the resulting commit.
+Leave unrelated continuous-build changes outside this commit.
+
+Next concrete action after this milestone: the user reviews Sicily using the
+original command. Keep Approved unchecked until explicit acceptance; Italy/Latium
+is next in the authorized regional plan. See POC-SICILY-REVIEW.md and the regional
+checklist. The chronology below is historical and does not override this checkpoint.
+
+
+### Usage-limit continuation: overview and wider Sicily checks, 28 December
+
+Read this newest checkpoint before the historical run chronology below.
+**Actual original-POC UI v3 passed 101/101 checks** against candidate v14:
+`godot-prototype/evidence/terrain3d/poc-ui/2026-12-28T21-43-57/validation.json`.
+Original menus, inspection's independent world/camera, Roman art preview,
+development state, map-camera return and four distant ocean-coverage probes pass.
+Console `.runtime/terrain3d/sicily-island-coast-v2/poc-ui-v3-console.log`
+contains only the known certificate error/source-image warnings; no other
+script/shader/surface/RID/leak errors. Actual overview screenshot still exposes
+a rectangular colour boundary and coarse native shoreline at Sicily, so this
+technical UI pass is explicitly **not** a visual overview pass.
+
+Current candidate **v15** (105 bindings and exact source snapshots) reuses the
+original POC's chart-water basin/shore shading in the plugin's distant clipmap,
+and increases parent clipmap mesh resolution at overview distance. Native ocean
+geometry remains the plugin's. Parse v19 passes, including the new wider checker
+`tools/poc-sicily-regional-validate.gd`. **Actual-boot UI GPU v4 is active**:
+inspect its overview image and complete log before accepting the visual repair.
+The broader checker retains the existing three-view checks and adds all 15
+original settlement travel stops, Strait/west/southeast cape witnesses, a return
+to Taormina, selected pitch/yaw orbits and per-instance neutral-building contacts.
+It has parsed but has **not run**. Next: verify v4, then execute the broader
+checker sequentially on the GPU. Sicily Implemented and Approved remain open.
+
+**Overview repair verified: UI v4 passed 101/101** against candidate v15.
+Evidence `godot-prototype/evidence/terrain3d/poc-ui/2026-12-28T21-50-35/`.
+Inspected `campaign.png`: rectangular water-colour ownership boundary removed,
+native Sicily silhouette resolved at overview distance. Exact original chart
+appearance is evaluated on native ocean geometry; ground mesh size increases
+only at overview distance. Console has no new errors/leaks. Scoped receipt
+sealed and all 117 input hashes verified.
+Earlier 98-check and v14 UI scoped receipts also sealed/verified (111/115 inputs).
+
+**Wider actual-boot Sicily GPU v1 is active**:
+`.runtime/terrain3d/sicily-island-coast-v2/poc-regional-v1-console.log`, running
+`tools/poc-sicily-regional-validate.gd` against v15. It uses full original
+`world.is_settled()` at each stop, not a diagnostic startup shortcut. Original
+source IDs remain unchanged; capture filenames alone sanitize Windows colons.
+Next: inspect all captures, neutral-building contacts and orbit/travel results;
+fix concrete failures before whole-region implementation or approval claims.
+
+Wider v1 was **stopped as a failed diagnostic** after Etna/Taormina and selected
+Taormina orbits. It found 44 original neutral instances with maximum contact
+error **339.20 m**. Its map/cliff/ocean frame and sampled orbits passed, but the
+contact result invalidates regional completion. Retained captures:
+`godot-prototype/evidence/terrain3d/poc-sicily-regional/2026-12-28T21-51-55/`;
+no completed validation report/receipt is claimed for that interrupted run.
+The fine-publication invalidation can occur while the original settlement
+producer is suspended; its later upload can then install stale terrain heights.
+Candidate **v16** now recontacts the same completed original neutral nodes and
+instance buffers when their producer/publication revision changes. Only Y and
+label ground height change; IDs, X/Z, basis, tint and layout remain original.
+Scenery already has original publication-revision invalidation and disables its
+legacy placement cache for nonzero authority revisions; it was not replaced.
+Parse v20 passed. **Wider GPU v2 is active** against v16, with maximum-error
+instance/position/surface witnesses added to contact evidence. Next: verify the
+Taormina repair, then complete all 15 towns/coasts/orbits and inspect results.
+
+Wider v2 has now **verified the Taormina contact repair**: the same 44 original
+neutral instances have maximum current-native contact error **0.0000141 m**,
+versus 339.20 m in the stopped diagnostic. Selected Taormina pitch/yaw frames
+also pass and are captured. Etna passes on v16. Catana and remaining island
+stops are still running; no completed wider report/region completion claim yet.
+Prepared `tools/poc-sicily-reference-capture.gd` (parse v21 passed) for matched
+Etna/Taormina/Catana original-renderer captures after the native GPU run; it
+requires explicit `--poc-plugin-baseline` and never changes the user launcher.
+
+Wider v2 passed Etna, Taormina/selected orbits and Catana on v16, then was stopped
+after Akragas exposed a missing optional `label` metadata lookup in the new
+recontact path. Guarded with `has_meta`; current candidate is **v17**, 105
+bindings with immutable source snapshots. Its console also recorded a Windows
+WASAPI output-device invalidation; this is retained and not treated as a pass.
+**Wider GPU v3 is active**, actual original boot/Etna startup, with
+`--regional-towns-first`: directly checks all 15 source towns, three coast/Strait
+stops and Taormina return, avoiding duplicate introductory three-view travel.
+Final report records actual tested views; prior three-view results remain scoped
+to their own revisions. New per-stop `progress-*.json` records survive interruption
+and explicitly retain in-progress/nonapproved status. Next: inspect Akragas and
+remaining town contact/visual results, then run the prepared matched original
+reference captures. Whole-region implementation/approval remain open.
+
+V3 progress: Akragas, Catana (3 km), Gela and Lilybaeum are captured; neutral
+contacts pass (Akragas 45 instances, max 0.0000074 m; Gela/Lilybaeum 45 each,
+submicrometre errors). Images inspected for Akragas/Gela/Lilybaeum: original
+town layouts/scenery and native coasts remain. Akragas/Catana miss the adapter
+30 ms ceiling (**32.15/31.87 ms**); Gela/Lilybaeum pass (**28.09/26.64 ms**).
+The circuit continues to find all functional/visual failures before a targeted
+performance repair. Windows WASAPI also logged an output-device error; retain
+it and do not call the console pristine or certify audio from this run.
+Current progress records/captures:
+`godot-prototype/evidence/terrain3d/poc-sicily-regional/2026-12-28T22-04-37/`.
+Potential measured-cost repair after the run: avoid repeated immutable shader
+hash/classification and unchanged uniform-array copies in `poc_render_space.gd`,
+with explicit source shader/code changes still invalidating cached adapters.
+Do not mutate frozen running source/manifests or waive failed timing checks.
+
+V3 has now captured **all 15 original Sicily settlement stops** on v17; all
+checked neutral-building contacts pass. Maximum error among these stops is
+0.0000148 m. No new placement/material/frame/identity failures appeared after
+the contact/optional-label repairs. Strait/cape/orbit/return stops and final
+state/source-hash checks are still running. Two earlier adapter timing failures
+remain; do not convert this in-progress result into a passing regional receipt.
+Prepared reference capture now also includes Akragas and Tauromenium town views
+to compare hillside settlement detail with the original renderer.
+
+**Wider v3 completed 1,052 checks / 19 stops, only two assertion failures**
+(Akragas/Catana adapter 32.15/31.87 ms versus 30 ms ceiling). All 15 original
+towns, 628 town-instance contacts, Strait/capes/selected orbits, Taormina return,
+source hashes, original state/identities and fine budget passed their assertions.
+Completed failed report:
+`godot-prototype/evidence/terrain3d/poc-sicily-regional/2026-12-28T22-04-37/validation.json`.
+The exact checker is archived under `source/tools/` there. Keep the failed record.
+Inspection of Strait frames exposed an additional **middle-distance physical
+water colour boundary**, not covered by the overview-only political repair.
+
+Current candidate **v18**, 107 bindings/source snapshots, parse v22 passed.
+New material-protocol memoization invalidates on source shader/code/path changes;
+unchanged uniform arrays are no longer copied every frame; static ownership
+bindings are cached by actual material/shader and weak entries pruned. Native
+ocean geometry now reuses the original POC fragment shading at distance for both
+physical/political appearance, with the original km phase/fields and shared
+textures/clock. Near ocean remains the accepted demo sandy/rocky response.
+The native far shader disables the original background's wave-patch hole since
+the clipmap covers that space itself. **V18 has not had a GPU run yet.**
+
+**Matched original-renderer reference GPU v1 is active**:
+`.runtime/terrain3d/sicily-island-coast-v2/poc-reference-v1-console.log`, script
+`poc-sicily-reference-capture.gd`, explicit `--poc-plugin-baseline`. Original
+user launcher remains native in-place. This graphics test uses the runner's
+explicit `--test-audio-dummy` switch to avoid the unrelated invalidating Windows
+output device; production audio/launcher unchanged and audio unverified.
+Next: finish/inspect five original reference captures, then GPU-check v18 shader,
+timing and repaired Strait/middle/overview water before regional completion.
+
+Reference v1 completed **20/20 checks / five captures**, original boot with plugin
+explicitly disabled; evidence
+`godot-prototype/evidence/terrain3d/poc-sicily-reference/2026-12-28T22-26-48/`.
+Recorded reference FPS: Etna64, Taormina30, Catana65, Akragas64, Tauromenium61.
+These use the same geographic pose/FOV/window; terrain-relative camera heights
+differ with the two terrain providers, so do not claim identical absolute poses.
+Taormina/Tauromenium original screenshots also expose existing legacy coast/
+inland-water artefacts; preserve the captures as reference, not a visual pass.
+Reference exit logged two ObjectDB leaks; no pristine cleanup receipt claimed.
+
+**Wider GPU v4 is now active on candidate v18**, town-first / test Dummy audio:
+`.runtime/terrain3d/sicily-island-coast-v2/poc-regional-v4-console.log`.
+Next: check native shader compilation immediately, Akragas/Catana timings and
+all original contacts, then inspect Strait physical water and remaining images.
+UI/overview recheck remains necessary for the changed distant-water shader.
+
+V4 has verified the targeted timing repair on v18: settled Akragas adapter
+**18.87 ms** (25 FPS) and Catana **19.27 ms** (23 FPS), both below 30 ms;
+contacts/frame/material checks still pass. Gela/Lilybaeum also captured with no
+assertion failures so far. The adapter improvement does **not** establish original
+FPS parity: reference Akragas/Catana were about 64/65 FPS in their recorded views.
+Current progress/captures:
+`godot-prototype/evidence/terrain3d/poc-sicily-regional/2026-12-28T22-32-52/`.
+Next: finish remaining v4 circuit and inspect the repaired middle-distance ocean.
+
+**Wider v4 passed all 1,052 checks / 19 stops on v18.** Full actual original
+boot, all 15 source towns, native contacts, Strait/cape/selected orbits, Taormina
+return, original state/IDs/source hashes and four-tile budget verified.
+Adapter range **16.49-19.57 ms**, total application **22-34 FPS** at 1600x900.
+Console has only the known certificate error/source-image export warnings; no
+other script/shader/RID/leak errors. Scoped receipt sealed and **139 bindings
+verified** beside `poc-sicily-regional/2026-12-28T22-32-52/validation.json`.
+Inspected Strait images confirm the middle-zoom water-colour boundary is gone.
+
+One remaining visual refinement from those images: the native coast reverted
+to the 100 m parent at 12 km, showing a coarse outline. Current candidate
+**v19** keeps the same bounded four coast tiles through 40 km; native parent
+ocean handles distant water independently, with full-envelope coverage. Near
+demo water retains its existing fine geometry/shore response. Distant original
+standing-wave foam rings are disabled; original physical/chart colour, wind,
+clock and fields remain. No donor raster/terrain assets changed. Parse v23 passes.
+
+**Focused original-boot water GPU v1 is active** against v19:
+`.runtime/terrain3d/sicily-island-coast-v2/poc-water-v1-console.log`.
+`--regional-water-only` checks near, 12 km, 35 km, regional, overview and near
+return; original contracts plus full ocean extent, exactly one native ocean,
+middle-distance fine coast and opposite Calabria's original provider. Prior full
+v18 circuit remains immutable evidence, not relabelled as v19. Next: inspect
+these views, then rerun actual UI/inspection/overview and assemble regional review.
+
+Focused water v1 completed **441 checks / six views** on v19, with three
+overstrict test assertions about hidden neutral cache keys. Actual contacts,
+12/35 km fine coast, ocean coverage, Calabria provider and native frame checks
+passed. Removed the internal cache-key assertion; actual per-instance height
+verification remains. Failed report/captures and checker snapshot retained in
+`poc-sicily-regional/2026-12-28T22-55-49/`.
+
+That run also exposed a **real original shoreline cache error** returning from
+overview: `world_coast.gd.restore_patch` indexed an emptied shared mesh list.
+`remember_patch` and `restore_patch` now shallow-copy the list (same source mesh
+resources/identities), and malformed cached pairs are treated as cache misses.
+This small original-core fix is necessary for the requested original POC's
+zoom/return behavior; no source geometry or settlement layout was replaced.
+Current candidate **v20**, 108 bindings/source snapshots including `world_coast.gd`;
+parse v25 passed. **Focused water GPU v2 is active**:
+`.runtime/terrain3d/sicily-island-coast-v2/poc-water-v2-console.log`.
+Next: require clean overview/return, inspect refined coast/water images, then
+rerun the actual UI regression. The exact-absolute-camera original reference
+capture option is prepared (`--reference-match-native`, parse v24 passed);
+the older reference script was archived beside its existing evidence first.
+
+### Original POC Sicily integration - implementation in progress, 28 December
+
+User directs immediate work in the original POC after the wrong-target correction.
+`world.tscn` now uses `poc_world.gd`, a subclass of its existing
+`northern_italy_world.gd`; the original boot and original game world remain.
+Integration is enabled only under the actual `campaign_boot.gd`, not under the
+separate continuous boot or manually instantiated donor worlds. No launcher
+redirection and no separate viewport/world/city replacement is used.
+
+Added a render-space adapter for the original live nodes: legacy game processing
+keeps kilometre coordinates and its original camera API; draw-time world/camera/
+materials cross to metres in the SAME viewport, with Terrain3D identity/top-level
+nodes. Post-draw restores original transforms, materials, meshes and clips.
+The adapter does not clone actor nodes or instance buffers. Native parent/fine
+land and donor ocean are loaded as resources, retaining the POC's actual trees,
+settlement layouts, labels, UI and development model.
+
+`poc_surface_authority.gd` explicitly distinguishes a local development candidate
+from approved registry publication; original shared query consumers use the same
+service. No eligible regional manifest, public region publication or user approval
+is claimed. Candidate shader ownership excludes the opposite Strait mainland.
+Sicily remains unchecked until actual POC verification and visual work are done.
+
+Diagnostic runs v1-v6 are not acceptance evidence. Fixed the Node `ready`
+signal/member collision, shader integer casts, ImmediateMesh surface preservation,
+the candidate provider's `status=ready` protocol and the original fullscreen ocean
+ownership test after sea-ray reconstruction. Native height probes return finite
+948.77 m parent / 866.10 m fine at the Etna focus. Added bounded adaptations for
+the two exact current POC Italy/Sicily beach shader variants; unrelated donor
+shader review records remain unchanged. Shared shader caches avoid recompiling
+identical terrain/coast sources for each original material.
+
+Headless script parse v7 passed (`.runtime/poc-parse-v7.log`). Original-boot GPU
+v7 is active; no full POC GPU pass or accepted map image exists yet. Earlier v5
+Etna image captured the loading screen, not terrain: the harness now explicitly
+waits for actual startup completion before changing views. Runs v5/v6 were stopped
+as diagnostics. The exact POC launcher now defaults to D3D12/GPU0 for the tested
+RTX adapter while keeping the original default scene, explicit driver overrides
+and headless behavior. Next: resolve GPU/startup/material errors, inspect actual
+Etna/Taormina/Catana map images and verify original live feature IDs, picking,
+terrain contacts and outside-region behavior. Do not count donor-build reports
+as POC completion.
+
+Follow-up during original-POC integration: v7 completed actual startup
+(`DETAIL_VIEW_REVEALED`, 197870 ms) and settled/captured Etna without the earlier
+shader errors, but its map image exposed a render synchronization error. Changes
+in `frame_pre_draw` occurred after SceneTree's transform-notification flush; the
+renderer therefore saw the original camera coordinates against metre terrain.
+The image is diagnostic, not acceptable visual evidence. The adapter now explicitly
+forces transform submission for the original live geometry/camera/sun before draw
+and after restoration, and records the draw-time camera/terrain identity contract.
+V7 was stopped after this finding. Added native ground/water political presentation
+from the original POC's exact border decoration, matched CPU/GPU ownership mask
+sampling dimensions, and retained the original Catana instance identities while
+updating their recorded foundation offsets on fine-surface revisions. Avoided
+unnecessary adapted shaders for mesh-local overlays entirely outside Sicily.
+Headless parse v9 passed. GPU v8 is active against the frozen source hashes captured
+at its start; it additionally checks native height dispatch, km camera projection,
+draw-time coordinates, original UI interaction, static water and Roma legacy queries.
+No complete passing POC GPU report or reviewable Sicily result is claimed yet.
+
+V8 then confirmed the camera synchronization repair in the visible original POC:
+native Etna/coast/ocean plus original live scenery and UI. Draw-time camera error
+was about 0.01 m, both Terrain3D transforms identity, and no material errors were
+recorded. This was still diagnostic: roughly 3 FPS revealed repeated uniform
+copies for the shared material across 1,253 worldwide coast batches. Stopped v8
+after identifying that cost rather than claiming it passed. The adapter now
+refreshes each shared material/mesh once per draw and temporarily culls only
+off-frustum, non-shadow-casting original persistent coast strips; it restores
+their actual visibility after draw. Recent adapter CPU timings are now recorded.
+Original river rebuild signatures include the shared terrain publication revision.
+
+Added **versioned runtime candidate manifest**
+`godot-prototype/data/terrain3d/poc-sicily/v1/runtime.json`: 102 exact source/native
+resource bindings, original boot/world identity, unit/frame/bounds contracts and
+four-tile fine budget. The actual POC plugin verifies these bindings before
+initializing. It explicitly records development-candidate status, incomplete
+regional implementation and no user approval/public region publication. Its
+builder refuses to overwrite a versioned manifest. Parse v11 passed. Original
+launcher argument checks confirm the default boot is retained, D3D12/GPU0 is used
+for graphical POC, explicit Vulkan/GPU1 remains honored, and headless adds no GPU
+override. Shell execution policy required a process-local Bypass for these checks;
+no machine/user execution-policy setting was changed.
+
+GPU **v9 is active** against frozen source hashes and the runtime manifest. Checks
+now include the original 15 Sicily records, actual Catana instance contacts,
+120 steady frames per pose and a 30 ms adapter CPU ceiling, alongside original
+boot/feature IDs/UI/water/camera/query/state checks. Next: inspect all three actual
+map captures and the completed v9 report, fix failures, then broaden coast/input/
+seam evidence. Sicily Implemented and Approved remain open.
+
+Performance follow-up: v9 failed the 30 ms draw-adapter ceiling (Etna, then
+Taormina still in progress) and was stopped; no passing full report is claimed.
+The narrow `poc-render-bench.gd` uses the actual original boot but intentionally
+skips shared-asset warmup, so its report is profiling only. Bench v1/v2 completed
+with about 100 ms adapter cost and ~7 FPS: geometry resource setup/restoration,
+not camera transform submission (~2 ms combined), dominated. Both also reported
+two ObjectDB objects at exit; investigate with verbose output before accepting
+cleanup. Source uniform reads/writes are now batched; original separate UI
+SubViewport geometry is excluded from the map adapter. Replacing offscreen coast
+hide/show with unchanged source-AABB GPU culling did not resolve the main cost.
+
+Current candidate manifest is **v4**, retaining earlier development revisions.
+It binds the current adapter, which now switches only render-server mesh bindings
+for drawing and restores their original RIDs; actual source Mesh/MultiMesh object
+properties and instance buffers stay unchanged. Zero visibility ranges and
+unchanged overrides are no longer written every frame. Parse v12 passed; verbose
+bench v3 is active (`.runtime/terrain3d/poc-bench-v3-verbose.log`). Next: inspect
+its measured cost/cleanup, fix remaining blockers, then repeat the complete original
+boot/Etna/Taormina/Catana validator. The final historical donor receipt still
+verifies all **342 bindings**; the old 149-binding standalone verifier requires
+its documented archived owner/stream substitutions and is not a POC check.
+
+Latest performance checkpoint, superseding v4 above: **runtime candidate v8**,
+103 bindings; headless parse v13 passed. Bench v4 diagnosed the coast filter:
+Godot auto-renames duplicate sibling nodes, so matching the display name skipped
+only one of 1,253 batches. Exact source-shader identity now identifies them;
+bench v5 reduced active coast rows to 28. That alone still cost ~82 ms / 9 FPS.
+Bench v6 moved coast transforms to render-server-only overrides and added the
+accepted far-water shader with the same ownership mask, but mesh binding churn
+still cost ~81 ms / 10 FPS. Neither benchmark proves regional completion. Verbose
+bench v3 identified the cleanup warning as two RefCounted objects with reference
+count zero; a render/main-thread fence did not remove it in bench v6.
+
+V8 stages stable converted mesh/material bindings after the original worldwide
+coast producer finishes deriving its shaders. It retains the actual original
+Nodes, MultiMesh instance buffers, camera, state and geometry data; only mesh/
+material resources for those same nodes are adapted. Original bindings remain
+retained for restoration. Uniform changes from retained source controls merge
+into the live materials without overwriting direct node-control updates. Original
+separate UI viewports retain original resources. Draw time now restores only
+unit-sensitive transforms/clips/environment/ranges and coast render overrides,
+avoiding a mesh rebind for every actor twice per frame. **Bench v7 is active**
+(`.runtime/terrain3d/sicily-island-coast-v2/poc-bench-v7-console.log`). Next: inspect
+timings and actual image, then complete the full original-boot validator and
+address cleanup/remaining feature/coast/contact evidence. Sicily remains incomplete.
+
+Continuation after usage interruption: bench v7 completed against candidate v8.
+Steady adapter mean fell to **28.31 ms**, restoration ~**0.6 ms**, and the sampled
+application was **19 FPS** at 1600x900 on the RTX 3060. No material/unit errors;
+original world/camera still current/visible, no actor clones, identity native
+terrain and camera error ~0.01 m. This is an improvement, not a performance
+completion claim: the isolated benchmark skips normal asset warmup, total frame
+rate remains below the original reference, and the two RefCounted exit warnings
+remain. The actual-source UI regression copy is prepared as
+`tools/poc-ui-validate.gd`, retaining the original test file/evidence.
+
+**Full original-boot GPU v10 is now active**
+(`.runtime/terrain3d/sicily-island-coast-v2/poc-in-place-v10-console.log`), with
+candidate v8 and source hashes frozen. Next: inspect complete Etna/Taormina/Catana
+captures, original 15-record identity/query and Catana contact checks, source
+controls/state, camera/native frame and performance results. Then run the actual
+POC UI suite; resolve concrete failures and broaden island coast/navigation/seam
+evidence. Sicily Implemented and Approved stay open.
+
+Full original-boot v10 completed **98 checks, five failures** against candidate v8.
+All original node/state/site inventories, 15 Sicily source records and native
+queries, Catana contact samples, source UI/header and static-water checks passed.
+The five failures were the 30 ms adapter ceiling at Etna (31.98 ms) / Taormina
+(31.88 ms), and three camera-centre assertions comparing logical viewport
+coordinates to physical window size. The projection assertion now uses the
+original viewport's visible rect and records both values. Completed v10 images
+show actual Etna, native Taormina cliffs/water and Catana in the original POC;
+all three are retained at `poc-sicily-in-place/2026-12-28T20-37-25/` with its
+failed report. **No shader/engine/resource-leak errors** occurred in this full
+normal-startup run beyond the known certificate warning and assertion failures.
+An exact 27-file source archive is bound beside that report before later edits.
+
+Current runtime candidate is **v10** (103 bindings plus exact source snapshots;
+earlier development manifests retained). Original coast classification and its
+fixed kilometre bounds are cached per actual node, reducing repeated source/
+shader property lookups across worldwide batches. Retired source-node bindings,
+derived meshes/materials and source texture references are now pruned; live
+original nodes and buffers stay retained. Prune cost is included in measured
+adapter time. Close merges pending source-control changes before restoring
+original bindings. Parse v15 passed, including the prepared POC UI/inspection suite.
+**Full GPU v11 is active**, frozen against candidate v10. Next: complete and inspect
+its 98 checks/three captures; run `poc-ui-validate.gd` through the actual original
+boot, then continue island-wide close coast/contact/navigation/seam validation.
+
+Full v11 completed **98 checks with only two failures**, both the adapter's
+30 ms ceiling: Etna 31.99 ms, Taormina 30.10 ms; Catana 29.51 ms passed.
+All three camera checks now pass at logical screen (960,540) in a (1920,1080)
+viewport displayed in the 1600x900 window. Other original-node, state, water,
+15-record and contact checks pass. No shader/script/RID/leak errors were recorded.
+Evidence: `poc-sicily-in-place/2026-12-28T20-47-31/validation.json`.
+
+Current runtime candidate **v11**, 103 bindings with exact source snapshots.
+Stable node bindings now skip repeated per-surface discovery; retained source
+controls refresh once per unique material. Mesh-resource structural changes
+invalidate/rebuild derivatives through deferred change notifications; callbacks
+are disconnected on eviction/close. Original nodes and instance buffers remain.
+Parse v16 passed. **Full original-boot GPU v12 is active** against frozen v11
+sources. Next: inspect all three captures and timing/contact/state checks, then
+run the prepared POC UI/inspection regression and broader Sicily travel/orbits.
+
+V12 completed all three views/98 checks but regressed the frame-time ceiling in
+all three. Its global material refresh kept the startup warmup's unused converted
+materials alive through the sweep's own `frame_materials` list, including copies
+whose actual world nodes use original mesh-local materials outside Sicily.
+Other functional checks still passed. Fixed that dependency: only actually bound
+converted overrides and live mesh materials keep derivative/source-control
+references. The refresh list no longer self-pins unused warmup materials.
+Current candidate **v12** (versioned source snapshots and 103 bindings);
+**full GPU v13 is active**. It must finish before claiming a timing fix or POC
+technical pass. UI/inspection and island-wide coverage remain next, with Sicily's
+main Implemented/Approved boxes still open.
+
+**First actual-POC technical integration pass: GPU v13 passed all 98 checks**,
+candidate v12. Evidence:
+`godot-prototype/evidence/terrain3d/poc-sicily-in-place/2026-12-28T21-12-10/validation.json`
+and Etna/Taormina/Catana PNGs beside it. Exact original boot/world, original live
+camera/city/settlement/vegetation/model identities, 35 sites/687 references, all
+15 Sicily source records, native query dispatch, sample Catana contacts, logical
+camera projection, static-water/header controls, unchanged development state,
+identity native terrain and bounded fine tiles passed. Steady adapter means:
+Etna **24.58 ms**, Taormina **21.88 ms**, Catana **22.63 ms**; application
+**27/28/28 FPS** at 1600x900 RTX3060/D3D12. These are measured limited views, not
+a 60 FPS claim or whole-island quality certification. Console v13 has only the
+known certificate startup error/source-image export warnings, with no other
+engine/script/shader/RID/leak errors. The primary source hashes stayed unchanged.
+
+**Actual original-POC UI/inspection regression v1 is active**
+(`.runtime/terrain3d/sicily-island-coast-v2/poc-ui-v1-console.log`). Original UI test
+source/evidence remains intact; the new suite uses the actual original boot and
+also checks separate inspection viewport exclusion, Roman art preview and model
+state preservation. Next: inspect its results/images, seal the passing original-POC
+substep receipt, then verify wider Sicily coasts/towns, orbits, boundaries and
+streaming contacts. Whole Sicily Implemented and Approved remain open.
+
+UI v1 completed 90 checks: only its obsolete three-control menu-count assertion
+failed; actual menu includes the existing regional diagnostic viewer entries.
+Inspection exclusion, Roman art preview/model retention and other UI checks passed.
+It also exposed two shutdown surface-index errors when an original mesh had been
+cleared. Close now restores overrides only for currently existing original mesh
+surfaces. UI v2 replaced the menu count with required/disabled-action checks;
+menu/inspection behavior passed and the surface errors disappeared, but four new
+overview-water extent checks failed. Actual overview images exposed the native
+seabed around Sicily because ocean geometry did not cover the distant island.
+
+Native property roundtrip (`.runtime/poc-ocean-property-roundtrip.log`) proved the
+installed plugin clamps ocean spacing to **100 m** despite its open-ended hint.
+Current candidate **v14** adjusts both supported ocean mesh size (64/128/256) and
+quantized spacing within the cap, preserving actual plugin ocean rendering. It
+also invalidates original neutral-settlement terrain metadata on native detail
+publications; that existing producer otherwise keys height reuse only by legacy
+resident tile names. Actual POC source layouts/records remain authoritative.
+**UI v3 is active** with explicit overview coverage telemetry. Next: inspect its
+overview/inspection captures and complete console, then run final close/wider
+Sicily validation against this revision before claiming completion.
+
+### Corrected target and withdrawn Sicily completion claim - 28 December
+
+The user explicitly corrects the destination: edit the actual POC opened by
+`.\godot-prototype\run.ps1 -View etna`, incorporating the existing donor-build
+plugins one region at a time. The agent mistakenly continued the separate
+continuous renderer and labelled Sicily implemented. That is not POC completion.
+
+Read-only launch trace verified `run.ps1` -> project default
+`campaign_boot.tscn` -> `world.tscn` / `northern_italy_world.gd` / `world.gd`.
+The separate `campaign_continuous_boot.gd` adds a native owner that hides the
+original world. That approach is not the requested target. No launch command,
+runtime code, source assets or completed evidence was changed in this correction.
+
+Reopened Sicily's main Implemented checkbox; Approved remains unchecked.
+The earlier component checks are explicitly retained as donor-build evidence,
+and a separate POC implementation checklist is now open. The immutable 342-binding
+receipt and previous technical reports remain historical evidence for their
+actual separate-build scope, not proof of POC integration or user acceptance.
+
+Next concrete action: follow the original POC's existing shared authority and
+regional migration registry/render hooks, resolve the kilometre/metre contract,
+then integrate a small Sicily coast section directly into that POC with its
+original features and detail retained. Verify via the exact POC command before
+expanding through Sicily. No new migration-scope approval is needed.
+
+### Separate-build Sicily implementation - historical, superseded target
+
+**Current status: Sicily Implemented checked, Approved unchecked.** Read
+[SICILY-COAST-2026-12-28.md](SICILY-COAST-2026-12-28.md) and
+[the final review gallery](../../godot-prototype/evidence/terrain3d/sicily-coast-2026-12-28/final_v1/review.html).
+This is actual continuous-map integration and evidence, not a standalone demo or
+planning-file cutover. Global runtime registry/campaign cutover remains false;
+all other whole-region implementation/approval rows remain open.
+
+Review with the existing launcher:
+`.\Open-Continuous-Campaign.cmd --view=etna` (original Etna production pose),
+or `--view=catana` for the close city preset. Original POC reference remains
+`.\godot-prototype\run.ps1 -View etna`. F11/Escape and normal window controls
+are retained. Normal production boot passes 10 checks, loading screen releases
+with zero pending visible detail, and no original rendering. Measured test boot
+takes 99.531 s overall, including 70.739 s under the native loading cover; allow
+roughly 1-2 minutes for first loading on this machine.
+
+Final completed verification, all processes exit 0:
+
+- Native cold reopen: **2,622** checks / all **69** regions. Source oracle:
+  **3,906** checks / all **61** source rings represented. New coast tile edges:
+  **49** checks / **6,272** probes / max **0.0001221 m** parent difference.
+- Routing **25** checks; actual continuous feature/contact/travel **249**;
+  UI/window **87**; additional coast/island/strategic/GPU-ground **40**.
+  All 15 source settlement identities retained; Catana 363 source house/roof
+  pairs with supports, three original street routes; unsafe town footprints
+  remain excluded by the existing native land/grade policy. Original Sicily
+  construction/farm/harbor eligibility remains unconfigured, with no invented
+  functional sockets or approved research records.
+- Final shared-fine regression **58** checks:
+  `shared-fine-stream/2026-12-28T15-57-29/validation.json`, zero source error,
+  zero renderer switches, minimum **7,156** visible instances, max four fine
+  tiles, six publications, persistent terrain/camera/world through Strait,
+  Sicily, Etna and return. Normal production boot **10** checks:
+  `sicily-launch/2026-12-28T16-01-12/validation.json`.
+- Final matched-camera/source/evidence audit **447** checks, eight ready views,
+  zero camera position/FOV error, max basis error 1.7763568394002505e-15.
+  All eight final images and the additional coast/island/UI/boot witnesses
+  inspected. Source/reference images remain intact; no exact visual equality
+  or user approval is claimed from technical checks.
+- Immutable `final_v1/receipt.json`: **342 SHA-256 bindings**, report counts
+  **3906 / 49 / 25 / 249 / 87 / 40 / 58 / 10 / 447**. Includes all new native
+  files, original archive/data, final code and captures, positive/failed logs
+  and preserved first-pass receipt with its two archived source revisions.
+  Verify: `node godot-prototype/tools/campaign-sicily-coast-review.mjs --verify`.
+
+Final positive consoles are archived under `final_v1/logs/`. Only known sandbox
+root-certificate startup errors and existing source-image export warnings remain;
+no other engine/script/shader errors or resource leaks in those completed runs.
+Failed v1 bounds/import, first oracle, review-v1 test assumption and review-v2
+Strait defect records remain labelled diagnostics; do not overwrite them.
+
+Practical limits: authored shelf/interpolated coastal relief are not measured
+bathymetry/new survey data. Five subgrid shore-side ambiguities remain recorded.
+Distant views retain existing coarser terrain/flat-water LOD. Measured 120-frame
+Catana samples: close median **28.531 ms**, p95 **33.069 ms**; regional median
+**20.033 ms**, p95 **25.637 ms**, RTX 3060 D3D12, 1600x900. Contact refresh max
+**276.6 ms** in the full review run, occurring on publication rather than every
+frame. Cold loading/publication hitches and subjective PBR/color preferences
+are visible review considerations, not a 60 FPS or visual-approval guarantee.
+
+**Next concrete action: the user reviews Sicily.** Keep Approved unchecked until
+their explicit acceptance; respond to any visual corrections in Sicily first.
+After that, continue the authorized Italy/Latium package, Roma -> Ostia -> Aricia.
+No new launcher, original-renderer fallback, global cutover, art redesign, commit
+or push was performed. All test processes have completed; files remain local.
+
+### Whole Sicily coast continuation - 28 December, historical progress
+
+User asks to continue until Sicily is done and ready for their review, without
+stopping for each substep. Approval stays open. Continuing from the verified first
+quality pass below. New coast work targets actual source-aligned geometry rather
+than another material-only fix. Existing frozen derivatives remain intact.
+
+Added `tools/terrain3d-sicily-coast-native.gd`, a new derivative importer/cold verifier
+and source exporter. Headless export exits 0: all 12 original parent regions copied
+read-only into `.runtime/terrain3d/sicily-island-coast-v1/original-parent.rf`.
+Known sandbox certificate startup error remains; no native data saved over sources.
+
+Continuation checkpoint: `island-coast-v2` now supplies the continuous Sicily
+scene, with 12 graded 100 m parent regions, 49 sparse 25 m coastal regions and
+four regions each for preserved Taormina/Etna detail. All 69 native regions cold
+verify: **2,622 checks**, maximum import error 1.14e-13 m. V1's smaller coastal
+regions exceeded Terrain3D's region-index bounds; retained failed diagnostic,
+not production. V2 fits those bounds and loads all 69 regions.
+
+Independent source oracle passes **3,906 checks**: exact 14,887 original coast
+segments/61 closed rings, all 61 rings represented by positive land nodes, zero
+clear-shore side errors (old parent negative control has 786). Five probes within
+one 25 m grid diagonal of adjacent shore remain explicitly reported as subgrid
+uncertainty. Protected Taormina/Etna inner cores and control bytes match originals.
+The first oracle used Godot float32 long-ray polygon tests, which produced false
+side results; the passing revision uses independent float64 winding numbers.
+
+`sicily_coastal_map.gd` feeds CPU resources into the existing bounded four-tile
+fine owner; it does not create a second island-wide GPU ground. Old frozen source
+assets/manifests remain unchanged. The new ocean response covers the island,
+retaining the accepted plugin water with 4 m coastal ocean vertices. Eight matched
+GPU geometry captures completed (exit 0) in
+`sicily-coast-2026-12-28/geometry_v1/native-ground/`; Catana, Akragas, Lilybaeum,
+Panormus and Etna inspected so far. Whole-island implementation is still open.
+
+GPU runs use workspace `.runtime/gd` child-only APPDATA/LOCALAPPDATA to permit
+shader caching in this sandbox. Geometry-v1 has the known root-certificate startup
+error and source-image warnings; no shader-cache write errors. Earlier Catana
+smoke had cache errors and remains diagnostic only.
+
+Next: validate the newly added native settlement contact/camera/picking adapters,
+restore original research-town labels without approval promotion, inspect remaining
+views, and finish GPU travel/water/UI/save/contact/performance evidence before
+marking Sicily ready for user review. Do not promote standalone scenes to completion.
+
+12:54 continuation: geometry-v1's eight views now inspected, including preserved
+Taormina/Giardini and the interior. `campaign_sicily_labels.gd` restores the 13
+unapproved town labels and source physical label scaling; native Sicily clicks
+use the native camera, and interactive camera height uses the native surface.
+Contact smoke exits 0, 747 Catana source parts retained, 364 support foundations
+and 156 original-route street segments; refresh cost about 304 ms (publication
+event, not per frame). Review-v1 proves Akragas 45 houses and Catana 363 house/roof
+pairs within 1.3 cm native corner error, roads within 1.5 cm, then stops on a
+validator bug assuming research records have approved-site `key` fields. Closed
+that diagnostic normally; fix uses existing record name only for evidence filenames,
+leaving canonical IDs unchanged. No completed review report for that failed run.
+Catana close sample: 120 frames, median 29.257 ms, p95 32.294 ms, RTX 3060 D3D12.
+This is one scoped steady sample; full review/performance still pending. Parent
+ocean now also uses the new source shore field so distant views retain wash.
+
+13:02 continuation: review-v2 completes all 15 source settlement contact checks;
+maximum placed-house corner error 0.091 m, zero invalid placed corners/supports.
+Catana retains 363 original house/roof pairs, 747 source parts, 364 foundations
+and all 156 original street segments. Native picking, modal guards, 16 pitch/yaw
+poses, water freeze/resume and regional raster fidelity pass so far. Final travel
+uncovers a genuine retained-envelope bug: Sicily can keep mainland Pellaro after
+crossing the Strait. New native-owner override resolves the overlap from the
+original island mask on warm travel as well as cold start. Source base behavior
+stays unchanged. Review-v2 uses the pre-fix code and must remain diagnostic until
+the final passing rerun; prior source snapshot archived under
+`sicily-coast-2026-12-28/runtime-before-strait-fix-v1/`.
+
+All 49 new coast tile perimeters independently stitch to the new native parent:
+49 checks, 6,272 probes, maximum 0.0001221 m difference. Report is in
+`sicily-coast-seams/`; GPU mask/support contribution and actual island/cape review
+still to finish. Do not mark Sicily complete from these partial results.
+
+13:07 checkpoint: final review-v3 exits 0 and passes **249 GPU checks** at
+`sicily-review/2026-12-28T13-02-54/validation.json`. All 15 town contacts, native
+picking and modal guards, 16 pitch/yaw poses, interactive native camera targeting,
+water freeze/resume, revised coastal raster/control fidelity and isolated six-site
+save roundtrip pass. Sicily -> mainland Pellaro -> retained Sicily -> Etna now
+passes with one persistent camera/world/fine terrain. Two cached regional sources,
+one warm reuse; original renderer stays hidden. Console contains only the known
+certificate startup error and existing source-image warnings, no new engine/
+script/shader errors or leaks. Keep review-v2 failed routing report unchanged.
+Remaining before user handoff: continuous Sicily UI/window regression, additional
+Egadi/cape/strategic GPU witnesses, final matched captures/audit/receipt and the
+existing shared-fine travel regression. Region approval remains unchecked.
+
+15:50 resume after the user's token interruption: continuing the same authorized
+Sicily work. Actual continuous Sicily UI/window run exits 0: **87 GPU checks**,
+`sicily-ui/2026-12-28T15-49-06/validation.json`. Navigation/tabs, original panel
+selection, search, modal focus/input, chrome, small/normal resize and F11/Escape
+fullscreen restoration pass while native Sicily remains the visible owner.
+Complete console is `.runtime/terrain3d/sicily-island-coast-v2/ui-v1-console.log`:
+known certificate startup error only, existing export warnings, no other engine/
+script/shader errors or leaks. Additional Egadi/cape/strategic/GPU-ground witness
+run is active. Next: finish that run, inspect its images, final matched captures
+and shared-fine regression, then publish the review gallery/receipt and update
+Implemented separately from Approved. No Sicily approval is inferred.
+
+15:55 checkpoint: additional perimeter run exits 0, **40 GPU checks** at
+`sicily-perimeter/2026-12-28T15-50-02/validation.json`. Favignana, Marettimo,
+Levanzo, Capo Passero, south sandy/north rocky coast and 110 km distant Sicily
+views complete; native strategic political mode passes. The record named
+`whole-sicily` is a 110 km distant view, not an assertion that the entire island
+fits in its frame. New coastal ground changes **2,681,349 image bytes** when
+disabled with all ocean hidden, proving actual GPU land contribution separately
+from water. No new engine/script/shader errors or leaks. Favignana, Marettimo,
+Capo Passero and distant/political images inspected so far; remaining images will
+be inspected with final matched captures. Matched final capture run is active;
+then finish shared-fine regression and normal boot/production Etna smoke, archive
+final logs and audit bindings. No region implementation/approval claim yet.
+
+### First Sicily quality substeps implemented and verified - 28 December
+
+Read [SICILY-QUALITY-PASS-2026-12-28.md](SICILY-QUALITY-PASS-2026-12-28.md)
+and its final comparison gallery. Sicily remains first and partially implemented;
+no whole-region implementation, visual parity or new user approval is declared.
+
+Implemented in the existing continuous native owner:
+
+- Sicily source POC sun direction/bias and camera-scaled shadow range, retaining
+  accepted native energy/color/environment and ocean. Regional woodland shadows
+  return at Akragas, Panormus and the interior.
+- Sicily coarse inland grass/cliff blend follows the POC slope endpoint, removing
+  the sampled interior's repeated pale rock rows. Original fine-coast materials
+  remain intact. When the Etna landmark is active, its original parent blend is
+  retained as well to preserve volcanic rock treatment and avoid a new art join.
+- Native instance batches clear before raster-region removal. This closes the
+  reproduced fine-coast -> coarse-interior retirement failure. Source height,
+  control/color maps, frozen assets/manifests, ocean/LOD and identities are intact.
+
+Final verification, all completed processes exit 0:
+
+- Lighting isolation/conversion: **38** headless checks,
+  `sicily-lighting/2026-12-28T11-08-33/validation.json`.
+- Targeted retirement: **20** GPU checks, zero source error,
+  `sicily-fine-retirement/2026-12-28T11-21-27/validation.json`.
+- Final shared-fine travel: **58** GPU checks, zero source error/switches, minimum
+  **7,156** visible instances, four-tile maximum and six publications, persistent
+  fine owner through Strait/Sicily/Etna/detail changes. Report:
+  `shared-fine-stream/2026-12-28T11-31-52/validation.json`.
+- Final capture audit: **373** checks, eight matched locations, zero camera-position
+  and FOV error, maximum basis error 1.7763568394002505e-15; unchanged ground/query
+  samples and **45** frozen source/native/ocean preservation bindings.
+- Sicily source/native identity census: all **15** presentation records match
+  ID/name/coordinates/approval status, including two approved anchors. This does
+  not certify their rendered placement, port access or interaction.
+- Immutable `receipt-v2.json`: **149 SHA-256 bindings**, four passing reports
+  (38 / 20 / 373 / 58), zero binding failures. No source-control publication was
+  performed; changes and retained evidence are in this local workspace.
+
+Final document/code whitespace checks pass; milestone/tracker/gallery links
+resolve; all 65 whole-region implementation/approval rows remain open with Sicily
+first. Receipt re-verification passes 149 bindings with zero failures. No Godot
+test process remains running.
+
+Quality evidence root:
+`godot-prototype/evidence/terrain3d/sicily-quality-2026-12-28/v1/`.
+Use `comparison-v2.html` and `capture-audit-v2.json`; final Etna witness is
+`native-etna-v3/`. Original/before/lighting/material phases and two Etna iterations
+are retained: 34 captures total. First coarse-only Etna join and green-summit
+revision were rejected visually; neither is approval. Their reports/source
+snapshots remain diagnostic, without overwriting earlier completed evidence.
+
+Before/lighting/first-ground runs reproduced 98 null-mesh errors after their
+last capture; their consoles also reported leaked dependencies/storage buffers.
+After instance retirement correction, the targeted retirement, final Etna and
+final travel runs have no engine/script/shader/resource/leak errors other than
+known sandbox root-certificate startup errors. Source-image export warnings
+remain. Logs are archived with the new evidence; final travel's console tail
+also covers process exit. This is scoped lifecycle evidence, not all-map closure.
+
+Screenshots are not performance benchmarks. Coarse Sicily shoreline stair steps,
+missing graded shores outside the accepted fine patch, regional water facets,
+full contact/picking/save certification, all-angle boundary checks and whole-map
+visual parity remain open. Implemented substeps are checked separately from
+Approved in the regional tracker; complete Sicily boxes remain unchecked.
+
+**Next concrete action:** refine the coarse Sicily coastline from original coast
+geometry under a new derivative revision, starting Catana/Akragas matched views.
+Preserve Taormina/Giardini's accepted plugin cliffs/beaches/ocean, Etna treatment
+and shared query ownership; verify geometry and contacts, not just material color.
+Italy/Latium follows Sicily. Do not resume geographic expansion or Thrace first.
+
+### Per-region implementation / approval tracker; Sicily first - 28 December
+
+Updated [REGIONAL-QUALITY-CHECKLIST.md](REGIONAL-QUALITY-CHECKLIST.md) with a main
+table separating geographic regions and independent Implemented / Approved
+checkboxes across 65 geographic rows. Original compound work areas are split into named geographic rows;
+the original 18-wave, 25-source, 21-detail-entry and 17-witness inventories remain
+as supporting coverage lists. Added a separate Sicily component table. The prior
+accepted native ground/ocean/coast baseline is implemented and approved only for
+that baseline scope. Etna's perimeter repair is implemented with the recorded
+206 GPU / 31 window / 58 travel checks, without inventing user approval of the
+repair or whole island. Complete-region boxes remain open.
+
+Document verification exits 0: 65 unique regional rows, Sicily first, independent
+implementation/approval boxes with all complete regions open, original 18 plan
+rows retained, checklist links resolve and both edited files have no trailing
+whitespace. No new technical acceptance or user approval was inferred.
+
+Documentation only: no runtime/asset/manifest/save changes, no new GPU capture and
+no new regional visual acceptance. POC detail/shore/woodland matching remains open.
+The latest requested order is Sicily first, then Italy/Latium; prior chronological
+checkpoints below preserve their original instructions and are superseded.
+
+**Next concrete action:** capture new matched Sicily views at Etna/Catana,
+Akragas, west/interior and sandy/rocky coasts. Preserve the accepted native ocean
+and shared height/query authority. Implement the first remaining Sicily quality
+correction, record technical evidence in Implemented, then record the user's
+regional visual acceptance separately in Approved. Do not widen to Latium first.
+
+### Italy / Latium priority and regional quality checklist recorded - 28 December
+
+Recorded the user's two exact commands and created
+[REGIONAL-QUALITY-CHECKLIST.md](REGIONAL-QUALITY-CHECKLIST.md). It retains all
+18 geographic rows of the approved plan, all 25 current physical height sections
+(exact name-set match to the frozen inventory), all 21 existing native detail
+catalog entries, all 17 previous GPU review witnesses, and individual checkboxes
+for the 18 approved Tiber/Latium anchors. Shared-foundation and final continuity
+gates are tracked separately. Tables overlap and are not additive region counts.
+The POC launcher's Etna starting view does not limit the inventory to Sicily.
+The continuous launcher currently starts at Pellaro; Sicily is inspected within
+that campaign as the accepted plugin coast/water/cliff reference.
+
+Verification: checklist construction exits 0; 18 plan rows extracted; 25 current
+physical section names equal the frozen set; 21 catalog entries and 17 prior
+witnesses retained. All renewed quality acceptance boxes remain open. This is a
+documentation checkpoint only: no runtime, terrain, assets, manifests, save or
+identity changes; no new GPU run or visual acceptance. The earlier Etna repair
+and audit evidence remain intact. Whole-map POC quality remains unfinished.
+
+**Next concrete action:** capture new matched Roma/Tiber, Ostia estuary/coast and
+Aricia/Alban Hills before images, plus a source-appropriate rocky/cliff witness.
+Use fresh evidence paths and preserve Sicily's accepted native pipeline. Implement
+one bounded Latium coastal section with plugin ground/cliffs and native water,
+then verify POC-level detail, shared terrain contacts and camera/seam behavior
+before widening the pass. Thrace remains on the checklist but is no longer first.
 
 ### Etna exposed perimeter repaired and verified — 23 December
 

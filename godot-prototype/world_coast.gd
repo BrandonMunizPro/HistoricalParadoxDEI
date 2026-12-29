@@ -47,15 +47,18 @@ func protected_field_slots():
 	if field_texture!=null:slots.append(field.textures.find(field_texture))
 	return slots
 func remember_patch(key,meshes,bounds,texture,stats):
-	patch_cache[key]={"meshes":meshes,"bounds":bounds,"texture":texture,"stats":stats,"slot":field.textures.find(texture)}
+	# The active list is cleared on release. Cache its own list while retaining
+	# the exact same mesh resources, so zooming out cannot empty a cached patch.
+	patch_cache[key]={"meshes":meshes.duplicate(),"bounds":bounds,"texture":texture,"stats":stats,"slot":field.textures.find(texture)}
 	cache_order.erase(key);cache_order.append(key)
 	while cache_order.size()>cache_capacity:
 		patch_cache.erase(cache_order.pop_front());metrics.cacheEvictions+=1
 	metrics.cacheEntries=patch_cache.size()
 func restore_patch(key):
 	if not patch_cache.has(key):return false
+	if patch_cache[key].meshes.size()!=2:return false
 	var entry=patch_cache[key];cache_order.erase(key);cache_order.append(key)
-	global_mode=true;field_texture=entry.texture;patch_bounds=entry.bounds;patch_key=key;global_meshes=entry.meshes;beach.mesh=entry.meshes[0];surf.mesh=entry.meshes[1];built=true
+	global_mode=true;field_texture=entry.texture;patch_bounds=entry.bounds;patch_key=key;global_meshes=entry.meshes.duplicate();beach.mesh=global_meshes[0];surf.mesh=global_meshes[1];built=true
 	for reference in materials:
 		var mat=reference.get_ref()
 		if mat!=null:bind_global(mat)

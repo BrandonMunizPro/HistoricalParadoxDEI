@@ -1,0 +1,35 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+const project=path.resolve('godot-prototype');
+const revision=process.argv[2]??'v1';
+if(!/^v[1-9][0-9]*$/.test(revision))throw Error('Use a version such as v2.');
+const destination=path.join(project,`data/terrain3d/poc-sicily/${revision}/runtime.json`);
+if(fs.existsSync(destination))throw Error('Retain versioned runtime manifests; choose a new revision.');
+const bindings={};
+const bind=file=>{bindings['res://'+file]=crypto.createHash('sha256').update(fs.readFileSync(path.join(project,file))).digest('hex');};
+for(const file of ['world.tscn','run.ps1','campaign_boot.gd','campaign_boot.tscn','world.gd','northern_italy_world.gd','poc_world.gd','poc_surface_authority.gd','poc_render_space.gd','poc_sicily_plugin.gd','poc_sicily_ownership.gdshaderinc','sicily_native_map.gd','sicily_native_ground_detail.gdshaderinc','campaign_fine_support.gd','terrain_campaign_materials.gd','terrain_surface_authority.gd','terrain_coordinate_frame.gd','terrain_campaign_ground_shader.gd','political_map.gdshaderinc','reference_borders.gdshaderinc','coast_baseline.gd','italy_sicily_surface.gd','coastal_beach.gdshader','addons/terrain_3d/extras/shaders/M_ocean.tres','addons/terrain_3d/extras/shaders/ocean_shader.gdshader','tools/poc-sicily-manifest-build.mjs'])bind(file);
+const base='data/terrain3d/sicily-native/island-coast-v2/';
+bind('campaign_water_lod.gd');
+for(const file of ['ocean/ocean_surface.gdshader','ocean/strategic_water.gdshaderinc'])bind(file);
+for(const file of ['manifest.json','water-shore-type.res'])bind(base+file);
+bind('data/terrain3d/sicily-native/sicily-original-land.png');
+for(const group of ['parent','taormina','etna','coast']){
+ const file=base+group+'/manifest.json';bind(file);
+ const manifest=JSON.parse(fs.readFileSync(path.join(project,file),'utf8'));
+ for(const [name,expected] of Object.entries(manifest.nativeHashes)){
+  const resource=manifest.nativeDirectory.replace('res://','')+'/'+name;bind(resource);
+  if(bindings['res://'+resource]!==expected)throw Error('Donor native resource changed: '+resource);
+ }
+}
+const result={schemaVersion:1,id:'sicily-poc-in-place-'+revision,mode:'development_candidate',entry:'res://campaign_boot.tscn',world:'res://world.tscn',providerId:'poc-sicily-candidate-v1',bounds:{west:12,south:36.4,east:15.8,north:38.35},frameOriginLonLat:[15.305,37.854],metresPerNativeRenderUnit:1,metresPerGameplayUnit:1000,sharedAuthority:'original world.terrain_surface_authority',maximumFineResident:4,donorRoot:'res://'+base+'manifest.json',bindings,regionalImplementationComplete:false,userApproved:false,approvedRegionPublication:false,scope:'Native Sicily ground/coast/cliffs/ocean development candidate inside the actual original POC. The original scene, camera, actors, state, UI and unmigrated regions remain. Technical/visual regional completion gates and explicit user approval remain open; donor evidence does not certify POC integration.'};
+result.sourceSnapshots={};
+for(const file of Object.keys(bindings)){
+ if(!/\.(gd|gdshader|gdshaderinc|ps1|tscn|mjs|tres)$/.test(file))continue;
+ const relative=`data/terrain3d/poc-sicily/${revision}/source/${file.slice(6)}.txt`;
+ const snapshot=path.join(project,relative);fs.mkdirSync(path.dirname(snapshot),{recursive:true});
+ fs.copyFileSync(path.join(project,file.slice(6)),snapshot,fs.constants.COPYFILE_EXCL);
+ result.sourceSnapshots[file]='res://'+relative;
+}
+fs.mkdirSync(path.dirname(destination),{recursive:true});fs.writeFileSync(destination,JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify({manifest:path.relative(project,destination),bindings:Object.keys(bindings).length,regionalImplementationComplete:false,userApproved:false}));

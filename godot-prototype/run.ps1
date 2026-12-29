@@ -6,8 +6,10 @@ if($View -eq 'continuous'){$arguments=@('--path',$PSScriptRoot,'res://campaign_c
 elseif($Continuous){$arguments=@('--path',$PSScriptRoot,'res://campaign_continuous_boot.tscn','--',"--view=$View")}
 if($Continuous -or $View -eq 'continuous'){
 	$arguments+='--geographic-only'
-    # Vulkan currently enumerates only Intel on this machine. D3D12 adapter 0
-    # exposes the tested RTX 3060; callers can explicitly override the driver.
+}
+# The original POC now uses Terrain3D too. Select the tested discrete adapter
+# for either boot; preserve explicit driver/GPU overrides and headless mode.
+if(-not $Headless){
     if(-not $RenderingDriver){$RenderingDriver='d3d12'}
     if($GpuIndex -lt 0){$GpuIndex=0}
 }
