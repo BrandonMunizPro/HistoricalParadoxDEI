@@ -2,7 +2,7 @@
 
 ## Active objective
 
-Italy implementation in progress, 29 December: active runtime candidate **v33**,
+Italy implementation in progress, 29 December: active runtime candidate **v35**,
 210 bound inputs. First Ostia witness now joins the existing geographic fine
 dataset selection, sharing its four-region owner rather than adding a second
 fine terrain. New disjoint development-candidate authority support retains Sicily
@@ -62,9 +62,45 @@ existing `world.gd::_process` distance-dependent near/far policy fixes that test
 setup. Hue-based antialias recognition and callback cleanup were also corrected.
 Runtime remains V33: no production camera/terrain changes for these retries.
 
-Next concrete implementation action: measure the Ostia ownership perimeter
-against the original outside provider, inspect seam travel and river/harbor
-presentation, then qualify/regrid Roma and Aricia into this same bounded owner.
+Next concrete implementation action: qualify the original POC's neighboring
+height/coast sources and author an immutable terrain-frontier join that preserves
+the present interior field and shares CPU/GPU authority. Inspect all four joins
+and travel before extending to Roma/Aricia through the same bounded owner.
+The native integration milestone is committed and pushed as `266a4883`.
+The subsequent actual-boot perimeter audit fails seven of 744 assertions at
+`poc-italy-ostia-seams/2026-12-29T22-00-59/`, unsealed with exact source/log/four
+captures. Raw underwater comparisons include the original height clamp, but
+exposed points still differ up to **15.5752 m east / 23.9385 m north**. The west
+capture shows a sharp native/original water shading boundary. These are OPEN.
+
+Candidate **v35**, 210 bindings, completes the scoped west-water repair:
+Italy retains the native ocean clipmap but uses campaign water shading; Sicily's
+near material is restored on return. The v34 full-scene diagnostic was stopped
+after its initial Ostia/estuary captures. A fast resource-only regression exposes
+a v34 parameter-restoration bug when Italy
+changes from far to near before returning to Sicily: saved native values must be
+restored rather than reading defaults through the far shader. V35 fixes that and
+preserves current clipmap tracking; the resource-only fixture regression passes,
+exit 0, known certificate warning only. Logs/exact test helper are retained under
+`poc-italy-water-state/2026-12-29/`. Preserve V34 as a diagnostic revision.
+`poc-italy-water-join-v35` passes **269/269**, exit 0, clean log beyond known
+warnings. Its **222-input receipt** seals and re-verifies at
+`poc-italy-water-join/2026-12-29T22-15-48/receipt-v2/receipt.json`. Five views
+retain original camera/actors/state. Seven paired west-boundary colour probes
+before and after travel show maximum RGB-vector step **0.002133**, below the
+fixed 0.04 floor/adjacent-variation limit. West, estuary and Sicily-return captures
+were inspected: west water shading is continuous; native Sicily near-water
+shader identity and four parameters are restored. Terrain frontier discrepancies
+and the existing river ribbon remain open. The older field/land/integration
+receipts above are explicitly V33 evidence; V35 changes water state/shading only.
+
+The subsequent resource-only proposed-parent comparison at
+`poc-italy-frontier-parent/2026-12-29T22-24-31/` fails **two of 504 checks**.
+The central-Italy 100 m native parent matches north/west, but exposed boundary
+differences remain **8.7381 m east / 82.6385 m south**. Keep it unsealed and do
+not adopt that parent alone as a seam repair. The original Ostia 25 m donor is
+only 12.8 km wide, so it also cannot cover this whole 16.352 km witness boundary.
+Use the actual neighboring original sources for the next join qualification.
 Do not reuse the rejected 16 m approximation as the authoritative surface. The
 original straight river ribbon, outer seams, Italy vegetation and the remaining
 mainland coverage are still open. Whole Italy remains incomplete and unapproved;

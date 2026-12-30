@@ -6,7 +6,7 @@ Roma / Ostia / Aricia subsection, not a separate regional approval stop. See
 [the Italy block](POC-ITALY-MIGRATION.md). Continue editing the actual original
 POC; keep its camera, live settlements, gameplay and shared authority.
 
-## Current milestone: baseline and donor qualification
+## Baseline, donor qualification and initial Ostia integration
 
 `tools/poc-latium-baseline-capture.gd` runs `campaign_boot.tscn`, retains Sicily
 v30, checks the three original settlement identities, and records Roma, Ostia,
@@ -39,8 +39,11 @@ The subsequent scoped Ostia integration is recorded in
 owner, preserves the original 8 m height field and masks native water on dry land.
 Its actual-boot 1,006 checks and 219-input receipt do not complete this section.
 Rendered-land zoom isolation also passes 395 checks (sealed 239-input receipt).
-Next verify
-outer seams, river/port presentation and then extend to Roma/Aricia. Preserve
+V35 also passes 269 original-boot west-water-join/Sicily-return checks with a
+sealed 222-input receipt. The land frontier still fails comparison (up to
+15.5752 m east / 23.9385 m north against the original outside provider).
+Next repair
+outer land joins, verify river/port presentation and then extend to Roma/Aricia. Preserve
 actual sandy shores; include cliffs only where source geography warrants them.
 Whole Italy remains unchecked and unapproved.
 

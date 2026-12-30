@@ -18,7 +18,7 @@ implementation/verification sections, not separate regional approval stops.
 
 | Section | Required coverage | Current status |
 | --- | --- | --- |
-| Tiber / Roma / Ostia / Aricia | Cities, estuary, river, harbor approaches and Alban Hills | Ostia v33 passes 1,006 original-boot checks (219-input receipt), 395 rendered-land zoom checks (239-input receipt) and 48,394 resource checks (215-input receipt). Roma/Aricia integration, river presentation and outer seams remain pending |
+| Tiber / Roma / Ostia / Aricia | Cities, estuary, river, harbor approaches and Alban Hills | Ostia v33 passes 1,006 original-boot, 395 rendered-land zoom and 48,394 resource checks with sealed receipts. V35 west-water join/Sicily return passes 269 checks (222-input receipt). Terrain frontier audit fails; Roma/Aricia integration, river presentation and outer land joins remain pending |
 | Remaining Latium | All 15 original anchors and remaining presentation/research records | Pending |
 | Campania | Existing towns, volcanic relief, coast and inland connections | Pending |
 | Etruria | Source towns, plateaus and coast | Pending |
@@ -64,3 +64,18 @@ V31's missing water and coast coroutine error, and V32's
 water over dry lowland, remain diagnostic history. Visual quality, river/estuary
 details and outer seams remain open. Continue remaining Italy sections within
 this block; a local witness does not complete the peninsula.
+
+Active v35 repairs the sharp west water shading boundary while retaining the
+native ocean clipmap and original 8 m dry-land mask. Its original-boot 269 checks
+pass, with five views and a sealed/re-verified 222-input receipt. Native Sicily
+near-water shader identity/parameters are restored after travel. The independent
+resource-only state regression covers distant-to-near travel and current clipmap
+tracking. West, estuary and Sicily-return captures were inspected.
+
+The terrain frontier remains a blocker: the v33 original-outside-provider audit
+finds exposed differences up to 15.5752 m east and 23.9385 m north. Its submerged
+height comparisons have separate legacy-clamp semantics. A resource-only check
+also rejects simply loading the existing 100 m native parent: two edges still
+disagree (up to 82.6385 m). The old Ostia 25 m donor covers only 12.8 km. Next
+qualify the actual original neighboring height/coast sources and author a joined
+frontier that preserves the interior and shared authority, then extend coverage.

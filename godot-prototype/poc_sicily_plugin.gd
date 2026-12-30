@@ -2,7 +2,7 @@ extends Node3D
 ## Plugin land/ocean inside the ORIGINAL POC world and viewport. No donor world,
 ## substitute settlement layouts, sibling viewport or hidden reference scene.
 const BASE="res://data/terrain3d/sicily-native/island-coast-v2/"
-const RUNTIME="res://data/terrain3d/poc-sicily/v33/runtime.json"
+const RUNTIME="res://data/terrain3d/poc-sicily/v35/runtime.json"
 const DETAIL_POLICY=preload("res://poc_sicily_detail_policy.gd")
 const SCENERY_CONTACTS=preload("res://poc_sicily_scenery_contacts.gd")
 var runtime_manifest={}
@@ -180,7 +180,7 @@ varying vec3 v_vertex;
 		if not uniform.name.begins_with("_") and not uniform.name.begins_with("poc_") and uniform.name!="sea_level":far_water_uniforms.append(uniform.name)
 	return far_water_shader
 func sync_far_water():
-	if not water_lod.distant:return
+	if not water_lod.distant and not italy.active():return
 	var values={}
 	for key in far_water_uniforms:
 		var value=world.water_material.get_shader_parameter(key)
@@ -188,7 +188,7 @@ func sync_far_water():
 	# The source background's patch hole is filled by its separate wave mesh.
 	# The native clipmap covers that space itself and must not inherit the hole.
 	values["patch_active"]=false;values["render_patch"]=false
-	for t in [coarse,fine]:
+	for t in ([coarse,fine] if water_lod.distant else [fine]):
 		var m=t.ocean_material;var stamp=far_water_stamps.get(m.get_instance_id(),{})
 		for key in values:
 			if not stamp.has(key) or stamp[key]!=values[key]:
@@ -322,6 +322,7 @@ func _process(_delta):
 	spacing=minf(spacing,100.)
 	if coarse.ocean_mesh_size!=size:coarse.ocean_mesh_size=size
 	if coarse.ocean_vertex_spacing!=spacing:coarse.ocean_vertex_spacing=spacing
+	italy.sync_water_mode()
 	var was_distant=water_lod.distant;water_lod.update(world.distance)
 	if was_distant!=water_lod.distant:far_water_stamps.clear();italy.bind_shore();italy.bind_detail()
 	sync_far_water()

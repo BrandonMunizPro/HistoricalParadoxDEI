@@ -18,3 +18,10 @@ do not establish final visual quality or whole-mainland Italy implementation.
 Sicily remains provisionally approved. The original POC camera/world, actor
 identities and shared authority are the destination. Roma/Aricia and the rest
 of Italy remain unmigrated at this milestone.
+
+The later v34 run at `2026-12-29T22-08-21/` was interrupted after a separate
+material-state regression failed; it has no accepted report/receipt. V35's
+scoped west-water repair is verified separately in `../poc-italy-water-join/`:
+269 checks and a 222-input receipt, including native Sicily near-water return.
+Land-frontier failures are retained in `../poc-italy-ostia-seams/` and the
+resource-only proposed-parent rejection in `../poc-italy-frontier-parent/`.

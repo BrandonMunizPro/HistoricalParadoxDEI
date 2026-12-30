@@ -11,6 +11,8 @@ var detail={}
 var height_texture
 var height_values=PackedFloat32Array()
 var height_start=Vector2.ZERO
+var water_shader:Shader
+var water_backup={}
 func _init(owner):
 	host=owner;manifest=JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	assert(manifest.status=="cold_verified_original_poc_shared_frame" and manifest.frameOriginLonLat==host.runtime_manifest.frameOriginLonLat)
@@ -60,6 +62,33 @@ func bind_detail():
 	water.set_shader_parameter("poc_italy_height_rect",Vector4(height_start.x,height_start.y,16384.,16384.))
 	host.fine.cull_margin=128. if active() else 0.
 func shader_rect():return Vector4(rect.position.x,rect.position.y,rect.size.x,rect.size.y) if active() else Vector4.ZERO
+func sync_water_mode():
+	# Keep the plugin ocean clipmap, but shade Italy with the original campaign
+	# water on both sides of its temporary migration boundary. Sicily retains its
+	# native near-water material. Preserve native parameters across every return.
+	var material=host.fine.ocean_material;var entry=host.water_lod.entries[material.get_instance_id()]
+	if active() and water_backup.is_empty():
+		var values={}
+		for uniform in entry.detail.get_shader_uniform_list():values[uniform.name]=entry.saved.get(uniform.name,material.get_shader_parameter(uniform.name)) if entry.far else material.get_shader_parameter(uniform.name)
+		water_backup={"detail":entry.detail,"flat":entry.flat,"saved":entry.saved.duplicate(),"values":values}
+		if water_shader==null:
+			var code=host.far_water_shader.code.replace("shader_type spatial;","shader_type spatial;\n"+FileAccess.get_file_as_string("res://poc_italy_detail.gdshaderinc"))
+			assert(code.count("void fragment(){")==1,"Campaign-water fragment hook changed")
+			code=code.replace("void fragment(){","void fragment(){if(poc_italy_detail_active&&poc_italy_height(v_vertex.xz)>=sea_level)discard;")
+			water_shader=Shader.new();water_shader.code=code
+		entry.detail=water_shader;entry.flat=water_shader;entry.saved={};material.shader=water_shader
+		host.far_water_stamps.clear();bind_detail()
+	elif not active() and not water_backup.is_empty():
+		var tracking={}
+		for uniform in water_shader.get_shader_uniform_list():
+			if uniform.name.begins_with("_"):tracking[uniform.name]=material.get_shader_parameter(uniform.name)
+		entry.detail=water_backup.detail;entry.flat=water_backup.flat;entry.saved=water_backup.saved
+		material.shader=entry.flat if entry.far else entry.detail
+		for name in water_backup.values:
+			if water_backup.values[name]!=null:material.set_shader_parameter(name,water_backup.values[name])
+		for name in tracking:
+			if tracking[name]!=null:material.set_shader_parameter(name,tracking[name]);entry.saved[name]=tracking[name]
+		water_backup.clear();host.far_water_stamps.clear();bind_detail()
 func bind_shore():
 	var material=host.fine.ocean_material
 	if active():
