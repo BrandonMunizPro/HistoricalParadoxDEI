@@ -1,0 +1,45 @@
+extends RefCounted
+## Reuse the actual original POC close-ground response at the narrow join.
+const PATH="res://data/terrain3d/poc-italy/ostia-frontier-shading-v1/manifest.json"
+var host
+var texture:Texture2D
+var source_uniforms=[]
+func _init(owner):
+	host=owner;var m=JSON.parse_string(FileAccess.get_file_as_string(PATH));assert(m.coldBytesEqual and m.vertexCount==16641);texture=load(m.normalTexture)
+	var pattern=RegEx.new();pattern.compile("uniform\\s+\\w+\\s+(italy_\\w+)")
+	for match in pattern.search_all(FileAccess.get_file_as_string("res://italy_sicily_surface.gdshaderinc")):source_uniforms.append(match.get_string(1))
+func bind(active):
+	var original=host.get("world")
+	if original==null:return
+	var material=host.fine.material
+	for name in source_uniforms:
+		var value=original.base_material.get_shader_parameter(name)
+		if value!=null:material.set_shader_param(name,value)
+	material.set_shader_param("poc_italy_original_normals",texture);material.set_shader_param("poc_italy_material_active",active)
+	material.set_shader_param("poc_italy_material_camera_km",original.distance)
+static func decorate(code):
+	var marker="void fragment() {";var hook="ALBEDO=sicily_campaign_ground(ALBEDO,v_vertex,w_normal);"
+	assert(code.count(marker)==1 and code.count(hook)==1,"Native frontier material hooks changed")
+	code=code.replace(marker,FileAccess.get_file_as_string("res://poc_italy_frontier_material.gdshaderinc")+"\n"+marker+"float poc_reference_weight=0.;vec3 poc_reference_normal=vec3(0.,1.,0.);float poc_reference_roughness=.94;")
+	var color="""
+if(poc_italy_detail_active&&poc_italy_material_active){
+ vec2 edge=min(v_vertex.xz-poc_italy_frontier_rect.xy,poc_italy_frontier_rect.xy+poc_italy_frontier_rect.zw-v_vertex.xz);
+ float inside=smoothstep(0.,poc_italy_frontier_band,min(edge.x,edge.y));
+ vec2 legacy=v_vertex.xz*.001+poc_italy_frontier_origin;vec2 geo=poc_italy_frontier_geographic(v_vertex.xz);
+ float weight=(1.-inside)*italy_surface_weight(geo,poc_italy_material_camera_km);
+ if(weight>0.){
+  vec3 n=normalize(mix(poc_italy_original_normal(geo),w_normal,inside));
+  vec2 uv=vec2((geo.x+12.)/87.,(62.-geo.y)/50.);
+  vec4 ecology=texture(sicily_detail_ecology,(uv*vec2(1392.,800.)+.5)/vec2(1393.,801.));
+  vec3 c;italy_reference_surface(vec3(legacy.x,v_vertex.y*.001,legacy.y),n,ecology,0.,0.,0.,0.,c,poc_reference_normal,poc_reference_roughness);
+  ALBEDO=mix(ALBEDO,c,weight);poc_reference_weight=weight*(1.-political_blend);
+ }
+}
+"""
+	code=code.replace(hook,hook+color)
+	var start=code.find(marker);var begin=code.find("{",start);var level=1;var end=begin+1
+	while level>0 and end<code.length():
+		if code[end]=="{":level+=1
+		if code[end]=="}":level-=1
+		end+=1
+	return code.insert(end-1,"\nif(poc_reference_weight>0.){NORMAL=normalize(mix(NORMAL,normalize(mat3(VIEW_MATRIX)*poc_reference_normal),poc_reference_weight));ROUGHNESS=mix(ROUGHNESS,poc_reference_roughness,poc_reference_weight);SPECULAR=mix(SPECULAR,.28,poc_reference_weight);NORMAL_MAP_DEPTH*=1.-poc_reference_weight;}\n")

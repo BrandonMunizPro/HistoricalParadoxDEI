@@ -2,7 +2,7 @@ extends Node3D
 ## Plugin land/ocean inside the ORIGINAL POC world and viewport. No donor world,
 ## substitute settlement layouts, sibling viewport or hidden reference scene.
 const BASE="res://data/terrain3d/sicily-native/island-coast-v2/"
-const RUNTIME="res://data/terrain3d/poc-sicily/v35/runtime.json"
+const RUNTIME="res://data/terrain3d/poc-sicily/v44/runtime.json"
 const DETAIL_POLICY=preload("res://poc_sicily_detail_policy.gd")
 const SCENERY_CONTACTS=preload("res://poc_sicily_scenery_contacts.gd")
 var runtime_manifest={}
@@ -240,7 +240,11 @@ func sync_camera():
 	var bounds=runtime_manifest.bounds
 	clipmap_focus.global_position=frame.geo_to_local(clampf(world.focus.x,bounds.west,bounds.east),clampf(world.focus.y,bounds.south,bounds.north))
 	italy_focus.global_position=frame.geo_to_local(world.focus.x,world.focus.y)
-	var focus_node=italy_focus if italy!=null and italy.contains(world.focus.x,world.focus.y) else clipmap_focus
+	var italy_view=italy!=null and (italy.contains(world.focus.x,world.focus.y) or italy.active())
+	if italy_view:
+		var p=italy_focus.global_position;var r=italy.rect
+		italy_focus.global_position=Vector3(clampf(p.x,r.position.x+64.,r.end.x-64.),0.,clampf(p.z,r.position.y+64.,r.end.y-64.))
+	var focus_node=italy_focus if italy_view else clipmap_focus
 	if fine.clipmap_target!=focus_node:fine.clipmap_target=focus_node
 func select_dataset(point):
 	return DETAIL_POLICY.choose(datasets,point,active,window).index
@@ -253,7 +257,7 @@ func clear_fine():
 	fine.data.update_maps()
 func update_fine():
 	if datasets.is_empty():return
-	var p=frame.geo_to_local(world.focus.x,world.focus.y);var choice=DETAIL_POLICY.choose(datasets,p,active,window);var selected=choice.index
+	var p=frame.geo_to_local(world.focus.x,world.focus.y);var choice=DETAIL_POLICY.choose_in_view(datasets,p,active,window,proxy_camera);var selected=choice.index
 	var next=choice.window
 	if selected==active and next==window:return
 	var same_dataset=active==selected and active>=0
@@ -304,9 +308,12 @@ func update_fine():
 			if anchor is Vector2 and recontact_scope(anchor.x,anchor.y):node.set_meta("terrain","poc-native-revision-"+str(publications))
 		world.settlements.signature=""
 		world.recontact_catana()
+	if proxy_camera!=null:sync_camera()
 func _process(_delta):
 	if not native_ready or closing:return
 	sync_camera();update_fine()
+	if italy.active():
+		fine.material.set_shader_param("poc_italy_material_camera_km",world.distance);fine.material.set_shader_param("camera_distance",world.distance)
 	recontact_neutral()
 	if vegetation!=null:vegetation.tick()
 	# The camera can move outside Sicily while its coast remains in view. Keep

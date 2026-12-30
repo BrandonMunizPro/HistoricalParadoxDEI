@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+SCRIPT ERROR: Assertion failed.
+   at: dataset (res://poc_italy_tiber_atlas.gd:5)
+   GDScript backtrace (most recent call first):
+       [0] dataset (res://poc_italy_tiber_atlas.gd:5)
+       [1] run (res://tools/poc-italy-roma-provider-validate.gd:31)
+SCRIPT ERROR: Invalid access to property or key 'maps' on a base object of type 'Nil'.
+   at: run (res://tools/poc-italy-roma-provider-validate.gd:32)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tools/poc-italy-roma-provider-validate.gd:32)
+ERROR: Terrain3D#4459:_grab_camera:169: Cannot find clipmap target or active camera. LODs won't be updated. Set manually with set_clipmap_target() or set_camera()
+   at: push_error (core/variant/variant_utility.cpp:1023)

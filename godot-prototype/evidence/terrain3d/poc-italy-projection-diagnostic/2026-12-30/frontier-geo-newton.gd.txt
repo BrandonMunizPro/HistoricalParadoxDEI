@@ -1,0 +1,28 @@
+﻿extends SceneTree
+func _initialize():call_deferred("run")
+func run():
+ root.size=Vector2i(1600,900)
+ var world=preload("res://northern_italy_world.gd").new();world.distance=8.;world.base_material=ShaderMaterial.new();world.base_material.shader=load("res://terrain.gdshader")
+ world.context_node=MeshInstance3D.new();world.context_node.material_override=world.base_material.duplicate();world.regional_node=MeshInstance3D.new();world.regional_node.material_override=world.base_material.duplicate();world.regional_land=Image.load_from_file("res://data/regional/land.png")
+ var surface=preload("res://italy_sicily_surface.gd").new(world)
+ var host=preload("res://poc_sicily_plugin.gd").new();root.add_child(host);host.set_process(false);host.world=world;host.frame=preload("res://terrain_coordinate_frame.gd").new(15.305,37.854);host.runtime_manifest={"frameOriginLonLat":[15.305,37.854]}
+ host.factory=preload("res://sicily_native_map.gd").new();host.factory.frame=host.frame
+ var image=Image.create(2,2,false,Image.FORMAT_R8);image.fill(Color.WHITE);host.island_texture=ImageTexture.create_from_image(image);host.land_texture=ImageTexture.create_from_image(world.regional_land)
+ var camera=Camera3D.new();camera.fov=42.;camera.near=10.;camera.far=500000.;root.add_child(camera);camera.current=true;host.proxy_camera=camera;host.clipmap_focus=Node3D.new();root.add_child(host.clipmap_focus)
+ host.coarse=host.make_ground("parent",false);host.coarse.visible=false;host.fine=host.make_ground("",true);host.fine.data_directory="res://data/terrain3d/poc-italy/ostia-shared-v2/regions";host.fine.vertex_spacing=16.;host.fine.ocean_enabled=false
+ host.italy=preload("res://poc_italy_ostia.gd").new(host);host.datasets=[host.italy.dataset()];host.active=0;host.native_ready=true;host.italy.enabled=true;host.publications=1
+ var r=host.italy.rect;var mask=Image.create(2,2,false,Image.FORMAT_R8);mask.set_pixel(0,0,Color.WHITE);mask.set_pixel(1,0,Color.WHITE);var mat=host.fine.material
+ mat.set_shader_param("shared_fine_mask",ImageTexture.create_from_image(mask));mat.set_shader_param("shared_fine_grid",Vector4(-9,-14,2,2));mat.set_shader_param("shared_fine_span",32768.);mat.set_shader_param("shared_fine_rect",Vector4(r.position.x,r.position.y,r.size.x,r.size.y));host.bind_ownership(mat);host.italy.bind_detail();preload("res://campaign_fine_support.gd").bind(host.fine,host.coarse)
+ var code=mat.shader_override.code;FileAccess.open("res://../.runtime/frontier-full-response-shader.txt",FileAccess.WRITE).store_string(code)
+ code=code.replace("return degrees(vec2(radians(13.5)+atan(p.x*sin(c),r*cos(a)*cos(c)-north*sin(a)*sin(c)),asin(clamp(cos(c)*sin(a)+north*sin(c)*cos(a)/r,-1.,1.))));", "float yy=clamp(cos(c)*sin(a)+north*sin(c)*cos(a)/r,-1.,1.);float lat=asin(yy);lat+=(yy-sin(lat))/cos(lat);float xx=r*cos(a)*cos(c)-north*sin(a)*sin(c),zz=p.x*sin(c);float lon=atan(zz,xx);lon+=(zz*cos(lon)-xx*sin(lon))/(xx*cos(lon)+zz*sin(lon));return degrees(vec2(radians(13.5)+lon,lat));")
+ code=code.insert(code.rfind("}"),"vec2 gp=poc_italy_frontier_geographic(vec2(-256906.,-441475.2));ALBEDO=vec3(0.);EMISSION=vec3(step(.001,abs(gp.x-12.313066)),step(.001,abs(gp.y-41.832723)),float(abs(poc_italy_height(vec2(-256906.,-441475.2))-47.20676)<1.));\n")
+ var shader=Shader.new();shader.code=code;mat.shader_override=shader;host.bind_ownership(mat);host.italy.bind_detail();preload("res://campaign_fine_support.gd").bind(host.fine,host.coarse)
+ var target=Vector3(r.end.x-64.,0.,r.get_center().y);target.y=host.italy.height_at(target);host.clipmap_focus.global_position=Vector3(target.x,0,target.z);host.fine.visible=true;camera.position=target+Vector3(-cos(deg_to_rad(48.)),sin(deg_to_rad(48.)),0)*8000.;camera.look_at(target)
+ for i in 15:await process_frame
+ await RenderingServer.frame_post_draw;root.get_texture().get_image().save_png("res://../.runtime/frontier-geo-newton.png")
+ for key in ["poc_italy_frontier_active","poc_italy_frontier_heights","poc_italy_frontier_geo","poc_italy_frontier_land","poc_italy_frontier_origin","poc_italy_material_active","poc_italy_detail_active","poc_italy_material_camera_km","italy_surface_enabled","italy_surface_rects","italy_surface_corridors","italy_surface_widths","poc_italy_frontier_rect"]:print("FRONTIER_PARAM ",key," stored=",mat.get_shader_param(key)," GPU=",RenderingServer.material_get_param(mat.get_material_rid(),key))
+ var snapshot=root.get_texture().get_image();print("FIELD_CHECK ",snapshot.get_pixel(800,600));var records=[]
+ for geo in [Vector2(12.3130661714715,41.8327231929075),Vector2(12.3131080291696,41.8304611449446),Vector2(12.3131498826761,41.8281990969539)]:
+  var point=host.frame.geo_to_local(geo.x,geo.y);point.y=host.italy.height_at(point);var pixel=camera.unproject_position(point)*Vector2(snapshot.get_size())/root.get_visible_rect().size;records.append({"geo":geo,"point":point,"pixel":pixel,"color":snapshot.get_pixelv(Vector2i(pixel))});print("EDGE_SAMPLE ",records[-1])
+ FileAccess.open("res://../.runtime/frontier-height-fields.json",FileAccess.WRITE).store_string(JSON.stringify(records,"  "))
+ host.closing=true;host.free();world.context_node.free();world.regional_node.free();world.free();quit()

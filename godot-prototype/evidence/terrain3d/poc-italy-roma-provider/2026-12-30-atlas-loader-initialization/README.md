@@ -1,0 +1,1 @@
+Initial prepared atlas loader fixture failed its initialization assertion because JSON window shape values are floats and direct array equality with integer literals is strict. No region was activated and no successful report was produced. Correct numeric component checks are needed. The command is bounded by its 90-second child timeout. Exact sources/log retained.

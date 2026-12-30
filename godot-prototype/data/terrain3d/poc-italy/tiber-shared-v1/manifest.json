@@ -1,0 +1,68 @@
+{
+  "frameOriginLonLat": [
+    15.305,
+    37.854
+  ],
+  "id": "italy-tiber-shared-atlas-v1",
+  "importChecks": 512,
+  "maximumImportErrorMetres": 1.7763568394002505e-15,
+  "maximumNativeResident": 4.0,
+  "members": [
+    {
+      "id": "ostia",
+      "manifest": "res://data/terrain3d/poc-italy/ostia-shared-v2/manifest.json",
+      "ownershipRectMetres": [
+        -273242.03125,
+        -444745.78125,
+        16352.0,
+        16352.0
+      ]
+    },
+    {
+      "id": "roma",
+      "manifest": "res://data/terrain3d/poc-italy/roma-shared-v1/manifest.json",
+      "ownershipRectMetres": [
+        -244617.875,
+        -450494.84375,
+        5095.5,
+        5681.625
+      ]
+    }
+  ],
+  "metresPerRenderUnit": 1.0,
+  "nativeDirectory": "res://data/terrain3d/poc-italy/tiber-shared-v1/regions",
+  "nativeHashes": {
+    "terrain3d-08-14.res": "e74c7261e32603734e4466e971d5ae9f6651c1ad6b285f1f1728541af08a71ca",
+    "terrain3d-09-14.res": "cd7f495a57800462429df7e6ff3c1dbfabd5984495a25be027004052a68d76b8"
+  },
+  "nativeRegionCount": 2.0,
+  "nativeRegionSize": 2048.0,
+  "regionCutover": false,
+  "schemaVersion": 1.0,
+  "scope": "Disjoint immutable Ostia/Roma support ROIs composed in the same two shared native cells. No overlapping region duplication or second terrain owner. Each original authoritative detail field remains separate. Not active original-boot integration or Italy approval.",
+  "selectionRectMetres": [
+    -273242.03125,
+    -450494.84375,
+    33719.65625,
+    22101.0625
+  ],
+  "sources": {
+    "res://data/terrain3d/poc-italy/ostia-shared-v2/manifest.json": "a20a8483d830ef81f4a0ca3dd69d586eafbd60b34dfc72832916e1a427fda581",
+    "res://data/terrain3d/poc-italy/ostia-shared-v2/regions/terrain3d-08-14.res": "9f9d33a2d2e161e03be13db1429c220114442925169f26cf904a533667429cd3",
+    "res://data/terrain3d/poc-italy/ostia-shared-v2/regions/terrain3d-09-14.res": "d29cbd60711a303e662e18a08595b11a0dbb368eb3be719c4bcfd020cab6322c",
+    "res://data/terrain3d/poc-italy/roma-shared-v1/manifest.json": "f97a07b2fbb58e5ec67bd59c3d72b8460a1cdfe22e0d6c69b7cd479388195867",
+    "res://data/terrain3d/poc-italy/roma-shared-v1/regions/terrain3d-08-14.res": "eabbda9d5fe4d73f717fd9a3f54dc48e61249ac23a76ca0b83793fc6cd801bec",
+    "res://tools/poc-italy-build-tiber-atlas.gd": "62eebe7895eafe9b06eed644513c96eb731e62f7f4cadf26d01a9de5daf1c84e"
+  },
+  "spacingMetres": 16.0,
+  "status": "cold_verified_shared_source_composition",
+  "wholeItalyImplemented": false,
+  "windowOrigin": [
+    -9.0,
+    -14.0
+  ],
+  "windowShape": [
+    2.0,
+    1.0
+  ]
+}

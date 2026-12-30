@@ -2,6 +2,235 @@
 
 ## Active objective
 
+User: continue **all mainland Italy as ONE implementation/approval block** and
+notify them when the whole block is ready. Latest steering: GO. Work only in the
+original POC launched by .\godot-prototype\run.ps1 -View etna. No subsection
+approval stops; no subagents. Preserve original live actors/state/identities,
+shared terrain authority and Sicily's provisional approval/vegetation exception.
+
+Active runtime **V44 / 257 bindings**. Last pushed commit **4f98f8f4** (V35).
+All 30 December work is currently uncommitted. Whole Italy is NOT complete or
+approved. Current implementation is still the initial Ostia witness only.
+
+Implemented in this working milestone:
+- Fixed 512 m join inside Ostia's existing bounds, using actual original N41E12
+  heights/mask/normals. Original 8 m interior remains unchanged. SAME fine owner,
+  four-cell limit, shared CPU geometry/water query field.
+- Italy opts into frustum residency beyond focus-only bounds; offscreen eviction
+  and true focus-owner precedence retained. Sicily selection policy unchanged.
+- Complete original material response at the join, including zoom transitions.
+- V44 fixes GPU inverse projection using a stable latitude increment / small-angle
+  atan series. Earlier GPU asin lookup drift exceeded 100 m at an edge point.
+
+Verified evidence (under godot-prototype/evidence/terrain3d):
+- V44 original-boot close material: **381/381**, nine rendered witnesses, maximum
+  RGB-vector difference **0.01972406** (unchanged limit 0.05), exit 0 / known
+  warnings only. **269-input actual-boot receipt** at
+  poc-italy-frontier-material/2026-12-30T11-44-25/receipt-v2/receipt.json.
+  V43 also passed/sealed; V40/V42 failures preserved. East V43 native/reference
+  captures inspected; V44 east native and overview startup captures inspected; the file named
+  normal-estuary.png remains the original startup overview, not an estuary
+  feature certificate. Future normal-view fixtures must wait for startup BEFORE
+  applying their review pose, then verify the actual camera pose.
+- V44 GPU arithmetic fixture: **4096 samples**, four group assertions, all pass
+  fixed 2 m geo / 0.25 m height and exact classification. Exit 0 / certificate
+  warning only. **264-input resource-only receipt** at
+  poc-italy-gpu-field/2026-12-30T15-11-17/receipt-resource-v1/receipt.json.
+  Negative-control V42 fails 4096 geo / 916 height / 22 class samples. An earlier
+  V44 passing report lacked the resource-only entry prefix and remains unsealed;
+  no report was rewritten and no gate was relaxed. V43's 1323 geo misses retained.
+- Original frontier source: **9673** resource checks / 223-input receipt; normals
+  **33288** / 239 inputs; view residency **15** / 222 inputs.
+- Earlier V39 actual pan **403**, 9096 visible witnesses / zero missing pixels,
+  247-input receipt independently re-verified. **V44 pan passes 430/430**,
+  9096 visible witnesses / zero missing pixels at 20 poses / 40 frames, exit 0
+  / known warnings only. Sealed/re-verified **274-input actual-boot receipt** at
+  poc-italy-frontier-pan/2026-12-30T15-11-35/receipt-v2/receipt.json. East/west
+  isolation captures inspected. This holds actors/oceans/UI and does not certify
+  full feature/normal-view continuity or whole Italy.
+
+Roma preparation only, NOT selected / active / live: original source **10527**
+resource checks (249-input receipt); native support cold verified (440 samples);
+two-cell shared Ostia/Roma atlas cold verified (512 samples, zero import error),
+shape 2x1 in cells (-9,-14),(-8,-14). Prepared provider fixture **810** passed
+(256-input receipt), and new atlas loader code is being qualified. Its initial
+fixture failed strict JSON float-array equality, was archived, and terminated
+by its 90 s timeout. Corrected loader/provider fixture passes **814 checks**,
+exit 0 / known certificate warning only, sealed **285-input** resource receipt
+at poc-italy-roma-provider/2026-12-30T15-14-56/receipt-resource-v1/receipt.json.
+Provider/atlas/shader code exists but is NOT bound by V44. Do not call Roma live.
+
+Next concrete actions:
+1. V44 material, pan and GPU-field receipts are sealed and re-verified. Roma
+   loader is resource-qualified. Finish checkpoint/commit/push now.
+2. Commit and push the verified frontier milestone
+   (already authorized; do not ask again). Keep failed diagnostics immutable.
+3. Integrate Roma through the SAME two-cell atlas/fine owner: optional fixed 2x1
+   window, disjoint source ownership/providers, shared GPU height dispatch and
+   original material/paint/feature exclusions. Preserve original feature nodes.
+   Change the pan fixture's unowned eviction target from Roma before activation.
+4. Verify actual original-boot Roma/Ostia/Sicily transitions, original features,
+   geometry/contacts, pan/zoom/material/water and budget. Then Aricia and the rest
+   of Italy. River presentation, vegetation pop-in/FPS and all-zoom visual quality
+   remain open; whole-Italy approval only after its complete block is ready.
+
+## 30 December implementation history
+
+30 December continuation: user asks to keep working and notify them only when
+**all mainland Italy** is ready for their review/approval. No subsection approval
+stops. Last pushed baseline is `4f98f8f4` (V35). Active working candidate **V44**,
+**257 bindings**, adds a fixed **512 m** frontier inside Ostia's existing bounds.
+The original 8 m texture/interior stays unchanged; CPU and GPU use the same
+original N41E12 mesh heights/land mask in the frontier, including the native
+water dry-land test. It does not depend on zoom or camera distance.
+
+Original-source qualification passes **9,673 resource-only checks**, exit 0,
+known certificate warning only: maximum actual original sampler error
+**0.00005957 m**, difference from all 256 recorded original-boot outside samples
+**0.000003676 m**, zero joined-edge source error. Sealed **223-input** receipt at
+`poc-italy-frontier-source/2026-12-30T09-53-54/receipt-resource-v1/receipt.json`.
+The initial resource run has a log-directory permissions warning and is unsealed.
+This is not active rendered continuity proof. `poc-italy-frontier-v36` completes
+750 checks with two source-scenery settling timeouts (west/east), exit 1, unsealed
+at `poc-italy-frontier/2026-12-30T09-56-22/`. All 256 boundary comparisons pass:
+maximum exposed step **0.000003676 m**, zero source-mask classification changes.
+The four full-scene edge captures, exact helper and console are retained. East
+was inspected: height continuity is improved but a material-tone boundary remains
+visible. Do not call the witness visually finished. The water comparison avoids
+treating the original positive CPU seabed clamp as visible land.
+Italy remains incomplete/unapproved; the user is not yet being asked to review.
+The resource-only visible-residency regression also confirms the current policy
+unloads a patch when the focus crosses each of its four edges even though its
+terrain is still in the camera frustum: **four failures / 11 checks** at
+`poc-italy-view-residency/2026-12-30T10-01-18/`, exact source/console retained,
+unsealed. After V36's edge proof, repair opt-in Italy view retention under a new
+immutable runtime revision, retaining real-focus-owner precedence, Sicily policy
+and the four-region budget. V37 now implements explicit Italy frustum retention
+and clamps its retained clipmap focus to the patch. The unchanged fixture passes
+**15 checks**, exit 0, sealed resource-only receipt under `poc-italy-view-residency/`.
+`poc-italy-frontier-pan-v37` completes **389 checks with eight failures**, exit 1,
+unsealed at `poc-italy-frontier-pan/2026-12-30T10-12-32/`. Residency, identities,
+authority, offscreen eviction/return and original state all pass. West's shallow
+water-focused view misses 3-4 of 467 land samples on its distant silhouette
+(unchanged fixed tolerance two); other edges pass. Preserve exact source/log and
+captures. V38 tried tracking nearest land for water-focused clipmap density,
+and adds a CLOSE frontier material match using the original PBR function,
+textures and per-vertex source normals. Source normals pass **33,288 checks**
+against the original mesh attributes, exit 0, maximum packed-normal difference
+0.00009468; sealed resource-only receipt at
+`poc-italy-frontier-shading/2026-12-30T10-20-42/receipt-resource-v1/receipt.json`.
+This is not yet rendered material matching proof or far-zoom matching.
+`poc-italy-frontier-pan-v38` completes **403 checks with eight failures**, exit 1,
+unsealed at `poc-italy-frontier-pan/2026-12-30T10-19-31/`. Missing-pixel examples
+show the three points at (430,340), (440,344), (434,351) are covered by the original
+Canvas Ligurian flag icon. These were test occlusion, not evidence of missing
+land/LOD. V39 removes the speculative nearest-land targeting and preserves V37's
+original/clamped geographic focus. The isolation test now hides Canvas layers,
+keeping exactly the same points and tolerance. `poc-italy-frontier-pan-v39` passes
+**403/403**, **9,096 visible land witnesses**, **zero missing pixels**, 20 poses /
+40 frames, exit 0 with clean log beyond known warnings. Its **247-input receipt**
+is sealed at `poc-italy-frontier-pan/2026-12-30T10-26-57/receipt-v2/receipt.json`.
+Actual original-camera residency, identities, query agreement, offscreen
+eviction/return and model state pass. Source actors/oceans/Canvas UI are held
+only during the isolation; this is not full feature/UI or whole-Italy proof.
+
+The material-reference diagnostics remain FAILED and unsealed. The interrupted
+10-33-25 run retained a freed source node; its exact helper/log remain archived.
+The repaired V39 10-38-03 run completes 262 checks with five failures (three
+colour witnesses, insufficient total count). V40 10-45-56 adds AO parity and
+denser witnesses but completes 268 checks with nine failures: all nine colour
+witnesses exceed the unchanged RGB-vector tolerance 0.05, maximum 0.1793097.
+AO did not solve the mismatch. Both reports/captures are diagnostic history,
+not accepted material continuity. V40 exact helper and console are retained.
+A minimal GPU probe confirms material-active=true and expected scope/texture
+parameters reach RenderingServer. The actual-boot channel diagnostic reveals
+that the held fixture kept overview camera_distance=1100 in live originals
+and global political_blend=1 after moving close. Source-channel shader swaps
+also do not update permanent live bindings, so those channel captures are
+unaccepted diagnostics. Exact source/log retained separately. A camera-only
+retry was interrupted before comparison after this was identified. The corrected
+V40 fixture applies both live/original camera controls and original political
+update: 298 checks / eight colour failures, maximum 0.1447515. Preserve it.
+
+V41 replaces the partial close-PBR match with the complete original terrain
+fragment response inside the SAME fixed band: ecology, normals, relief,
+shore response, Roma paint and political response, including near/far fades.
+It evaluates original material only; ownership/height are unchanged. Minimal
+RTX 3060 compile/draw passes with only known certificate warning. V42 limits
+uniform copying to the intersection of actual source/native declarations.
+257 immutable bindings include the added original shader include closure and
+material inputs. Actual original-boot matched material proof is RUNNING as
+poc-italy-material-full-response-v42, with corrected held-view controls.
+Do not seal or call material matching complete before its result.
+
+V42 actual material proof completed 381 checks / eight colour failures,
+maximum 0.1447515, effectively unchanged. Exact helper/log retained. A fast
+native fixture then identifies the primary defect: the shader inverse latitude
+is off by >0.001 degree (over 100 m) at one edge point, displacing source height
+and material lookup. A single Newton refinement of asin/atan against the same
+forward spherical relation repairs the known-point test and restores native
+coverage at its three projected witnesses. V43 implements that correction in
+the Italy detail function only. The material response uses corrected source-UV
+geography while retaining original coast_geographic semantics for the original
+coast/political controls. Original source assets / Sicily projection routines
+are unchanged. V43 actual-boot material proof is RUNNING as
+poc-italy-material-projection-v43. Next run new prepared
+tools/poc-italy-gpu-field-validate.gd, a 4096-point GPU arithmetic regression
+with immutable V42 as negative control (2 m geo / 0.25 m height tolerances and
+exact classification). V43 original-boot comparison now passes 381/381, nine actual rendered colour
+witnesses, maximum RGB difference 0.01975944 against unchanged tolerance 0.05.
+Clean exit/log beyond known warnings; sealed/re-verified 269-input receipt at
+poc-italy-frontier-material/2026-12-30T11-39-13/receipt-v2/receipt.json.
+East native/reference captures inspected: previous hard edge is gone at this
+close pose, though the interior remains a different native material.
+
+GPU arithmetic V43 11-42-37 fails one of four group assertions: all 4096 height
+samples pass 0.25 m and classification matches exactly, but 1323 positions exceed
+the unchanged 2 m geographic bound. Failed exact source/log retained. V44 avoids
+absolute-asin cancellation: stable latitude increment plus small-angle atan
+series and corrected fallback. GPU 11-44-11 passes all 4096 samples and four
+group assertions; baseline V42 control fails 4096 geo / 916 height / 22 class.
+No tolerance was raised. This passing report remains unsealed because its entry
+label lacked the resource-only prefix required by the resource sealer. The
+completed report is retained; the prepared helper now explicitly labels its
+GPU arithmetic resource-only and includes the base assertion helper hash.
+Rerun after current GPU job, then seal. V44 actual-boot material comparison is
+RUNNING as poc-italy-material-precise-v44. Active runtime V44 / 257 bindings.
+
+V39's passing pan receipt has been independently re-verified: 247 inputs.
+
+Roma preparation is resource-only, NOT active/runtime/live:
+- roma-source-v1 retains 16,641 actual original vertices, 1.5x presentation,
+  parent morph and effective normals. Source qualification: 10,527 checks,
+  exit 0, maximum local 0.000007471 m / parent guard 0.000003620 m, sealed
+  249-input resource receipt. No donor substitute.
+- roma-shared-v1 support imported/cold-verified in original shared frame at
+  16 m / native region size 2048: one cell (-8,-14), 440 samples, maximum
+  import difference 0.000003797 m. Region size must be set after initialization.
+  Failed initialization builder/log retained under poc-italy-roma-build/.
+- tiber-shared-v1 composes disjoint Ostia/Roma support ROIs into SAME two
+  native cells (-9,-14),(-8,-14), shape (2,1). Cold verification passes all
+  512 height/control samples, zero height difference, exit 0, known certificate
+  warning only. Immutable manifest complete; not bound/selected by runtime.
+
+Prepared Roma provider / shader include added but not bound to runtime. The
+provider fixture passes 810 resource checks against the two-cell atlas, sealed
+256-input resource receipt. Exact native-coordinate source agreement is zero;
+geographic round-trip height difference is 0.0038821 m (Vector3 X/Z quantization
+at this origin approximately 16/31 mm), separately bounded to 10 mm. The initial
+1 mm geographic-round-trip fixture failure is retained and explained; no product
+sampling was changed to satisfy it. Shader include needs actual GPU integration.
+
+Next concrete action: finish V44 material proof, inspect captures and seal only
+if clean, preserving failed records and tolerance. Checkpoint/commit/push, then integrate
+Roma through the SAME fine owner using two-cell atlas and disjoint shared
+surface providers. Extend optional window shape without changing Sicily's
+policy. The pan test's offscreen target currently uses Roma and must move to
+an unowned/offscreen location when Roma activates. River, Aricia, rest mainland,
+vegetation/FPS, all-zoom presentation and whole-Italy approval remain open.
+
+## Previous verified milestones
+
 Italy implementation in progress, 29 December: active runtime candidate **v35**,
 210 bound inputs. First Ostia witness now joins the existing geographic fine
 dataset selection, sharing its four-region owner rather than adding a second
@@ -7223,7 +7452,7 @@ placement paths (settlement source-tile sampling, coastal policies, vegetation),
 revision-driven caches, streaming, durable registry restoration and full feature
 evidence. The current normal campaign still renders legacy terrain.
 
-## Next concrete actions
+## Archived foundation next actions (superseded by Active objective above)
 
 1. Continue M0C.3 with material adaptation/reflection spikes and owner revisions for
    all mutation paths. Mesh capture now avoids synchronous surface readback during

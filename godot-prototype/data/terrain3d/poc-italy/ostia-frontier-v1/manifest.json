@@ -1,0 +1,44 @@
+{
+  "bandMetres": 512.0,
+  "coldBytesEqual": true,
+  "heightBytes": 66564,
+  "heightTexture": "res://data/terrain3d/poc-italy/ostia-frontier-v1/heights.res",
+  "id": "ostia-original-poc-frontier-v1",
+  "schemaVersion": 1,
+  "scope": "Original POC N41E12 regional mesh vertex heights, existing 1.5x presentation/clamp and original land mask, for a narrow join inside the Ostia ownership edge. Triangle interpolation must match world.gd. Interior coastal field unchanged. Not rendered seam acceptance or Italy completion.",
+  "sourceLand": "res://data/regional/land.png",
+  "sourceLandBounds": [
+    6.0,
+    35.0,
+    20.0,
+    49.0
+  ],
+  "sourceLandSamplesPerDegree": 512,
+  "sourceTile": {
+    "bounds": {
+      "east": 13.0,
+      "north": 42.0,
+      "south": 41.0,
+      "west": 12.0
+    },
+    "coast": "data/tiles/N41E12-coast.png",
+    "grid": 128.0,
+    "height": 129.0,
+    "heights": "data/tiles/N41E12.height",
+    "id": "N41E12",
+    "kind": "regional",
+    "mesh": "data/tiles/N41E12-128.bin",
+    "sourceSpacing": "650–870 m",
+    "width": 129.0
+  },
+  "sources": {
+    "res://data/regional/land.png": "72a9e89c05470c47f5e6f5924644b2289875a98c1b22272bbe8898990491be87",
+    "res://data/terrain3d/poc-italy/ostia-frontier-v1/heights.res": "bb355e18e0b5ff7b2abeddadd8dfff481243adb254e0e4d89e1d367f5425d626",
+    "res://data/tiles/N41E12.height": "f95404b909ae39439758342f237f947a712008800db69a55759781409eb1c082",
+    "res://data/world.json": "b03af96de0fd385b854c2d65a6b0796aad37ff7e572c4bac28c6c48a1cde9a1f",
+    "res://terrain_coordinate_frame.gd": "cefe3e73345d5128b803ff8940d8b4f12a5d79011992f48f0fe329c8261d3163",
+    "res://tools/poc-italy-build-frontier.gd": "553d46e7944d48dd55bbae34eb543280db44d4672144399791d7326843e9faec",
+    "res://world.gd": "57506f28fd11a8bf83ebb303c32d883a94f45d53beda812c14a2411f5bf07b44"
+  },
+  "status": "cold_verified_original_poc_frontier_source"
+}

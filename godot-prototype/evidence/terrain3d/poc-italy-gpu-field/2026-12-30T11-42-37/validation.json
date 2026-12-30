@@ -1,0 +1,219 @@
+{
+  "checks": 4,
+  "details": {
+    "baseline": {
+      "classification": 22,
+      "examples": [
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            0,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            1,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            2,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            3,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            4,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            5,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            6,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            7,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            8,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            9,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            10,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            11,
+            0
+          ]
+        }
+      ],
+      "geography": 4096,
+      "height": 916
+    },
+    "current": {
+      "classification": 0,
+      "examples": [
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            0,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            1,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            2,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            4,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            5,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            6,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            8,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            11,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            13,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            15,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            18,
+            0
+          ]
+        },
+        {
+          "channels": "(1.0, 0.0, 1.0, 1.0)",
+          "pixel": [
+            20,
+            0
+          ]
+        }
+      ],
+      "geography": 1323,
+      "height": 0
+    },
+    "entry": "gpu-arithmetic-fixture-original-italy-field",
+    "samples": 4096,
+    "scope": "Actual product shader height and geographic arithmetic on GPU over four frontier edges, fixed insets and interior. Immutable pre-fix V42 source is a negative control. Fixed tolerances 2 m geographic distance (includes float32 reference texture quantization), 0.25 m height; exact land/water agreement. Not actual original-boot scene coverage, all views, whole Italy or approval.",
+    "sourceHashes": {
+      "res://data/regional/land.png": "72a9e89c05470c47f5e6f5924644b2289875a98c1b22272bbe8898990491be87",
+      "res://data/terrain3d/native-regions/ostia-native-coast-v2/manifest.json": "2686d7d88e36406b8a9bed0f48fb6685bdc2ca249f69d2116ff51041489fe161",
+      "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-04.res": "57ece447c77161de1ac7de5c40bf65a38cdb07db468e3b5bcb85e26ac999d81b",
+      "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-05.res": "720fd17ee168d8b349454f77a4c36ccbb6571e76cb0ced99cb2c7ed410988f7a",
+      "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-04.res": "5cb12c65c77dff5310b0338b5ebe3d89d960663c803c0ee351674d4096c0d5dd",
+      "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-05.res": "e273732ac7f64be1c0bdbc65dc6dadec6e5221cee18a89806a49a0a9f6c54836",
+      "res://data/terrain3d/poc-italy/ostia-detail-v1/height.res": "bdd3d1f6781f3eb8a287660d13423a5cc32e6e9cab1541ae74e077578602826c",
+      "res://data/terrain3d/poc-italy/ostia-detail-v1/manifest.json": "537d26e1a66412fef8b24f20f0309723c6c642a1f58a880a9b6a839705cf1127",
+      "res://data/terrain3d/poc-italy/ostia-frontier-v1/heights.res": "bb355e18e0b5ff7b2abeddadd8dfff481243adb254e0e4d89e1d367f5425d626",
+      "res://data/terrain3d/poc-italy/ostia-frontier-v1/manifest.json": "847654efa01cc06d85b9c247e0e3933594e5f3b4b9aa470c56b47c286be68caf",
+      "res://data/terrain3d/poc-italy/ostia-shared-v2/manifest.json": "a20a8483d830ef81f4a0ca3dd69d586eafbd60b34dfc72832916e1a427fda581",
+      "res://data/terrain3d/poc-sicily/v42/source/poc_italy_detail.gdshaderinc.txt": "143e0765a73652351f11b71c94aef5db645f4f965f3a1d1907a4417ac3f9a038",
+      "res://data/tiles/N41E12.height": "f95404b909ae39439758342f237f947a712008800db69a55759781409eb1c082",
+      "res://data/world.json": "b03af96de0fd385b854c2d65a6b0796aad37ff7e572c4bac28c6c48a1cde9a1f",
+      "res://poc_italy_detail.gdshaderinc": "c5fccb3bbd22def8d1c7de3a258470963e800d3862bdb08d772849b034b3d225",
+      "res://poc_italy_frontier.gd": "ce8efa688a4d520c3915534a4fb49b2ae4da400c437001b22ae1825cc53280e9",
+      "res://poc_italy_frontier_material.gd": "6dd394cc93ace344d0e972677f111e93cb48bfc36e4f7ccab33f2b62523eff93",
+      "res://poc_italy_ostia.gd": "d61ed4c215010f0b8b7d37fbc045ad15bc8cb07ce5942ec767ef8f645a6550ba",
+      "res://terrain_coordinate_frame.gd": "cefe3e73345d5128b803ff8940d8b4f12a5d79011992f48f0fe329c8261d3163",
+      "res://tools/poc-italy-build-frontier.gd": "553d46e7944d48dd55bbae34eb543280db44d4672144399791d7326843e9faec",
+      "res://tools/poc-italy-build-ostia-detail.gd": "bf3f1b8aba92b54b337258923b86617ded1781b11b103691ad68974ccef845ee",
+      "res://tools/poc-italy-gpu-field-validate.gd": "d3d3d44c622ae88bba10e5ecb893887b5de691ba39155800b69f8497acae301e",
+      "res://world.gd": "57506f28fd11a8bf83ebb303c32d883a94f45d53beda812c14a2411f5bf07b44"
+    }
+  },
+  "failures": [
+    "All 4096 native GPU geographic lookups agree within two metres"
+  ],
+  "passed": false
+}

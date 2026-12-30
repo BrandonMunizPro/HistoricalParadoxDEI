@@ -1,0 +1,1 @@
+Interrupted owned diagnostic before comparison: the preceding scope capture identified stale global political blending in the held fixture. This revision only corrected live camera-distance uniforms. No result or accepted evidence.

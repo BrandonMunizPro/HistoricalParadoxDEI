@@ -44,6 +44,31 @@ bind('poc_sicily_detail_policy.gd');
 bind('poc_sicily_scenery_contacts.gd');
 bind('poc_italy_ostia.gd');
 bind('poc_italy_detail.gdshaderinc');
+bind('poc_italy_frontier.gd');
+// Complete original surface response used at Italy's fixed native frontier.
+const shaderDependencies=new Set();
+const bindShader=file=>{
+ if(shaderDependencies.has(file))return;shaderDependencies.add(file);bind(file);
+ for(const match of fs.readFileSync(path.join(project,file),'utf8').matchAll(new RegExp(String.raw`#include\s+"res://([^"]+)"`,'g')))bindShader(match[1]);
+};
+bindShader('terrain.gdshader');
+for(const file of ['environment_rules.gd','cartography_rollout.gd','data/cartographic-rollout.json','data/foundation-settings.json','data/environment-presentation.json','data/visual-settings.json','data/surface.png','data/roma-landscape-mask.png','data/visual/relief.png','data/global/land.png','data/global/ecology.png','data/environment/river-corridors.png','assets/foundation/rocky-ground.jpg','assets/foundation/rocky-normal.jpg','assets/slice/limestone-scree.png','assets/slice/mediterranean-ground.png','assets/slice/mediterranean-mosaic.png','assets/environment/temperate-ground.png','assets/environment/arid-ground.png','assets/environment/alluvial-ground.png'])bind(file);
+
+for(const file of ['poc_italy_frontier_material.gd','poc_italy_frontier_material.gdshaderinc'])bind(file);
+const shadingPath='data/terrain3d/poc-italy/ostia-frontier-shading-v1/manifest.json';bind(shadingPath);
+const shading=JSON.parse(fs.readFileSync(path.join(project,shadingPath),'utf8'));
+if(!shading.coldBytesEqual||shading.vertexCount!==16641)throw Error('Original frontier shading normals must be retained.');
+for(const [file,expected] of Object.entries(shading.sources)){
+ bind(file.slice(6));if(bindings[file]!==expected)throw Error('Italy shading source changed: '+file);
+}
+for(const file of ['reference-0-albedo-height.res','reference-0-normal-roughness.res','reference-1-albedo-height.res','reference-1-normal-roughness.res','soil-albedo-height.res','soil-normal-roughness.res'])bind('assets/terrain3d/'+file);
+bind('assets/landscape-quality/meso.res');
+const frontierPath='data/terrain3d/poc-italy/ostia-frontier-v1/manifest.json';bind(frontierPath);
+const frontier=JSON.parse(fs.readFileSync(path.join(project,frontierPath),'utf8'));
+if(frontier.status!=='cold_verified_original_poc_frontier_source'||frontier.bandMetres!==512||frontier.sourceTile.id!=='N41E12')throw Error('Italy frontier needs its qualified original POC source.');
+for(const [file,expected] of Object.entries(frontier.sources)){
+ bind(file.slice(6));if(bindings[file]!==expected)throw Error('Italy frontier source changed: '+file);
+}
 const italyDetailPath='data/terrain3d/poc-italy/ostia-detail-v1/manifest.json';bind(italyDetailPath);
 const italyDetail=JSON.parse(fs.readFileSync(path.join(project,italyDetailPath),'utf8'));
 if(!italyDetail.coldBytesEqual||italyDetail.copiedVertices!==4194304)throw Error('Italy detail must preserve the complete native 8 m source field.');

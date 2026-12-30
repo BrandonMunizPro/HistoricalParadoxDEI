@@ -13,19 +13,24 @@ var height_values=PackedFloat32Array()
 var height_start=Vector2.ZERO
 var water_shader:Shader
 var water_backup={}
+var frontier
+var frontier_material
 func _init(owner):
 	host=owner;manifest=JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	assert(manifest.status=="cold_verified_original_poc_shared_frame" and manifest.frameOriginLonLat==host.runtime_manifest.frameOriginLonLat)
 	var r=manifest.ownershipRectMetres;rect=Rect2(r[0],r[1],r[2],r[3])
 	detail=JSON.parse_string(FileAccess.get_file_as_string(DETAIL));height_texture=load(detail.heightTexture)
 	height_values=height_texture.get_image().get_data().to_float32_array();height_start=Vector2(detail.startMetres[0],detail.startMetres[1])
+	var original=owner.get("world")
+	frontier=preload("res://poc_italy_frontier.gd").new(host.frame,rect,original.regional_land if original!=null else null,owner.get("land_texture"))
+	frontier_material=preload("res://poc_italy_frontier_material.gd").new(owner)
 func dataset():
 	var maps={}
 	for name in manifest.nativeHashes:
 		var region=load(manifest.nativeDirectory+"/"+name);var color=region.get_color_map()
 		if color!=null and color.is_compressed():color=color.duplicate();color.decompress()
 		maps[region.location]={"height":region.get_height_map(),"control":region.get_control_map(),"color":color}
-	return {"id":"italy-ostia","maps":maps,"size":int(manifest.nativeRegionSize),"spacing":float(manifest.spacingMetres),"rect":rect}
+	return {"id":"italy-ostia","maps":maps,"size":int(manifest.nativeRegionSize),"spacing":float(manifest.spacingMetres),"rect":rect,"retainInView":true,"viewHeightRange":Vector2(-256.,1024.)}
 func register():
 	var service=host.world.terrain_surface_authority
 	if not service.register_provider(ID,self):return false
@@ -43,6 +48,8 @@ func sample_surface(lon,lat,include_normal=false):
 	if include_normal:normal=Vector3(h-height_at(p+Vector3(8,0,0)),8.,h-height_at(p+Vector3(0,0,8))).normalized()
 	return {"status":"ready","elevation_metres":h,"land_or_water":"land" if h>=0. else "water","normal_local":normal}
 func height_at(p):
+	return frontier.height_at(p,raw_height_at(p))
+func raw_height_at(p):
 	var q=((Vector2(p.x,p.z)-height_start)/8.).clamp(Vector2.ZERO,Vector2.ONE*2046.999);var x=floori(q.x);var y=floori(q.y);var f=q-Vector2(x,y);var k=y*2048+x
 	return lerpf(lerpf(height_values[k],height_values[k+1],f.x),lerpf(height_values[k+2048],height_values[k+2049],f.x),f.y)
 static func decorate(code):
@@ -51,7 +58,7 @@ static func decorate(code):
 	assert(code.count(uv)==1 and code.count(height)==1 and code.count(colour)==1,"Native high-resolution detail hooks changed")
 	code=code.replace(uv,"if(poc_italy_detail_active)v_vertex.xz+=poc_italy_grid_shift;"+uv)
 	code=code.replace(height,"v_vertex.y=poc_italy_detail_active?poc_italy_height(v_vertex.xz):h;")
-	return code.replace(colour,"if(poc_italy_detail_active){w_normal=poc_italy_normal(v_vertex.xz);NORMAL=mat3(VIEW_MATRIX)*w_normal;}"+colour)
+	return preload("res://poc_italy_frontier_material.gd").decorate(code.replace(colour,"if(poc_italy_detail_active){w_normal=poc_italy_normal(v_vertex.xz);NORMAL=mat3(VIEW_MATRIX)*w_normal;}"+colour))
 func bind_detail():
 	var material=host.fine.material
 	material.set_shader_param("poc_italy_detail_active",active());material.set_shader_param("poc_italy_height_map",height_texture)
@@ -60,6 +67,8 @@ func bind_detail():
 	var water=host.fine.ocean_material
 	water.set_shader_parameter("poc_italy_detail_active",active());water.set_shader_parameter("poc_italy_height_map",height_texture)
 	water.set_shader_parameter("poc_italy_height_rect",Vector4(height_start.x,height_start.y,16384.,16384.))
+	frontier.bind(material,active());frontier.bind(water,active())
+	frontier_material.bind(active())
 	host.fine.cull_margin=128. if active() else 0.
 func shader_rect():return Vector4(rect.position.x,rect.position.y,rect.size.x,rect.size.y) if active() else Vector4.ZERO
 func sync_water_mode():

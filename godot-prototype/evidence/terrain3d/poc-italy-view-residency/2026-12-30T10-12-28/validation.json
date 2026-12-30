@@ -1,0 +1,36 @@
+{
+  "checks": 15,
+  "details": {
+    "entry": "resource-only-visible-native-residency-policy-regression",
+    "records": [
+      {
+        "focus": "(1001.0, 0.0, 0.0)",
+        "selected": 0,
+        "visible": true
+      },
+      {
+        "focus": "(-1001.0, 0.0, 0.0)",
+        "selected": 0,
+        "visible": true
+      },
+      {
+        "focus": "(0.0, 0.0, 1001.0)",
+        "selected": 0,
+        "visible": true
+      },
+      {
+        "focus": "(0.0, 0.0, -1001.0)",
+        "selected": 0,
+        "visible": true
+      }
+    ],
+    "scope": "Camera/frustum and actual geographic policy fixtures for visible Italy retention across each focus boundary, bounded native cells, offscreen eviction and focus-owner/Sicily precedence. Not actual original-boot pan pixels, Italy implementation or approval.",
+    "sourceHashes": {
+      "res://poc_sicily_detail_policy.gd": "3d44f879905e7f9b160f79f7f6af80c54c4597c31a6d5b16ec8cc754bd32faa9",
+      "res://tools/campaign-native-owner-validate.gd": "7471e83778292b3dec3282a4e7958598a9fb4a25007bd9a3a5bab064f0bae118",
+      "res://tools/poc-italy-view-residency-validate.gd": "ff40e6c4415a44f7777192e6bbfb58ad5d7a3253db32abc5b438a3873dae380e"
+    }
+  },
+  "failures": [],
+  "passed": true
+}

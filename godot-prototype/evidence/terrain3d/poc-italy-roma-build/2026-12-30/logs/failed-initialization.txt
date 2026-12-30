@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+ERROR: Terrain3DData#9744:import_images:1026: Image of size (324, 361) at (-244656, -450528) does not fit within max width of 32 * region_size 256 = 8192
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tools/poc-italy-build-roma-support.gd:24)
+ERROR: Terrain3DData#9744:import_images:1034: Try a position near (-2592.0, 0.0, -2888.0) to center the image.
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tools/poc-italy-build-roma-support.gd:24)
+SCRIPT ERROR: Assertion failed.
+   at: run (res://tools/poc-italy-build-roma-support.gd:25)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tools/poc-italy-build-roma-support.gd:25)
