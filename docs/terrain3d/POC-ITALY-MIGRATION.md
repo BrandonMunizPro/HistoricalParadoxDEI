@@ -18,7 +18,7 @@ implementation/verification sections, not separate regional approval stops.
 
 | Section | Required coverage | Current status |
 | --- | --- | --- |
-| Tiber / Roma / Ostia / Aricia | Cities, estuary, river, harbor approaches and Alban Hills | Original baseline passes 228 checks; native integration pending |
+| Tiber / Roma / Ostia / Aricia | Cities, estuary, river, harbor approaches and Alban Hills | Ostia v33 passes 1,006 original-boot checks (219-input receipt), 395 rendered-land zoom checks (239-input receipt) and 48,394 resource checks (215-input receipt). Roma/Aricia integration, river presentation and outer seams remain pending |
 | Remaining Latium | All 15 original anchors and remaining presentation/research records | Pending |
 | Campania | Existing towns, volcanic relief, coast and inland connections | Pending |
 | Etruria | Source towns, plateaus and coast | Pending |
@@ -47,7 +47,20 @@ complete in [the research record](TREEGEN-STUDIO-RESEARCH.md): promising asset
 source, untested on this project's Godot version, with a stock LOD controller
 that switches visibility abruptly. No add-on is installed or adopted.
 
-Next implementation action: qualify/regrid the Ostia coastal ground into the
-existing shared metre frame under a new immutable derivative, then integrate its
-shore/estuary witness in the original world. Continue the remaining Italy sections
-within this block; a local witness does not complete the peninsula.
+Current implementation: `ostia-shared-v2` provides two native support regions at
+16 m spacing, fitting the installed grid at the shared Sicily origin. It is not
+the authoritative surface: a sub-cell comparison rejects its shoreline changes.
+`ostia-detail-v1` instead retains the complete original **8 m** height field for
+native shader geometry and shared CPU queries. Qualification passes 48,394 checks,
+zero sampled sign changes and less than 0.00001 m maximum donor difference.
+V33 adds a dry-land mask to native water using that same field. Its real-boot
+verification passes 1,006 checks with a sealed 219-input receipt; estuary, Etna
+and return captures were inspected. The calibrated rendered-land isolation probe
+passes 395 checks at 22 poses / 44 frames from 1.4 to 2,800 km, sealed and
+re-verified against 239 inputs. The paused test now applies the original world's
+distance-dependent clipping policy at each pose; its three failed earlier runs
+are retained. Production v33 is unchanged by that test repair.
+V31's missing water and coast coroutine error, and V32's
+water over dry lowland, remain diagnostic history. Visual quality, river/estuary
+details and outer seams remain open. Continue remaining Italy sections within
+this block; a local witness does not complete the peninsula.

@@ -42,6 +42,23 @@ for(const file of ['world.tscn','run.ps1','campaign_boot.gd','campaign_boot.tscn
 const base='data/terrain3d/sicily-native/island-coast-v2/';
 bind('poc_sicily_detail_policy.gd');
 bind('poc_sicily_scenery_contacts.gd');
+bind('poc_italy_ostia.gd');
+bind('poc_italy_detail.gdshaderinc');
+const italyDetailPath='data/terrain3d/poc-italy/ostia-detail-v1/manifest.json';bind(italyDetailPath);
+const italyDetail=JSON.parse(fs.readFileSync(path.join(project,italyDetailPath),'utf8'));
+if(!italyDetail.coldBytesEqual||italyDetail.copiedVertices!==4194304)throw Error('Italy detail must preserve the complete native 8 m source field.');
+for(const [file,expected] of Object.entries(italyDetail.sources)){
+ bind(file.slice(6));if(bindings[file]!==expected)throw Error('Italy detail input changed: '+file);
+}
+const italyPath='data/terrain3d/poc-italy/ostia-shared-v2/manifest.json';bind(italyPath);
+const italy=JSON.parse(fs.readFileSync(path.join(project,italyPath),'utf8'));
+if(italy.status!=='cold_verified_original_poc_shared_frame'||italy.nativeRegionCount<1||italy.nativeRegionCount>4||italy.maximumImportErrorMetres>=.002)throw Error('Italy witness requires a completed bounded cold-verified derivative.');
+for(const [file,expected] of Object.entries(italy.sources)){
+ bind(file.slice(6));if(bindings[file]!==expected)throw Error('Italy derivative source changed: '+file);
+}
+for(const [name,expected] of Object.entries(italy.nativeHashes)){
+ const file=italy.nativeDirectory+'/'+name;bind(file.slice(6));if(bindings[file]!==expected)throw Error('Italy derivative region changed: '+file);
+}
 for(const file of ['poc_sicily_vegetation.gd','regional_scenery.gd','vegetation_quality.gd','vegetation_quality.gdshader','vegetation_impostor.gdshader','scenery_fade.gdshaderinc','terrain_instance_source.gd','assets/regional-vegetation/SOURCES.json','assets/vegetation-quality/impostors.json','assets/regional-vegetation/impostors.json','assets/terrain3d/campaign-trees-v1/20.res','assets/terrain3d/campaign-trees-v1/24.res'])bind(file);
 for(const file of fs.readdirSync(path.join(project,'assets/vegetation-quality')))if(/\.(bin|res)$/.test(file))bind('assets/vegetation-quality/'+file);
 for(const file of fs.readdirSync(path.join(project,'assets/regional-vegetation')))if(/-atlas\.res$/.test(file))bind('assets/regional-vegetation/'+file);
@@ -59,6 +76,8 @@ for(const group of ['parent','taormina','etna','coast']){
  }
 }
 const result={schemaVersion:1,id:'sicily-poc-in-place-'+revision,mode:'development_candidate',entry:'res://campaign_boot.tscn',world:'res://world.tscn',providerId:'poc-sicily-candidate-v1',bounds:{west:12,south:36.4,east:15.8,north:38.35},frameOriginLonLat:[15.305,37.854],metresPerNativeRenderUnit:1,metresPerGameplayUnit:1000,sharedAuthority:'original world.terrain_surface_authority',maximumFineResident:4,donorRoot:'res://'+base+'manifest.json',bindings,regionalImplementationComplete:false,userApproved:false,approvedRegionPublication:false,scope:'Native Sicily ground/coast/cliffs/ocean development candidate inside the actual original POC. The original scene, camera, actors, state, UI and unmigrated regions remain. Technical/visual regional completion gates and explicit user approval remain open; donor evidence does not certify POC integration.'};
+result.additionalCandidates=[{id:italy.id,providerId:'poc-italy-ostia-candidate-v1',manifest:'res://'+italyPath,bounds:italy.bounds,wholeItalyImplemented:false,userApproved:false}];
+result.scope='Original POC with Sicily retained and an initial Ostia native witness streamed through the same four-region fine owner. Shared authority, original camera and live actors remain. Whole-mainland Italy is incomplete and unapproved; 16 m Ostia resampling and geographic transitions require scoped GPU verification.';
 if(reviewReady){
  result.regionalImplementationComplete=true;result.verifiedEvidence=proofs;
  result.scope='Sicily implementation ready for review inside the actual original POC. Linked regional, zoom/water, UI and matched original-camera evidence verify the integration. Explicit user approval and approved registry publication remain open; measured FPS parity is not claimed.';

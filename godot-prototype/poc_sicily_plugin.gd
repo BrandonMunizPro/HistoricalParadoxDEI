@@ -2,7 +2,7 @@ extends Node3D
 ## Plugin land/ocean inside the ORIGINAL POC world and viewport. No donor world,
 ## substitute settlement layouts, sibling viewport or hidden reference scene.
 const BASE="res://data/terrain3d/sicily-native/island-coast-v2/"
-const RUNTIME="res://data/terrain3d/poc-sicily/v30/runtime.json"
+const RUNTIME="res://data/terrain3d/poc-sicily/v33/runtime.json"
 const DETAIL_POLICY=preload("res://poc_sicily_detail_policy.gd")
 const SCENERY_CONTACTS=preload("res://poc_sicily_scenery_contacts.gd")
 var runtime_manifest={}
@@ -13,9 +13,11 @@ var coarse:Terrain3D
 var fine:Terrain3D
 var proxy_camera:Camera3D
 var clipmap_focus:Node3D
+var italy_focus:Node3D
 var factory
 var render_space
 var vegetation
+var italy
 var native_ready=false
 var staged=false
 var closing=false
@@ -54,6 +56,7 @@ func configure(owner):
 	factory=preload("res://sicily_native_map.gd").new();factory.frame=frame
 	proxy_camera=Camera3D.new();proxy_camera.name="TerrainClipmapTracker";proxy_camera.top_level=true;add_child(proxy_camera)
 	clipmap_focus=Node3D.new();clipmap_focus.name="SicilyTerrainFocus";clipmap_focus.top_level=true;add_child(clipmap_focus)
+	italy_focus=Node3D.new();italy_focus.name="ItalyTerrainFocus";italy_focus.top_level=true;add_child(italy_focus)
 	coarse=make_ground("parent",false);fine=make_ground("",true)
 	for group in ["taormina","etna","coast"]:
 		var manifest=read(group+"/manifest.json");var maps={}
@@ -64,6 +67,7 @@ func configure(owner):
 			maps[region.location]={"height":region.get_height_map(),"control":region.get_control_map(),"color":color}
 		var start=manifest.startMetres;var dimensions=manifest.imageSize;var spacing=float(manifest.spacingMetres)
 		datasets.append({"id":group,"maps":maps,"size":int(manifest.nativeRegionSize),"spacing":spacing,"rect":Rect2(start[0]+spacing*2.,start[1]+spacing*2.,(dimensions[0]-4)*spacing,(dimensions[1]-4)*spacing)})
+	italy=preload("res://poc_italy_ostia.gd").new(self);datasets.append(italy.dataset())
 	mask=ImageTexture.create_from_image(Image.create(1,1,false,Image.FORMAT_R8))
 	update_fine();sync_camera();staged=true
 	var probe=frame.geo_to_local(world.focus.x,world.focus.y)
@@ -73,6 +77,9 @@ func configure(owner):
 	var service=world.terrain_surface_authority
 	if not service.register_provider("poc-sicily-candidate-v1",self):errors.append(service.last_error);return
 	if not service.set_candidate(runtime_manifest.id,runtime_manifest.bounds,runtime_manifest.providerId,FileAccess.get_sha256(RUNTIME),commit_candidate):errors.append(service.last_error);return
+	if not italy.register():errors.append(service.last_error);push_error(service.last_error);return
+	italy.bind_shore();italy.bind_detail();ownership_bindings.clear()
+	for t in [coarse,fine]:bind_ownership(t.material);bind_ownership(t.ocean_material)
 	print("POC_SICILY_PLUGIN_READY original_world=",world.name," original_camera=",world.camera.get_instance_id()," viewport=",world.get_viewport().get_instance_id()," source_nodes_cloned=0")
 func read(path):return JSON.parse_string(FileAccess.get_file_as_string(BASE+path))
 func commit_candidate():
@@ -108,16 +115,17 @@ bool shared_fine_owns(vec2 p){
 	var albedo="ALBEDO=sicily_campaign_ground(ALBEDO,v_vertex,w_normal);"
 	assert(code.count(albedo)==1,"Native Sicily ground contract changed")
 	code=code.replace(albedo,albedo+"vec2 poc_legacy=v_vertex.xz*.001+poc_origin_km;ALBEDO=mix(ALBEDO,political_land_color(poc_geo(poc_legacy),poc_legacy),political_blend*"+str(world.cartographic_rollout.settings.politicalReplacement)+");")
-	code=code.replace("void fragment() {","void fragment() {if(!poc_sicily_owns(v_vertex.xz*.001+poc_origin_km))discard;if("+("!" if is_fine else "")+"shared_fine_owns(v_vertex.xz))discard;")
+	code=code.replace("void fragment() {","void fragment() {if(!"+("poc_migrated_owns" if is_fine else "poc_sicily_owns")+"(v_vertex.xz*.001+poc_origin_km))discard;if("+("!" if is_fine else "")+"shared_fine_owns(v_vertex.xz))discard;")
 	if is_fine:code=preload("res://campaign_fine_support.gd").decorate(code)
+	if is_fine:code=preload("res://poc_italy_ostia.gd").decorate(code)
 	var shader=Shader.new();shader.code=code;t.material.shader_override=shader
 	for name in ["reference_local_ids","reference_sicily_ids","reference_balkans_ids","reference_controller_ids"]:
 		var value=world.base_material.get_shader_parameter(name)
 		if value!=null:t.material.set_shader_param(name,value)
 	t.material.set_shader_param("sicily_fine_active",false);t.material.set_shader_param("sicily_etna_active",false)
-	t.ocean_material=make_water();t.ocean_vertex_spacing=4.;t.ocean_mesh_size=64;t.ocean_mesh_lods=10;t.ocean_enabled=false
+	t.ocean_material=make_water(is_fine);t.ocean_vertex_spacing=4.;t.ocean_mesh_size=64;t.ocean_mesh_lods=10;t.ocean_enabled=false
 	return t
-func make_water():
+func make_water(is_fine=false):
 	var m=load("res://addons/terrain_3d/extras/shaders/M_ocean.tres").duplicate(true)
 	var code=m.shader.code
 	var declarations="uniform sampler2D sicily_shore_type:filter_linear,repeat_disable;uniform vec4 sicily_shore_rect;uniform float poc_water_time;float sicily_sand(vec2 p){vec2 q=(p-sicily_shore_rect.xy)/sicily_shore_rect.zw;if(any(lessThan(q,vec2(0.)))||any(greaterThan(q,vec2(1.))))return 0.;return clamp(texture(sicily_shore_type,q).r,0.,1.);}\n"
@@ -131,7 +139,8 @@ func make_water():
 	var albedo="ALBEDO = mix(ALBEDO, vec3(0.8), foam_mask);"
 	assert(code.count(albedo)==1,"Native ocean albedo contract changed")
 	code=code.replace(albedo,albedo+"ALBEDO=mix(ALBEDO,political_water_color(0.),political_blend);")
-	code=code.replace("void fragment() {","void fragment() {if(!poc_sicily_owns(v_vertex.xz*.001+poc_origin_km))discard;")
+	if is_fine:code=code.replace("shader_type spatial;","shader_type spatial;\n"+FileAccess.get_file_as_string("res://poc_italy_detail.gdshaderinc"))
+	code=code.replace("void fragment() {","void fragment() {if(!poc_migrated_owns(v_vertex.xz*.001+poc_origin_km))discard;"+("if(poc_italy_detail_active&&poc_italy_height(v_vertex.xz)>=sea_level)discard;" if is_fine else ""))
 	var shader=Shader.new();shader.code=code;m.shader=shader
 	m.set_shader_parameter("sea_level",0.);m.set_shader_parameter("visible_depth",18.);m.set_shader_parameter("depth_curve",.5)
 	m.set_shader_parameter("sicily_shore_type",load(BASE+"water-shore-type.res"));m.set_shader_parameter("sicily_shore_rect",Vector4(-307200,-102400,409600,307200));bind_ownership(m)
@@ -160,7 +169,7 @@ varying vec3 v_vertex;
 	var fragment=source.substr(source_fragment)
 	var ray=RegEx.new();ray.compile("vec3 sea_position=[^;]+;")
 	var found=ray.search(fragment);assert(found!=null,"Original ocean sea-ray contract changed")
-	fragment=fragment.replace(found.get_string(),found.get_string()+"sea_position=sea_position*.001+vec3(poc_origin_km.x,0.,poc_origin_km.y);if(!poc_sicily_owns(sea_position.xz))discard;")
+	fragment=fragment.replace(found.get_string(),found.get_string()+"sea_position=sea_position*.001+vec3(poc_origin_km.x,0.,poc_origin_km.y);if(!poc_migrated_owns(sea_position.xz))discard;")
 	# Distant legacy standing-wave rings are too broad for this map scale.
 	# Near wash remains the native demo ocean's sandy/rocky response.
 	var contact="float contact=campaign_coast_foam(coast_contact,water_time*animation_speed);"
@@ -189,12 +198,16 @@ func sync_far_water():
 func bind_ownership(material):
 	if material is ShaderMaterial:
 		var id=material.get_instance_id()
-		if ownership_bindings.has(id) and ownership_bindings[id].material.get_ref()==material and ownership_bindings[id].shader==material.shader:return
+		if ownership_bindings.has(id) and ownership_bindings[id].material.get_ref()==material and ownership_bindings[id].shader==material.shader and ownership_bindings[id].publication==publications:return
 		if not "poc_sicily_island" in material.shader.code:return
 		material.set_shader_parameter("poc_sicily_island",island_texture);material.set_shader_parameter("poc_legacy_land",land_texture);material.set_shader_parameter("poc_origin_km",Vector2(frame.origin_projected_km[0],frame.origin_projected_km[1]))
-		ownership_bindings[id]={"material":weakref(material),"shader":material.shader}
+		material.set_shader_parameter("poc_italy_rect",italy.shader_rect() if italy!=null else Vector4.ZERO)
+		ownership_bindings[id]={"material":weakref(material),"shader":material.shader,"publication":publications}
 	else:
 		material.set_shader_param("poc_sicily_island",island_texture);material.set_shader_param("poc_legacy_land",land_texture);material.set_shader_param("poc_origin_km",Vector2(frame.origin_projected_km[0],frame.origin_projected_km[1]))
+		material.set_shader_param("poc_italy_rect",italy.shader_rect() if italy!=null else Vector4.ZERO)
+func owns_ground(lon,lat):return owns(lon,lat) or (italy!=null and italy.owns(lon,lat))
+func recontact_scope(lon,lat):return owns(lon,lat) or (italy!=null and italy.contains(lon,lat))
 func prune_ownership_bindings():
 	for id in ownership_bindings.keys():
 		if ownership_bindings[id].material.get_ref()==null:ownership_bindings.erase(id)
@@ -213,6 +226,7 @@ func is_ready():return staged and not closing and is_instance_valid(coarse) and 
 func can_use_frame(candidate):return candidate==frame
 func sample_surface(lon,lat,include_normal=false):
 	if not is_ready():return {"status":"unavailable"}
+	if italy!=null and italy.owns(lon,lat):return italy.sample_surface(lon,lat,include_normal)
 	var p=frame.geo_to_local(lon,lat);var t=fine if active>=0 and fine_rect.has_point(Vector2(p.x,p.z)) and fine.data.has_regionp(p) else coarse
 	var h=t.data.get_surface_height(p)
 	if not is_finite(h) and t==fine:t=coarse;h=t.data.get_surface_height(p)
@@ -225,6 +239,9 @@ func sync_camera():
 	# the viewed geography instead of kilometres behind it at strategy zoom.
 	var bounds=runtime_manifest.bounds
 	clipmap_focus.global_position=frame.geo_to_local(clampf(world.focus.x,bounds.west,bounds.east),clampf(world.focus.y,bounds.south,bounds.north))
+	italy_focus.global_position=frame.geo_to_local(world.focus.x,world.focus.y)
+	var focus_node=italy_focus if italy!=null and italy.contains(world.focus.x,world.focus.y) else clipmap_focus
+	if fine.clipmap_target!=focus_node:fine.clipmap_target=focus_node
 func select_dataset(point):
 	return DETAIL_POLICY.choose(datasets,point,active,window).index
 func window_origin(d,p):
@@ -273,8 +290,9 @@ func update_fine():
 		bind_ownership(t.material)
 	if active>=0:preload("res://campaign_fine_support.gd").bind(fine,coarse)
 	if native_ready:
-		world.terrain_surface_authority.publication_revision+=1;world.terrain_surface_authority.notify({"west":12.,"south":36.4,"east":15.8,"north":38.35},"candidate_detail",publications)
-		var contact=SCENERY_CONTACTS.recontact(world,Callable(self,"owns"))
+		italy.bind_shore();italy.bind_detail()
+		world.terrain_surface_authority.publication_revision+=1;world.terrain_surface_authority.notify({"west":12.,"south":36.4,"east":15.8,"north":42.},"candidate_detail",publications)
+		var contact=SCENERY_CONTACTS.recontact(world,Callable(self,"recontact_scope"))
 		if contact.ok:
 			scenery_contact_count+=contact.contacts;scenery_contact_nodes+=contact.changed.size()
 			if vegetation!=null:vegetation.recontact_cached(contact.changed)
@@ -283,7 +301,7 @@ func update_fine():
 		# detail publication can change heights without changing those names.
 		for node in world.settlements.nodes.values():
 			var anchor=node.get_meta("anchor",null)
-			if anchor is Vector2 and owns(anchor.x,anchor.y):node.set_meta("terrain","poc-native-revision-"+str(publications))
+			if anchor is Vector2 and recontact_scope(anchor.x,anchor.y):node.set_meta("terrain","poc-native-revision-"+str(publications))
 		world.settlements.signature=""
 		world.recontact_catana()
 func _process(_delta):
@@ -305,7 +323,7 @@ func _process(_delta):
 	if coarse.ocean_mesh_size!=size:coarse.ocean_mesh_size=size
 	if coarse.ocean_vertex_spacing!=spacing:coarse.ocean_vertex_spacing=spacing
 	var was_distant=water_lod.distant;water_lod.update(world.distance)
-	if was_distant!=water_lod.distant:far_water_stamps.clear()
+	if was_distant!=water_lod.distant:far_water_stamps.clear();italy.bind_shore();italy.bind_detail()
 	sync_far_water()
 	# Focus-centred geometry has no zoom-dependent mesh rebuild or terrain LOD
 	# origin jump at 300 km. The parent remains resident over the whole island.
@@ -314,6 +332,7 @@ func _process(_delta):
 		var protect=landmark or (t==fine and active>=0 and datasets[active].id=="taormina")
 		t.material.set_shader_param("auto_height_reduction",.05 if protect else 0.);t.material.set_shader_param("auto_slope",.45 if protect else 1./.6)
 		t.ocean_material.set_shader_parameter("poc_water_time",world.water_time)
+		bind_ownership(t.ocean_material)
 	fine.visible=active>=0
 	# Distant water uses the full-envelope parent clipmap even while the coast
 	# retains fine land. Its physical/chart shader does not need fine height maps.

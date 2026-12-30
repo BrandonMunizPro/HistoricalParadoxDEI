@@ -1,0 +1,33 @@
+{
+  "baseManifest": "res://data/terrain3d/poc-italy/ostia-shared-v2/manifest.json",
+  "coldBytesEqual": true,
+  "copiedVertices": 4194304,
+  "frameOriginLonLat": [
+    15.305,
+    37.854
+  ],
+  "heightBytes": 16777216,
+  "heightTexture": "res://data/terrain3d/poc-italy/ostia-detail-v1/height.res",
+  "id": "ostia-lossless-detail-v1",
+  "imageSize": [
+    2048,
+    2048
+  ],
+  "schemaVersion": 1,
+  "scope": "Lossless stitch of the original four native 8 m Ostia height maps. Drives native fine shader height and the shared CPU sampler; the 16 m native grid is support/residency data only. Not new survey detail, standalone rendering or whole-Italy acceptance.",
+  "sources": {
+    "res://data/terrain3d/native-regions/ostia-native-coast-v2/manifest.json": "2686d7d88e36406b8a9bed0f48fb6685bdc2ca249f69d2116ff51041489fe161",
+    "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-04.res": "57ece447c77161de1ac7de5c40bf65a38cdb07db468e3b5bcb85e26ac999d81b",
+    "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-05.res": "720fd17ee168d8b349454f77a4c36ccbb6571e76cb0ced99cb2c7ed410988f7a",
+    "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-04.res": "5cb12c65c77dff5310b0338b5ebe3d89d960663c803c0ee351674d4096c0d5dd",
+    "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-05.res": "e273732ac7f64be1c0bdbc65dc6dadec6e5221cee18a89806a49a0a9f6c54836",
+    "res://data/terrain3d/poc-italy/ostia-detail-v1/height.res": "bdd3d1f6781f3eb8a287660d13423a5cc32e6e9cab1541ae74e077578602826c",
+    "res://data/terrain3d/poc-italy/ostia-shared-v2/manifest.json": "a20a8483d830ef81f4a0ca3dd69d586eafbd60b34dfc72832916e1a427fda581",
+    "res://tools/poc-italy-build-ostia-detail.gd": "bf3f1b8aba92b54b337258923b86617ded1781b11b103691ad68974ccef845ee"
+  },
+  "spacingMetres": 8.0,
+  "startMetres": [
+    -273258.03125,
+    -444761.78125
+  ]
+}

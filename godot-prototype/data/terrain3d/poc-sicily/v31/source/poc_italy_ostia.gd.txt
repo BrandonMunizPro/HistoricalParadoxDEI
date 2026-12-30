@@ -1,0 +1,41 @@
+extends RefCounted
+## First Italy witness, streamed through the SAME bounded native fine owner.
+const PATH="res://data/terrain3d/poc-italy/ostia-shared-v2/manifest.json"
+const ID="poc-italy-ostia-candidate-v1"
+var host
+var manifest={}
+var rect=Rect2()
+var enabled=false
+func _init(owner):
+	host=owner;manifest=JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	assert(manifest.status=="cold_verified_original_poc_shared_frame" and manifest.frameOriginLonLat==host.runtime_manifest.frameOriginLonLat)
+	var r=manifest.ownershipRectMetres;rect=Rect2(r[0],r[1],r[2],r[3])
+func dataset():
+	var maps={}
+	for name in manifest.nativeHashes:
+		var region=load(manifest.nativeDirectory+"/"+name);var color=region.get_color_map()
+		if color!=null and color.is_compressed():color=color.duplicate();color.decompress()
+		maps[region.location]={"height":region.get_height_map(),"control":region.get_control_map(),"color":color}
+	return {"id":"italy-ostia","maps":maps,"size":int(manifest.nativeRegionSize),"spacing":float(manifest.spacingMetres),"rect":rect}
+func register():
+	var service=host.world.terrain_surface_authority
+	if not service.register_provider(ID,self):return false
+	return service.set_candidate(manifest.id,manifest.bounds,ID,FileAccess.get_sha256(PATH),commit)
+func commit():enabled=true;return true
+func active():return enabled and host.active>=0 and host.datasets[host.active].id=="italy-ostia" and not host.closing
+func contains(lon,lat):
+	var p=host.frame.geo_to_local(lon,lat);return rect.has_point(Vector2(p.x,p.z))
+func owns(lon,lat):return active() and contains(lon,lat) and host.fine.data.has_regionp(host.frame.geo_to_local(lon,lat))
+func is_ready():return not manifest.is_empty() and host.native_ready and not host.closing
+func can_use_frame(candidate):return candidate==host.frame
+func sample_surface(lon,lat,include_normal=false):
+	if not owns(lon,lat):return {"status":"out_of_coverage"}
+	return host.sample_surface(lon,lat,include_normal)
+func shader_rect():return Vector4(rect.position.x,rect.position.y,rect.size.x,rect.size.y) if active() else Vector4.ZERO
+func bind_shore():
+	var material=host.fine.ocean_material
+	if active():
+		var start=manifest.startMetres;var size=manifest.imageSize;var spacing=manifest.spacingMetres
+		material.set_shader_parameter("sicily_shore_type",load(manifest.shoreType));material.set_shader_parameter("sicily_shore_rect",Vector4(start[0],start[1],size[0]*spacing,size[1]*spacing))
+	else:
+		material.set_shader_parameter("sicily_shore_type",load(host.BASE+"water-shore-type.res"));material.set_shader_parameter("sicily_shore_rect",Vector4(-307200,-102400,409600,307200))

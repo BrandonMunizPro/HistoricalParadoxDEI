@@ -2,6 +2,74 @@
 
 ## Active objective
 
+Italy implementation in progress, 29 December: active runtime candidate **v33**,
+210 bound inputs. First Ostia witness now joins the existing geographic fine
+dataset selection, sharing its four-region owner rather than adding a second
+fine terrain. New disjoint development-candidate authority support retains Sicily
+and leaves unmigrated providers unchanged. Native/source ownership clips use the
+same active Ostia rectangle. Original world, camera, actors and state remain.
+V31's 993 functional assertions pass, but capture inspection finds missing water
+and its shutdown log has a pending coast coroutine. It remains unsealed diagnostic
+history. V32 restores native water and retains the original 8 m height field;
+its actual-boot 1,003 checks pass with clean exit/log beyond known warnings.
+Capture inspection still finds wave rendering over dry lowland. V33 masks its
+near water with the SAME authoritative 8 m field. `poc-italy-ostia-v33` passes
+**1,006/1,006**, clean exit/log beyond known warnings. Its **219-input receipt**
+seals and re-verifies at `poc-italy-ostia/2026-12-29T21-18-15/receipt-v2/receipt.json`.
+Estuary, Sicily Etna and Ostia-return captures were inspected: native water is
+present and dry lowland is no longer covered by wave rendering. The existing
+straight original river ribbon remains a known presentation limitation.
+
+The original proposed 8 m regrid into Sicily's shared origin exceeded the installed
+Terrain3D region map extent. The failed `ostia-shared-v1/stage.json` has zero native
+regions and is diagnostic only; no accepted manifest exists for it. Do not retry
+or label it usable. A new **ostia-shared-v2** derivative uses explicit **16 m**
+resampling from the existing 8 m donor, with two 2048-pixel native regions inside
+the supported grid. Cold verification passes **1,089 samples**, maximum recorded
+error approximately 1e-14 m against its sampled input. This proves saved import
+parity, not parity with the original 8 m surface or visible quality. Resource-only
+comparison rejects downsampling as the actual surface: 22.069 m maximum difference
+and five material land/water sign changes. Keep that failed report unsealed.
+
+The repair uses the 16 m native tiles ONLY for support/residency. A new immutable
+`ostia-detail-v1` stitches all **4,194,304 original 8 m vertices**, cold-byte-equal,
+into a 16 MiB height field driving both native shader vertices/normals and shared
+CPU queries. Native near geometry aligns to the original grid. The final-source
+qualification passes **48,394 checks / 48,387 positions**, **zero** sampled sign
+changes, maximum difference **0.0000087023 m** from the installed donor sampler.
+Its explicitly resource-only **215-input receipt** seals and re-verifies at
+`poc-italy-detail/2026-12-29T21-19-16/receipt-resource-v1/receipt.json`.
+The two native support regions occupy 96 MiB of raw maps before GPU copies/other
+overhead, plus this 16 MiB field. No FPS target is met by these results.
+
+Headless authority and existing detail-policy regressions pass on final source.
+Rendered-land qualification now also passes: `poc-italy-land-clips-v33`,
+**395/395 checks**, 418 buffered source-field land points, 22 poses / 44 frames
+from **1.4 to 2,800 km**. At most one missing sample per frame (fixed tolerance
+two); the same resident region identities remain across zoom. Exit 0, clean log
+beyond the known certificate/source-image warnings. Its **239-input receipt**
+seals and re-verifies at
+`poc-italy-land-visibility/2026-12-29T21-54-21/receipt-v2/receipt.json`.
+Close estuary and far city isolation captures were inspected. Source actors and
+native oceans are hidden only in this diagnostic; normal water/feature proof is
+the separate 1,006-check actual-boot run above.
+
+Preserve all three failed isolation runs and exact helper sources/logs at
+`poc-italy-land-visibility/2026-12-29T21-27-22/`, `2026-12-29T21-34-49/` and
+`2026-12-29T21-40-54/`, unsealed. The isolation harness paused the world but kept
+the startup overview near clipping plane at close poses. Applying the exact
+existing `world.gd::_process` distance-dependent near/far policy fixes that test
+setup. Hue-based antialias recognition and callback cleanup were also corrected.
+Runtime remains V33: no production camera/terrain changes for these retries.
+
+Next concrete implementation action: measure the Ostia ownership perimeter
+against the original outside provider, inspect seam travel and river/harbor
+presentation, then qualify/regrid Roma and Aricia into this same bounded owner.
+Do not reuse the rejected 16 m approximation as the authoritative surface. The
+original straight river ribbon, outer seams, Italy vegetation and the remaining
+mainland coverage are still open. Whole Italy remains incomplete and unapproved;
+no 30–60 FPS or vegetation-pop-in fix is claimed.
+
 Latest user steering, 29 December: **mainland Italy is one migration/approval
 block, separated by landmass**, and **research TreeGen Studio first**. This
 supersedes separate Latium/Campania/etc. acceptance stops. Their source coverage
@@ -15,7 +83,7 @@ cross-fade; importer output is individual scenes rather than Terrain3D batches.
 The documented engine test used Godot 4.8, versus our 4.7.2. No local compatibility
 or performance trial was run, and nothing was installed/adopted. Keep our terrain,
 source ecology and native instancing. Pop-in remains unresolved; do not prescribe
-a new GPU. Next implementation remains the initial Ostia witness within Italy.
+a new GPU. Continue the Italy block from the concrete action above.
 
 Latest user decision, 29 December: **Sicily approved for now so work can proceed
 to the other regions.** This supersedes the Sicily-only hold below. Approval is

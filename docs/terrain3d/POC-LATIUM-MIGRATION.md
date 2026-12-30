@@ -34,11 +34,15 @@ integrity for seven existing donor groups and records 61 distinct input hashes:
 - Frozen actors are donor reference only. Preserve the original live settlement
   nodes rather than substituting archived scene copies.
 
-Next: qualify and regrid the Ostia coastal ground into the shared frame under a new immutable
-revision. Integrate one shore/estuary witness with native water. Preserve actual
-sandy shores; include cliffs only where source geography warrants them. Verify
-original surface contacts, river/port access, orbit and neighbor seams before
-widening coverage. None of Latium is implemented or approved by this audit.
+The subsequent scoped Ostia integration is recorded in
+[the Italy checkpoint](POC-ITALY-MIGRATION.md): active v33 shares the bounded fine
+owner, preserves the original 8 m height field and masks native water on dry land.
+Its actual-boot 1,006 checks and 219-input receipt do not complete this section.
+Rendered-land zoom isolation also passes 395 checks (sealed 239-input receipt).
+Next verify
+outer seams, river/port presentation and then extend to Roma/Aricia. Preserve
+actual sandy shores; include cliffs only where source geography warrants them.
+Whole Italy remains unchecked and unapproved.
 
 ## Visual requirement carried across regions
 

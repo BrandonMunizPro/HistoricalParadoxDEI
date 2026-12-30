@@ -47,7 +47,7 @@ func initialize_terrain_surface_service():
 	terrain_surface_authority.register_provider("campaign-legacy-v1",preload("res://terrain_legacy_provider.gd").new(Callable(self,"legacy_surface_elevation")),true)
 	terrain_migration_registry=preload("res://terrain_migration_registry.gd").new(terrain_surface_authority)
 func is_land(lon,lat,local_surfaces=null):
-	if poc_sicily!=null and poc_sicily.native_ready and poc_sicily.owns(lon,lat):
+	if poc_sicily!=null and poc_sicily.native_ready and poc_sicily.owns_ground(lon,lat):
 		var sample=terrain_surface_authority.sample_surface(lon,lat)
 		return sample.status=="ready" and sample.land_or_water=="land"
 	return super.is_land(lon,lat,local_surfaces)

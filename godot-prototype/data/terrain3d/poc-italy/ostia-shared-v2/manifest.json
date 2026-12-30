@@ -1,0 +1,73 @@
+{
+  "bounds": {
+    "east": 12.315430028824586,
+    "north": 41.862132637437725,
+    "south": 41.71291045618923,
+    "west": 12.115284157227466
+  },
+  "buildWallMs": 15575.0,
+  "clampedGuardSamples": 4096.0,
+  "coldVerificationWallMs": 502,
+  "frameOriginLonLat": [
+    15.305,
+    37.854
+  ],
+  "id": "ostia-poc-shared-v2",
+  "imageSize": [
+    1025.0,
+    1025.0
+  ],
+  "importChecks": 1089,
+  "maximumImportErrorMetres": 7.105427357601002e-15,
+  "maximumNativeResident": 4.0,
+  "metresPerRenderUnit": 1.0,
+  "nativeDirectory": "res://data/terrain3d/poc-italy/ostia-shared-v2/regions",
+  "nativeHashes": {
+    "terrain3d-08-14.res": "9f9d33a2d2e161e03be13db1429c220114442925169f26cf904a533667429cd3",
+    "terrain3d-09-14.res": "d29cbd60711a303e662e18a08595b11a0dbb368eb3be719c4bcfd020cab6322c"
+  },
+  "nativeRegionCount": 2.0,
+  "nativeRegionSize": 2048.0,
+  "ownershipRectMetres": [
+    -273242.03125,
+    -444745.78125,
+    16352.0,
+    16352.0
+  ],
+  "rawMapBytes": 100663296.0,
+  "regionCutover": false,
+  "schemaVersion": 1.0,
+  "scope": "Resample existing qualified 8 m Ostia donor to 16 m native samples into the actual original POC shared metre frame. Control/colour/shore labels retain nearest donor vertices; heights use installed native interpolation. Exterior guard samples clamp to the valid donor interpolation boundary, outside its retained ownership inset. Not measured 8 m survey, current-POC contact parity, rendered integration or whole-Italy completion.",
+  "shoreType": "res://data/terrain3d/poc-italy/ostia-shared-v2/shore-type.res",
+  "sourceOffsetMetres": [
+    -158570.03125,
+    -403801.78125
+  ],
+  "sources": {
+    "res://data/regional/land.png": "72a9e89c05470c47f5e6f5924644b2289875a98c1b22272bbe8898990491be87",
+    "res://data/terrain3d/italy-coast/ostia-v3/field.res": "322a027d657c09704ad6988048f649f90500c9de35fe58c4f39c7556ba32151c",
+    "res://data/terrain3d/italy-coast/ostia-v3/manifest.json": "9d0437d534669b3a811dbabc41ff6532a0b6d3948bc53dc2aba5f1778ddda9b1",
+    "res://data/terrain3d/italy-details/ostia-v1/manifest.json": "7d6264563e220aba755fd2eb773235745fabc9295be3ae040998980ca600a577",
+    "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-09_03.res": "c325ff876bfb3f09de9a78876dad2d6deaab30b9ae53adf96d31d943e8b9e9f2",
+    "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-09_04.res": "6226d86f45cabee53b6cd40bc75ead2e356ef37e6afa806deacac6435fcf51f6",
+    "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-10_03.res": "255c577a6be3678342b99c47d97283fe695d48a176b6921e426319085b4a540e",
+    "res://data/terrain3d/italy-details/ostia-v1/regions/terrain3d-10_04.res": "461cb278043ae91341b51c8f901ac00c6d4df15d541152127b0ea8e61845e712",
+    "res://data/terrain3d/native-regions/italy_central-v1/manifest.json": "225a3f72bc58906b9392c3f1898c57e078edad3e57c346e7cbe882722b598a13",
+    "res://data/terrain3d/native-regions/ostia-native-coast-v2/manifest.json": "2686d7d88e36406b8a9bed0f48fb6685bdc2ca249f69d2116ff51041489fe161",
+    "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-04.res": "57ece447c77161de1ac7de5c40bf65a38cdb07db468e3b5bcb85e26ac999d81b",
+    "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-13-05.res": "720fd17ee168d8b349454f77a4c36ccbb6571e76cb0ced99cb2c7ed410988f7a",
+    "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-04.res": "5cb12c65c77dff5310b0338b5ebe3d89d960663c803c0ee351674d4096c0d5dd",
+    "res://data/terrain3d/native-regions/ostia-native-coast-v2/regions/terrain3d-14-05.res": "e273732ac7f64be1c0bdbc65dc6dadec6e5221cee18a89806a49a0a9f6c54836",
+    "res://data/terrain3d/native-regions/ostia-native-coast-v2/shore-type.res": "ecb2a30c4bafcd9136eed88cabe13e8b01c4771b0a6a681d0a58e511e28e9105",
+    "res://data/terrain3d/poc-italy/ostia-shared-v2/shore-type.res": "b22455678d0dc774f9128be126425cb05c53e042491298efe5f72379318fd151",
+    "res://data/terrain3d/poc-sicily/v30/runtime.json": "e5648db3a394061eb26bdf3c753af10d6f75ffa049311ab6d74c689e7b5daa62",
+    "res://terrain_coordinate_frame.gd": "cefe3e73345d5128b803ff8940d8b4f12a5d79011992f48f0fe329c8261d3163",
+    "res://tools/poc-italy-build-ostia-shared.gd": "9df8e46cadc8d28132c51b78c166354b41d62cd198cd7ebee5d72b03c688a32e"
+  },
+  "spacingMetres": 16.0,
+  "startMetres": [
+    -273264.0,
+    -444768.0
+  ],
+  "status": "cold_verified_original_poc_shared_frame"
+}

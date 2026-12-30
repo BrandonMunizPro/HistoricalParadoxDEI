@@ -122,6 +122,9 @@ func _init(owner):
 	regional_rect=Rect2(points[0],Vector2.ZERO)
 	for p in points:regional_rect=regional_rect.expand(p)
 	regional_rect=regional_rect.grow(5.)
+	if plugin.italy!=null:
+		var r=plugin.italy.rect;var a=plugin.frame.local_to_legacy(Vector3(r.position.x,0.,r.position.y));var b=plugin.frame.local_to_legacy(Vector3(r.end.x,0.,r.end.y))
+		regional_rect=regional_rect.merge(Rect2(Vector2(a.x,a.z),Vector2(b.x-a.x,b.z-a.z)).grow(5.))
 	collect(world)
 	world.get_tree().node_added.connect(node_added)
 	RenderingServer.frame_pre_draw.connect(before_draw)
@@ -223,9 +226,9 @@ func shader_clip(material):
 		var ray=RegEx.new();ray.compile("vec3 sea_position=[^;]+;")
 		var found=ray.search(code)
 		if found==null:record_error("Original ocean sea-position contract changed");return
-		code=code.replace(found.get_string(),found.get_string()+"if(poc_sicily_owns(sea_position.xz))discard;")
+		code=code.replace(found.get_string(),found.get_string()+"if(poc_migrated_owns(sea_position.xz))discard;")
 		code=code.replace(marker,declarations+marker)
-	else:code=code.replace(marker,declarations+marker+"if(poc_sicily_owns("+expression+"))discard;")
+	else:code=code.replace(marker,declarations+marker+"if(poc_migrated_owns("+expression+"))discard;")
 	material.shader=cached_shader(code);clipped_shaders[key]=material.shader
 func before_draw():
 	if drawn or not plugin.native_ready or plugin.closing or not world.is_inside_tree():return
