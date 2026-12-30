@@ -1,0 +1,71 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 3060 Laptop GPU
+
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/roma-landscape-mask.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] make_material (res://world.gd:301)
+       [1] _ready (res://world.gd:198)
+       [2] _ready (res://northern_italy_world.gd:50)
+       [3] _ready (res://poc_world.gd:39)
+       [4] run (res://tools/poc-italy-ocean-diagnose.gd:21)
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/visual/relief.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] make_material (res://world.gd:306)
+       [1] _ready (res://world.gd:198)
+       [2] _ready (res://northern_italy_world.gd:50)
+       [3] _ready (res://poc_world.gd:39)
+       [4] run (res://tools/poc-italy-ocean-diagnose.gd:21)
+WARNING: Loaded resource as image file, this will not work on export: 'res://assets/foundation/rocky-ground.jpg'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] make_material (res://world.gd:327)
+       [1] _ready (res://world.gd:198)
+       [2] _ready (res://northern_italy_world.gd:50)
+       [3] _ready (res://poc_world.gd:39)
+       [4] run (res://tools/poc-italy-ocean-diagnose.gd:21)
+WARNING: Loaded resource as image file, this will not work on export: 'res://assets/foundation/rocky-normal.jpg'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] make_material (res://world.gd:327)
+       [1] _ready (res://world.gd:198)
+       [2] _ready (res://northern_italy_world.gd:50)
+       [3] _ready (res://poc_world.gd:39)
+       [4] run (res://tools/poc-italy-ocean-diagnose.gd:21)
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/visual/water-ripples.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] make_water (res://world.gd:631)
+       [1] _ready (res://world.gd:205)
+       [2] _ready (res://northern_italy_world.gd:50)
+       [3] _ready (res://poc_world.gd:39)
+       [4] run (res://tools/poc-italy-ocean-diagnose.gd:21)
+PRODUCTION_VIEW_RESOLVED campaign distance=1100.0
+GEOGRAPHY_READY sites=35 research=687 Catana=15.088142,37.502959 startup_ms=5206
+ITALY_SICILY_SURFACE_READY enabled=true original_work_areas=6 reference_texture_sets=3
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/northern-italy-reference/lake-bed.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://northern_italy_world.gd:54)
+       [1] _ready (res://poc_world.gd:39)
+       [2] run (res://tools/poc-italy-ocean-diagnose.gd:21)
+WARNING: Loaded resource as image file, this will not work on export: 'res://data/alpine/normals.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+   at: load_from_file (core/io/image.cpp:2780)
+   GDScript backtrace (most recent call first):
+       [0] _init (res://alpine_surface.gd:24)
+       [1] _ready (res://northern_italy_world.gd:74)
+       [2] _ready (res://poc_world.gd:39)
+       [3] run (res://tools/poc-italy-ocean-diagnose.gd:21)
+ERROR: Original world initializes the native candidate
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tools/campaign-native-owner-validate.gd:8)
+       [1] run (res://tools/poc-italy-ocean-diagnose.gd:22)
+SCRIPT ERROR: Invalid assignment of property or key 'process_mode' with value of type 'int' on a base object of type 'Nil'.
+   at: run (res://tools/poc-italy-ocean-diagnose.gd:23)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tools/poc-italy-ocean-diagnose.gd:23)
+CAMPAIGN_OCEAN_READY balanced resolution=256.0 cascades=3.0

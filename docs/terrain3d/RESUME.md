@@ -1,6 +1,166 @@
 # Resume Terrain3D migration here
 
-## Active objective
+## Active objective / current continuation
+
+Latest user steering: **GO**, keep working and notify them when **all mainland
+Italy** is ready for one implementation/approval review. No subsection approvals,
+no subagents. Original POC only: .\godot-prototype\run.ps1 -View etna. Preserve
+live original actors/state/settlement IDs, shared authority, bounded residency
+and Sicily's provisional approval with its unresolved vegetation/FPS exception.
+
+Last committed AND pushed: **f35b919f**, verified V44 frontier milestone described
+below. Current uncommitted candidate: **V49 / 280 immutable runtime bindings**.
+V45/V46 were retained diagnostic stages, not qualified native region activation.
+
+Roma integration passes its first original-boot technical test, but has visual
+and performance blockers and is NOT ready or approved:
+- Same native fine owner/two atlas cells (-9,-14),(-8,-14), optional fixed 2x1
+  window. Original Ostia and Roma height fields and physical authority rectangles
+  remain separate. Gap retains original terrain; no extra terrain owner.
+- Shared shader dispatch for Roma geometry/water, exact original local 129x129
+  field and parent guard, original normal texture/material/paint and source
+  showcase/identity-ground exclusions. Source rendering ROI includes Roma.
+- Original camera follows the selected footprint, rather than clamping Roma to
+  Ostia. Sicily's default 2x2/four-cell policy remains unchanged.
+- V46 retains local geographic offsets before source lookup. V47 uses rounded
+  double-derived fixed-latitude constants and small-angle sin/cos series as well
+  as the V44 stable atan projection; source geography/heights are unchanged.
+
+New qualification (resource/GPU fixtures ONLY, not original-boot region proof):
+- Tiber policy **17 checks**, old view retention **15**; both exit 0, certificate
+  warning only; sealed **286-input** resource receipts at their 15-23-29 folders.
+- V47 Roma GPU **4096 samples**, four group assertions, unchanged 2 m geo /
+  0.25 m height thresholds and exact classification: ALL pass, exit 0, certificate
+  warning only. **287-input** resource receipt:
+  poc-italy-roma-gpu-field/2026-12-30T15-30-04/receipt-resource-v1/receipt.json.
+- V47 Ostia regression same **4096 samples/four assertions**, all pass; **287**
+  inputs at poc-italy-gpu-field/2026-12-30T15-30-59/receipt-resource-v1/receipt.json.
+- V45/V46 first Roma GPU fixtures failed 2123 height samples because literal
+  source scanning missed uniforms declared through an include and never enabled
+  Roma. Exact failed helpers/logs retained. The corrected reflected-uniform
+  fixture found 18 actual V46 height misses; HDR diagnosis maximum 0.595215 m,
+  with approximately 1.45 / 0.74 m source-index offsets. V47 fixes precision;
+  no tolerance was weakened. The HDR metric is diagnostic, not accepted proof.
+
+**COMPLETED**: actual original-boot Roma integration test, session **52737**:
+node godot-prototype/tools/sicily-gpu-run.mjs poc-italy-roma-original-v47
+poc-italy-roma-validate.gd --view=campaign --test-audio-dummy
+Console .runtime/terrain3d/sicily-island-coast-v2/poc-italy-roma-original-v47-console.log.
+The new fixture waits for original startup BEFORE applying poses and checks
+actual camera focus/distance, avoiding the old mislabeled overview normal shot.
+Six views: Roma, Roma Tiber, Ostia, unmigrated gap, Sicily Etna, Roma return.
+It checks actual providers, texture dispatch, 2x1 publication, map identities,
+source contacts, original inventories/state and supported actor protocols.
+Result: **1136/1136**, exit 0 / known warnings only; sealed **294-input** receipt
+at poc-italy-roma/2026-12-30T15-34-13/receipt-v2. Roma/Roma-Tiber/Sicily captures
+inspected. Actual Ostia capture has gray/stone-looking sea versus the blue V35
+reference: this is an unresolved visual blocker despite passing dispatch checks.
+Do NOT call Roma ready from passing technical fixtures.
+
+Controlled original-boot performance diagnostic **289 checks**, exit 0, at
+poc-italy-roma-performance/2026-12-30T15-54-52 (unsealed diagnostic): same Roma
+1.5 km camera, 24 warmup / 48 measured frames per stage. Native median frame
+39.713 ms (~25 FPS), GPU 38.221 ms, bridge CPU 18.713 ms; original source with
+bridge 34.701 ms / GPU 16.387 ms / bridge 20.125 ms; source without bridge
+20.380 ms (~49 FPS), GPU 18.625 ms. Earlier travel screenshots showed 6-8 FPS;
+these are not the controlled steady-state measurements. Target 30-60 remains
+unmet; both native fragment work and the bridge need investigation.
+
+Fast native-only water isolation at poc-italy-water-diagnostic/2026-12-30T16-08-55
+shows blue water and 273 affected sea witnesses when original geometry is hidden.
+UNSEALED: cleanup resumes a freed startup preparation coroutine. It does not
+clear the full-scene Ostia blocker. Native private shader uniforms have actual
+RenderingServer values that differ from ShaderMaterial's stored values;
+near/far and Italy/Sicily shader swaps currently read the stale resource values.
+The D3D12 negative control reproduces FOUR transition failures at
+poc-italy-water-tracking/2026-12-30T16-22-24; exact source/log archived. Headless
+dummy-renderer attempt at 16-22-09 is explicitly unusable for this renderer-state
+claim. V48 adds shared read/write helpers for actual private renderer uniforms
+(including RID-valued parameters), preserves current tracking at Italy entry,
+LOD changes and Sicily return. Fixed D3D12 test **8/8**, exit 0 / certificate
+warning only; **286-input resource receipt** at 16-23-08. This is state proof,
+not rendered coast acceptance. Roma's 294-input original-boot receipt reverified.
+
+V48 original startup finished and Roma/Ostia producers settled in
+poc-italy-water-scene-diagnostic/2026-12-30T16-24-36. Both normal Ostia and
+native-only captures still show gray sea: source overlays are not required to
+reproduce it. Broad root scan was stopped after this conclusive isolation; exact
+helper/console/captures retained, no final acceptance report or clean-exit claim.
+The tracking fix does NOT clear this separate native ocean rendering blocker.
+
+Native ocean diagnostic **284 checks**, exit 0, known warnings only, at
+poc-italy-ocean-diagnostic/2026-12-30T16-34-45: actual renderer and stored
+`poc_italy_rect` / `poc_roma_rect` are ZERO despite active providers and correct
+native target/height parameters. This explains ownership discarding the water.
+Warmup/source actors held; NOT a full original-boot certificate. Exact helper
+and console archived. Earlier 16-31-34 / 16-33-02 failed fixtures are retained:
+initially did not await plugin readiness, then bypassed its required boot parent.
+Corrected fixture uses real boot and node_added warmup override.
+
+V49 checks actual ownership rectangles before trusting the shader/publication
+cache, repairing cleared/restored footprints without republishing native maps.
+Corrected negative control fails TWO cache checks; initial fixture omitted its
+frame and is invalid, retained separately. Fixed resource test **6/6** at
+poc-ocean-ownership-cache/2026-12-30T16-38-28; receipt sealed/reverified.
+V49 ocean isolation passes **306/306**, exit 0 / known warnings only, at
+poc-italy-ocean-diagnostic/2026-12-30T16-39-15. Current water ownership is present
+through Roma-to-Ostia history; all **273/273** visible sea witnesses change when
+the original water fragment is restored. Ostia capture inspected: blue water
+restored. This skips optional startup warmup and holds source actors, so it does
+not by itself close the full-scene defect. Diagnostic helper source/log still
+need archival (not an actual-boot acceptance receipt).
+
+V49 full original-boot travel **1,148/1,148**, exit 0 / known warnings only,
+at poc-italy-roma/2026-12-30T16-41-54. Sealed/reverified **297-input** receipt.
+Original startup, six views, live actors/UI/state/identities, same two-cell atlas,
+actual GPU ownership and Ostia ocean disabled/restored comparison pass. Normal
+Ostia capture inspected: blue water with original vegetation/UI; prior gray sea
+regression resolved in this view/history. All-zoom/material/feature acceptance
+still pending. Roma 24-25 FPS, Ostia travel capture 14, Sicily 22; no FPS claim.
+
+Aricia original source preparation passes **8,205** resource checks, sealed and
+reverified **287-input** receipt at poc-aricia-source/2026-12-30T16-44-39. Original
+N41E12 matches retained actual-boot Aricia anchor when using the same Vector2
+focus (initial unquantized fixture 18.2 mm mismatch preserved). 4,096 footprint
+samples, max source error 0.00005834 m, exact land-mask parity. Prepared immutable
+aricia-source-v1 package only; NO runtime activation/support atlas. 339 water-mask
+samples require original Alban lake mesh/levels and source terrain cutouts.
+See POC-ARICIA-SOURCE-NOTE.md. Proposed three-cell row remains within four budget.
+
+RUNNING: session **9561**, poc-roma-pbr-cost-v49, helper
+tools/poc-roma-pbr-cost-validate.gd. Experimental shader only in the test: retains
+native geometry/normal/tangent setup and skips PBR outputs only where Roma's
+complete original material replaces them. Full original startup/live Roma,
+alternating unchanged/skip/unchanged GPU medians, then matched ground-only RGB.
+No production shader change/adoption yet. Fixed gates: >=10 percent GPU gain,
+maximum ground RGB-vector difference <=0.01. No bound source changes while run
+is active. Next inspect results; only adopt with preserved material and measured
+benefit under a NEW immutable runtime revision, then appropriate regressions.
+Whole Italy remains incomplete/unapproved; continue its internal coverage.
+
+Next actions:
+1. V49 resolves reproduced Ostia coastal water/state-history defect in the tested
+   normal view/travel history. Continue measured performance and all-zoom checks.
+   Reverify the sealed Roma receipt and inspect remaining captures. If a bound code
+   fix is required, create V48+ instead of modifying immutable V47. Do not change
+   source during an active hashed run. Seal only with clean exit/log, actual
+   view captures inspected and appropriate scope. Current test is not all-zoom,
+   full rendered land/material/feature acceptance or a whole-Italy certificate.
+2. Qualify Roma rendered land/pan/zoom, material/paint/river interfaces and existing
+   features/contacts; rerun Ostia/Sicily transitions as needed. Change the old pan
+   test's eviction target from now-migrated Roma to e.g. 12.9,42.05 before using it.
+3. Checkpoint and commit/push the qualified milestone (authorization persists).
+   Continue Aricia and remaining mainland sections, no extra approval stops.
+4. Native vegetation/pop-in/FPS, river presentation and whole-Italy acceptance
+   remain unfinished. Notify user for approval only when the full Italy block
+   is implemented and verified; islands remain separate.
+
+Atlas import precision correction: immutable cold manifest records maximum
+1.7763568394002505e-15 m (JSON float round trip), printed as zero in the initial
+log. Runtime gate uses the existing cold verifier's <0.00001 m limit. No source
+map or completed validation was changed. Prior zero wording is rounded history.
+
+## Historical V44 frontier checkpoint (superseded above)
 
 User: continue **all mainland Italy as ONE implementation/approval block** and
 notify them when the whole block is ready. Latest steering: GO. Work only in the

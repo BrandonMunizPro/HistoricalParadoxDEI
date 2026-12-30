@@ -1,0 +1,1 @@
+Interrupted owned profiler before measurements: renderer-toggle stage needed to stop the plugin process (which otherwise restores fine visibility), hide both native owners, and use the correct viewport render-info argument order. No timing result or accepted evidence. Exact source/log retained. The separate V47 original-boot integration proof passes 1,136 checks.

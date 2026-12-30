@@ -33,8 +33,12 @@ static func decorate(code):
 	var uv=RegEx.new();uv.compile("\\bUV\\b");response=uv.sub(response,"poc_reference_uv",true)
 	var final="""
 if(poc_italy_detail_active&&poc_italy_material_active){
+ vec2 feature_position=v_vertex.xz*.001+poc_italy_frontier_origin;
+ if(roma_showcase_ground.z>0.&&camera_distance<15.&&distance(feature_position,roma_showcase_ground.xy)<roma_showcase_ground.z)discard;
+ if(minor_identity_ground.z>0.&&camera_distance<15.&&distance(feature_position,minor_identity_ground.xy)<minor_identity_ground.z)discard;
  vec2 edge=min(v_vertex.xz-poc_italy_frontier_rect.xy,poc_italy_frontier_rect.xy+poc_italy_frontier_rect.zw-v_vertex.xz);
  float native_weight=smoothstep(0.,poc_italy_frontier_band,min(edge.x,edge.y));
+ bool roma=poc_roma_contains(v_vertex.xz);if(roma)native_weight=0.;
  if(native_weight<1.){
   vec3 saved_albedo=ALBEDO,saved_normal=NORMAL,saved_map=NORMAL_MAP;
   float saved_roughness=ROUGHNESS,saved_specular=SPECULAR,saved_depth=NORMAL_MAP_DEPTH,saved_ao=AO,saved_ao_light=AO_LIGHT_AFFECT;
@@ -42,7 +46,8 @@ if(poc_italy_detail_active&&poc_italy_material_active){
   vec3 world_pos=vec3(legacy.x,v_vertex.y*.001,legacy.y);
   vec2 geo=poc_italy_frontier_geographic(v_vertex.xz),coast_geo=coast_geographic(world_pos.xz);
   vec2 poc_reference_uv=vec2((geo.x+12.)/87.,(62.-geo.y)/50.);
-  vec3 ground_normal=normalize(mix(poc_italy_original_normal(geo),w_normal,native_weight));
+  vec3 original_normal=poc_italy_original_normal(geo);if(roma)original_normal=poc_roma_original_normal(poc_italy_frontier_offset(v_vertex.xz),original_normal);
+  vec3 ground_normal=normalize(mix(original_normal,w_normal,native_weight));
   vec2 coast_region=vec2((geo.x-6.)/14.,(49.-geo.y)/14.);
   bool coast_local=all(greaterThanEqual(coast_region,vec2(0.)))&&all(lessThanEqual(coast_region,vec2(1.)));
   vec2 rq=(coast_region*7168.+.5)/7169.,global_q=(poc_reference_uv*vec2(11136.,6400.)+.5)/vec2(11137.,6401.);

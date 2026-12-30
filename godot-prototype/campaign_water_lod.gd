@@ -4,6 +4,18 @@ const FAR_KM=10.
 const NEAR_KM=8.
 var distant=false
 var entries={}
+static func read_uniform(material,name):
+	# Terrain3D writes private clipmap uniforms through RenderingServer; the
+	# ShaderMaterial resource cache can still contain the previous camera target.
+	if String(name).begins_with("_"):
+		var current=RenderingServer.material_get_param(material.get_rid(),name)
+		if current!=null:return current
+	return material.get_shader_parameter(name)
+static func write_uniform(material,name,value):
+	if value==null:return
+	# Private samplers can be RIDs rather than resource objects.
+	if String(name).begins_with("_"):RenderingServer.material_set_param(material.get_rid(),name,value)
+	else:material.set_shader_parameter(name,value)
 func bind(material):
 	if material==null or entries.has(material.get_instance_id()):return
 	var code=material.shader.code
@@ -45,16 +57,16 @@ func update(distance_km):
 		if distant:
 			entry.saved.clear()
 			for uniform in entry.detail.get_shader_uniform_list():
-				entry.saved[uniform.name]=material.get_shader_parameter(uniform.name)
+				entry.saved[uniform.name]=read_uniform(material,uniform.name)
 			material.shader=entry.flat
 			for uniform in entry.flat.get_shader_uniform_list():
-				if entry.saved.has(uniform.name) and entry.saved[uniform.name]!=null:material.set_shader_parameter(uniform.name,entry.saved[uniform.name])
+				if entry.saved.has(uniform.name):write_uniform(material,uniform.name,entry.saved[uniform.name])
 		else:
 			# Native clipmap target/spacing may change while the flat shader is active.
 			for uniform in entry.flat.get_shader_uniform_list():
-				if uniform.name.begins_with("_"):entry.saved[uniform.name]=material.get_shader_parameter(uniform.name)
+				if uniform.name.begins_with("_"):entry.saved[uniform.name]=read_uniform(material,uniform.name)
 			material.shader=entry.detail
 			for key in entry.saved:
-				if entry.saved[key]!=null:material.set_shader_parameter(key,entry.saved[key])
+				write_uniform(material,key,entry.saved[key])
 		entry.far=distant
 func snapshot():return {"distant":distant,"farKm":FAR_KM,"nearKm":NEAR_KM,"materials":entries.size()}

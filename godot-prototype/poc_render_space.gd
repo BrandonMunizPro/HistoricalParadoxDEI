@@ -125,6 +125,9 @@ func _init(owner):
 	if plugin.italy!=null:
 		var r=plugin.italy.rect;var a=plugin.frame.local_to_legacy(Vector3(r.position.x,0.,r.position.y));var b=plugin.frame.local_to_legacy(Vector3(r.end.x,0.,r.end.y))
 		regional_rect=regional_rect.merge(Rect2(Vector2(a.x,a.z),Vector2(b.x-a.x,b.z-a.z)).grow(5.))
+	if plugin.roma!=null:
+		var r=plugin.roma.source.rect;var a=plugin.frame.local_to_legacy(Vector3(r.position.x,0.,r.position.y));var b=plugin.frame.local_to_legacy(Vector3(r.end.x,0.,r.end.y))
+		regional_rect=regional_rect.merge(Rect2(Vector2(a.x,a.z),Vector2(b.x-a.x,b.z-a.z)).grow(5.))
 	collect(world)
 	world.get_tree().node_added.connect(node_added)
 	RenderingServer.frame_pre_draw.connect(before_draw)

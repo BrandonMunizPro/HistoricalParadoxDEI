@@ -2,7 +2,7 @@ extends Node3D
 ## Plugin land/ocean inside the ORIGINAL POC world and viewport. No donor world,
 ## substitute settlement layouts, sibling viewport or hidden reference scene.
 const BASE="res://data/terrain3d/sicily-native/island-coast-v2/"
-const RUNTIME="res://data/terrain3d/poc-sicily/v44/runtime.json"
+const RUNTIME="res://data/terrain3d/poc-sicily/v49/runtime.json"
 const DETAIL_POLICY=preload("res://poc_sicily_detail_policy.gd")
 const SCENERY_CONTACTS=preload("res://poc_sicily_scenery_contacts.gd")
 var runtime_manifest={}
@@ -18,6 +18,7 @@ var factory
 var render_space
 var vegetation
 var italy
+var roma
 var native_ready=false
 var staged=false
 var closing=false
@@ -67,7 +68,7 @@ func configure(owner):
 			maps[region.location]={"height":region.get_height_map(),"control":region.get_control_map(),"color":color}
 		var start=manifest.startMetres;var dimensions=manifest.imageSize;var spacing=float(manifest.spacingMetres)
 		datasets.append({"id":group,"maps":maps,"size":int(manifest.nativeRegionSize),"spacing":spacing,"rect":Rect2(start[0]+spacing*2.,start[1]+spacing*2.,(dimensions[0]-4)*spacing,(dimensions[1]-4)*spacing)})
-	italy=preload("res://poc_italy_ostia.gd").new(self);datasets.append(italy.dataset())
+	italy=preload("res://poc_italy_ostia.gd").new(self);roma=preload("res://poc_italy_roma.gd").new(self);datasets.append(italy.dataset())
 	mask=ImageTexture.create_from_image(Image.create(1,1,false,Image.FORMAT_R8))
 	update_fine();sync_camera();staged=true
 	var probe=frame.geo_to_local(world.focus.x,world.focus.y)
@@ -78,6 +79,7 @@ func configure(owner):
 	if not service.register_provider("poc-sicily-candidate-v1",self):errors.append(service.last_error);return
 	if not service.set_candidate(runtime_manifest.id,runtime_manifest.bounds,runtime_manifest.providerId,FileAccess.get_sha256(RUNTIME),commit_candidate):errors.append(service.last_error);return
 	if not italy.register():errors.append(service.last_error);push_error(service.last_error);return
+	if not roma.register():errors.append(service.last_error);push_error(service.last_error);return
 	italy.bind_shore();italy.bind_detail();ownership_bindings.clear()
 	for t in [coarse,fine]:bind_ownership(t.material);bind_ownership(t.ocean_material)
 	print("POC_SICILY_PLUGIN_READY original_world=",world.name," original_camera=",world.camera.get_instance_id()," viewport=",world.get_viewport().get_instance_id()," source_nodes_cloned=0")
@@ -198,16 +200,22 @@ func sync_far_water():
 func bind_ownership(material):
 	if material is ShaderMaterial:
 		var id=material.get_instance_id()
-		if ownership_bindings.has(id) and ownership_bindings[id].material.get_ref()==material and ownership_bindings[id].shader==material.shader and ownership_bindings[id].publication==publications:return
+		var italy_rect=italy.shader_rect() if italy!=null else Vector4.ZERO
+		var roma_rect=roma.shader_rect() if roma!=null else Vector4.ZERO
+		# Restoring a water shader's parameters can clear its footprints without
+		# changing shader identity or republishing the shared native atlas.
+		if ownership_bindings.has(id) and ownership_bindings[id].material.get_ref()==material and ownership_bindings[id].shader==material.shader and ownership_bindings[id].publication==publications and material.get_shader_parameter("poc_italy_rect")==italy_rect and material.get_shader_parameter("poc_roma_rect")==roma_rect:return
 		if not "poc_sicily_island" in material.shader.code:return
 		material.set_shader_parameter("poc_sicily_island",island_texture);material.set_shader_parameter("poc_legacy_land",land_texture);material.set_shader_parameter("poc_origin_km",Vector2(frame.origin_projected_km[0],frame.origin_projected_km[1]))
-		material.set_shader_parameter("poc_italy_rect",italy.shader_rect() if italy!=null else Vector4.ZERO)
+		material.set_shader_parameter("poc_italy_rect",italy_rect)
+		material.set_shader_parameter("poc_roma_rect",roma_rect)
 		ownership_bindings[id]={"material":weakref(material),"shader":material.shader,"publication":publications}
 	else:
 		material.set_shader_param("poc_sicily_island",island_texture);material.set_shader_param("poc_legacy_land",land_texture);material.set_shader_param("poc_origin_km",Vector2(frame.origin_projected_km[0],frame.origin_projected_km[1]))
 		material.set_shader_param("poc_italy_rect",italy.shader_rect() if italy!=null else Vector4.ZERO)
-func owns_ground(lon,lat):return owns(lon,lat) or (italy!=null and italy.owns(lon,lat))
-func recontact_scope(lon,lat):return owns(lon,lat) or (italy!=null and italy.contains(lon,lat))
+		material.set_shader_param("poc_roma_rect",roma.shader_rect() if roma!=null else Vector4.ZERO)
+func owns_ground(lon,lat):return owns(lon,lat) or (italy!=null and italy.owns(lon,lat)) or (roma!=null and roma.owns(lon,lat))
+func recontact_scope(lon,lat):return owns(lon,lat) or (italy!=null and italy.contains(lon,lat)) or (roma!=null and roma.contains(lon,lat))
 func prune_ownership_bindings():
 	for id in ownership_bindings.keys():
 		if ownership_bindings[id].material.get_ref()==null:ownership_bindings.erase(id)
@@ -227,6 +235,7 @@ func can_use_frame(candidate):return candidate==frame
 func sample_surface(lon,lat,include_normal=false):
 	if not is_ready():return {"status":"unavailable"}
 	if italy!=null and italy.owns(lon,lat):return italy.sample_surface(lon,lat,include_normal)
+	if roma!=null and roma.owns(lon,lat):return roma.sample_surface(lon,lat,include_normal)
 	var p=frame.geo_to_local(lon,lat);var t=fine if active>=0 and fine_rect.has_point(Vector2(p.x,p.z)) and fine.data.has_regionp(p) else coarse
 	var h=t.data.get_surface_height(p)
 	if not is_finite(h) and t==fine:t=coarse;h=t.data.get_surface_height(p)
@@ -240,10 +249,10 @@ func sync_camera():
 	var bounds=runtime_manifest.bounds
 	clipmap_focus.global_position=frame.geo_to_local(clampf(world.focus.x,bounds.west,bounds.east),clampf(world.focus.y,bounds.south,bounds.north))
 	italy_focus.global_position=frame.geo_to_local(world.focus.x,world.focus.y)
-	var italy_view=italy!=null and (italy.contains(world.focus.x,world.focus.y) or italy.active())
+	var italy_view=italy!=null and (italy.contains(world.focus.x,world.focus.y) or italy.active() or (roma!=null and roma.contains(world.focus.x,world.focus.y)))
 	if italy_view:
-		var p=italy_focus.global_position;var r=italy.rect
-		italy_focus.global_position=Vector3(clampf(p.x,r.position.x+64.,r.end.x-64.),0.,clampf(p.z,r.position.y+64.,r.end.y-64.))
+		var d=datasets[active] if active>=0 and italy.active() else {"rect":roma.source.rect if roma!=null and roma.contains(world.focus.x,world.focus.y) else italy.rect}
+		italy_focus.global_position=DETAIL_POLICY.focus_position(d,italy_focus.global_position)
 	var focus_node=italy_focus if italy_view else clipmap_focus
 	if fine.clipmap_target!=focus_node:fine.clipmap_target=focus_node
 func select_dataset(point):
@@ -269,14 +278,15 @@ func update_fine():
 		for mesh_id in fine.assets.get_mesh_count():fine.instancer.clear_by_region(region,mesh_id)
 		fine.data.remove_regionl(region.location,false);region.clear();region.set_deleted(true)
 	active=selected;window=next
-	var image=Image.create(2,2,false,Image.FORMAT_R8);fine_rect=Rect2()
+	var shape=DETAIL_POLICY.window_shape(datasets[active]) if active>=0 else Vector2i(2,2)
+	var image=Image.create(shape.x,shape.y,false,Image.FORMAT_R8);fine_rect=Rect2()
 	if active>=0:
 		var d=datasets[active]
 		if fine.region_size!=d.size:fine.change_region_size(d.size)
 		fine.vertex_spacing=d.spacing
 		fine_rect=d.rect
-		for y in 2:
-			for x in 2:
+		for y in shape.y:
+			for x in shape.x:
 				var loc=window+Vector2i(x,y)
 				if not d.maps.has(loc):continue
 				if same_dataset and fine.data.has_region(loc):image.set_pixel(x,y,Color.WHITE);continue
@@ -284,7 +294,7 @@ func update_fine():
 				if color==null or color.is_empty():color=Image.create(d.size,d.size,false,Image.FORMAT_RGBA8);color.fill(Color(1,1,1,.5))
 				var region=Terrain3DRegion.new();region.region_size=d.size;region.location=loc
 				var maps:Array[Image]=[source.height,source.control,color];region.set_maps(maps);fine.data.add_region(region,false);image.set_pixel(x,y,Color.WHITE);uploaded_regions+=1
-		grid=Vector4(window.x,window.y,2,2)
+		grid=Vector4(window.x,window.y,shape.x,shape.y)
 	fine.data.update_maps()
 	mask=ImageTexture.create_from_image(image);publications+=1;max_resident=maxi(max_resident,fine.data.get_region_count())
 	for t in [coarse,fine]:

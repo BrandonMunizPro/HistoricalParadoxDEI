@@ -1,0 +1,1 @@
+17 resource-only checks pass for fixed two-cell residency, distinct Roma/Ostia ownership footprints, actual-focus precedence, visible retention/offscreen eviction and unchanged default Sicily window. Exit 0, known certificate warning only, sealed 286-input resource receipt. Not actual original-boot geometry or regional completion.

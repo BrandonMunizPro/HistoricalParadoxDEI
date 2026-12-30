@@ -84,6 +84,20 @@ for(const [file,expected] of Object.entries(italy.sources)){
 for(const [name,expected] of Object.entries(italy.nativeHashes)){
  const file=italy.nativeDirectory+'/'+name;bind(file.slice(6));if(bindings[file]!==expected)throw Error('Italy derivative region changed: '+file);
 }
+for(const file of ['poc_italy_roma.gd','poc_italy_roma.gdshaderinc','poc_italy_local_source.gd','poc_italy_tiber_atlas.gd'])bind(file);
+const romaSourcePath='data/terrain3d/poc-italy/roma-source-v1/manifest.json';
+const romaSource=JSON.parse(fs.readFileSync(path.join(project,romaSourcePath),'utf8'));
+if(romaSource.status!=='cold_verified_original_poc_local_source'||!romaSource.coldBytesEqual||romaSource.vertexCount!==16641)throw Error('Roma needs its complete original qualified vertex/morph field.');
+for(const relative of [romaSourcePath,'data/terrain3d/poc-italy/roma-shared-v1/manifest.json','data/terrain3d/poc-italy/tiber-shared-v1/manifest.json']){
+ bind(relative);const prepared=JSON.parse(fs.readFileSync(path.join(project,relative),'utf8'));
+ for(const [file,expected] of Object.entries(prepared.sources)){
+  bind(file.slice(6));if(bindings[file]!==expected)throw Error('Original Tiber source changed: '+file);
+ }
+ for(const [name,expected] of Object.entries(prepared.nativeHashes??{})){
+  const file=prepared.nativeDirectory+'/'+name;bind(file.slice(6));if(bindings[file]!==expected)throw Error('Shared Tiber map changed: '+file);
+ }
+ if(relative.includes('tiber-shared')&&(prepared.status!=='cold_verified_shared_source_composition'||prepared.nativeRegionCount!==2||prepared.windowShape[0]!==2||prepared.windowShape[1]!==1||prepared.maximumImportErrorMetres>=.00001))throw Error('Shared atlas must retain its cold-verified two-cell composition.');
+}
 for(const file of ['poc_sicily_vegetation.gd','regional_scenery.gd','vegetation_quality.gd','vegetation_quality.gdshader','vegetation_impostor.gdshader','scenery_fade.gdshaderinc','terrain_instance_source.gd','assets/regional-vegetation/SOURCES.json','assets/vegetation-quality/impostors.json','assets/regional-vegetation/impostors.json','assets/terrain3d/campaign-trees-v1/20.res','assets/terrain3d/campaign-trees-v1/24.res'])bind(file);
 for(const file of fs.readdirSync(path.join(project,'assets/vegetation-quality')))if(/\.(bin|res)$/.test(file))bind('assets/vegetation-quality/'+file);
 for(const file of fs.readdirSync(path.join(project,'assets/regional-vegetation')))if(/-atlas\.res$/.test(file))bind('assets/regional-vegetation/'+file);
@@ -102,7 +116,8 @@ for(const group of ['parent','taormina','etna','coast']){
 }
 const result={schemaVersion:1,id:'sicily-poc-in-place-'+revision,mode:'development_candidate',entry:'res://campaign_boot.tscn',world:'res://world.tscn',providerId:'poc-sicily-candidate-v1',bounds:{west:12,south:36.4,east:15.8,north:38.35},frameOriginLonLat:[15.305,37.854],metresPerNativeRenderUnit:1,metresPerGameplayUnit:1000,sharedAuthority:'original world.terrain_surface_authority',maximumFineResident:4,donorRoot:'res://'+base+'manifest.json',bindings,regionalImplementationComplete:false,userApproved:false,approvedRegionPublication:false,scope:'Native Sicily ground/coast/cliffs/ocean development candidate inside the actual original POC. The original scene, camera, actors, state, UI and unmigrated regions remain. Technical/visual regional completion gates and explicit user approval remain open; donor evidence does not certify POC integration.'};
 result.additionalCandidates=[{id:italy.id,providerId:'poc-italy-ostia-candidate-v1',manifest:'res://'+italyPath,bounds:italy.bounds,wholeItalyImplemented:false,userApproved:false}];
-result.scope='Original POC with Sicily retained and an initial Ostia native witness streamed through the same four-region fine owner. Shared authority, original camera and live actors remain. Whole-mainland Italy is incomplete and unapproved; 16 m Ostia resampling and geographic transitions require scoped GPU verification.';
+result.additionalCandidates.push({id:romaSource.id,providerId:'poc-italy-roma-candidate-v1',manifest:'res://'+romaSourcePath,bounds:romaSource.bounds,wholeItalyImplemented:false,userApproved:false});
+result.scope='Original POC with Sicily retained and original-source Ostia/Roma witnesses sharing the same bounded fine owner and two-cell Tiber atlas. Separate original height fields and disjoint authority footprints; original camera, live actors/state and unmigrated terrain remain. Roma original-boot feature/contact/material/travel qualification is required; whole mainland Italy stays incomplete and unapproved.';
 if(reviewReady){
  result.regionalImplementationComplete=true;result.verifiedEvidence=proofs;
  result.scope='Sicily implementation ready for review inside the actual original POC. Linked regional, zoom/water, UI and matched original-camera evidence verify the integration. Explicit user approval and approved registry publication remain open; measured FPS parity is not claimed.';

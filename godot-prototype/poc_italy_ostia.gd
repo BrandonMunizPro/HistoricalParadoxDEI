@@ -25,12 +25,7 @@ func _init(owner):
 	frontier=preload("res://poc_italy_frontier.gd").new(host.frame,rect,original.regional_land if original!=null else null,owner.get("land_texture"))
 	frontier_material=preload("res://poc_italy_frontier_material.gd").new(owner)
 func dataset():
-	var maps={}
-	for name in manifest.nativeHashes:
-		var region=load(manifest.nativeDirectory+"/"+name);var color=region.get_color_map()
-		if color!=null and color.is_compressed():color=color.duplicate();color.decompress()
-		maps[region.location]={"height":region.get_height_map(),"control":region.get_control_map(),"color":color}
-	return {"id":"italy-ostia","maps":maps,"size":int(manifest.nativeRegionSize),"spacing":float(manifest.spacingMetres),"rect":rect,"retainInView":true,"viewHeightRange":Vector2(-256.,1024.)}
+	return preload("res://poc_italy_tiber_atlas.gd").dataset()
 func register():
 	var service=host.world.terrain_surface_authority
 	if not service.register_provider(ID,self):return false
@@ -69,6 +64,8 @@ func bind_detail():
 	water.set_shader_parameter("poc_italy_height_rect",Vector4(height_start.x,height_start.y,16384.,16384.))
 	frontier.bind(material,active());frontier.bind(water,active())
 	frontier_material.bind(active())
+	var roma=host.get("roma")
+	if roma!=null:roma.bind(material);roma.bind(water)
 	host.fine.cull_margin=128. if active() else 0.
 func shader_rect():return Vector4(rect.position.x,rect.position.y,rect.size.x,rect.size.y) if active() else Vector4.ZERO
 func sync_water_mode():
@@ -78,7 +75,9 @@ func sync_water_mode():
 	var material=host.fine.ocean_material;var entry=host.water_lod.entries[material.get_instance_id()]
 	if active() and water_backup.is_empty():
 		var values={}
-		for uniform in entry.detail.get_shader_uniform_list():values[uniform.name]=entry.saved.get(uniform.name,material.get_shader_parameter(uniform.name)) if entry.far else material.get_shader_parameter(uniform.name)
+		for uniform in entry.detail.get_shader_uniform_list():values[uniform.name]=entry.saved.get(uniform.name,host.water_lod.read_uniform(material,uniform.name)) if entry.far else host.water_lod.read_uniform(material,uniform.name)
+		for uniform in material.shader.get_shader_uniform_list():
+			if uniform.name.begins_with("_"):values[uniform.name]=host.water_lod.read_uniform(material,uniform.name)
 		water_backup={"detail":entry.detail,"flat":entry.flat,"saved":entry.saved.duplicate(),"values":values}
 		if water_shader==null:
 			var code=host.far_water_shader.code.replace("shader_type spatial;","shader_type spatial;\n"+FileAccess.get_file_as_string("res://poc_italy_detail.gdshaderinc"))
@@ -86,17 +85,19 @@ func sync_water_mode():
 			code=code.replace("void fragment(){","void fragment(){if(poc_italy_detail_active&&poc_italy_height(v_vertex.xz)>=sea_level)discard;")
 			water_shader=Shader.new();water_shader.code=code
 		entry.detail=water_shader;entry.flat=water_shader;entry.saved={};material.shader=water_shader
+		for name in values:
+			if String(name).begins_with("_"):host.water_lod.write_uniform(material,name,values[name])
 		host.far_water_stamps.clear();bind_detail()
 	elif not active() and not water_backup.is_empty():
 		var tracking={}
 		for uniform in water_shader.get_shader_uniform_list():
-			if uniform.name.begins_with("_"):tracking[uniform.name]=material.get_shader_parameter(uniform.name)
+			if uniform.name.begins_with("_"):tracking[uniform.name]=host.water_lod.read_uniform(material,uniform.name)
 		entry.detail=water_backup.detail;entry.flat=water_backup.flat;entry.saved=water_backup.saved
 		material.shader=entry.flat if entry.far else entry.detail
 		for name in water_backup.values:
-			if water_backup.values[name]!=null:material.set_shader_parameter(name,water_backup.values[name])
+			host.water_lod.write_uniform(material,name,water_backup.values[name])
 		for name in tracking:
-			if tracking[name]!=null:material.set_shader_parameter(name,tracking[name]);entry.saved[name]=tracking[name]
+			if tracking[name]!=null:host.water_lod.write_uniform(material,name,tracking[name]);entry.saved[name]=tracking[name]
 		water_backup.clear();host.far_water_stamps.clear();bind_detail()
 func bind_shore():
 	var material=host.fine.ocean_material

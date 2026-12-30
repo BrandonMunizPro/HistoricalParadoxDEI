@@ -1,0 +1,54 @@
+{
+  "checks": 8205,
+  "details": {
+    "anchorElevationMetres": 596.2588609233497,
+    "entry": "resource-only-original-aricia-source-qualification",
+    "maximumOriginalSamplerErrorMetres": 5.8338728649687255e-05,
+    "nativeCells": [
+      "(-8, -14)",
+      "(-7, -14)"
+    ],
+    "ownershipRectMetres": [
+      -231280.0,
+      -434208.0,
+      8192.0,
+      8192.0
+    ],
+    "retainedOriginalBootElevationMetres": 596.2588609233497,
+    "scope": "Ordinary original N41E12 source at Aricia compared with retained actual-original-boot anchor and 4096 resource samples over a prepared 8.192 km footprint. Optional landscape-quality experiment not adopted. No native support build, runtime activation, feature/lake/neighbor rendering, whole Italy or approval.",
+    "sourceHashes": {
+      "res://data/regional/land.png": "72a9e89c05470c47f5e6f5924644b2289875a98c1b22272bbe8898990491be87",
+      "res://data/terrain3d/poc-italy/ostia-frontier-v1/heights.res": "bb355e18e0b5ff7b2abeddadd8dfff481243adb254e0e4d89e1d367f5425d626",
+      "res://data/terrain3d/poc-italy/ostia-frontier-v1/manifest.json": "847654efa01cc06d85b9c247e0e3933594e5f3b4b9aa470c56b47c286be68caf",
+      "res://data/tiles/N41E12.height": "f95404b909ae39439758342f237f947a712008800db69a55759781409eb1c082",
+      "res://data/world.json": "b03af96de0fd385b854c2d65a6b0796aad37ff7e572c4bac28c6c48a1cde9a1f",
+      "res://evidence/terrain3d/poc-latium-baseline/2026-12-29T17-38-45/validation.json": "4fe3388a1f6a6594cc01d9918fe627d6e70b78c2cbc7581e9b5408a751d906d1",
+      "res://poc_italy_frontier.gd": "ce8efa688a4d520c3915534a4fb49b2ae4da400c437001b22ae1825cc53280e9",
+      "res://terrain_coordinate_frame.gd": "cefe3e73345d5128b803ff8940d8b4f12a5d79011992f48f0fe329c8261d3163",
+      "res://tools/campaign-native-owner-validate.gd": "7471e83778292b3dec3282a4e7958598a9fb4a25007bd9a3a5bab064f0bae118",
+      "res://tools/poc-aricia-source-validate.gd": "539cf897039e7e6f126274d18c0b91ee19afbba9a46606505c967c2462816f40",
+      "res://tools/poc-italy-build-frontier.gd": "553d46e7944d48dd55bbae34eb543280db44d4672144399791d7326843e9faec",
+      "res://world.gd": "57506f28fd11a8bf83ebb303c32d883a94f45d53beda812c14a2411f5bf07b44"
+    },
+    "sourceTile": {
+      "bounds": {
+        "east": 13.0,
+        "north": 42.0,
+        "south": 41.0,
+        "west": 12.0
+      },
+      "coast": "data/tiles/N41E12-coast.png",
+      "grid": 128.0,
+      "height": 129.0,
+      "heights": "data/tiles/N41E12.height",
+      "id": "N41E12",
+      "kind": "regional",
+      "mesh": "data/tiles/N41E12-128.bin",
+      "sourceSpacing": "650–870 m",
+      "width": 129.0
+    },
+    "waterMaskSamples": 339
+  },
+  "failures": [],
+  "passed": true
+}

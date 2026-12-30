@@ -18,7 +18,7 @@ implementation/verification sections, not separate regional approval stops.
 
 | Section | Required coverage | Current status |
 | --- | --- | --- |
-| Tiber / Roma / Ostia / Aricia | Cities, estuary, river, harbor approaches and Alban Hills | Ostia v33 passes 1,006 original-boot, 395 rendered-land zoom and 48,394 resource checks with sealed receipts. V35 west-water join/Sicily return passes 269 checks (222-input receipt). Fixed original frontier/resource and V39 pan proofs pass; V43 close material comparison passes. V44 projection precision/refinement checks are in progress. Roma/Aricia integration, river presentation and remaining land joins stay pending |
+| Tiber / Roma / Ostia / Aricia | Cities, estuary, river, harbor approaches and Alban Hills | V44 frontier material/GPU/pan proofs pass and are committed/pushed. V47 Roma passes 1,136 actual-original-boot technical checks through the shared two-cell atlas, with a 294-input receipt. Rendered Ostia sea regression and Roma performance remain blockers. V48 repairs reproduced private ocean-tracking loss across shader swaps; 8/8 D3D12 state checks pass, with a 286-input resource receipt. Full-scene coast diagnosis is running. Aricia, river presentation and remaining coverage stay pending |
 | Remaining Latium | All 15 original anchors and remaining presentation/research records | Pending |
 | Campania | Existing towns, volcanic relief, coast and inland connections | Pending |
 | Etruria | Source towns, plateaus and coast | Pending |

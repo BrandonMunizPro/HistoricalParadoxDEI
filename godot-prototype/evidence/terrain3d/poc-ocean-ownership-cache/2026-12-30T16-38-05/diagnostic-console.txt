@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+NATIVE_OWNER_VALIDATION {"checks":6,"details":{"entry":"resource-only-ocean-ownership-cache-restoration","scope":"Resource-only original plugin cache repair after restored public ownership values, provider deactivation and unchanged shader/map identities. Actual rendered water requires separate original-scene proof; not whole Italy or approval.","sourceHashes":{"res://poc_sicily_ownership.gdshaderinc":"a55141c4df1c787fc417badcc045a06ad1a6c70ae876bf32a48c126fcc00b859","res://poc_sicily_plugin.gd":"9006114b2ba02b4103f3a77ac0422677897aecbd04f0282c209c2321e2fcf0bd","res://tools/campaign-native-owner-validate.gd":"7471e83778292b3dec3282a4e7958598a9fb4a25007bd9a3a5bab064f0bae118","res://tools/poc-ocean-ownership-cache-validate.gd":"20ff6b95a52f1256fb62b5d20539eeb8951a912016575652bf716c8c8258b781"}},"failures":["Cached ocean repairs a cleared Italy footprint without map republication","Cached ocean repairs a cleared Roma footprint without map republication"],"passed":false}
+ERROR: Failed to read the root certificate store.
+   at: get_system_ca_certificates (platform/windows/os_windows.cpp:2582)
+ERROR: Cached ocean repairs a cleared Italy footprint without map republication
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tools/campaign-native-owner-validate.gd:8)
+       [1] run (res://tools/poc-ocean-ownership-cache-validate.gd:17)
+ERROR: Cached ocean repairs a cleared Roma footprint without map republication
+   at: push_error (core/variant/variant_utility.cpp:1023)
+   GDScript backtrace (most recent call first):
+       [0] check (res://tools/campaign-native-owner-validate.gd:8)
+       [1] run (res://tools/poc-ocean-ownership-cache-validate.gd:18)

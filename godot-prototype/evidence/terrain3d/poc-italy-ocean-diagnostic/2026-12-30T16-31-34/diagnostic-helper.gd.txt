@@ -1,0 +1,48 @@
+extends "res://tools/poc-sicily-land-visibility-validate.gd"
+## Native render isolation in the original world; deliberately skips boot warmup.
+func shader_body(original,body):
+	var code=original.code;var at=code.find("void fragment(){");assert(at>=0 and code.count("void fragment(){")==1)
+	var shader=Shader.new();shader.code=code.substr(0,at)+"void fragment(){"+body+"}\n";return shader
+func capture(world,plugin,name,records):
+	for i in 8:await process_frame
+	await RenderingServer.frame_post_draw;var image=root.get_texture().get_image();image.save_png(out+name+".png")
+	var material=plugin.fine.ocean_material;var values={}
+	for key in ["_target_pos","_mesh_size","_vertex_spacing","_vertex_density","_subdiv","sea_level","camera_distance","poc_italy_detail_active","poc_roma_active","poc_origin_km","poc_italy_rect","poc_roma_rect"]:values[key]={"stored":material.get_shader_parameter(key),"gpu":RenderingServer.material_get_param(material.get_rid(),key)}
+	records.append({"id":name,"parameters":values,"focus":world.focus,"distance":world.distance,"cameraNative":draw_pose,"fineTarget":plugin.fine.get_clipmap_target_position(),"oceanEnabled":plugin.fine.ocean_enabled,"fineVisible":plugin.fine.visible,"coarseVisible":plugin.coarse.visible,"fineRegionCount":plugin.fine.data.get_region_count(),"waterDistant":plugin.water_lod.distant,"waterShaderIsItaly":material.shader==plugin.italy.water_shader})
+	print("OCEAN_DIAGNOSTIC ",name," enabled=",plugin.fine.ocean_enabled," target=",values._target_pos.gpu);return image
+func swap(material,shader,values):
+	material.shader=shader
+	for key in values:preload("res://campaign_water_lod.gd").write_uniform(material,key,values[key])
+func run():
+	out="res://evidence/terrain3d/poc-italy-ocean-diagnostic/"+Time.get_datetime_string_from_system().replace(":","-")+"/";DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out));root.size=Vector2i(1600,900)
+	var runtime=preload("res://poc_sicily_plugin.gd").RUNTIME;var manifest=JSON.parse_string(FileAccess.get_file_as_string(runtime));var hashes={}
+	for file in manifest.bindings:hashes[file]=FileAccess.get_sha256(file)
+	for file in ["res://tools/poc-italy-ocean-diagnose.gd","res://tools/poc-sicily-land-visibility-validate.gd","res://tools/campaign-native-owner-validate.gd"]:hashes[file]=FileAccess.get_sha256(file)
+	var world=load("res://world.tscn").instantiate();world.startup_preparation_requested=false;world.automation_input_locked=true;root.add_child(world);world.settlements.building_system.autosave=false
+	var plugin=world.poc_sicily;check(plugin!=null and plugin.native_ready,"Original world initializes the native candidate")
+	world.process_mode=Node.PROCESS_MODE_DISABLED;plugin.process_mode=Node.PROCESS_MODE_ALWAYS;plugin.set_process(false)
+	for node in world.get_children():
+		if node is Node3D and node!=world.camera and node!=world.sun and node!=plugin:node.visible=false
+	for layer in world.find_children("*","CanvasLayer",true,false):layer.visible=false
+	world.scene_environment.fog_enabled=false;world.scene_environment.glow_enabled=false
+	probe_world=world;RenderingServer.frame_pre_draw.connect(capture_native_camera);var records=[]
+	for pose in [{"id":"roma","pose":[12.491258,41.889977,1.5,48.,70.]},{"id":"ostia","pose":[12.235,41.75,3.,38.,95.]}]:
+		preload("res://campaign_terrain_review.gd").apply(world,pose);plugin._process(0.);preload("res://campaign_terrain_review.gd").apply(world,pose)
+		world.camera.near=.075;world.camera.far=500.;world.water_material.set_shader_parameter("camera_distance",world.distance);world.base_material.set_shader_parameter("camera_distance",world.distance);world.political_map.update();plugin._process(0.)
+		await capture(world,plugin,pose.id,records)
+	plugin.coarse.visible=false;await capture(world,plugin,"without-parent",records)
+	plugin.fine.visible=false;await capture(world,plugin,"without-terrain",records);plugin.fine.visible=true
+	var material=plugin.fine.ocean_material;var original=material.shader;var values={}
+	for uniform in original.get_shader_uniform_list():values[uniform.name]=preload("res://campaign_water_lod.gd").read_uniform(material,uniform.name)
+	swap(material,shader_body(original,"ALBEDO=vec3(0.);EMISSION=vec3(0.,0.,1.);"),values);await capture(world,plugin,"water-plane-marker",records)
+	swap(material,shader_body(original,"float h=poc_italy_height(v_vertex.xz);ALBEDO=vec3(0.);EMISSION=h>=0.?vec3(1.,0.,0.):vec3(0.,0.,1.);"),values);await capture(world,plugin,"water-field-marker",records)
+	swap(material,original,values);await capture(world,plugin,"water-restored",records)
+	plugin.fine.ocean_enabled=false;await capture(world,plugin,"without-ocean",records);plugin.fine.ocean_enabled=true;await capture(world,plugin,"ocean-reenabled",records)
+	plugin._process(0.);plugin.coarse.visible=false;await capture(world,plugin,"after-process",records)
+	for file in hashes:check(FileAccess.get_sha256(file)==hashes[file],"Diagnostic source unchanged: "+file)
+	var report={"runtimeManifest":runtime,"sourceHashes":hashes,"records":records,"scope":"Native terrain/ocean render isolation in the actual original world scene, with Roma-to-Ostia manual poses and current renderer parameter capture. Startup warmup and original source actors deliberately held; not original boot/feature acceptance, full coast quality, FPS, whole Italy or approval."}
+	await plugin.shutdown();world.distance=9999.;world.queue.clear();world.process_mode=Node.PROCESS_MODE_INHERIT;world.set_process(false)
+	while world.scenery.busy or world.river_building or world.settlements.busy or world.settlements.building_system.preparing or world.settlements.visual_pipeline.busy or world.settlements.visual_pipeline.preparing or world.coastal_focus.busy:await process_frame
+	RenderingServer.frame_pre_draw.disconnect(capture_native_camera);probe_world=null;world.free();await process_frame;await process_frame;RenderingServer.call_on_render_thread(render_fence)
+	while not render_drained:await process_frame
+	finish(report)

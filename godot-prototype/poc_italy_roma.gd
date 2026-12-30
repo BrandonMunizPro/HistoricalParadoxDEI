@@ -27,7 +27,7 @@ func shader_rect():
 	var r=source.rect;return Vector4(r.position.x,r.position.y,r.size.x,r.size.y) if active() else Vector4.ZERO
 func bind(material):
 	var b=source.manifest.sourceTile.bounds
-	var values={"poc_roma_active":active(),"poc_roma_rect":shader_rect(),"poc_roma_geo":Vector4(b.west,b.south,b.east,b.north),"poc_roma_heights":source.texture,"poc_roma_normals":source.normal_texture}
+	var values={"poc_roma_active":active(),"poc_roma_detail_rect":shader_rect(),"poc_roma_geo":Vector4(b.west,b.south,b.east,b.north),"poc_roma_geo_offset":Vector4(b.west-13.5,b.south-41.5,b.east-13.5,b.north-41.5),"poc_roma_heights":source.texture,"poc_roma_normals":source.normal_texture}
 	for key in values:
 		if material is Terrain3DMaterial:material.set_shader_param(key,values[key])
 		else:material.set_shader_parameter(key,values[key])

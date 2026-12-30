@@ -1,0 +1,20 @@
+{
+  "checks": 6,
+  "details": {
+    "entry": "resource-only-ocean-ownership-cache-restoration",
+    "scope": "Resource-only original plugin cache repair after restored public ownership values, provider deactivation and unchanged shader/map identities. Actual rendered water requires separate original-scene proof; not whole Italy or approval.",
+    "sourceHashes": {
+      "res://poc_sicily_ownership.gdshaderinc": "a55141c4df1c787fc417badcc045a06ad1a6c70ae876bf32a48c126fcc00b859",
+      "res://poc_sicily_plugin.gd": "9006114b2ba02b4103f3a77ac0422677897aecbd04f0282c209c2321e2fcf0bd",
+      "res://tools/campaign-native-owner-validate.gd": "7471e83778292b3dec3282a4e7958598a9fb4a25007bd9a3a5bab064f0bae118",
+      "res://tools/poc-ocean-ownership-cache-validate.gd": "79abc63f118594b9cb325fb1f660eb8e89fc386be86b40cf7ce4e05963cc7214"
+    }
+  },
+  "failures": [
+    "Initial ocean receives the Italy footprint",
+    "Initial ocean receives the Roma footprint",
+    "Cached ocean repairs a cleared Italy footprint without map republication",
+    "Cached ocean repairs a cleared Roma footprint without map republication"
+  ],
+  "passed": false
+}
