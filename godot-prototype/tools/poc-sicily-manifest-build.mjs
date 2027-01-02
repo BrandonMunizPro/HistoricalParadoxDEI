@@ -41,6 +41,8 @@ const bind=file=>{bindings['res://'+file]=crypto.createHash('sha256').update(fs.
 for(const file of ['world.tscn','run.ps1','campaign_boot.gd','campaign_boot.tscn','world.gd','northern_italy_world.gd','poc_world.gd','poc_surface_authority.gd','poc_render_space.gd','poc_sicily_plugin.gd','poc_sicily_ownership.gdshaderinc','sicily_native_map.gd','sicily_native_ground_detail.gdshaderinc','campaign_fine_support.gd','terrain_campaign_materials.gd','terrain_surface_authority.gd','terrain_coordinate_frame.gd','terrain_campaign_ground_shader.gd','political_map.gdshaderinc','reference_borders.gdshaderinc','coast_baseline.gd','italy_sicily_surface.gd','coastal_beach.gdshader','addons/terrain_3d/extras/shaders/M_ocean.tres','addons/terrain_3d/extras/shaders/ocean_shader.gdshader','tools/poc-sicily-manifest-build.mjs'])bind(file);
 const base='data/terrain3d/sicily-native/island-coast-v2/';
 bind('poc_sicily_detail_policy.gd');
+bind('poc_coast_view_cache.gd');
+bind('poc_italy_roma_material.gd');
 bind('poc_sicily_scenery_contacts.gd');
 bind('poc_italy_ostia.gd');
 bind('poc_italy_detail.gdshaderinc');

@@ -8,8 +8,12 @@ no subagents. Original POC only: .\godot-prototype\run.ps1 -View etna. Preserve
 live original actors/state/settlement IDs, shared authority, bounded residency
 and Sicily's provisional approval with its unresolved vegetation/FPS exception.
 
-Last committed AND pushed: **f35b919f**, verified V44 frontier milestone described
-below. Current uncommitted candidate: **V49 / 280 immutable runtime bindings**.
+Last committed AND pushed: **52c55770**, verified V49 Roma/water milestone and
+Aricia original-source preparation. Working candidate **V51 / 282 immutable runtime
+bindings**, with measured Roma PBR reduction and exact static-coast frustum cache.
+V51 performance passes; rendered camera/coast verification is running. Pushed main
+remains qualified V49. Aricia source/provider/support/three-cell atlas are OFFLINE
+only and NOT selected by V51. Latest user steering on 2 January: WE CAN CONTINUE.
 V45/V46 were retained diagnostic stages, not qualified native region activation.
 
 Roma integration passes its first original-boot technical test, but has visual
@@ -127,16 +131,87 @@ aricia-source-v1 package only; NO runtime activation/support atlas. 339 water-ma
 samples require original Alban lake mesh/levels and source terrain cutouts.
 See POC-ARICIA-SOURCE-NOTE.md. Proposed three-cell row remains within four budget.
 
-RUNNING: session **9561**, poc-roma-pbr-cost-v49, helper
-tools/poc-roma-pbr-cost-validate.gd. Experimental shader only in the test: retains
-native geometry/normal/tangent setup and skips PBR outputs only where Roma's
-complete original material replaces them. Full original startup/live Roma,
-alternating unchanged/skip/unchanged GPU medians, then matched ground-only RGB.
-No production shader change/adoption yet. Fixed gates: >=10 percent GPU gain,
-maximum ground RGB-vector difference <=0.01. No bound source changes while run
-is active. Next inspect results; only adopt with preserved material and measured
-benefit under a NEW immutable runtime revision, then appropriate regressions.
-Whole Italy remains incomplete/unapproved; continue its internal coverage.
+V49 PBR experiment **296/296**, exit 0 / known warnings only. Median GPU
+**38.5165 -> 20.0370 ms**, frame **41.232 / 35.868 / 40.444 ms** (control / skip /
+control), **1,440,000 pixels identical**, max RGB difference ZERO. Sealed/reverified
+**292-input** actual-boot experimental receipt at
+poc-roma-pbr-cost/2026-12-30T16-55-37. This is ~28 FPS overall, not 30-60 acceptance.
+
+V50 adopts that same Roma-only PBR branch (default enabled), retaining native
+geometry/normal/tangent setup and complete original material response. It also
+adds exact static encoded-coast frustum reuse only while actual source-camera
+transform AND projection are unchanged. Transform/projection/near/far changes
+invalidate it and new chunks are evaluated. Resource regression **13/13**, sealed
+and reverified **288-input** receipt at poc-coast-view-cache/2026-12-30T17-02-23.
+V50 combined test fails ONE of 301 gates: cache gain 4.62% (< fixed 5%), despite
+pixel identity and GPU savings. Exact diagnostic at poc-roma-pbr-cost/2026-12-30T17-03-37
+retained and unsealed. V51 avoids redundant protocol/bounds lookup for already
+qualified static coast IDs, keeping shadow-state and exact view invalidation.
+
+V51 combined test **301/301**, exit 0 / known warnings only, at
+poc-roma-pbr-cost/2026-12-30T17-10-17. Sealed/reverified **295-input** receipt.
+GPU **38.0405 -> 19.7570 ms**; four frame medians **39.512 / 29.366 / 27.745 /
+39.117 ms** (original, PBR only, PBR+cache, original return). Thus ~36 FPS in
+this controlled Roma view; no all-view or whole-Italy FPS claim. **1,440,000 pixels
+identical / max RGB difference ZERO**; no tolerance changed. Captures inspected.
+
+V51 rendered coast-cache comparison **327/327**, exit 0 / known warnings only,
+at poc-coast-view-render/2027-01-02T09-35-33. Twelve camera positions across all
+four focus edges, **ZERO RGB difference** at every pose, stable original control,
+same original camera/state and bounded native residency. **315-input** receipt
+sealed/reverified. West and north cached captures inspected. This proves cached
+versus uncached equality with source producers/clock held, not live streaming.
+
+VISUAL FOLLOW-UP: the held north-edge capture shows staircase-like coastline
+and an offset shore strip. It is identical in cached/uncached controls, so is not
+introduced by the cache, but must not be called visually accepted. Reproduce the
+same north pose with LIVE settled coastal producers and compare original POC
+baseline before deciding whether this is a held-producer artifact or a source
+frontier/shoreline-mask defect. Keep this ahead of regional visual acceptance.
+
+V51 actual terrain pan **455/455**, exit 0 / known warnings only, at
+poc-italy-frontier-pan/2027-01-02T09-41-01. **9,096 visible land witnesses / ZERO
+missing**, twenty poses/forty frames, query/residency identities and offscreen
+eviction/return pass. **299-input** receipt sealed/reverified; east isolation
+capture inspected. Fixture applies the starting pose AFTER startup; eviction
+target is genuinely unmigrated (12.9,42.05), instead of now-migrated Roma.
+
+V51 optimization has scoped performance, material-pixel, rendered coast-cache
+and terrain-pan proofs. Checkpoint/commit/push this qualified milestone, preserving
+the explicit unfinished north shoreline / all-view / whole-Italy requirements.
+RUNNING session **49545**, poc-italy-north-live-v51, helper
+tools/poc-italy-north-normal-validate.gd: same observed north pose with LIVE settled
+terrain/coast/actor producers at 8 and 3 km. Do not change bound source during it.
+Then run the same helper with --poc-plugin-baseline for a fresh original-renderer
+reference, and inspect both before choosing a shoreline correction. These are
+diagnostics, not visual approval. Whole mainland Italy remains incomplete.
+
+Initial PBR experiment at poc-roma-pbr-cost/2026-12-30T16-49-44 failed before
+measurements: a comment-based shader marker was absent. Exact helper/console
+archived; no GPU result/adoption. Corrected helper finds code tokens and saves
+both generated shaders BEFORE startup preparation. Candidate construction now
+passes (SHA f62685f2d15ba067681c576c24501f391c70755b68d33d4d7bd96e89a986c42b).
+
+Aricia OFFLINE support is newly prepared, NOT bound by V50:
+- aricia-shared-v1 cold reload **529 samples**, max error **0.00006091394494 m**;
+  exactly cells (-8,-14),(-7,-14), 16 m support, original detail stays authoritative.
+- tiber-shared-v2 composes disjoint original Ostia/Roma/Aricia ROIs into exactly
+  three cells (-9,-14),(-8,-14),(-7,-14), fixed 3x1 row; cold reload **768** checks,
+  exact control values and max RF round-trip error ~6e-14 m. No extra terrain owner.
+- Both builders/verifiers exit 0 / certificate warning only. Exact logs archived
+  under each prepared package's logs directory.
+- Prepared original parent source wrapper, Aricia provider and three-cell loader
+  pass **3,138 resource checks**, zero original height error, lake-mask coverage,
+  bounded selection and activation/residency/closing guards. **306-input** receipt
+  sealed/reverified at poc-aricia-provider/2026-12-30T16-59-36.
+- None is instantiated by V50. GPU dispatch, original lake cutouts/levels and
+  feature preservation are NOT integrated yet. Qualify before activation claims.
+- Prepared GPU dispatch now passes **4,096 samples / five group assertions**:
+  geography <=2 m, height <=0.25 m, exact source land/lake mask, including **112**
+  lake-mask points; missing-dispatch negative control has 112 height failures.
+  Exit 0 / certificate warning only at poc-aricia-gpu-field/2027-01-02T09-40-21;
+  resource receipt sealed/reverified. This uses a fixture-only dispatch insertion;
+  active V51 remains unchanged. Original-scene lake cutouts/features remain open.
 
 Next actions:
 1. V49 resolves reproduced Ostia coastal water/state-history defect in the tested

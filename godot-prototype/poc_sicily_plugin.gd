@@ -2,7 +2,7 @@ extends Node3D
 ## Plugin land/ocean inside the ORIGINAL POC world and viewport. No donor world,
 ## substitute settlement layouts, sibling viewport or hidden reference scene.
 const BASE="res://data/terrain3d/sicily-native/island-coast-v2/"
-const RUNTIME="res://data/terrain3d/poc-sicily/v49/runtime.json"
+const RUNTIME="res://data/terrain3d/poc-sicily/v51/runtime.json"
 const DETAIL_POLICY=preload("res://poc_sicily_detail_policy.gd")
 const SCENERY_CONTACTS=preload("res://poc_sicily_scenery_contacts.gd")
 var runtime_manifest={}

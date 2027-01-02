@@ -1,0 +1,83 @@
+{
+  "frameOriginLonLat": [
+    15.305,
+    37.854
+  ],
+  "id": "italy-tiber-shared-atlas-v2",
+  "importChecks": 768,
+  "maximumImportErrorMetres": 5.684341886080802e-14,
+  "maximumNativeResident": 4.0,
+  "members": [
+    {
+      "id": "ostia",
+      "manifest": "res://data/terrain3d/poc-italy/ostia-shared-v2/manifest.json",
+      "ownershipRectMetres": [
+        -273242.03125,
+        -444745.78125,
+        16352.0,
+        16352.0
+      ]
+    },
+    {
+      "id": "roma",
+      "manifest": "res://data/terrain3d/poc-italy/roma-shared-v1/manifest.json",
+      "ownershipRectMetres": [
+        -244617.875,
+        -450494.84375,
+        5095.5,
+        5681.625
+      ]
+    },
+    {
+      "id": "aricia",
+      "manifest": "res://data/terrain3d/poc-italy/aricia-shared-v1/manifest.json",
+      "ownershipRectMetres": [
+        -231280.0,
+        -434208.0,
+        8192.0,
+        8192.0
+      ]
+    }
+  ],
+  "metresPerRenderUnit": 1.0,
+  "nativeDirectory": "res://data/terrain3d/poc-italy/tiber-shared-v2/regions",
+  "nativeHashes": {
+    "terrain3d-07-14.res": "cca576a5e7b859b962110077f08d13a581d96c516e3b5b0a6906c0ec4ad018cb",
+    "terrain3d-08-14.res": "1f58f6bdea9ab1a824238508f0b657a6353aea1b3a1e166088ddef0f1fef6507",
+    "terrain3d-09-14.res": "fbca258f1daea2a32affbe6d7cccbde403a02960c1ae10b6ba9c4dca239b4aa9"
+  },
+  "nativeRegionCount": 3.0,
+  "nativeRegionSize": 2048.0,
+  "regionCutover": false,
+  "schemaVersion": 1.0,
+  "scope": "Prepared disjoint Ostia/Roma/Aricia source support in one three-cell row. Same bounded fine owner; separate original authoritative fields and inland lake cutouts/levels remain required. Not active original-boot integration, rendered feature/lake quality, completion or approval.",
+  "selectionRectMetres": [
+    -273242.03125,
+    -450494.84375,
+    50154.03125,
+    24478.84375
+  ],
+  "sources": {
+    "res://data/terrain3d/poc-italy/aricia-shared-v1/manifest.json": "abc0d014a5c127ae500d15bd22459fa426741d076e2277ef8497c2a85701a631",
+    "res://data/terrain3d/poc-italy/aricia-shared-v1/regions/terrain3d-07-14.res": "eb43a77f8c1e484717a4d8adfbcabc149ef600241afa99777cc3bf2885a14751",
+    "res://data/terrain3d/poc-italy/aricia-shared-v1/regions/terrain3d-08-14.res": "aae9d3f2ba72c671b7b70a29427578a8ba5282be256c0db07001de8164e4fdff",
+    "res://data/terrain3d/poc-italy/ostia-shared-v2/manifest.json": "a20a8483d830ef81f4a0ca3dd69d586eafbd60b34dfc72832916e1a427fda581",
+    "res://data/terrain3d/poc-italy/roma-shared-v1/manifest.json": "f97a07b2fbb58e5ec67bd59c3d72b8460a1cdfe22e0d6c69b7cd479388195867",
+    "res://data/terrain3d/poc-italy/tiber-shared-v1/manifest.json": "9ac6e383d6e779602abac17bab72945ba7055400db6f7a3007947b0d25bd1f68",
+    "res://data/terrain3d/poc-italy/tiber-shared-v1/regions/terrain3d-08-14.res": "e74c7261e32603734e4466e971d5ae9f6651c1ad6b285f1f1728541af08a71ca",
+    "res://data/terrain3d/poc-italy/tiber-shared-v1/regions/terrain3d-09-14.res": "cd7f495a57800462429df7e6ff3c1dbfabd5984495a25be027004052a68d76b8",
+    "res://tools/poc-italy-build-tiber-aricia-atlas.gd": "84409b2467c07a60cc8e5184082f8c47f012f4e52882ddb62d60159e1b6a6bda"
+  },
+  "spacingMetres": 16.0,
+  "status": "cold_verified_shared_source_composition",
+  "userApproved": false,
+  "wholeItalyImplemented": false,
+  "windowOrigin": [
+    -9.0,
+    -14.0
+  ],
+  "windowShape": [
+    3.0,
+    1.0
+  ]
+}

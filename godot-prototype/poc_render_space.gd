@@ -28,6 +28,7 @@ var encoded_shaders={}
 var encoded_nodes={}
 var coast_world_bounds={}
 var coast_bounds={}
+var coast_view_cache=preload("res://poc_coast_view_cache.gd").new()
 var source_materials={}
 var mesh_sources={}
 var uniform_stamps={}
@@ -244,26 +245,30 @@ func before_draw():
 		# Shared live controls update once per material. Stable geometry bindings
 		# need no per-frame surface discovery or mesh/resource replacement.
 		for source in source_materials.values():adapted(source)
-	var planes=world.camera.get_frustum()
+	coast_view_cache.begin(world.camera)
+	var coast_tests=coast_view_cache.tests;var coast_hits=coast_view_cache.hits
 	for i in range(geometry.size()-1,-1,-1):
 		var node=geometry[i].get_ref()
 		if node==null or not node.is_inside_tree() or node.is_queued_for_deletion():geometry.remove_at(i);continue
 		if not node.is_visible_in_tree():continue
+		var node_id=node.get_instance_id()
 		# These exact source coast strips never cast shadows. Avoid converting
 		# worldwide batches outside the original camera's kilometre frustum.
 		# Godot auto-renames duplicate siblings to @MultiMeshInstance3D@... .
 		# Identify the exact source shader protocol, never the display node name.
-		if encoded_coast(node) and node.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
-			var bounds=coast_world_aabb(node);var outside=false
-			for plane in planes:
-				if plane.is_point_over(bounds.get_support(-plane.normal)):outside=true;break
+		if coast_view_cache.enabled and node.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and coast_view_cache.results.has(node_id):
+			# These IDs were already qualified as immutable encoded coast chunks
+			# for this exact view. Avoid repeating protocol/bounds lookups on hits.
+			coast_view_cache.hits+=1
+			if not coast_view_cache.results[node_id]:continue
+		elif encoded_coast(node) and node.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+			var bounds=coast_world_aabb(node)
 			# The unchanged source AABB inherits the same 1000x/rebase transform
 			# as the camera, so GPU frustum culling remains correct. Keep these
 			# nodes untouched rather than hide/show thousands of batches per draw.
-			if outside:continue
+			if not coast_view_cache.includes(node_id,bounds):continue
 		var row={"node":weakref(node),"override":node.material_override,"end":node.visibility_range_end,"begin":node.visibility_range_begin,"margin":node.visibility_range_end_margin}
 		row["persistent"]=stable
-		var node_id=node.get_instance_id()
 		if stable and permanent.has(node_id) and bindings_unchanged(node,permanent[node_id]):
 			if encoded_coast(node):
 				row["mm"]=node.multimesh;row["gpu_coast"]=true;row["bounds"]=source_coast_bounds(node)
@@ -325,6 +330,7 @@ func before_draw():
 		if row.margin!=0.:node.visibility_range_end_margin=row.margin*1000.
 		restored.append(row)
 	timings["geometryMs"]=(Time.get_ticks_usec()-began)*.001
+	timings["coastFrustumTests"]=coast_view_cache.tests-coast_tests;timings["coastFrustumHits"]=coast_view_cache.hits-coast_hits
 	timings["adaptedNodes"]=restored.size()
 	source_transform=world.transform;clip=Vector2(world.camera.near,world.camera.far)
 	var e=world.scene_environment

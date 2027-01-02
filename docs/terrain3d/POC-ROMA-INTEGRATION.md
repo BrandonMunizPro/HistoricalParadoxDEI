@@ -36,5 +36,15 @@ are still open. Performance also remains open: controlled V47 Roma measured abou
 25 FPS native versus 49 FPS original source without the render bridge. It found
 both native fragment GPU cost and bridge CPU cost. V49's travel captures show
 24-25 FPS at Roma, 14 at Ostia and 22 at Sicily; these are travel readings, not
-new controlled measurements or a 30-60 FPS claim. A shader-cost experiment is
-running separately, without changing production V49. See [RESUME.md](RESUME.md).
+new controlled measurements or a 30-60 FPS claim.
+
+The working V51 candidate reduces repeated Roma PBR work and reuses exact static
+coast visibility only while the source camera transform/projection are unchanged.
+Its controlled original-boot comparison passes 301 checks: median GPU 38.0405 to
+19.7570 ms, frame 39.512 to 27.745 ms (about 25 to 36 FPS), with all 1,440,000
+ground pixels identical. A 295-input receipt is sealed/reverified at
+`poc-roma-pbr-cost/2026-12-30T17-10-17`. V50's missed cache-gain gate is retained;
+no threshold was relaxed. Rendered camera/coast comparisons are now running.
+Pushed main remains verified V49 until V51's regression work is qualified. This
+single controlled view does not certify all-view performance or whole Italy.
+See [RESUME.md](RESUME.md).

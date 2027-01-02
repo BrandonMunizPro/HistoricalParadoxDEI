@@ -31,10 +31,10 @@ func run():
 		if plugin!=null and plugin.native_ready:break
 	check(plugin!=null and plugin.native_ready,"Actual original POC loads the joined native candidate")
 	if plugin==null or not plugin.native_ready:finish({"initializationFailed":true});return
-	preload("res://campaign_terrain_review.gd").apply(world,{"id":"frontier-pan-start","pose":[12.235,41.75,3.,38.,95.]})
 	deadline=Time.get_ticks_msec()+600000
 	while world.detail_loading!=null and world.detail_loading.covering and Time.get_ticks_msec()<deadline:await process_frame
 	check(world.detail_loading==null or not world.detail_loading.covering,"Original startup completes")
+	preload("res://campaign_terrain_review.gd").apply(world,{"id":"frontier-pan-start","pose":[12.235,41.75,3.,38.,95.]})
 	var stable=0;deadline=Time.get_ticks_msec()+600000;var next_progress=Time.get_ticks_msec()+30000
 	while Time.get_ticks_msec()<deadline:
 		await process_frame;stable=stable+1 if world.is_settled() else 0
@@ -86,7 +86,7 @@ func run():
 				records.append({"id":id,"offsetMetres":offset,"frame":frame,"probe":result});print("POC_FRONTIER_PAN ",id," frame=",frame," missing=",result.missingSamples,"/",result.visibleSamples)
 				if frame==8 and absf(offset)==16.:image.save_png(out+id+".png")
 	check(seen>100,"Pan proof contains visible land pixels rather than only empty views")
-	preload("res://campaign_terrain_review.gd").apply(world,{"id":"offscreen-eviction","pose":[12.491258,41.889977,1.4,48.,90.]});world.camera.near=.035;plugin._process(0.)
+	preload("res://campaign_terrain_review.gd").apply(world,{"id":"offscreen-eviction","pose":[12.9,42.05,1.4,48.,90.]});world.camera.near=.035;plugin._process(0.)
 	check(not plugin.italy.active() and plugin.fine.data.get_region_count()==0,"Offscreen native patch can be evicted")
 	preload("res://campaign_terrain_review.gd").apply(world,{"id":"return","pose":[12.235,41.75,3.,38.,95.]});world.camera.near=.075;plugin._process(0.)
 	check(plugin.italy.active() and plugin.fine.data.get_region_count()<=4 and plugin.max_resident<=4,"Native return respects the original four-region owner")

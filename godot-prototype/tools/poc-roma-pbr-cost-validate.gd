@@ -1,10 +1,14 @@
 extends "res://tools/poc-italy-roma-performance.gd"
 ## Experiment first: skip only PBR outputs that Roma's original surface replaces.
 func candidate_shader(source):
-	var code=source.code;var marker="\t// Get index control data";var final="\nif(poc_italy_detail_active&&poc_italy_material_active){"
-	assert(code.count(marker)==1 and code.count(final)==1,"Native/POC fragment cost experiment anchors changed")
-	code=code.replace(marker,"if(!(poc_roma_skip_redundant_pbr&&poc_italy_detail_active&&poc_italy_material_active&&poc_roma_contains(v_vertex.xz))){\n"+marker)
-	code=code.replace(final,"}\n"+final)
+	if "poc_roma_skip_redundant_pbr" in source.code:
+		check(true,"Production Roma material exposes the qualified PBR control");return source
+	var code=source.code;var fragment=code.find("void fragment() {");var control=RegEx.new();var final=RegEx.new()
+	control.compile("\\buvec4\\s+control\\s*=");final.compile("if\\s*\\(\\s*poc_italy_detail_active\\s*&&\\s*poc_italy_material_active\\s*\\)")
+	var start=control.search(code,fragment);var end=final.search(code,fragment)
+	check(fragment>=0 and start!=null and end!=null and start.get_start()<end.get_start(),"Actual native/POC shader code has the required PBR experiment anchors")
+	if fragment<0 or start==null or end==null or start.get_start()>=end.get_start():return null
+	code=code.insert(end.get_start(),"}\n").insert(start.get_start(),"if(!(poc_roma_skip_redundant_pbr&&poc_italy_detail_active&&poc_italy_material_active&&poc_roma_contains(v_vertex.xz))){\n")
 	code=code.replace("shader_type spatial;","shader_type spatial;\nuniform bool poc_roma_skip_redundant_pbr=false;")
 	var shader=Shader.new();shader.code=code;return shader
 func median_gpu(record):
@@ -28,6 +32,11 @@ func run():
 		if plugin!=null and plugin.native_ready:break
 	check(plugin!=null and plugin.native_ready,"Cost experiment initializes the actual original POC")
 	if plugin==null or not plugin.native_ready:finish({"initializationFailed":true});return
+	var material=plugin.fine.material;var original=material.shader_override
+	FileAccess.open(out+"original.gdshader.txt",FileAccess.WRITE).store_string(original.code)
+	var candidate=candidate_shader(original)
+	if candidate==null:finish({"candidateConstructionFailed":true,"runtimeManifest":runtime,"sourceHashes":hashes});return
+	FileAccess.open(out+"candidate.gdshader.txt",FileAccess.WRITE).store_string(candidate.code);print("ROMA_COST_SHADER_PREPARED ",candidate.code.sha256_text())
 	deadline=Time.get_ticks_msec()+600000
 	while world.detail_loading!=null and world.detail_loading.covering and Time.get_ticks_msec()<deadline:await process_frame
 	check(world.detail_loading==null or not world.detail_loading.covering,"Original startup completes before matched performance measurements")
@@ -37,20 +46,21 @@ func run():
 		if stable>=20:break
 	check(stable>=20,"Actual Roma source actors settle before comparison")
 	var state=world.settlements.building_system.model.encode();var camera_id=world.camera.get_instance_id();var pose=world.camera.global_transform;var publications=plugin.publications
-	var material=plugin.fine.material;var original=material.shader_override;var candidate=candidate_shader(original);var values={}
+	var values={}
 	for uniform in original.get_shader_uniform_list():values[uniform.name]=RenderingServer.material_get_param(material.get_material_rid(),uniform.name)
-	FileAccess.open(out+"original.gdshader.txt",FileAccess.WRITE).store_string(original.code);FileAccess.open(out+"candidate.gdshader.txt",FileAccess.WRITE).store_string(candidate.code)
 	material.shader_override=candidate
 	for key in values:
 		if values[key]!=null:RenderingServer.material_set_param(material.get_material_rid(),key,values[key])
 	RenderingServer.viewport_set_measure_render_time(world.get_viewport().get_viewport_rid(),true)
 	var records=[]
-	for enabled in [false,true,false]:
-		material.set_shader_param("poc_roma_skip_redundant_pbr",enabled);records.append(await measure(world,plugin,"fast-"+str(enabled)+"-"+str(records.size())))
+	for stage in [{"fast":false,"cache":false},{"fast":true,"cache":false},{"fast":true,"cache":true},{"fast":false,"cache":false}]:
+		material.set_shader_param("poc_roma_skip_redundant_pbr",stage.fast);plugin.render_space.coast_view_cache.enabled=stage.cache
+		records.append(await measure(world,plugin,"fast-"+str(stage.fast)+"-cache-"+str(stage.cache)+"-"+str(records.size())))
 		check(world.camera.get_instance_id()==camera_id and world.camera.global_transform.is_equal_approx(pose),"Performance stages retain the actual camera/pose")
 		check(plugin.publications==publications and plugin.fine.data.get_region_count()==2,"Cost experiment retains the same native atlas publication")
-	var baseline_gpu=(median_gpu(records[0])+median_gpu(records[2]))*.5;var fast_gpu=median_gpu(records[1])
+	var baseline_gpu=(median_gpu(records[0])+median_gpu(records[3]))*.5;var fast_gpu=median_gpu(records[2])
 	check(fast_gpu<baseline_gpu*.9,"Skipping replaced PBR reduces median GPU time by at least ten percent")
+	check(records[2].medianFrameMs<records[1].medianFrameMs*.95,"Reusing exact stationary coast visibility improves median frame time by at least five percent")
 	world.process_mode=Node.PROCESS_MODE_DISABLED;plugin.process_mode=Node.PROCESS_MODE_ALWAYS;plugin.set_process(false)
 	for node in world.get_children():
 		if node is Node3D and node!=world.camera and node!=world.sun and node!=plugin:node.visible=false

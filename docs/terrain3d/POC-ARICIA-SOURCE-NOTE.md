@@ -27,3 +27,17 @@ Prepared immutable `data/terrain3d/poc-italy/aricia-source-v1/manifest.json` now
 references those original N41E12 heights/normals and original lake inputs. Builder
 exits 0 / certificate warning only. It explicitly requires the original land-mask
 lake cutouts; it does not activate Aricia or build its native support atlas.
+
+Subsequent offline preparation adds `aricia-shared-v1` (529 cold samples, maximum
+error 0.000060914 m) and `tiber-shared-v2` (three shared cells, 768 cold checks).
+Original Ostia/Roma/Aricia support footprints remain disjoint. Prepared source
+provider/loader qualification passes 3,138 resource checks, with a sealed and
+reverified 306-input receipt at `poc-aricia-provider/2026-12-30T16-59-36`.
+
+Prepared GPU dispatch passes 4,096 points with fixed 2 m geographic / 0.25 m height
+limits and exact land/lake classification, including 112 lake-mask points.
+The missing-dispatch control fails those 112 heights. Its five group assertions
+pass, exit 0 / certificate warning only, with a sealed/reverified 300-input receipt
+at `poc-aricia-gpu-field/2027-01-02T09-40-21`. The dispatch insertion is confined
+to the fixture. V51 does not instantiate or select Aricia. Original-scene lake
+cutouts/levels, actors, shorelines, contacts and travel remain to be integrated.

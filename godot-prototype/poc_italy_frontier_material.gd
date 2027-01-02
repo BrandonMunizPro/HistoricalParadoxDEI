@@ -67,4 +67,4 @@ if(poc_italy_detail_active&&poc_italy_material_active){
 """
 	var end=code.rfind("}");assert(end>code.find(marker) and code.substr(end+1).strip_edges().is_empty(),"Native fragment must be final")
 	code=code.insert(end,final)
-	return code.replace(marker,declarations+FileAccess.get_file_as_string("res://poc_italy_frontier_material.gdshaderinc")+"\n"+marker)
+	return preload("res://poc_italy_roma_material.gd").decorate(code.replace(marker,declarations+FileAccess.get_file_as_string("res://poc_italy_frontier_material.gdshaderinc")+"\n"+marker))
